@@ -17,3 +17,12 @@ Marque personas (Viewer, Assinante, Flertador, Influencer, Vendedor, Agente, Afi
 ```bash
 git checkout -- clozzy/docs/wireframes clozzy/docs/README.md
 ```
+
+## Numeração
+
+- **EP** = prefixo no título da seção (`EP01 · …`)
+- **F** = prefixo no título da tela (`F01` no badge + nome)
+- Sem índice/TOC com links no topo do documento
+
+Landing removida do wireframe.
+

@@ -12,7 +12,7 @@ const THEMES = [
   { id: 'branco', nome: 'Branco', sw: ['#fff', '#000', '#E0005A', '#7C48C4'], desc: 'Branco com texto preto e Pink Deep no botão. Studio troca o rosa pelo roxo.' },
   { id: 'branco-preto', nome: 'Branco preto', sw: ['#fff', '#000', '#E0005A', '#7C48C4'], desc: 'O Branco com botão preto. Pink Deep fica só em detalhe; no Studio o detalhe é roxo.' },
   { id: 'branco-preto-rosa', nome: 'Branco preto rosa', sw: ['#E0005A', '#000', '#fff', '#7C48C4'], desc: 'O Branco preto com ícones do menu e texto e ícone dos botões pretos em Pink Deep; no Studio, roxo.' },
-  { id: 'branco-cinza', nome: 'Branco cinza', sw: ['#fff', '#D4D4D4', '#E0005A', '#7C48C4'], desc: 'Botão cinza; selecionado e hover em preto com texto branco (menu, chips e card do Random Call). Pink Deep só em detalhe; no Studio, roxo.' },
+  { id: 'branco-cinza', nome: 'Branco cinza', sw: ['#fff', '#D4D4D4', '#E0005A', '#7C48C4'], desc: 'Botão cinza; selecionado e hover em preto com texto branco. Card do Random Call preto com botão branco. Pink Deep só em detalhe; no Studio, roxo.' },
   { id: 'rosa', nome: 'Pink', sw: ['#E0005A', '#fff'], desc: 'Pink Deep em tudo e tudo branco em cima. Sem preto e sem verde.' },
   { id: 'roxo', nome: 'Roxo', sw: ['#7C48C4', '#fff'], desc: 'Roxo inteiro com tudo branco. Pensado para a criadora, vale para o app todo.' },
 ];

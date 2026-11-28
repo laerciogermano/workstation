@@ -14,13 +14,15 @@ Regra: rede primeiro; exclusivo no privado; área pública sem +18.
 - Publicar clip (corte, capa, legenda)
 - Sem +18
 
-## TELA-02 — MMTV
+## TELA-02 — Lives (ex-MMTV)
 
 - Canal / grade contínua (sem login)
-- Entrar e sair do canal
+- Entrar e sair do canal / live
 - Abrir perfil de quem aparece
+- Iniciar live (criador) · no ar · fim
 - Sem +18
-- Ordem home vs Reels configurável
+- Ordem home vs Shorts/Reels configurável
+- ≠ Random Video Chat (roleta)
 
 ## TELA-03 — Age gate 18+
 

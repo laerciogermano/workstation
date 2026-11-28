@@ -28,6 +28,9 @@ Landing removida do wireframe.
 
 ## Ordem
 
-`EP01` Age gate → `EP02` Conta → `EP03` Shorts públicos → … · Perfil antes de Explorar
-- **Conta simplificada (EP02):** UUID + hub + crachá + sair. **Completar cadastro (EP03):** completar dados, e-mail/senha, termos, quero vender.
+`EP01` Conta → … → `EP33` Lives. Contagens: **33 EP · 164 F**.
+
+- **Lives (EP33):** presença contínua (ex-MMTV) — grade, assistir, perfil do host, iniciar, no ar, fim. Separado de **Random Video Chat (EP02)** (roleta).
 - **Clozzy Link:** página de links (Linktree) — cadastrar, ordenar, compartilhar.
+
+Antes → depois: sem épico Lives (MMTV só virava Random Video Chat) → Lives de volta como EP33. Rollback: `git checkout -- clozzy/docs/wireframes`.

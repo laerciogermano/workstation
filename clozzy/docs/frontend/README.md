@@ -7,3 +7,4 @@
 | [`boas-praticas-componentes.md`](boas-praticas-componentes.md) | Mercado vs inventário UI (EP01 Conta) |
 | [`boas-praticas-setup.md`](boas-praticas-setup.md) | Mercado vs setup (React · auth · feature folders) |
 | [`../components.md`](../components.md) | Inventário UI F01–F05 (primitives → features) |
+| [`../../web/`](../../web/README.md) | App web (setup do scaffold) |

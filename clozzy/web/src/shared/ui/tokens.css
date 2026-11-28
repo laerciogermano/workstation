@@ -1,0 +1,66 @@
+/* Aliases dos tokens da marca (identidade final 1.0) com os nomes de docs/components.md */
+@import '../../../../marca/identidade-final/tokens.css';
+
+@font-face {
+  font-family: Gabarito;
+  src: url('../../../../marca/logo-final-v3/fonts/Gabarito-Variable.ttf');
+  font-weight: 400 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: Figtree;
+  src: url('../../../../marca/logo-final-v3/fonts/Figtree-Variable.ttf');
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+:root,
+[data-tema] {
+  --color-surface: var(--superficie);
+  --color-surface-2: var(--superficie-2);
+  --color-title: var(--titulo);
+  --color-ink: var(--texto);
+  --color-muted: var(--apoio);
+  --color-accent: var(--botao);
+  --color-accent-ink: var(--botao-texto);
+  --color-chip: var(--chip);
+  --color-line: var(--linha);
+  --font-display: var(--cz-fonte-display);
+  --font-ui: var(--cz-fonte-texto);
+  --space-1: var(--cz-esp-1);
+  --space-2: var(--cz-esp-2);
+  --space-3: var(--cz-esp-3);
+  --space-4: var(--cz-esp-4);
+  --space-5: var(--cz-esp-5);
+  --space-6: var(--cz-esp-6);
+  --radius-md: var(--cz-raio-md);
+  --radius-pill: var(--cz-raio-pilula);
+  --duration-fast: var(--cz-dur-rapido);
+  --size-avatar-sm: 44px;
+  --size-avatar-md: 64px;
+  --size-avatar-lg: 104px;
+  --size-avatar-xl: 184px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: var(--cz-tipo-corpo);
+  -webkit-font-smoothing: antialiased;
+}
+h1 {
+  margin: 0;
+  color: var(--color-title);
+  font: var(--cz-tipo-titulo-1);
+  letter-spacing: var(--cz-tracking-titulo-1);
+}
+:focus-visible {
+  outline: 2px solid var(--color-title);
+  outline-offset: 2px;
+}

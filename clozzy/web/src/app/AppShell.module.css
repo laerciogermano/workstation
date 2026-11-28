@@ -1,0 +1,9 @@
+.shell {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+}

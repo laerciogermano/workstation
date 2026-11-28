@@ -34,7 +34,7 @@ Landing removida do wireframe.
 - **Publicar foto** (antes de Random Like): F63–F66.
 - **Feed (EP16):** ver + interações + **Publicar vídeo** F170–F173 (separado da foto).
 
-- **Lives (EP33):** presença contínua (ex-MMTV) — grade, assistir, perfil do host, iniciar, no ar, fim. Separado de **Random Video Chat (EP02)** (roleta).
+- **Lives (EP33):** presença contínua (ex-MMTV) — grade, assistir, perfil do host, iniciar, no ar, fim. Separado de **Random Video Chat (EP02)** (roleta: uma tela vídeo+msgs; stream efêmero, sem modo só-chat).
 - **Limitar por região (EP34):** detectar país · bloqueio · feed filtrado · config do criador · close/oferta.
 - **Clozzy Link:** página de links (Linktree) — cadastrar, ordenar, compartilhar.
 

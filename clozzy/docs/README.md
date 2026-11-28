@@ -16,7 +16,7 @@ Marca / benchmarking: [`../marca/README.md`](../marca/README.md) · [concorrente
 | Histórias de usuário | `user-stories.md` | O *quê* desejado pelo usuário (Como… quero… para…) | A produzir |
 | Cenários BDD | `bdd.md` | Critérios de aceite por história (Dado / Quando / Então) | A produzir |
 | Telas | [`screens.md`](screens.md) | Tela → funcionalidades (objetivo) | Pronto (v1; `functionalities.md` ainda legado) |
-| Wireframes | [`wireframes/`](wireframes/README.md) · [`completo.html`](wireframes/completo.html) | Por persona (+ comuns); funil Viewer→Assinante · Influencer→Vendedor | Pronto (v3 por persona) |
+| Wireframes | [`wireframes/`](wireframes/README.md) · [`completo.html`](wireframes/completo.html) | Por feature · filtro checkbox por persona | Pronto (v4) |
 | Screens BDD | `screens-bdd.md` | Mesmos critérios, agrupados por tela | A produzir |
 | Componentes | `components.md` | Inventário de UI para implementar | A produzir |
 | Protótipo | [`prototype.html`](prototype.html) | Validação visual/interativa do que foi especificado | Pronto (v1, a partir de `functionalities.md` + [manual de uso da marca](../marca/uso-da-marca/README.md)) |

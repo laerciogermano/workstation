@@ -5,18 +5,15 @@
 
 | Arquivo | Papel |
 |---------|--------|
-| [`completo.html`](completo.html) | Documento completo — **por persona** (+ comuns) |
-| [`index.html`](index.html) | Índice por persona |
+| [`completo.html`](completo.html) | Por **feature** · checkbox de persona filtra o que aparece |
+| [`index.html`](index.html) | Índice das features |
 
-## Organização
+## Uso
 
-1. **Comum** — landing, auth, conta, legal, denúncia  
-2. **Viewer / Stalker** → funil **Assinante**  
-3. **Flertador** → Viewer→Assinante *ou* Influencer→Vendedor  
-4. **Assinante** · **Influencer** → **Vendedor** · **Agente** · **Afiliado**
+Marque personas (Viewer, Assinante, Flertador, Influencer, Vendedor, Agente, Afiliado, Comum) para mostrar só as telas daquelas personas.
 
 ## Rollback
 
 ```bash
-git checkout -- clozzy/docs/wireframes clozzy/docs/README.md clozzy/README.md
+git checkout -- clozzy/docs/wireframes clozzy/docs/README.md
 ```

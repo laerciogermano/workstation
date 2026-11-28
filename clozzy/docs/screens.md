@@ -22,7 +22,7 @@ Regra: rede primeiro; exclusivo no privado; área pública sem +18.
 - Iniciar live (criador) · no ar · fim
 - Sem +18
 - Ordem home vs Shorts/Reels configurável
-- ≠ Random Video Chat (roleta)
+- ≠ Random Call (roleta)
 
 ## TELA-03 — Age gate 18+
 

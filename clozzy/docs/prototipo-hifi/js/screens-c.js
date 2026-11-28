@@ -105,7 +105,7 @@ def('F126', head('Ajuda e privacidade') + body(`
   <div class="foot">${brand('logo-estrela-preto-transparente', 'logo')}<small>só para maiores de 18 anos</small></div>`));
 
 def('F127', head('Denunciar', { close: true }) + body(`
-  ${hint('Vale para perfil, mensagem, sala, Random Like e Random Video. A pessoa não fica sabendo.')}
+  ${hint('Vale para perfil, mensagem, sala, Random Like e Random Call. A pessoa não fica sabendo.')}
   <h3>O que aconteceu?</h3>
   ${list([{ t: 'Spam ou golpe', cb: true }, { t: 'Assédio', cb: false }, { t: 'Parece menor de idade', cb: false }, { t: 'Conteúdo sem autorização', cb: false }, { t: 'Perfil falso', cb: false }])}
   <div class="three">${btn('Bloquear', toast('Bloqueada'), 'sec', 'block')}${btn('Restringir', toast('Restrita'), 'sec', 'eye')}${btn('Silenciar', toast('Silenciada'), 'sec', 'micoff')}</div>`) + dock(btn('Enviar denúncia', toast('Denúncia enviada'), 'primary')));

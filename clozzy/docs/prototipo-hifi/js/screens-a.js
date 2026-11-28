@@ -49,7 +49,7 @@ def('F05', head('Sair') + body(`
   ${note('mail', 'Vincule um e-mail antes e não perca nada.')}
   ${list([{ i: 'mail', t: 'Vincular e-mail', go: 'F97' }])}`) + dock(btn('Sair deste aparelho', toast('Você saiu'), 'primary') + btn('Desativar conta', toast('Conta desativada'), 'ghost') + btn('Excluir conta', toast('Pedido de exclusão enviado'), 'text')));
 
-/* ================= EP02 · random video chat ================= */
+/* ================= EP02 · random call ================= */
 
 /* tela inteira, sem menu: vídeo, pular / stop / denunciar e mensagens; a barra de texto fecha a tela */
 const call2 = (them, inner, cls = '') => body(`
@@ -57,7 +57,7 @@ const call2 = (them, inner, cls = '') => body(`
   <div class="callbar">${btn('Pular', go(cls) + toast('Nova pessoa na chamada'), 'sec', 'skip')}${btn('Stop', go('F83') + toast('Chamada encerrada'), 'primary', 'x')}${btn('Denunciar', go('F19'), 'ghost', 'flag')}</div>
   ${inner}`, 'chat rvcall');
 
-def('F06', head('Random Video') + call2('amigas-video', `<p class="hint">As mensagens ficam só nesta chamada.</p>`, 'F07') + composer({ send: 'F08' }));
+def('F06', head('Random Call') + call2('amigas-video', `<p class="hint">As mensagens ficam só nesta chamada.</p>`, 'F07') + composer({ send: 'F08' }));
 
 def('F07', head('@? · random') + call2('danca-janela', thread(msg('oi, tudo bem?', false) + msg('e aí! de onde você é?', true)) + `<p class="hint">O vídeo é ao vivo e não fica salvo na conversa.</p>`, 'F06') + composer({ send: 'F08' }));
 

@@ -6,3 +6,4 @@ Antes de executar qualquer coisa, seguir restritamente o system prompt!
 - ao finalizar o card, define a data de entrega
 - todo output gerado deve ser anexado no card
 - a entrega deve ser mais objetiva possivel contendo apenas o essencial
+- ao finalizar, comite em portugues e e faca o push

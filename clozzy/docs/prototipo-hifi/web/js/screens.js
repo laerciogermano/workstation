@@ -30,7 +30,7 @@ const call3 = (title, them, msgs, note, next, o) => `
     ${composer(o)}
   </section>`;
 
-def('F06', call3('Random Video', 'amigas-video', '', 'As mensagens ficam só nesta chamada.', 'F07', { send: 'F08' }));
+def('F06', call3('Random Call', 'amigas-video', '', 'As mensagens ficam só nesta chamada.', 'F07', { send: 'F08' }));
 def('F07', call3('@? · random', 'danca-janela', msg('oi, tudo bem?', false) + msg('e aí! de onde você é?', true), 'O vídeo é ao vivo e não fica salvo na conversa.', 'F06', { send: 'F08' }));
 def('F08', call3('@? · random', 'danca-janela', msg('e aí 👋', false) + msg('puxa assunto: qual a última música que você ouviu?', false, 'tip'), 'O vídeo é ao vivo e não fica salvo na conversa.', 'F06', { val: 'e aí! tava ouvindo agora mesmo', send: 'F07' }));
 

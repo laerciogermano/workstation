@@ -632,7 +632,7 @@ button[data-like].save.on .i{color:var(--fg);fill:var(--fg)}
 
 /* menu com 7 itens */
 .phone:not(.win) .tabs button{flex:1 1 0;min-width:0;font-size:9.5px;white-space:nowrap}
-.phone:not(.win) .tabs button[aria-label="Random Video"]{flex-grow:1.45}
+.phone:not(.win) .tabs button[aria-label="Random Call"]{flex-grow:1.45}
 .phone:not(.win) .tabs button.mk .i{width:40px;padding:5px 9px}
 .phone:not(.win) .tabs .unread{right:8px}
 

@@ -115,7 +115,7 @@
 .win .page:has(>.publish>.preview)>.dock{--pad:max(24px,calc((100% - 560px)/2))}
 .win .preview{height:380px}
 
-/* Random Video: menu · vídeos (um em cima do outro) · chat */
+/* Random Call: menu · vídeos (um em cima do outro) · chat */
 .win :is([data-screen=F06],[data-screen=F07],[data-screen=F08]) .page{flex-direction:row}
 .win .rvcall{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px;padding:16px;border-right:1px solid var(--line)}
 .win .duo .ph{position:absolute;inset:0}

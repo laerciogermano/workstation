@@ -7,7 +7,7 @@
 
 ## Escopo atual
 
-EP01 Conta simplificada (backend).
+EP01 Conta simplificada (backend + frontend).
 
 ## Árvore
 
@@ -21,7 +21,14 @@ tasks/
 │   ├── TSK-006-sessions-f01/
 │   ├── TSK-007-accounts-f02-f05/
 │   ├── TSK-008-media-avatar-f03/
-│   └── TSK-009-bdd-e2e-ep01/
+│   ├── TSK-009-bdd-e2e-ep01/
+│   ├── TSK-010-ui-componentes/
+│   ├── TSK-011-web-sessao-f01/
+│   ├── TSK-012-web-hub-f02/
+│   ├── TSK-013-web-avatar-f03/
+│   ├── TSK-014-web-cracha-f04/
+│   ├── TSK-015-web-ciclo-vida-f05/
+│   └── TSK-016-e2e-integracao-ci/
 └── 6aeb158bc595d3438795932d/   # legado Trello (benchmarking)
 ```
 

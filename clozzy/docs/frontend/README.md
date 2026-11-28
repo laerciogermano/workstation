@@ -8,3 +8,4 @@
 | [`boas-praticas-setup.md`](boas-praticas-setup.md) | Mercado vs setup (React · auth · feature folders) |
 | [`../components.md`](../components.md) | Inventário UI F01–F05 (primitives → features) |
 | [`../../web/`](../../web/README.md) | App web (setup do scaffold) |
+| [`../../implementation-plan/EP-01-conta-simplificada.md`](../../implementation-plan/EP-01-conta-simplificada.md) | Plano de implementação front + backend |

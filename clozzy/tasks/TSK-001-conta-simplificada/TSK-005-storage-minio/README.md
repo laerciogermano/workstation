@@ -14,7 +14,7 @@
 ## Execução
 
 - Porta `ObjectStorage` + `MinioAdapter` (S3 SDK): put · delete · signedGetUrl (TTL 1h)
-- Config via env (`MINIO_*` · `MINIO_DATA_DIR`)
+- Config via env (`S3_*`); cria o bucket privado ao subir; assina com `S3_PUBLIC_ENDPOINT` (D4 · D5)
 - Unitário do adapter com double ou MinIO de compose
 
 ## Saídas

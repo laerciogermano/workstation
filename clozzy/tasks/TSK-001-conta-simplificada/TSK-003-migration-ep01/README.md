@@ -15,7 +15,7 @@
 ## Execução
 
 - TypeORM migration: `accounts` · `sessions` · `media_assets` + FKs/índices
-- Entities alinhadas ao DDL; schema `clozzy`
+- Entities alinhadas ao DDL; migration cria o schema `clozzy`; `public_id` uuidv7 gerado na API (D7)
 - Rollback da migration testado
 
 ## Saídas

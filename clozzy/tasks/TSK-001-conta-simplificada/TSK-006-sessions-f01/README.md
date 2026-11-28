@@ -9,12 +9,13 @@
 
 ## Entradas
 
-- Endpoints `POST /sessions` · `DELETE /sessions/current` · sequências F01 · TSK-003/004
+- Endpoints `POST /sessions` · `DELETE /sessions/current` · sequências F01 · TSK-003/004/005
 
 ## Execução
 
 - `SessionsModule`: todos os ramos F01 (novo · reuso · revogada · deactivated ± reactivate · corrida unique)
-- Rate-limit 10/min IP no POST
+- Cria `AccountsModule` base: `createImplicit` · `reactivate` · `toDto` (URL assinada via `MediaService.signedUrl`) (D1 · D2)
+- Rate-limit por IP no POST: `SESSIONS_RATE_LIMIT`, padrão 10/min (D6)
 - `DELETE /sessions/current` → `revoked_at`; unitários + stubs
 
 ## Saídas

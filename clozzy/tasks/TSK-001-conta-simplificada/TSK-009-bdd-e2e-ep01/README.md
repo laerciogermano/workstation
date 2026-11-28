@@ -15,6 +15,7 @@
 ## Execução
 
 - Suíte e2e Nest **sem mock/stub**: F01 ramos · F02 · F03 · F05 sair/desativar/excluir/reativar
+- `SESSIONS_RATE_LIMIT` alto no ambiente de teste (D6)
 - Evidência: testes verdes no CI/local
 
 ## Saídas

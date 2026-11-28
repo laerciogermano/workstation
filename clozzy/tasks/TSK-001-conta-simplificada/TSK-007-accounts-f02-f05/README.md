@@ -9,13 +9,14 @@
 
 ## Entradas
 
-- Endpoints `GET /me` · `POST /me/deactivate` · `DELETE /me` · TSK-006
+- Endpoints `GET /me` · `POST /me/deactivate` · `DELETE /me` · TSK-006/008
 
 ## Execução
 
-- `AccountsModule` / `MeController`: DTO Account (+ URL assinada se avatar)
+- `MeController` sobre o `AccountsService` da TSK-006
 - Desativar: `status=deactivated` + revoga todas sessões
-- Excluir: soft-delete PII + limpa avatar (chama Media) + hash null nas sessões
+- Excluir: soft-delete PII + limpa avatar (`MediaService.discard`) + hash null nas sessões
+- Sessões atualizadas na transação do `AccountsService`, sem importar `SessionsModule` (D1)
 - Unitários isolados
 
 ## Saídas

@@ -9,11 +9,12 @@
 
 ## Entradas
 
-- Endpoints avatar · TSK-005 Storage · TSK-007 Accounts
+- Endpoints avatar · TSK-005 Storage · TSK-006 Accounts base
 
 ## Execução
 
-- `MediaModule`: multipart · mime real · ≤5 MiB · EXIF off · crop 512² · WebP
+- `MediaService`: mime real · ≤5 MiB · EXIF off · crop 512² · WebP; `AvatarController` em `accounts/` (D1)
+- Ordem de gravação e limpeza conforme D9
 - Troca: soft-delete asset antigo + delete objeto; remove idempotente
 - Unitários com Storage mock
 

@@ -5,10 +5,9 @@
 
 ## Essencial
 
-- C4 L1 (contexto) · L2 (api / PG / object storage) · L3 (Sessions, Accounts, Media, Auth, Storage, Common)
-- Árvore Nest alvo `api/src/{auth,sessions,accounts,media,storage,common,database}`
-- Fluxos F01 / F03 / F05 (sequência + tabela)
-- Fronteiras: Controller → Service → TypeORM/StoragePort; sem fila neste EP
+- C4 L1–L3 · módulos Nest: Sessions · Accounts · Media · Auth · Storage · Common
+- **Mídia:** MinIO com data dir no disco local (lab); porta S3 — prod pode apontar R2/S3
+- Fluxos F01 / F03 / F05
 
 ## Rollback
 

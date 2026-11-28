@@ -14,12 +14,12 @@ C4Context
     System_Boundary(cz, "Clozzy") {
         System(api, "Clozzy API", "Sessão, hub Conta, avatar, ciclo de vida")
         SystemDb(pg, "PostgreSQL", "accounts · sessions · media_assets")
-        System_Ext(s3, "Object storage", "Avatar (S3/MinIO/R2)")
+        System(minio, "MinIO", "Avatar · arquivos no disco da máquina")
     }
 
     Rel(user, api, "HTTPS · REST /v1 · JWT Bearer")
     Rel(api, pg, "SQL / TypeORM")
-    Rel(api, s3, "Put/Delete/GetSigned")
+    Rel(api, minio, "S3 API · Put/Delete/GetSigned")
 ```
 
 ## 2. Contêineres (C4 L2)
@@ -28,7 +28,9 @@ C4Context
 |-----------|------|------------------|
 | **api** | NestJS 11 | Auth JWT, regras F01–F05, validação, orquestra PG + storage |
 | **Postgres** | PG 16 · schema `clozzy` | Fonte da verdade |
-| **Object storage** | S3-compatible | Bytes do avatar; metadados no PG |
+| **MinIO** | S3-compatible · **data dir no disco local** | Bytes do avatar; metadados no PG |
+
+**Por que MinIO (não FS puro nem S3 cloud no lab):** grava no disco da máquina; URL assinada, buckets, policies e console prontos; API idêntica a S3/R2 — `StoragePort` não muda em prod. FS puro exigiria reimplementar signed URL e políticas.
 
 Cliente (app/web) fica fora deste corte — só consome `/v1`.
 
@@ -43,7 +45,7 @@ C4Component
         Component(accounts, "AccountsModule", "Nest", "GET/DELETE /me · deactivate")
         Component(media, "MediaModule", "Nest", "avatar upload/remove")
         Component(auth, "AuthModule", "Nest", "JWT issue/validate · guard · hash UUID")
-        Component(storage, "StorageModule", "Nest", "porta S3 + adapter")
+        Component(storage, "StorageModule", "Nest", "porta ObjectStorage → MinIO")
         Component(common, "Common", "Nest", "erro envelope · rate-limit · Pino")
     }
 
@@ -60,7 +62,7 @@ C4Component
 | **AccountsModule** | `GET /v1/me`, `POST /v1/me/deactivate`, `DELETE /v1/me`; monta DTO `Account` (+ URL assinada) | Upload multipart |
 | **MediaModule** | `POST/DELETE /v1/me/avatar`; processa imagem (EXIF off, 512² WebP); aponta `avatar_asset_id` | Presign client-side |
 | **AuthModule** | Hash SHA-256 do `clientUuid`; JWT (`sub`/`sid`); `JwtAuthGuard`; checa `revoked_at` + `status=active` | Login e-mail/senha (EP21) |
-| **StorageModule** | Porta `ObjectStorage` + adapter S3; signed GET TTL 1 h | Metadados de conta |
+| **StorageModule** | Porta `ObjectStorage` + adapter MinIO (S3 SDK); signed GET TTL 1 h | Metadados de conta |
 | **Common** | Envelope `{ error: { code, message } }`; ValidationPipe; Pino redact; health | Domínio de negócio |
 
 ## 4. Árvore Nest (alvo)
@@ -74,7 +76,7 @@ api/src/
 ├── sessions/               # controller + service + DTOs
 ├── accounts/               # MeController + AccountsService + entities
 ├── media/                  # AvatarController + MediaService + entity
-├── storage/                # ObjectStoragePort + S3Adapter
+├── storage/                # ObjectStoragePort + MinioAdapter (S3 SDK)
 └── database/               # TypeORM config · migrations EP01
 ```
 
@@ -151,9 +153,10 @@ HTTP → Controller (DTO) → Service (regra) → TypeORM / StoragePort
                      AuthGuard (exceto POST /sessions)
 ```
 
-- Controllers não acessam S3 nem SQL direto.
-- `StorageModule` exporta só a porta; swap MinIO ↔ R2 sem tocar Media.
+- Controllers não acessam MinIO/SQL direto.
+- `StorageModule` exporta só a porta; lab = MinIO (disco local); prod = mesmo adapter apontando R2/S3 se precisar.
 - Sem fila/Redis neste EP (upload síncrono ≤ 5 MiB).
+- Deploy lab: volume/host path `MINIO_DATA_DIR` (ex. `./data/minio`) — objetos ficam na máquina.
 
 ## 7. Riscos
 

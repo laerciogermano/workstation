@@ -13,7 +13,7 @@
 | Auth / sessão | JWT Bearer + UUID de aparelho (conta implícita) | F01–F05: já entra cadastrado; sair / desativar / excluir; transporte sem cookie |
 | Banco | PostgreSQL 16 | Fonte da verdade; schema `clozzy` |
 | ORM | TypeORM | Alinhado a `conectmax/vendas/api` |
-| Mídia (foto) | Object storage S3-compatible (MinIO local · S3/R2 prod) + URL assinada | F03 foto de perfil |
+| Mídia (foto) | **MinIO** (data dir no disco local) + URL assinada; API S3 — prod pode apontar R2/S3 sem mudar código | F03 foto de perfil; lab sem cloud |
 | Logs | Pino (stdout, redact de segredos) | Twelve-Factor |
 | Testes | Jest (unit + e2e Nest) | Stack Nest do lab |
 
@@ -35,8 +35,9 @@ Redis/BullMQ, WebRTC, Pix, streaming de mídia — outros EPs.
 
 | Antes | Depois |
 |-------|--------|
-| Sem stack backend Clozzy | NestJS + PG 16 + TypeORM + JWT Bearer/UUID + S3-compatible |
+| Sem stack backend Clozzy | NestJS + PG 16 + TypeORM + JWT Bearer/UUID + MinIO (disco local) |
 | JWT em cookie httpOnly | JWT no body (`accessToken`) + header `Authorization: Bearer` |
+| Object storage genérico S3/R2 | Lab: MinIO com data dir no disco; mesma porta S3 |
 
 ## Rollback
 

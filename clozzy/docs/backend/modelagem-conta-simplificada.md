@@ -66,7 +66,7 @@ Metadados de arquivo no object storage (neste EP só avatar): dono, chave, mime,
 | `public_id` | `uuid` NOT NULL UNIQUE | | ID público do asset (URLs assinadas) |
 | `account_id` | `bigint` NOT NULL FK → `accounts` | ON DELETE CASCADE | Dono do arquivo (upload da foto) |
 | `kind` | `text` NOT NULL | só `avatar` neste EP | Tipo de mídia; neste EP apenas avatar |
-| `storage_key` | `text` NOT NULL | objeto privado | Chave no object storage (S3/MinIO/R2) |
+| `storage_key` | `text` NOT NULL | objeto privado | Chave no MinIO (lab · disco local); mesma chave se o endpoint for R2/S3 |
 | `mime_type` | `text` NOT NULL | | Content-Type (ex.: `image/jpeg`) |
 | `byte_size` | `bigint` NOT NULL CHECK > 0 | | Tamanho em bytes do objeto |
 | `created_at` | `timestamptz` NOT NULL | | Quando o upload foi gravado |

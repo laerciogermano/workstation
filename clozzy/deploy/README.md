@@ -7,6 +7,9 @@
 | Path | Origem |
 |---|---|
 | `/` | [`../docs/site/`](../docs/site/README.md) |
+| `/apresentacao/` | [`../docs/apresentacao/`](../docs/apresentacao/README.md) |
+| `/wireframes/` | [`../docs/wireframes/`](../docs/wireframes/README.md) |
+| `/prototipo-hifi/` | [`../docs/prototipo-hifi/`](../docs/prototipo-hifi/README.md) |
 | `/prototipo/` | [`../docs/prototipo-v2/`](../docs/prototipo-v2/README.md) |
 | `/marca/` | [`../marca/identidade-verde-letras-redondas/`](../marca/identidade-verde-letras-redondas/README.md) |
 
@@ -18,5 +21,5 @@ SSHPASS='…' bash deploy/publicar.sh
 
 ## Rollback
 
-1. Restaurar `publicar.sh` / nginx anteriores (só `prototipo-v2` na raiz) e republicar  
+1. Restaurar `publicar.sh` / nginx anteriores e republicar  
 2. Ou: hPanel → DNS `laerciogermano.com` → excluir A `clozzy`; Contabo `rm /etc/nginx/sites-enabled/clozzy-proto /etc/nginx/sites-available/clozzy-proto; rm -rf /opt/clozzy; nginx -t && systemctl reload nginx`; `certbot delete --cert-name clozzy.laerciogermano.com`

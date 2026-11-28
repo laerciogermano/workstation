@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clozzy · wireframes por seção</title>
+<title>Clozzy · wireframes</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font:14px/1.45 system-ui,-apple-system,sans-serif;background:#fff;color:#000}
@@ -11,72 +11,33 @@ a{color:#000}
 .wrap{max-width:960px;margin:0 auto;padding:0 24px}
 .hero{padding:40px 0 24px;border-bottom:2px solid #000}
 .hero h1{font:800 40px/1 system-ui;letter-spacing:-.03em}
-.hero p{margin-top:10px;max-width:640px;color:#333}
+.hero p{margin-top:10px;color:#333;max-width:640px}
 .meta{margin-top:12px;font-size:13px;color:#555}
+.cta{display:inline-block;margin-top:16px;border:2px solid #000;padding:10px 16px;font:800 14px system-ui;text-decoration:none}
+.cta:hover{background:#000;color:#fff}
 .sec{padding:28px 0 8px}
 .sec h2{font:800 18px/1.2 system-ui;margin-bottom:12px;border-bottom:2px solid #000;padding-bottom:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
-.item{border:1.5px solid #000;padding:12px;text-decoration:none;color:#000;display:flex;flex-direction:column;gap:4px;background:#fff}
+.item{border:1.5px solid #000;padding:12px;text-decoration:none;color:#000;display:flex;flex-direction:column;gap:4px}
 .item:hover{background:#000;color:#fff}
 .item .k{font:700 10px/1 ui-monospace,Menlo,monospace}
 .item .n{font:800 15px/1.2 system-ui}
-.item .s{font-size:11px;opacity:.75}
-.item.off{opacity:.45;pointer-events:none;border-style:dashed}
-.item.off:hover{background:#fff;color:#000}
 footer{padding:28px 0 48px;border-top:2px solid #000;margin-top:32px;font-size:12px;color:#444}
 </style>
 </head>
 <body>
 <header class="hero wrap">
   <h1>Clozzy — wireframes</h1>
-  <p>Separados por seção (filhos da árvore de funcionalidades). P&amp;B estrutural.</p>
-  <div class="meta">Piloto pronto: Reels Público · demais seções após validação do formato</div>
+  <p>Separados por seção. Documento único com todas as seções.</p>
+  <div class="meta">26 seções</div>
+  <a class="cta" href="completo.html">Abrir documento completo</a>
 </header>
-
 <section class="sec wrap">
   <h2>Seções</h2>
-  <div class="grid" id="g"></div>
+  <div class="grid">
+<a class="item" href="completo.html#reels-publico"><span class="k">seção</span><span class="n">Reels Público</span></a><a class="item" href="completo.html#autenticacao"><span class="k">seção</span><span class="n">Autenticação</span></a><a class="item" href="completo.html#explorar"><span class="k">seção</span><span class="n">Explorar</span></a><a class="item" href="completo.html#perfil"><span class="k">seção</span><span class="n">Perfil</span></a><a class="item" href="completo.html#stories"><span class="k">seção</span><span class="n">Stories</span></a><a class="item" href="completo.html#feed"><span class="k">seção</span><span class="n">Feed</span></a><a class="item" href="completo.html#direct"><span class="k">seção</span><span class="n">Direct</span></a><a class="item" href="completo.html#lista-transmissao"><span class="k">seção</span><span class="n">Lista de transmissão</span></a><a class="item" href="completo.html#landing"><span class="k">seção</span><span class="n">Landing</span></a><a class="item" href="completo.html#mmtv"><span class="k">seção</span><span class="n">Random Video Chat / MMTV</span></a><a class="item" href="completo.html#age-gate"><span class="k">seção</span><span class="n">Age gate 18+</span></a><a class="item" href="completo.html#close-friends"><span class="k">seção</span><span class="n">Close friends</span></a><a class="item" href="completo.html#bate-papo"><span class="k">seção</span><span class="n">Bate-papo</span></a><a class="item" href="completo.html#roleta"><span class="k">seção</span><span class="n">Roleta</span></a><a class="item" href="completo.html#ligacao"><span class="k">seção</span><span class="n">Ligação / videochamada</span></a><a class="item" href="completo.html#exclusivo"><span class="k">seção</span><span class="n">Exclusivo</span></a><a class="item" href="completo.html#checkout-pix"><span class="k">seção</span><span class="n">Checkout / Pix</span></a><a class="item" href="completo.html#biblioteca"><span class="k">seção</span><span class="n">Biblioteca</span></a><a class="item" href="completo.html#conta"><span class="k">seção</span><span class="n">Conta</span></a><a class="item" href="completo.html#avisos"><span class="k">seção</span><span class="n">Avisos</span></a><a class="item" href="completo.html#ajuda-legal"><span class="k">seção</span><span class="n">Ajuda / legal</span></a><a class="item" href="completo.html#denunciar"><span class="k">seção</span><span class="n">Denunciar / bloquear</span></a><a class="item" href="completo.html#onboarding-criador"><span class="k">seção</span><span class="n">Onboarding criador</span></a><a class="item" href="completo.html#studio"><span class="k">seção</span><span class="n">Studio</span></a><a class="item" href="completo.html#gamificacao"><span class="k">seção</span><span class="n">Gamificação</span></a><a class="item" href="completo.html#afiliados"><span class="k">seção</span><span class="n">Afiliados</span></a>
+  </div>
 </section>
 <footer class="wrap">Fonte: visão · screens.md · árvore d2dad285</footer>
-<script>
-const SECS = [
-  {slug:'reels-publico', name:'Reels Público', status:'ok', kids:'Publicar · Curtir · Comentar · Salvar'},
-  {slug:'autenticacao', name:'Autenticação', status:'pendente', kids:'Crachá · Email · Cadastro · Login · Termos'},
-  {slug:'explorar', name:'Explorar', status:'pendente', kids:'Pesquisar · Filtro'},
-  {slug:'perfil', name:'Perfil', status:'pendente', kids:'Follow · Visualizou · Pedidos · Close'},
-  {slug:'stories', name:'Stories', status:'pendente', kids:'Ver · Comentar · Curtir · Reagir'},
-  {slug:'feed', name:'Feed', status:'pendente', kids:'Publicar · Curtir · Comentar · Salvar'},
-  {slug:'direct', name:'Direct', status:'pendente', kids:'Chat · Pedidos · Últimas'},
-  {slug:'lista-transmissao', name:'Lista de transmissão', status:'pendente', kids:'Criar · Incluir · Remover'},
-  {slug:'landing', name:'Landing', status:'pendente', kids:'—'},
-  {slug:'mmtv', name:'Random Video Chat / MMTV', status:'pendente', kids:'Entrar · Sair'},
-  {slug:'age-gate', name:'Age gate 18+', status:'pendente', kids:'—'},
-  {slug:'close-friends', name:'Close friends', status:'pendente', kids:'Criar · Incluir · Remover'},
-  {slug:'bate-papo', name:'Bate-papo', status:'pendente', kids:'Sala · Moderação'},
-  {slug:'roleta', name:'Roleta', status:'pendente', kids:'Parear · Aceitar/pular · Denunciar'},
-  {slug:'ligacao', name:'Ligação / videochamada', status:'pendente', kids:'Convite · Encerrar'},
-  {slug:'exclusivo', name:'Exclusivo', status:'pendente', kids:'Oferta · Preview'},
-  {slug:'checkout-pix', name:'Checkout / Pix', status:'pendente', kids:'QR · Status'},
-  {slug:'biblioteca', name:'Biblioteca', status:'pendente', kids:'Conteúdo · Passe · Renovar'},
-  {slug:'conta', name:'Conta', status:'pendente', kids:'Prefs · Sair · Quero vender'},
-  {slug:'avisos', name:'Avisos', status:'pendente', kids:'Prefs por tipo'},
-  {slug:'ajuda-legal', name:'Ajuda / legal', status:'pendente', kids:'LGPD · DMCA'},
-  {slug:'denunciar', name:'Denunciar / bloquear', status:'pendente', kids:'Restringir / silenciar'},
-  {slug:'onboarding-criador', name:'Onboarding criador', status:'pendente', kids:'Verificação · Pix'},
-  {slug:'studio', name:'Studio', status:'pendente', kids:'Editar · Ofertas · Extrato'},
-  {slug:'gamificacao', name:'Gamificação', status:'pendente', kids:'—'},
-  {slug:'afiliados', name:'Afiliados', status:'pendente', kids:'—'},
-];
-document.getElementById('g').innerHTML = SECS.map(s => {
-  const ok = s.status === 'ok';
-  const tag = ok ? 'pronto' : 'pendente';
-  const href = ok ? `secoes/${s.slug}.html` : '#';
-  return `<a class="item ${ok?'':'off'}" href="${href}">
-    <span class="k">${tag}</span>
-    <span class="n">${s.name}</span>
-    <span class="s">${s.kids}</span>
-  </a>`;
-}).join('');
-</script>
 </body>
 </html>

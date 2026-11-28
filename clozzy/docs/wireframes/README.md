@@ -5,16 +5,13 @@
 
 | Arquivo | Papel |
 |---------|--------|
-| [`index.html`](index.html) | Índice por **seção** (filhos da árvore) |
-| [`secoes/`](secoes/README.md) | Um HTML por seção · filhos da seção como telas |
+| [`completo.html`](completo.html) | **Documento completo** — 26 seções · 86 telas P&B |
+| [`index.html`](index.html) | Índice com âncoras para cada seção |
+| [`secoes/reels-publico.html`](secoes/reels-publico.html) | Piloto isolado (Reels Público) |
 
 ## Fidelidade
 
 Baixa, clássica: **só preto e branco**. Hachura = mídia. Labels = ações reais.
-
-## Status
-
-Piloto: [`secoes/reels-publico.html`](secoes/reels-publico.html). Demais seções após validação do formato.
 
 ## Rollback
 

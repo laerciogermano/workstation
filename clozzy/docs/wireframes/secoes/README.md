@@ -1,10 +1,9 @@
 # Wireframes por seção
 
-Um arquivo HTML por seção (nó filho da árvore). Cada seção inclui wireframes dos filhos.
+Documento canônico completo: [`../completo.html`](../completo.html).
 
-| Seção | Arquivo | Status |
-|-------|---------|--------|
-| Reels Público | [`reels-publico.html`](reels-publico.html) | pronto |
-| demais | — | pendente (após validação do piloto) |
+| Seção | Arquivo isolado |
+|-------|-----------------|
+| Reels Público | [`reels-publico.html`](reels-publico.html) |
 
-Índice: [`../index.html`](../index.html).
+Demais seções vivem no documento completo (âncoras no [`../index.html`](../index.html)).

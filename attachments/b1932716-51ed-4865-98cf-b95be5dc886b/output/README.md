@@ -1,5 +1,6 @@
-# Clozzy — Wireframes (refação por seção)
+# Clozzy — Wireframes completos
 
-Índice: [`wireframes.html`](wireframes.html) (= `clozzy/docs/wireframes/index.html`)
+26 seções · 86 telas P&B.
 
-Piloto pronto: seção Reels Público. Demais seções após validação.
+- [`completo.html`](completo.html) / [`wireframes.html`](wireframes.html)
+- Canônico: [`clozzy/docs/wireframes/completo.html`](../../../clozzy/docs/wireframes/completo.html)

@@ -1,136 +1,153 @@
 # Componentes UI — Conta simplificada (EP01 · F01–F05)
 
-**Escopo:** inventário mínimo para implementar o hub Conta (web/app shell).  
-**Entradas:** [`screens.md`](screens.md) TELA-22 · wireframe [`wireframes/completo.html`](wireframes/completo.html)#ep01 · API [`backend/endpoints-conta-simplificada.md`](backend/endpoints-conta-simplificada.md) · boas práticas [`frontend/boas-praticas-componentes.md`](frontend/boas-praticas-componentes.md) · stack [`frontend/tecnologia.md`](frontend/tecnologia.md)  
-**Stack FE:** React 19 · Vite · Router · Query — props/estados abaixo são o contrato de UI.
+**Escopo:** inventário mínimo para implementar o EP01 na web (React 19 · Vite · Router · Query).  
+**Entradas:** [`screens.md`](screens.md) TELA-22 · wireframe [`wireframes/completo.html`](wireframes/completo.html)#ep01 · [`prototipo-hifi/`](prototipo-hifi/README.md) · API [`backend/endpoints-conta-simplificada.md`](backend/endpoints-conta-simplificada.md) · stack [`frontend/tecnologia.md`](frontend/tecnologia.md) · boas práticas [`frontend/boas-praticas-componentes.md`](frontend/boas-praticas-componentes.md)  
+**Precedência:** comportamento = API · telas = wireframe · visual = [identidade final](../marca/identidade-final/BRAND.md).
 
 ## Camadas
 
-| Camada | Papel | Exemplos |
-|--------|-------|----------|
-| **Tokens** | Cor / tipo / espaço / raio da marca | `surface`, `text`, `accent`, Gabarito + Figtree |
-| **Primitive** | UI reutilizável sem regra de negócio | `Button`, `Avatar`, `ListRow` |
-| **Compound** | Estado compartilhado (sheet, editor) | `ConfirmSheet`, `AvatarEditor` |
-| **Feature** | Liga API + navegação Conta | `SessionBootstrap`, `AccountHub`, telas F0x |
+| Camada | Pasta | Componentes |
+|--------|-------|-------------|
+| **Tokens** | `shared/ui/tokens.css` | marca |
+| **Primitive** | `shared/ui` | `Button` · `Avatar` · `ListRow` · `Text` · `Skeleton` · `UuidLabel` · `TopBar` · `Notice` |
+| **Compound** | `shared/ui` | `ConfirmSheet` · `AvatarEditor` · `TabBar`/`Rail` |
+| **Feature** | `app` · `features/account` | `SessionBootstrap` · `AppShell` · 5 telas |
 
-Estado de produto (JWT, `clientUuid`, `signedOut`) **fora** do design system.
+Estado de produto (JWT, `clientUuid`, `signedOut`) **fora** de `shared/ui`.
 
-## Tokens (mínimo)
+## Tokens
 
-| Token | Uso |
-|-------|-----|
-| `color.surface` / `color.ink` / `color.muted` | fundo, texto, meta |
-| `color.accent` | CTA primary (marca) |
-| `color.danger` | excluir / ações destrutivas |
-| `font.display` / `font.ui` | Gabarito · Figtree |
-| `space.*` / `radius.*` / `size.avatar.{sm,md,lg}` | layout |
+Fonte: [`tokens.css`](../marca/identidade-final/tokens.css). Tema padrão `preto`; não criar cor nova.
+
+| Alias | Token da marca |
+|-------|----------------|
+| `color.surface` · `color.surface2` | `--superficie` · `--superficie-2` |
+| `color.title` · `color.ink` · `color.muted` | `--titulo` · `--texto` · `--apoio` |
+| `color.accent` · `color.accentInk` | `--botao` · `--botao-texto` (no preto: branco com texto preto) |
+| `color.chip` · `color.line` | `--chip` · `--linha` |
+| `font.display` · `font.ui` | Gabarito · Figtree (`--cz-fonte-*`) |
+| `space.*` · `radius.*` · duração | `--cz-esp-*` · `--cz-raio-*` · `--cz-dur-*` |
+| `size.avatar.{sm,md,lg,xl}` | 44 · 64 (hub) · 104 (crachá) · 184 (editor) |
+
+A marca **não tem cor de perigo** e não usa rosa em botão no preto: ação destrutiva se distingue por texto e confirmação.
 
 ## Primitives
 
-| Componente | Props canônicas | Estados | Não faz |
-|------------|-----------------|---------|---------|
-| **Button** | `variant: primary \| ghost \| danger` · `size: sm \| md` · `disabled` · `loading` · `onPress` · `children` | idle / loading / disabled | Navegar / chamar API |
-| **Avatar** | `src?: string` · `size` · `alt` · `onPress?` | image / placeholder | Upload |
-| **ListRow** | `leading?` · `title` · `meta?` · `trailing?: 'chevron' \| ReactNode` · `onPress?` · `destructive?` | — | Fetch |
-| **Text** | `as` · `tone: ink \| muted` · `weight` | — | — |
-| **Skeleton** | `variant: avatar \| row \| block` | — | — |
-| **Badge / UuidLabel** | `value: string` (sempre `Account.id`) | — | Exibir `clientUuid` |
+| Componente | Props | Estados / regra |
+|------------|-------|-----------------|
+| **Button** | `variant: primary \| sec \| ghost \| text` · `size: sm \| md` · `type` · `disabled` · `loading` · `onPress` · `children` | `loading` desabilita e marca `aria-busy`; não navega nem chama API |
+| **Avatar** | `src?` · `size` · `alt` · `onPress?` · `onError?` | imagem / placeholder; com `onPress` vira `<button>` |
+| **ListRow** | `leading?` · `title` · `meta?` · `trailing?: 'chevron' \| ReactNode` · `to?` · `onPress?` · `disabled?` | `to` = link do Router; `onPress` = botão |
+| **Text** | `as` · `tone: ink \| muted` · `weight` | — |
+| **Skeleton** | `variant: avatar \| row \| block` | — |
+| **UuidLabel** | `value` (sempre `Account.id`) | exibe truncado; **nunca** `clientUuid` |
+| **TopBar** | `title` · `backTo?` · `trailing?` | F02 sem voltar; F03–F05 com voltar |
+| **Notice** | `tone: info \| error` · `children` · `action?: { label, onPress }` | `role="status"` / `role="alert"`; ação = tentar de novo |
 
-a11y: nome acessível em `Avatar`/`Button`/`ListRow`; hit ≥ 44px mobile; `prefers-reduced-motion` em press.
+a11y: nome acessível em `Avatar`/`Button`/`ListRow`; hit ≥ 44px; `prefers-reduced-motion` no press.
 
 ## Compounds
 
 ### ConfirmSheet
 
-Sair / desativar / excluir (F05).
+`<dialog>` com `showModal()` (foco preso e Esc). Controlado.
 
 | Prop | Tipo | Notas |
 |------|------|-------|
-| `open` | `boolean` | controlled |
-| `onOpenChange` | `(open) => void` | |
-| `title` / `body` | `string` | |
-| `confirmLabel` | `string` | |
-| `confirmVariant` | `primary \| danger` | excluir = `danger` |
-| `onConfirm` | `() => void \| Promise` | feature chama API |
+| `open` · `onOpenChange` | `boolean` · `(open) => void` | não fecha enquanto `busy` |
+| `title` · `body` · `confirmLabel` | `string` | `body` diz a consequência |
+| `onConfirm` | `() => void` | a feature chama a API |
 | `busy` | `boolean` | |
-
-Compound opcional: `ConfirmSheet.Title` / `.Body` / `.Actions` se precisar slots.
+| `errorCode?` | `string` | `Notice` dentro da sheet |
 
 ### AvatarEditor
 
-Pick → preview → confirmar/cancelar (F03). Persistência na feature.
+Escolher + preview. Salvar e remover ficam na tela.
 
 | Prop | Tipo | Notas |
 |------|------|-------|
-| `value` / `defaultValue` | `string \| null` (URL) | controlled/uncontrolled |
-| `onValueChange` | `(url \| null) => void` | preview local (`blob:`) ok |
-| `onPickGallery` / `onPickCamera` | `() => void` | platform hooks |
-| `onConfirm` / `onRemove` / `onCancel` | callbacks | |
-| `status` | `idle \| picking \| uploading \| error` | |
-| `errorCode?` | envelope API | `payload_too_large` · `unsupported_media_type` · `validation_error` |
+| `currentUrl` | `string \| null` | `Account.avatar.url` |
+| `value` · `onValueChange` | `File \| null` · `(file) => void` | preview com `createObjectURL` (revogar ao trocar/desmontar) |
+| `onInvalid` | `(code) => void` | `unsupported_media_type` (fora de JPEG/PNG/WebP) · `payload_too_large` (> 5 MiB) |
+| `disabled` | `boolean` | durante upload/remoção |
+
+Galeria = `<input type="file" accept="image/jpeg,image/png,image/webp">` · câmera = o mesmo com `capture="user"` (no desktop abre o seletor de arquivo).
 
 ### TabBar (mobile) / Rail (web)
 
-| Prop | Tipo |
-|------|------|
-| `items` | `{ id, label, href }[]` |
-| `activeId` | `string` (ex.: `conta`) |
-| `onSelect` | `(id) => void` |
-
-Não faz auth.
+Props: `items: { id, label, to? }[]` · `activeId`. Item sem `to` fica desabilitado.  
+Itens: Random Call · Shorts · Lives · Explorar · + · Direct · **Conta** (só Conta ativo no EP01). Aparece **somente no F02**, como no wireframe.
 
 ## Features / telas
 
-| ID | Tela | Composição | API |
-|----|------|------------|-----|
-| **F01** | Sessão UUID | `SessionScreen`: `Text` + `UuidLabel(Account.id)` + `Button` entrar · sheet reativar se `account_deactivated` | `POST /v1/sessions` (+ `reactivate`) |
-| **F02** | Hub Conta | `AccountHub`: `Avatar` + handle (`@voce` se null) + `ListRow`s (foto, completar*, crachá, notificações*, sair) + `TabBar`/`Rail` | `GET /v1/me` |
-| **F03** | Foto de perfil | `AvatarEditor` + `Button` salvar/remover | `POST/DELETE /v1/me/avatar` |
-| **F04** | Crachá | `BadgeCard`: `Avatar` + handle + `UuidLabel` + `Button` baixar/compartilhar (canvas no client) | só `GET /v1/me` |
-| **F05** | Sair / desativar | lista de ações + `ConfirmSheet` por ação | `DELETE /sessions/current` · `POST /me/deactivate` · `DELETE /me` |
+| F | Tela · rota | Composição | API |
+|---|-------------|------------|-----|
+| **F01** | `SessionScreen` · `/conta/sessao` | **ativa:** `Text` + `UuidLabel` + `Button` ver minha conta · **saiu:** `Text` + `Button` entrar (sem UUID: não há sessão) + `ConfirmSheet` reativar | `POST /v1/sessions` (`reactivate`) |
+| **F02** | `AccountHub` · `/conta` | `TopBar` + `Avatar` + handle + `ListRow`s (foto, completar cadastro*, crachá, notificações*, sair) + `TabBar`/`Rail` | `GET /v1/me` |
+| **F03** | `AvatarScreen` · `/conta/foto` | `TopBar` + `AvatarEditor` + salvar (`primary`, só com arquivo) + remover (`text`, só com foto) | `POST` / `DELETE /v1/me/avatar` |
+| **F04** | `BadgeScreen` · `/conta/cracha` | `TopBar` + `BadgeCard` (`Avatar` + handle + `UuidLabel`) + baixar (`primary`) + compartilhar (`sec`) | `GET /v1/me` |
+| **F05** | `AccountLifecycleScreen` · `/conta/sair` | `TopBar` + sair (`primary`) · desativar (`ghost`) · excluir (`text`) + 1 `ConfirmSheet` por ação | `DELETE /v1/sessions/current` · `POST /v1/me/deactivate` · `DELETE /v1/me` |
 
-\*completar cadastro / notificações = deep-link EP21 / EP05 — row presente no wireframe; fora do escopo de mutação deste EP.
+\*Destino em outro EP (EP21 / EP05): linha desabilitada com meta “em breve”.
 
-### SessionBootstrap (shell)
+`BadgeCard` é da feature. Imagem gerada em canvas: carregar o avatar com `crossOrigin="anonymous"`. Compartilhar usa `navigator.share` com arquivo; se `canShare` for falso, esconder o botão.
 
-| Responsabilidade | Não faz |
-|------------------|---------|
-| Garante `clientUuid` local; se sem `signedOut`, `POST /sessions` 1×; guarda JWT; refresh em `401` | UI do hub |
+### Textos de confirmação (F01 · F05)
 
-### AccountHub
+| Ação | Corpo |
+|------|-------|
+| Sair | Ao tocar em entrar, você volta para esta mesma conta. |
+| Desativar | Sua conta fica pausada. Para voltar, entre e reative. |
+| Excluir | Não tem volta. Foto, nome e usuário são apagados. |
+| Reativar | Sua conta está desativada. Quer reativar? |
 
-| Responsabilidade | Não faz |
-|------------------|---------|
-| Query `/me`; monta F02; navega F03–F05; optimistic sair | Primitivos genéricos |
-
-## Mapa F → componentes
+## Sessão e shell
 
 ```text
 SessionBootstrap
- └─ AppShell (TabBar | Rail)
-     ├─ F01 SessionScreen          → Button, UuidLabel, ConfirmSheet(reativar)
-     ├─ F02 AccountHub             → Avatar, ListRow, Skeleton
-     ├─ F03 AvatarScreen           → AvatarEditor, Button
-     ├─ F04 BadgeScreen            → Avatar, UuidLabel, Button
-     └─ F05 AccountLifecycleScreen → ListRow, ConfirmSheet, Button
+ ├─ saiu ou account_deactivated → F01 SessionScreen (sem shell)
+ └─ com sessão → AppShell
+     ├─ F01 /conta/sessao
+     ├─ F02 /conta        (+ TabBar | Rail)
+     ├─ F03 /conta/foto
+     ├─ F04 /conta/cracha
+     └─ F05 /conta/sair
 ```
 
-## Estados de tela (obrigatório)
+| Peça | Responsabilidade |
+|------|------------------|
+| `SessionBootstrap` | Garante `clientUuid`; sem `signedOut`, `POST /sessions` (um por vez); em `401` renova e repete 1×; `403 account_deactivated` → F01 com reativar; reage a `signedOut`, inclusive de outra aba |
+| `AppShell` | Layout e navegação; não faz auth |
+| Entrar (F01) | Limpa `signedOut` só quando o usuário toca; reativar envia `reactivate: true`; cancelar mantém fora |
+| Sair / desativar (F05) | **Só após `204`:** apaga JWT, grava `signedOut`, mantém `clientUuid`, limpa cache do Query |
+| Excluir (F05) | Igual, e apaga também o `clientUuid` |
 
-| Tela | loading | empty | error (`error.code`) |
-|------|---------|-------|----------------------|
-| F01 | botão entrar `loading` | — | `rate_limited` · `account_deactivated` → sheet reativar · `validation_error` |
-| F02 | `Skeleton` hub | handle null → `@voce`; avatar null → placeholder | `unauthorized` → bootstrap |
-| F03 | `uploading` no editor | sem foto = placeholder | `payload_too_large` · `unsupported_media_type` |
-| F04 | skeleton card | mesmos defaults F02 | idem F02 |
-| F05 | `busy` no sheet | — | `unauthorized`; rollback UI se 4xx |
+Sem atualização otimista em F05: se falhar, nada muda no aparelho.
 
-UI ramifica em **`error.code`**, não em string livre.
+## Estados de tela
+
+| Tela | loading | vazio | erro (`error.code`) |
+|------|---------|-------|---------------------|
+| F01 | entrar `loading` | — | `rate_limited` · `validation_error` · `account_deactivated` → reativar |
+| F02 | `Skeleton` | handle `null` → `@voce`; avatar `null` → placeholder | `Notice` + tentar de novo |
+| F03 | botões `loading`; editor `disabled` | placeholder, sem remover | `validation_error` · `payload_too_large` · `unsupported_media_type`; mantém o arquivo escolhido |
+| F04 | `Skeleton` | defaults do F02 | `Notice` + tentar de novo |
+| F05 | `busy` na sheet | — | `errorCode` na sheet |
+
+Em todas: UI ramifica em **`error.code`**; falha de rede e código desconhecido têm mensagem genérica; `unauthorized` é tratado pelo cliente HTTP. URL do avatar vale 1 h: em `onError`, refazer `GET /me`.
+
+## Não copiar do protótipo hi-fi
+
+| Tela | No protótipo | No EP01 |
+|------|--------------|---------|
+| F04 | QR e “mostre para entrar com sua conta” | Sem QR: nenhum contrato autentica por ele |
+| F05 | “uma conta nova pode ser criada” ao sair | Sair mantém o `clientUuid` e a conta |
+| F02 · F05 | linhas e e-mail de outros EPs | Só as cinco linhas do wireframe |
 
 ## Fora do EP01
 
-Storybook completo · virtualização · TextField de handle · login e-mail (EP21) · kits Material/shadcn default sem tokens Clozzy.
+Storybook · virtualização · campo de handle · login e-mail (EP21) · kits Material/shadcn sem tokens Clozzy.
 
 ## Rollback
 
-Remover este arquivo e as linhas nos READMEs / anexo da atividade.
+`git revert` do commit desta revisão (volta ao inventário anterior).

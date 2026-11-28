@@ -1,5 +1,7 @@
-# Clozzy — Wireframes
+# Wireframes por persona
 
-26 seções × personas (Atenção · Relacionamento · Exclusivo · Comum).
+Comum · Viewer/Stalker · Flertador · Assinante · Influencer · Vendedor · Agente · Afiliado
 
-[`completo.html`](completo.html) · canônico: `clozzy/docs/wireframes/completo.html`
+Funil: Viewer→Assinante · Influencer→Vendedor · Flertador→um ou outro
+
+[`completo.html`](completo.html)

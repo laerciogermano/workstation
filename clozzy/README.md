@@ -33,15 +33,35 @@ Quem quer atenção, quem quer se relacionar e quem vende exclusivo hoje vivem e
 
 ## Para quem
 
-Três perfis de uso (mesma conta; a pessoa pode misturar papéis).
+Mesma conta; a pessoa pode misturar papéis. **Três apps em um:**
 
-| Perfil | Quem | Quer |
-|--------|------|------|
-| **Atenção** | Quem publica e quer ser visto; não vende (ou ainda não) e não busca relacionamento | Público, seguir, presença — sem obrigação de chat |
-| **Relacionamento** | Quem entra mais privado; publica pouco | Conhecer gente, DM, salas de bate-papo, foto, stories, ligação / videochamada |
-| **Conteúdo exclusivo** | Quem monetiza no privado; quem compra | Close, pack, liberação e acesso claro |
+| App | Personas |
+|-----|----------|
+| **Rede social** (viewers + influencers) | Viewer / Stalker · Influencer (ainda não vende) |
+| **Relacionamento** (flerte) | Flertador |
+| **Vendas de exclusivo** (close) | Assinante · Influencer (vende) · Vendedor de conteúdos |
 
-O **público final** chega em geral pelo link de alguém (ex.: menina divulgando o perfil): abre o site, cai em reels / MMTV, rola, pesquisa, segue — e só depois completa identidade.
+### Personas
+
+| Persona | Quem |
+|---------|------|
+| **Viewer / Stalker** | Acompanha de graça; ainda não paga |
+| **Assinante** | Paga o close; fica no círculo privado |
+| **Flertador** | Busca proximidade e atenção de verdade |
+| **Influencer** | Presença pública; pode abrir close e vender no privado |
+| **Vendedor de conteúdos** | Vive de close, pack e liberação |
+| **Agente de marketing** | Traz gente nova e empurra oferta sem virar loja na capa |
+| **Afiliado parceiro** | Indica o criador; comissão com rastreio claro |
+
+### Funil (evolução de persona)
+
+| De | Para |
+|----|------|
+| **Viewer / Stalker** | **Assinante** |
+| **Influencer** | **Vendedor de conteúdos** |
+| **Flertador** | **Viewer → Assinante** *ou* **Influencer → Vendedor** (um caminho ou o outro) |
+
+O **público final** chega em geral pelo link de alguém: abre o site, cai em reels / MMTV, rola, pesquisa, segue — e só depois completa identidade.
 
 ## Objetivo
 
@@ -151,8 +171,13 @@ Não é “só marketplace de packs” nem “só dating”. É rede social de p
 |----------|-------------|
 | **Conta implícita** | Sessão criada pelo fingerprint / dispositivo antes do cadastro formal |
 | **Conta** | Identidade vinculada (dados progressivos + histórico da sessão) |
-| **Atenção** | Uso focado em publicar e ser visto |
-| **Relacionamento** | Uso focado em conhecer e conversar |
+| **Viewer / Stalker** | Acompanha de graça; ainda não paga (→ Assinante) |
+| **Assinante** | Paga o close; círculo privado |
+| **Flertador** | Proximidade / atenção (→ Viewer→Assinante *ou* Influencer→Vendedor) |
+| **Influencer** | Presença pública (→ Vendedor de conteúdos) |
+| **Vendedor de conteúdos** | Vive de close, pack e liberação |
+| **Agente de marketing** | Aquisição / oferta sem loja na capa |
+| **Afiliado parceiro** | Indicação com comissão rastreável |
 | **Bate-papo** | Área de salas por categoria (Bate-papo UOL) para conversa em grupo / tema |
 | **Roleta** | Encontro ao vivo com desconhecidos (espírito OmeTV) |
 | **Close / lista** | Círculo ou transmissão; seguir+aceite pode incluir a pessoa no grupo do criador |
@@ -173,8 +198,13 @@ Não é “só marketplace de packs” nem “só dating”. É rede social de p
 
 | Termo | Significado |
 |-------|-------------|
-| **Atenção** | Perfil/uso de quem publica para ser visto |
-| **Relacionamento** | Uso de conhecer gente + DM / bate-papo / mídia / chamada |
+| **Viewer / Stalker** | Acompanha de graça; ainda não paga |
+| **Assinante** | Paga o close |
+| **Flertador** | Busca proximidade e atenção |
+| **Influencer** | Presença pública; pode vender depois |
+| **Vendedor de conteúdos** | Monetiza close / pack / liberação |
+| **Agente de marketing** | Tração e oferta sem capa de loja |
+| **Afiliado parceiro** | Indica criador; comissão |
 | **Bate-papo** | Salas por categoria (Bate-papo UOL) — conversa temática / em grupo |
 | **Roleta** | Encontro ao vivo com desconhecidos (OmeTV) |
 | **Reels** | Feed vertical (espírito TikTok / IG Reels) |

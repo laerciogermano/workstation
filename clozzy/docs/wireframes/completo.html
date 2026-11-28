@@ -3,53 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clozzy · wireframes · seções × personas</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
+<title>Clozzy · wireframes por persona</title>
+<style>*{box-sizing:border-box;margin:0;padding:0}
 body{font:14px/1.45 system-ui,-apple-system,sans-serif;background:#fff;color:#000}
 a{color:#000}
 .wrap{max-width:1280px;margin:0 auto;padding:0 24px}
 .hero{padding:40px 0 24px;border-bottom:2px solid #000}
 .hero h1{font:800 40px/1 system-ui;letter-spacing:-.03em}
-.hero p{margin-top:10px;max-width:640px;color:#333}
+.hero p{margin-top:10px;max-width:720px;color:#333}
 .meta{margin-top:12px;font-size:13px;color:#555}
-.legenda{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-.legenda span{border:1.5px solid #000;padding:4px 10px;font:700 11px system-ui}
-.legenda .p-a{background:#000;color:#fff}
-.legenda .p-r{background:#fff}
-.legenda .p-e{background:#f3f3f3}
-.legenda .p-c{border-style:dashed}
+.funil{margin-top:14px;font-size:13px;line-height:1.5;max-width:720px}
+.funil code{font:700 12px ui-monospace,Menlo,monospace}
 .nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #000;display:flex;gap:4px;overflow-x:auto;padding:10px 24px}
 .nav a{flex:none;text-decoration:none;border:1px solid #000;padding:6px 12px;font:600 11px system-ui;color:#000;background:#fff}
-.nav a:hover{background:#000;color:#fff}
-.flow{padding:36px 0 8px}
-.flow h2{font:800 22px/1.1 system-ui;border-bottom:2px solid #000;padding-bottom:8px;margin-bottom:4px}
-.flow .desc{font-size:13px;color:#444;margin:8px 0 12px}
-.persona{margin:18px 0 0;padding-top:12px;border-top:1px dashed #000}
-.persona h3{font:800 14px/1 system-ui;display:flex;align-items:center;gap:8px;margin-bottom:4px}
-.persona .ptag{border:1.5px solid #000;padding:2px 8px;font:700 10px system-ui}
-.persona .ptag.a{background:#000;color:#fff}
-.persona .ptag.r{background:#fff}
-.persona .ptag.e{background:#f3f3f3}
-.persona .ptag.c{border-style:dashed;background:#fff}
-.persona .psub{font-size:12px;color:#555;margin:4px 0 0}
-.row{display:flex;gap:24px;overflow-x:auto;padding:14px 0 20px}
-.card{flex:none;width:260px}
-.card .code{font:700 11px/1 ui-monospace,Menlo,monospace;margin-bottom:4px}
-.card .name{font:800 16px/1.15 system-ui;margin-bottom:4px}
-.card .funcs{font-size:11px;color:#333;line-height:1.35;margin-bottom:10px;min-height:40px}
+.nav a:hover,.nav a.on{background:#000;color:#fff}
+.persona-block{padding:40px 0 12px;border-bottom:3px solid #000}
+.persona-block h2{font:800 28px/1.1 system-ui;letter-spacing:-.02em}
+.persona-block .who{margin-top:8px;color:#333;max-width:640px}
+.persona-block .evo{margin-top:8px;font-size:13px;color:#555}
+.sec{padding:24px 0 4px}
+.sec h3{font:800 16px/1.2 system-ui;border-bottom:1px solid #000;padding-bottom:6px;margin-bottom:4px}
+.sec .desc{font-size:12px;color:#555;margin:6px 0 0}
+.row{display:flex;gap:20px;overflow-x:auto;padding:14px 0 22px}
+.card{flex:none;width:250px}
+.card .code{font:700 10px/1 ui-monospace,Menlo,monospace;margin-bottom:4px}
+.card .name{font:800 15px/1.15 system-ui;margin-bottom:4px}
+.card .funcs{font-size:11px;color:#333;line-height:1.35;margin-bottom:8px;min-height:36px}
 .card .funcs li{margin-left:14px}
-.phone{width:260px;height:520px;border:2px solid #000;border-radius:28px;padding:4px;background:#fff}
-.scr{width:100%;height:100%;border:1px solid #000;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;background:#fff;font-size:10px;line-height:1.3;position:relative}
+.phone{width:250px;height:500px;border:2px solid #000;border-radius:28px;padding:4px;background:#fff}
+.scr{width:100%;height:100%;border:1px solid #000;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;background:#fff;font-size:10px;line-height:1.3}
 .sb{height:22px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 14px 0;font:700 9px system-ui;border-bottom:1px solid #ddd}
 .body{flex:1;min-height:0;overflow:hidden;padding:8px;display:flex;flex-direction:column;gap:6px}
 .body.nopad{padding:0;gap:0}
-.img{background:repeating-linear-gradient(-45deg,#fff,#fff 4px,#e8e8e8 4px,#e8e8e8 8px);border:1px solid #000;display:flex;align-items:center;justify-content:center;text-align:center;font:600 9px system-ui;color:#222;min-height:40px}
-.box{border:1px solid #000;padding:5px 6px;background:#fff}
+.img{background:repeating-linear-gradient(-45deg,#fff,#fff 4px,#e8e8e8 4px,#e8e8e8 8px);border:1px solid #000;display:flex;align-items:center;justify-content:center;text-align:center;font:600 9px system-ui;min-height:40px}
+.box{border:1px solid #000;padding:5px 6px}
 .box.fill{background:#f3f3f3}
-.btn{border:1.5px solid #000;padding:7px 8px;text-align:center;font:700 10px system-ui;background:#fff}
+.btn{border:1.5px solid #000;padding:7px 8px;text-align:center;font:700 10px system-ui}
 .btn.inv{background:#000;color:#fff}
-.btn.ghost{background:#fff;border-style:dashed}
+.btn.ghost{border-style:dashed}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
 .flex{display:flex;gap:5px;align-items:center}
@@ -58,1021 +49,213 @@ a{color:#000}
 .av{width:28px;height:28px;border:1px solid #000;border-radius:50%;flex:none;background:repeating-linear-gradient(45deg,#fff,#fff 3px,#ddd 3px,#ddd 6px)}
 .av.lg{width:44px;height:44px}
 .line{height:8px;background:#ddd;border:1px solid #bbb;border-radius:2px}
-.line.w60{width:60%}.line.w40{width:40%}.line.w80{width:80%}
-.chip{border:1px solid #000;padding:3px 7px;font:600 9px system-ui;border-radius:999px;background:#fff;white-space:nowrap}
+.line.w60{width:60%}
+.chip{border:1px solid #000;padding:3px 7px;font:600 9px system-ui;border-radius:999px}
 .chip.on{background:#000;color:#fff}
 .chips{display:flex;gap:4px;overflow:hidden}
-.tab{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;border-top:1px solid #000;padding:5px 4px;flex:none;background:#fff}
+.tab{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;border-top:1px solid #000;padding:5px 4px;flex:none}
 .tab span{text-align:center;font:700 8px system-ui;padding:4px 0;border:1px solid transparent}
 .tab span.on{border-color:#000;background:#000;color:#fff}
 .top{display:flex;align-items:center;gap:6px;min-height:24px}
 .top .t{font:800 11px system-ui;flex:1}
-.ico{width:22px;height:22px;border:1px solid #000;display:grid;place-items:center;font:700 9px system-ui;flex:none;background:#fff}
+.ico{width:22px;height:22px;border:1px solid #000;display:grid;place-items:center;font:700 9px system-ui;flex:none}
 .ico.on{background:#000;color:#fff}
 .msg{border:1px solid #000;padding:5px 7px;max-width:78%;font-size:9px}
 .msg.me{align-self:flex-end;background:#000;color:#fff}
-.msg.them{align-self:flex-start;background:#fff}
+.msg.them{align-self:flex-start}
 .lock::after{content:" [x]"}
-.dot{display:inline-block;width:6px;height:6px;background:#000;border-radius:50%;margin-left:3px;vertical-align:1px}
+.dot{display:inline-block;width:6px;height:6px;background:#000;border-radius:50%;margin-left:3px}
 .muted{color:#555;font-size:9px}
 .hatch{position:relative}
 .hatch::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 6px,rgba(0,0,0,.12) 6px,rgba(0,0,0,.12) 7px);pointer-events:none}
-.list-row{display:flex;align-items:center;gap:6px;border:1px solid #000;padding:5px;background:#fff}
+.list-row{display:flex;align-items:center;gap:6px;border:1px solid #000;padding:5px}
 .list-row .meta{font-size:8px;color:#555}
-.pbadge{position:absolute;top:28px;left:8px;z-index:2;border:1px solid #000;padding:2px 6px;font:700 8px system-ui;background:#fff}
 footer{padding:28px 0 48px;border-top:2px solid #000;font-size:12px;color:#444;text-align:center}
-@media(max-width:640px){.wrap{padding:0 14px}.nav{padding:10px 14px}.phone,.card{width:240px}.phone{height:480px}}
-</style>
+@media(max-width:640px){.wrap{padding:0 14px}.nav{padding:10px 14px}.phone,.card{width:230px}.phone{height:470px}}</style>
 </head>
 <body>
 <header class="hero wrap">
   <h1>Clozzy — wireframes</h1>
-  <p>Documento completo · seções da árvore · separadas por persona (Atenção · Relacionamento · Exclusivo · Comum).</p>
-  <div class="meta">26 seções · 93 telas · visão</div>
-  <div class="legenda"><span class="p-a">Atenção</span><span class="p-r">Relacionamento</span><span class="p-e">Exclusivo</span><span class="p-c">Comum</span></div>
+  <p>Seções por persona. Comuns agrupadas. Funil: Viewer→Assinante · Influencer→Vendedor · Flertador→um ou outro.</p>
+  <div class="meta">8 blocos · 44 telas · P&amp;B · visão</div>
+  <div class="funil"><code>Viewer/Stalker → Assinante</code> · <code>Influencer → Vendedor</code> · <code>Flertador → um ou outro</code></div>
 </header>
-<nav class="nav"><a href="#reels-publico">Reels Público</a><a href="#autenticacao">Autenticação</a><a href="#explorar">Explorar</a><a href="#perfil">Perfil</a><a href="#stories">Stories</a><a href="#feed">Feed</a><a href="#direct">Direct</a><a href="#lista-transmissao">Lista de transmissão</a><a href="#landing">Landing</a><a href="#mmtv">Random Video Chat / MMTV</a><a href="#age-gate">Age gate 18+</a><a href="#close-friends">Close friends</a><a href="#bate-papo">Bate-papo</a><a href="#roleta">Roleta</a><a href="#ligacao">Ligação / videochamada</a><a href="#exclusivo">Exclusivo</a><a href="#checkout-pix">Checkout / Pix</a><a href="#biblioteca">Biblioteca</a><a href="#conta">Conta</a><a href="#avisos">Avisos</a><a href="#ajuda-legal">Ajuda / legal</a><a href="#denunciar">Denunciar / bloquear</a><a href="#onboarding-criador">Onboarding criador</a><a href="#studio">Studio</a><a href="#gamificacao">Gamificação</a><a href="#afiliados">Afiliados</a></nav>
-<section class="flow wrap" id="reels-publico">
-  <h2>Reels Público</h2>
-  <p class="desc">Feed vertical sem login · fingerprint · sem +18</p>
-  <div class="persona" id="reels-publico-a">
-    <h3><span class="ptag a">Atenção</span></h3>
-    <p class="psub">Publica e quer ser visto · presença sem obrigação de chat</p>
-    <div class="row"><article class="card">
-    <div class="code">SEC</div>
-    <div class="name">Feed Reels</div>
-    <ul class="funcs"><li>Entrada sem login</li><li>Fingerprint</li><li>Abrir perfil</li><li>Sem +18</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column">
-    <div class="img grow hatch" style="flex:1;border:0;border-bottom:1px solid #000;border-radius:0;position:relative;min-height:0">
-      <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;gap:6px">
-        <div class="flex" style="justify-content:space-between;align-items:flex-end">
-          <div class="stack" style="flex:none;gap:4px;max-width:70%">
-            <div class="flex"><div class="av"></div><div class="box" style="padding:3px 6px;font-weight:700">@lara → perfil</div></div>
-            <div class="box fill">legenda · presença · sem +18</div>
-          </div>
-          <div class="stack" style="flex:none;width:36px;gap:6px;align-items:center">
-            <div class="ico">♡</div><div class="ico">💬</div><div class="ico">⬇</div>
-          </div>
-        </div>
-      </div>
-    </div><div class="tab"><span class="on">Reels</span><span class="">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div>
-  </article><article class="card">
-    <div class="code">PUB</div>
-    <div class="name">Publicar reels</div>
-    <ul class="funcs"><li>Corte / capa / legenda</li><li>Publicar clip</li><li>Sem +18</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="ico">×</div><div class="t">publicar reel</div><div class="btn inv" style="padding:4px 8px">ok</div></div>
-    <div class="img grow hatch">clip · corte</div>
-    <div class="flex"><div class="img" style="width:56px;min-height:56px">capa</div><div class="box grow muted">legenda…</div></div>
-    <div class="chip">sem +18</div><div class="btn inv">publicar</div></div></div></div>
-  </article><article class="card">
-    <div class="code">CUR</div>
-    <div class="name">Curtir</div>
-    <ul class="funcs"><li>Toque ♡</li><li>Estado curtido</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column"><div class="img grow hatch" style="flex:1;border:0;border-radius:0;position:relative;min-height:0">
-      <div style="position:absolute;right:10px;bottom:80px" class="stack" style="flex:none;width:40px;gap:8px;align-items:center">
-        <div class="ico on">♡</div><div class="muted" style="color:#000;font-weight:700">1,2k</div></div>
-      <div style="position:absolute;left:10px;bottom:20px" class="box">curtido</div></div><div class="tab"><span class="on">Reels</span><span class="">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div>
-  </article><article class="card">
-    <div class="code">COM</div>
-    <div class="name">Comentar</div>
-    <ul class="funcs"><li>Folha</li><li>Lista</li><li>Enviar</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img hatch" style="min-height:120px">reel</div><div class="box fill" style="font-weight:800">comentários</div>
-    <div class="list-row"><div class="av"></div><div class="grow"><b>@ana</b> top</div></div>
-    <div class="flex"><div class="box grow muted">escrever…</div><div class="btn inv" style="padding:6px 8px">→</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">SAL</div>
-    <div class="name">Salvar</div>
-    <ul class="funcs"><li>Salvar</li><li>Acesso depois</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column"><div class="img grow hatch" style="flex:1;border:0;border-radius:0;position:relative;min-height:0">
-      <div style="position:absolute;right:10px;bottom:80px"><div class="ico on">⬇</div></div>
-      <div style="position:absolute;left:10px;right:10px;bottom:20px" class="box fill">salvo</div></div><div class="tab"><span class="on">Reels</span><span class="">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div>
-  </article></div>
-  </div><div class="persona" id="reels-publico-r">
-    <h3><span class="ptag r">Relacionamento</span></h3>
-    <p class="psub">Conhecer gente · DM · salas · stories · chamada</p>
-    <div class="row"><article class="card">
-    <div class="code">CUR</div>
-    <div class="name">Curtir</div>
-    <ul class="funcs"><li>Toque ♡</li><li>Estado curtido</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column"><div class="img grow hatch" style="flex:1;border:0;border-radius:0;position:relative;min-height:0">
-      <div style="position:absolute;right:10px;bottom:80px" class="stack" style="flex:none;width:40px;gap:8px;align-items:center">
-        <div class="ico on">♡</div><div class="muted" style="color:#000;font-weight:700">1,2k</div></div>
-      <div style="position:absolute;left:10px;bottom:20px" class="box">curtido</div></div><div class="tab"><span class="on">Reels</span><span class="">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div>
-  </article><article class="card">
-    <div class="code">COM</div>
-    <div class="name">Comentar</div>
-    <ul class="funcs"><li>Folha</li><li>Lista</li><li>Enviar</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img hatch" style="min-height:120px">reel</div><div class="box fill" style="font-weight:800">comentários</div>
-    <div class="list-row"><div class="av"></div><div class="grow"><b>@ana</b> top</div></div>
-    <div class="flex"><div class="box grow muted">escrever…</div><div class="btn inv" style="padding:6px 8px">→</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">SAL</div>
-    <div class="name">Salvar</div>
-    <ul class="funcs"><li>Salvar</li><li>Acesso depois</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column"><div class="img grow hatch" style="flex:1;border:0;border-radius:0;position:relative;min-height:0">
-      <div style="position:absolute;right:10px;bottom:80px"><div class="ico on">⬇</div></div>
-      <div style="position:absolute;left:10px;right:10px;bottom:20px" class="box fill">salvo</div></div><div class="tab"><span class="on">Reels</span><span class="">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div>
-  </article></div>
-  </div><div class="persona" id="reels-publico-c">
-    <h3><span class="ptag c">Comum</span></h3>
-    <p class="psub">Vale para qualquer perfil de uso</p>
-    <div class="row"><article class="card">
-    <div class="code">SEC</div>
-    <div class="name">Feed Reels</div>
-    <ul class="funcs"><li>Entrada sem login</li><li>Fingerprint</li><li>Abrir perfil</li><li>Sem +18</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column">
-    <div class="img grow hatch" style="flex:1;border:0;border-bottom:1px solid #000;border-radius:0;position:relative;min-height:0">
-      <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;gap:6px">
-        <div class="flex" style="justify-content:space-between;align-items:flex-end">
-          <div class="stack" style="flex:none;gap:4px;max-width:70%">
-            <div class="flex"><div class="av"></div><div class="box" style="padding:3px 6px;font-weight:700">@lara → perfil</div></div>
-            <div class="box fill">legenda · presença · sem +18</div>
-          </div>
-          <div class="stack" style="flex:none;width:36px;gap:6px;align-items:center">
-            <div class="ico">♡</div><div class="ico">💬</div><div class="ico">⬇</div>
-          </div>
-        </div>
-      </div>
-    </div><div class="tab"><span class="on">Reels</span><span class="">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="autenticacao">
-  <h2>Autenticação</h2>
-  <p class="desc">Identidade progressiva · crachá · login · termos</p>
-  <div class="persona" id="autenticacao-c">
-    <h3><span class="ptag c">Comum</span></h3>
-    <p class="psub">Vale para qualquer perfil de uso</p>
-    <div class="row"><article class="card">
-    <div class="code">CRACHA</div>
-    <div class="name">Visualizar crachá</div>
-    <ul class="funcs"><li>Cartão de presença</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">seu crachá</div></div>
-    <div class="box" style="padding:16px;text-align:center"><div class="av lg" style="margin:0 auto 8px"></div><div style="font-weight:800">@voce</div><div class="muted">cartão de presença</div></div>
-    <div class="btn">baixar cartão</div></div></div></div>
-  </article><article class="card">
-    <div class="code">BAIXAR</div>
-    <div class="name">Baixar cartão</div>
-    <ul class="funcs"><li>Download</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow">preview cartão</div><div class="btn inv">salvar imagem</div></div></div></div>
-  </article><article class="card">
-    <div class="code">EMAIL</div>
-    <div class="name">Vincular email</div>
-    <ul class="funcs"><li>E-mail</li><li>Confirmar</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box muted">seu@email.com</div><div class="btn inv">enviar código</div></div></div></div>
-  </article><article class="card">
-    <div class="code">CAD</div>
-    <div class="name">Cadastro progressivo</div>
-    <ul class="funcs"><li>Dados aos poucos</li><li>Vínculo fingerprint</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">completar conta</div><div class="chip">2/5</div></div>
-    <div class="box muted">nome</div><div class="btn inv">continuar</div>
-    <div class="box fill muted">vincula histórico da sessão</div></div></div></div>
-  </article><article class="card">
-    <div class="code">LOGIN</div>
-    <div class="name">Login / recuperação</div>
-    <ul class="funcs"><li>Login</li><li>Recuperar</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="chips"><span class="chip on">login</span><span class="chip">código</span></div>
-    <div class="box muted">e-mail / telefone</div><div class="box muted">senha</div>
-    <div class="btn inv">entrar</div><div class="btn ghost">recuperar</div></div></div></div>
-  </article><article class="card">
-    <div class="code">TERMOS</div>
-    <div class="name">Aceite Termos</div>
-    <ul class="funcs"><li>Versão + data</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box" style="min-height:140px;font-size:9px">Termos + Privacidade…</div>
-    <div class="box">☑ aceito · <span class="muted">v1.2 · data</span></div><div class="btn inv">continuar</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="explorar">
-  <h2>Explorar</h2>
-  <p class="desc">Grade de presença · busca · filtro</p>
-  <div class="persona" id="explorar-a">
-    <h3><span class="ptag a">Atenção</span></h3>
-    <p class="psub">Publica e quer ser visto · presença sem obrigação de chat</p>
-    <div class="row"><article class="card">
-    <div class="code">EXP</div>
-    <div class="name">Explorar</div>
-    <ul class="funcs"><li>Grade sem preço</li><li>Sem ranking vendas</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">Explorar</div><div class="ico">Q</div></div>
-    <div class="chips"><span class="chip on">tudo</span><span class="chip">dança</span></div>
-    <div class="row2 grow"><div class="img grow">perfil →</div><div class="img grow">perfil →</div></div><div class="tab"><span class="">Reels</span><span class="on">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div>
-  </article><article class="card">
-    <div class="code">BUSCA</div>
-    <div class="name">Pesquisar</div>
-    <ul class="funcs"><li>Nome / @</li><li>Recentes</li><li>Limite</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box" style="display:flex;gap:6px"><span class="ico">Q</span><span class="grow muted">nome ou @</span></div>
-    <div class="list-row"><div class="av"></div><div class="grow"><b>@marina</b></div></div>
-    <div class="box" style="border-style:dashed">limite: complete a conta</div></div></div></div>
-  </article><article class="card">
-    <div class="code">FILTRO</div>
-    <div class="name">Filtro por categoria</div>
-    <ul class="funcs"><li>Chips</li><li>Aplicar</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="chips"><span class="chip on">dança</span><span class="chip">música</span><span class="chip">games</span></div>
-    <div class="row2 grow"><div class="img grow">ok</div><div class="img grow">ok</div></div><div class="btn inv">aplicar</div><div class="tab"><span class="">Reels</span><span class="on">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div>
-  </article></div>
-  </div><div class="persona" id="explorar-r">
-    <h3><span class="ptag r">Relacionamento</span></h3>
-    <p class="psub">Conhecer gente · DM · salas · stories · chamada</p>
-    <div class="row"><article class="card">
-    <div class="code">BUSCA</div>
-    <div class="name">Pesquisar</div>
-    <ul class="funcs"><li>Nome / @</li><li>Recentes</li><li>Limite</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box" style="display:flex;gap:6px"><span class="ico">Q</span><span class="grow muted">nome ou @</span></div>
-    <div class="list-row"><div class="av"></div><div class="grow"><b>@marina</b></div></div>
-    <div class="box" style="border-style:dashed">limite: complete a conta</div></div></div></div>
-  </article></div>
-  </div><div class="persona" id="explorar-c">
-    <h3><span class="ptag c">Comum</span></h3>
-    <p class="psub">Vale para qualquer perfil de uso</p>
-    <div class="row"><article class="card">
-    <div class="code">BUSCA</div>
-    <div class="name">Pesquisar</div>
-    <ul class="funcs"><li>Nome / @</li><li>Recentes</li><li>Limite</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box" style="display:flex;gap:6px"><span class="ico">Q</span><span class="grow muted">nome ou @</span></div>
-    <div class="list-row"><div class="av"></div><div class="grow"><b>@marina</b></div></div>
-    <div class="box" style="border-style:dashed">limite: complete a conta</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="perfil">
-  <h2>Perfil</h2>
-  <p class="desc">Presença · follow · close · compartilhar</p>
-  <div class="persona" id="perfil-a">
-    <h3><span class="ptag a">Atenção</span></h3>
-    <p class="psub">Publica e quer ser visto · presença sem obrigação de chat</p>
-    <div class="row"><article class="card">
-    <div class="code">P-A</div>
-    <div class="name">Perfil · Atenção</div>
-    <ul class="funcs"><li>Publicar presença</li><li>Seguir sem chat</li><li>Sem packs na capa</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column">
-    <div class="img" style="height:64px;border:0;border-bottom:1px solid #000;border-radius:0">capa</div>
-    <div class="body"><div class="flex"><div class="av lg"></div><div class="grow"><b>@lara</b><div class="muted">só presença</div></div></div>
-      <div class="btn inv">seguir</div>
-      <div class="muted">sem CTA de chat / venda</div>
-      <div class="row3 grow"><div class="img">reel</div><div class="img">reel</div><div class="img">reel</div></div><div class="tab"><span class="">Reels</span><span class="on">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">FOLLOW</div>
-    <div class="name">Follow</div>
-    <ul class="funcs"><li>Seguir</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="flex"><div class="av lg"></div><div class="grow"><b>@lara</b></div><div class="btn inv">seguindo</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">UNFOLLOW</div>
-    <div class="name">Unfollow</div>
-    <ul class="funcs"><li>Deixar de seguir</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body" style="justify-content:center"><div class="box" style="text-align:center;padding:12px">deixar de seguir?</div><div class="btn inv">confirmar</div></div></div></div>
-  </article><article class="card">
-    <div class="code">VIEWS</div>
-    <div class="name">Quem visualizou</div>
-    <ul class="funcs"><li>Lista</li><li>Pedir dados</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">quem visualizou</div></div>
-    <div class="list-row"><div class="av"></div><div class="grow"><b>@ana</b></div></div>
-    <div class="btn inv">completar dados</div></div></div></div>
-  </article><article class="card">
-    <div class="code">PEDIDOS</div>
-    <div class="name">Pedidos de seguir</div>
-    <ul class="funcs"><li>Aceitar / recusar</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="av"></div><div class="grow"><b>@joao</b></div><div class="btn inv" style="padding:4px 6px">aceitar</div><div class="btn" style="padding:4px 6px">recusar</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">SHARE</div>
-    <div class="name">Compartilhar</div>
-    <ul class="funcs"><li>Link do perfil</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box fill">clozzy.app/@lara</div><div class="btn inv">copiar link</div></div></div></div>
-  </article></div>
-  </div><div class="persona" id="perfil-r">
-    <h3><span class="ptag r">Relacionamento</span></h3>
-    <p class="psub">Conhecer gente · DM · salas · stories · chamada</p>
-    <div class="row"><article class="card">
-    <div class="code">P-R</div>
-    <div class="name">Perfil · Relacionamento</div>
-    <ul class="funcs"><li>Seguir</li><li>Pedir DM</li><li>Stories</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column">
-    <div class="img" style="height:64px;border:0;border-bottom:1px solid #000;border-radius:0">capa</div>
-    <div class="body"><div class="flex"><div class="av lg"></div><div class="grow"><b>@bia</b><div class="muted">aberto a conhecer</div></div></div>
-      <div class="row2"><div class="btn inv">seguir</div><div class="btn">mensagem</div></div>
-      <div class="chips"><span class="chip">stories</div><span class="chip">close friends</span></div><div class="tab"><span class="">Reels</span><span class="on">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">FOLLOW</div>
-    <div class="name">Follow</div>
-    <ul class="funcs"><li>Seguir</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="flex"><div class="av lg"></div><div class="grow"><b>@lara</b></div><div class="btn inv">seguindo</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">UNFOLLOW</div>
-    <div class="name">Unfollow</div>
-    <ul class="funcs"><li>Deixar de seguir</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body" style="justify-content:center"><div class="box" style="text-align:center;padding:12px">deixar de seguir?</div><div class="btn inv">confirmar</div></div></div></div>
-  </article><article class="card">
-    <div class="code">PEDIDOS</div>
-    <div class="name">Pedidos de seguir</div>
-    <ul class="funcs"><li>Aceitar / recusar</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="av"></div><div class="grow"><b>@joao</b></div><div class="btn inv" style="padding:4px 6px">aceitar</div><div class="btn" style="padding:4px 6px">recusar</div></div></div></div></div>
-  </article></div>
-  </div><div class="persona" id="perfil-e">
-    <h3><span class="ptag e">Exclusivo</span></h3>
-    <p class="psub">Monetiza / compra close · pack · liberação no privado</p>
-    <div class="row"><article class="card">
-    <div class="code">P-E</div>
-    <div class="name">Perfil · Exclusivo</div>
-    <ul class="funcs"><li>Prévia</li><li>Entrar no close sem preço na capa</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column">
-    <div class="img" style="height:64px;border:0;border-bottom:1px solid #000;border-radius:0">capa</div>
-    <div class="body"><div class="flex"><div class="av lg"></div><div class="grow"><b>@criadora</b></div></div>
-      <div class="row2"><div class="btn">seguir</div><div class="btn inv">entrar no close</div></div>
-      <div class="muted">sem preço na capa · packs só no privado</div>
-      <div class="row3 grow"><div class="img">prévia</div><div class="img hatch lock">trancado</div><div class="img hatch lock">trancado</div></div><div class="tab"><span class="">Reels</span><span class="on">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">VIEWS</div>
-    <div class="name">Quem visualizou</div>
-    <ul class="funcs"><li>Lista</li><li>Pedir dados</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">quem visualizou</div></div>
-    <div class="list-row"><div class="av"></div><div class="grow"><b>@ana</b></div></div>
-    <div class="btn inv">completar dados</div></div></div></div>
-  </article><article class="card">
-    <div class="code">CLOSE</div>
-    <div class="name">Entrar no close</div>
-    <ul class="funcs"><li>CTA sem preço na capa</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow hatch">prévia</div><div class="btn inv">continuar no privado</div></div></div></div>
-  </article></div>
-  </div><div class="persona" id="perfil-c">
-    <h3><span class="ptag c">Comum</span></h3>
-    <p class="psub">Vale para qualquer perfil de uso</p>
-    <div class="row"><article class="card">
-    <div class="code">SHARE</div>
-    <div class="name">Compartilhar</div>
-    <ul class="funcs"><li>Link do perfil</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box fill">clozzy.app/@lara</div><div class="btn inv">copiar link</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="stories">
-  <h2>Stories</h2>
-  <p class="desc">Publicar · ver · reagir · close/lista</p>
-  <div class="persona" id="stories-a">
-    <h3><span class="ptag a">Atenção</span></h3>
-    <p class="psub">Publica e quer ser visto · presença sem obrigação de chat</p>
-    <div class="row"><article class="card">
-    <div class="code">VER-A</div>
-    <div class="name">Ver · Atenção</div>
-    <ul class="funcs"><li>Story público</li><li>Alcance</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column"><div class="img grow hatch" style="border:0;border-radius:0;flex:1;position:relative;min-height:0">
-    <div style="position:absolute;top:8px;left:8px" class="chip on">público</div>
-    <div style="position:absolute;bottom:12px;left:8px" class="box">views 1,2k</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">SCUR</div>
-    <div class="name">Curtir</div>
-    <ul class="funcs"><li>Curtir story</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow hatch">story</div><div class="btn inv">♡ curtir</div></div></div></div>
-  </article></div>
-  </div><div class="persona" id="stories-r">
-    <h3><span class="ptag r">Relacionamento</span></h3>
-    <p class="psub">Conhecer gente · DM · salas · stories · chamada</p>
-    <div class="row"><article class="card">
-    <div class="code">VER-R</div>
-    <div class="name">Ver · Relacionamento</div>
-    <ul class="funcs"><li>Close / lista</li><li>Reagir</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column"><div class="img grow hatch" style="border:0;border-radius:0;flex:1;position:relative;min-height:0">
-    <div style="position:absolute;top:8px;left:8px" class="chips"><span class="chip on">close</span><span class="chip">lista</span></div>
-    <div style="position:absolute;bottom:12px;left:8px;right:8px" class="row3"><div class="btn">😂</div><div class="btn">🔥</div><div class="btn">💬</div></div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">SCUR</div>
-    <div class="name">Curtir</div>
-    <ul class="funcs"><li>Curtir story</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow hatch">story</div><div class="btn inv">♡ curtir</div></div></div></div>
-  </article><article class="card">
-    <div class="code">SCOM</div>
-    <div class="name">Comentar</div>
-    <ul class="funcs"><li>Msg no story</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img hatch" style="min-height:200px">story</div><div class="flex"><div class="box grow muted">mensagem…</div><div class="btn inv" style="padding:6px 8px">→</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">REACT</div>
-    <div class="name">Reagir</div>
-    <ul class="funcs"><li>Reação rápida</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow hatch">story</div><div class="row3"><div class="btn">😂</div><div class="btn">🔥</div><div class="btn">destaque</div></div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="feed">
-  <h2>Feed</h2>
-  <p class="desc">Publicações · interações</p>
-  <div class="persona" id="feed-a">
-    <h3><span class="ptag a">Atenção</span></h3>
-    <p class="psub">Publica e quer ser visto · presença sem obrigação de chat</p>
-    <div class="row"><article class="card">
-    <div class="code">FEED</div>
-    <div class="name">Feed</div>
-    <ul class="funcs"><li>Posts de presença</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">feed</div></div>
-    <div class="list-row" style="flex-direction:column;align-items:stretch"><div class="flex"><div class="av"></div><div class="grow"><b>@lara</b></div></div>
-    <div class="img" style="min-height:120px;margin-top:6px">post</div></div><div class="tab"><span class="on">Reels</span><span class="">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div>
-  </article><article class="card">
-    <div class="code">FPUB</div>
-    <div class="name">Publicar</div>
-    <ul class="funcs"><li>Foto/vídeo</li><li>Legenda</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow hatch">mídia</div><div class="box muted">legenda…</div><div class="btn inv">publicar</div></div></div></div>
-  </article><article class="card">
-    <div class="code">FCUR</div>
-    <div class="name">Curtir</div>
-    <ul class="funcs"><li>Curtir post</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow">post</div><div class="flex"><div class="ico on">♡</div><div class="grow box">340</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">FCOM</div>
-    <div class="name">Comentar</div>
-    <ul class="funcs"><li>Comentários</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="av"></div><div class="grow"><b>@a</b> legal</div></div>
-    <div class="flex"><div class="box grow muted">comentar…</div><div class="btn inv" style="padding:6px 8px">→</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">FSAL</div>
-    <div class="name">Salvar</div>
-    <ul class="funcs"><li>Salvar post</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow">post</div><div class="box fill">⬇ salvo</div></div></div></div>
-  </article></div>
-  </div><div class="persona" id="feed-r">
-    <h3><span class="ptag r">Relacionamento</span></h3>
-    <p class="psub">Conhecer gente · DM · salas · stories · chamada</p>
-    <div class="row"><article class="card">
-    <div class="code">FCUR</div>
-    <div class="name">Curtir</div>
-    <ul class="funcs"><li>Curtir post</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow">post</div><div class="flex"><div class="ico on">♡</div><div class="grow box">340</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">FCOM</div>
-    <div class="name">Comentar</div>
-    <ul class="funcs"><li>Comentários</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="av"></div><div class="grow"><b>@a</b> legal</div></div>
-    <div class="flex"><div class="box grow muted">comentar…</div><div class="btn inv" style="padding:6px 8px">→</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">FSAL</div>
-    <div class="name">Salvar</div>
-    <ul class="funcs"><li>Salvar post</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow">post</div><div class="box fill">⬇ salvo</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="direct">
-  <h2>Direct</h2>
-  <p class="desc">DMs · pedidos · chat privado</p>
-  <div class="persona" id="direct-r">
-    <h3><span class="ptag r">Relacionamento</span></h3>
-    <p class="psub">Conhecer gente · DM · salas · stories · chamada</p>
-    <div class="row"><article class="card">
-    <div class="code">DMS</div>
-    <div class="name">Últimas mensagens</div>
-    <ul class="funcs"><li>Lista DMs</li><li>Não lidas</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">conversas</div></div>
-    <div class="list-row"><div class="av"></div><div class="grow"><b>@marina</b> <span class="dot"></span></div></div><div class="tab"><span class="">Reels</span><span class="">Explorar</span><span class="">+</span><span class="on">Chat</span><span class="">Conta</span></div></div></div></div>
-  </article><article class="card">
-    <div class="code">PEDMSG</div>
-    <div class="name">Pedido de mensagem</div>
-    <ul class="funcs"><li>Desconhecido</li><li>Aceitar</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row" style="border-style:dashed"><div class="av"></div><div class="grow"><b>pedido</b></div><div class="btn inv" style="padding:4px 6px">aceitar</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">CHAT-R</div>
-    <div class="name">Chat · Relacionamento</div>
-    <ul class="funcs"><li>Texto · foto temp</li><li>Convite call</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="ico">←</div><div class="t">@pessoa</div><div class="ico">call</div></div>
-    <div class="stack"><div class="msg them">oi</div><div class="msg me hatch">foto temp</div></div>
-    <div class="flex"><div class="box grow">…</div><div class="btn inv" style="padding:6px 8px">→</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">DPESQ</div>
-    <div class="name">Pesquisar</div>
-    <ul class="funcs"><li>Busca em DMs</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box" style="display:flex;gap:6px"><span class="ico">Q</span><span class="grow muted">buscar</span></div>
-    <div class="list-row"><div class="av"></div><div class="grow"><b>@marina</b></div></div></div></div></div>
-  </article></div>
-  </div><div class="persona" id="direct-e">
-    <h3><span class="ptag e">Exclusivo</span></h3>
-    <p class="psub">Monetiza / compra close · pack · liberação no privado</p>
-    <div class="row"><article class="card">
-    <div class="code">CHAT-E</div>
-    <div class="name">Chat · Exclusivo</div>
-    <ul class="funcs"><li>Oferta no fio</li><li>Sem cartaz</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">@assinante</div></div>
-    <div class="stack"><div class="msg them">quero o close</div>
-    <div class="msg me" style="border-style:dashed">oferta exclusivo<br><span class="muted">sem cartaz</span></div></div>
-    <div class="btn inv">enviar oferta</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="lista-transmissao">
-  <h2>Lista de transmissão</h2>
-  <p class="desc">Broadcast para círculo</p>
-  <div class="persona" id="lista-transmissao-r">
-    <h3><span class="ptag r">Relacionamento</span></h3>
-    <p class="psub">Conhecer gente · DM · salas · stories · chamada</p>
-    <div class="row"><article class="card">
-    <div class="code">LT</div>
-    <div class="name">Listas</div>
-    <ul class="funcs"><li>Listas</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">listas</div><div class="btn inv" style="padding:4px 8px">+</div></div>
-    <div class="list-row"><div class="grow"><b>VIP</b><div class="meta">12</div></div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">LTI</div>
-    <div class="name">Incluir membro</div>
-    <ul class="funcs"><li>Incluir</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="av"></div><div class="grow"><b>@a</b></div><div class="btn inv" style="padding:4px 6px">+</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">LTR</div>
-    <div class="name">Remover membro</div>
-    <ul class="funcs"><li>Remover</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="av"></div><div class="grow"><b>@m</b></div><div class="btn ghost" style="padding:3px 6px">remover</div></div></div></div></div>
-  </article></div>
-  </div><div class="persona" id="lista-transmissao-e">
-    <h3><span class="ptag e">Exclusivo</span></h3>
-    <p class="psub">Monetiza / compra close · pack · liberação no privado</p>
-    <div class="row"><article class="card">
-    <div class="code">LT</div>
-    <div class="name">Listas</div>
-    <ul class="funcs"><li>Listas</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">listas</div><div class="btn inv" style="padding:4px 8px">+</div></div>
-    <div class="list-row"><div class="grow"><b>VIP</b><div class="meta">12</div></div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">LTC</div>
-    <div class="name">Criar lista</div>
-    <ul class="funcs"><li>Nome</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box muted">nome</div><div class="btn inv">criar</div></div></div></div>
-  </article><article class="card">
-    <div class="code">LTI</div>
-    <div class="name">Incluir membro</div>
-    <ul class="funcs"><li>Incluir</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="av"></div><div class="grow"><b>@a</b></div><div class="btn inv" style="padding:4px 6px">+</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">LTR</div>
-    <div class="name">Remover membro</div>
-    <ul class="funcs"><li>Remover</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="av"></div><div class="grow"><b>@m</b></div><div class="btn ghost" style="padding:3px 6px">remover</div></div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="landing">
-  <h2>Landing</h2>
-  <p class="desc">Rede / presença · CTA · legal</p>
-  <div class="persona" id="landing-c">
-    <h3><span class="ptag c">Comum</span></h3>
-    <p class="psub">Vale para qualquer perfil de uso</p>
-    <div class="row"><article class="card">
-    <div class="code">LAND</div>
-    <div class="name">Landing</div>
-    <ul class="funcs"><li>Headline</li><li>CTA</li><li>Lista espera</li><li>Legal</li></ul>
+<nav class="nav"><a href="#comum">Comum</a><a href="#viewer">Viewer / Stalker</a><a href="#flertador">Flertador</a><a href="#assinante">Assinante</a><a href="#influencer">Influencer</a><a href="#vendedor">Vendedor de conteúdos</a><a href="#agente">Agente de marketing</a><a href="#afiliado">Afiliado parceiro</a></nav>
+<section class="persona-block wrap" id="comum">
+  <h2>Comum</h2>
+  <p class="who">Telas compartilhadas por qualquer persona (entrada, conta, legal, segurança).</p>
+  
+  <div class="sec"><h3>Landing</h3><p class="desc">Entrada pública</p><div class="row"><article class="card"><div class="code">LAND</div><div class="name">Landing</div><ul class="funcs"><li>Headline</li><li>CTA</li><li>Legal</li></ul>
     <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="box" style="font-weight:800">clozzy</div><div class="grow"></div><div class="btn" style="padding:4px 8px">entrar</div></div>
-    <div class="img grow hatch"><b style="font-size:12px">headline de rede</b></div>
-    <div class="btn inv">explorar</div><div class="btn">criar presença</div>
-    <div class="muted" style="text-align:center">termos · 18+</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="mmtv">
-  <h2>Random Video Chat / MMTV</h2>
-  <p class="desc">Canal contínuo · entrar/sair</p>
-  <div class="persona" id="mmtv-a">
-    <h3><span class="ptag a">Atenção</span></h3>
-    <p class="psub">Publica e quer ser visto · presença sem obrigação de chat</p>
-    <div class="row"><article class="card">
-    <div class="code">MMTV</div>
-    <div class="name">MMTV</div>
-    <ul class="funcs"><li>Grade</li><li>Sem +18</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">MMTV</div></div>
-    <div class="img grow hatch">canal contínuo · sem +18</div>
-    <div class="flex"><div class="av"></div><div class="grow box">@quem → perfil</div></div><div class="tab"><span class="on">Reels</span><span class="">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div>
-  </article><article class="card">
-    <div class="code">ENT</div>
-    <div class="name">Entrar no canal</div>
-    <ul class="funcs"><li>Entrar</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow hatch">preview</div><div class="btn inv">entrar</div></div></div></div>
-  </article><article class="card">
-    <div class="code">SAI</div>
-    <div class="name">Sair do canal</div>
-    <ul class="funcs"><li>Sair</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow hatch">no canal</div><div class="btn">sair</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="age-gate">
-  <h2>Age gate 18+</h2>
-  <p class="desc">Confirmar 18+ · 1× aparelho</p>
-  <div class="persona" id="age-gate-c">
-    <h3><span class="ptag c">Comum</span></h3>
-    <p class="psub">Vale para qualquer perfil de uso</p>
-    <div class="row"><article class="card">
-    <div class="code">AGE</div>
-    <div class="name">Age gate</div>
-    <ul class="funcs"><li>Confirmar ou sair</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body" style="justify-content:center;gap:10px">
-    <div class="box" style="text-align:center;padding:14px"><div style="font:800 14px system-ui">18+</div>
-    <div>Você tem 18 anos ou mais?</div></div>
-    <div class="btn inv">tenho 18+</div><div class="btn ghost">sair</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="close-friends">
-  <h2>Close friends</h2>
-  <p class="desc">Círculos privados</p>
-  <div class="persona" id="close-friends-r">
-    <h3><span class="ptag r">Relacionamento</span></h3>
-    <p class="psub">Conhecer gente · DM · salas · stories · chamada</p>
-    <div class="row"><article class="card">
-    <div class="code">CF</div>
-    <div class="name">Close friends</div>
-    <ul class="funcs"><li>Círculos</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">close</div><div class="btn inv" style="padding:4px 8px">+</div></div>
-    <div class="list-row"><div class="av"></div><div class="grow"><b>@m</b></div><div class="btn ghost" style="padding:3px 6px">remover</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">CFC</div>
-    <div class="name">Criar círculo</div>
-    <ul class="funcs"><li>Nome</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box muted">nome</div><div class="btn inv">criar</div></div></div></div>
-  </article><article class="card">
-    <div class="code">CFI</div>
-    <div class="name">Incluir</div>
-    <ul class="funcs"><li>Seguidores aceitos</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="av"></div><div class="grow"><b>@ok</b></div><div class="btn inv" style="padding:4px 6px">+</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">CFR</div>
-    <div class="name">Remover</div>
-    <ul class="funcs"><li>Remover</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="av"></div><div class="grow"><b>@m</b></div><div class="btn ghost" style="padding:3px 6px">remover</div></div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="bate-papo">
-  <h2>Bate-papo</h2>
-  <p class="desc">Salas por categoria</p>
-  <div class="persona" id="bate-papo-r">
-    <h3><span class="ptag r">Relacionamento</span></h3>
-    <p class="psub">Conhecer gente · DM · salas · stories · chamada</p>
-    <div class="row"><article class="card">
-    <div class="code">BP</div>
-    <div class="name">Bate-papo</div>
-    <ul class="funcs"><li>Salas</li><li>Entrar</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="chips"><span class="chip on">música</span><span class="chip">games</span></div>
-    <div class="list-row"><div class="grow"><b>Sala Pop</b></div><div class="btn inv" style="padding:4px 8px">entrar</div></div><div class="tab"><span class="">Reels</span><span class="">Explorar</span><span class="">+</span><span class="on">Chat</span><span class="">Conta</span></div></div></div></div>
-  </article><article class="card">
-    <div class="code">SALA</div>
-    <div class="name">Sala</div>
-    <ul class="funcs"><li>Msgs</li><li>Perfil/DM</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">Sala Pop</div><div class="btn" style="padding:3px 6px">sair</div></div>
-    <div class="list-row"><div class="av"></div><div class="grow"><b>@a</b> oi</div></div>
-    <div class="flex"><div class="box grow">…</div><div class="btn inv" style="padding:6px 8px">→</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">MOD</div>
-    <div class="name">Moderação</div>
-    <ul class="funcs"><li>Silenciar · expulsar</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="btn">silenciar</div><div class="btn">expulsar</div><div class="btn ghost">report</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="roleta">
-  <h2>Roleta</h2>
-  <p class="desc">Parear desconhecido</p>
-  <div class="persona" id="roleta-r">
-    <h3><span class="ptag r">Relacionamento</span></h3>
-    <p class="psub">Conhecer gente · DM · salas · stories · chamada</p>
-    <div class="row"><article class="card">
-    <div class="code">ROL</div>
-    <div class="name">Roleta</div>
-    <ul class="funcs"><li>Parear</li><li>DM opcional</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow hatch">pareamento</div>
-    <div class="row3"><div class="btn">pular</div><div class="btn inv">aceitar</div><div class="btn">encerrar</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">PAR</div>
-    <div class="name">Parear</div>
-    <ul class="funcs"><li>Buscando</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body" style="justify-content:center;align-items:center"><div class="box">buscando…</div></div></div></div>
-  </article><article class="card">
-    <div class="code">ACE</div>
-    <div class="name">Aceitar / pular</div>
-    <ul class="funcs"><li>Ações</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow hatch">match</div><div class="row3"><div class="btn">pular</div><div class="btn inv">aceitar</div><div class="btn">encerrar</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">RDEN</div>
-    <div class="name">Denunciar</div>
-    <ul class="funcs"><li>Report</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="btn inv">denunciar</div><div class="btn">bloquear</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="ligacao">
-  <h2>Ligação / videochamada</h2>
-  <p class="desc">Convite · consentimento</p>
-  <div class="persona" id="ligacao-r">
-    <h3><span class="ptag r">Relacionamento</span></h3>
-    <p class="psub">Conhecer gente · DM · salas · stories · chamada</p>
-    <div class="row"><article class="card">
-    <div class="code">CALL</div>
-    <div class="name">Ligação / vídeo</div>
-    <ul class="funcs"><li>Áudio/vídeo</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow hatch">vídeo</div>
-    <div class="row3"><div class="btn">mudo</div><div class="btn inv">encerrar</div><div class="btn">câmera</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">CONV</div>
-    <div class="name">Convite</div>
-    <ul class="funcs"><li>Consentimento</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body" style="justify-content:center"><div class="box fill" style="text-align:center">aguardando consentimento</div>
-    <div class="row2"><div class="btn inv">aceitar</div><div class="btn">recusar</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">ENC</div>
-    <div class="name">Encerrar</div>
-    <ul class="funcs"><li>Fim</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body" style="justify-content:center"><div class="box">encerrada</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="exclusivo">
-  <h2>Exclusivo</h2>
-  <p class="desc">Oferta no privado · preview</p>
-  <div class="persona" id="exclusivo-e">
-    <h3><span class="ptag e">Exclusivo</span></h3>
-    <p class="psub">Monetiza / compra close · pack · liberação no privado</p>
-    <div class="row"><article class="card">
-    <div class="code">OFE-V</div>
-    <div class="name">Oferta · vendedor</div>
-    <ul class="funcs"><li>Montar oferta</li><li>Enviar no DM</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">nova oferta</div></div>
-    <div class="box muted">close / pack / item</div><div class="box muted">preço</div>
-    <div class="btn inv">enviar no privado</div></div></div></div>
-  </article><article class="card">
-    <div class="code">OFE-C</div>
-    <div class="name">Oferta · comprador</div>
-    <ul class="funcs"><li>Preview</li><li>Pagar</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow hatch lock">preview</div>
-    <div class="box"><b>Close</b> · R$ 29,90</div><div class="btn inv">pagar</div></div></div></div>
-  </article><article class="card">
-    <div class="code">PREV</div>
-    <div class="name">Preview</div>
-    <ul class="funcs"><li>Sem entregar pago</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow hatch lock">preview</div><div class="btn inv">pagar para liberar</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="checkout-pix">
-  <h2>Checkout / Pix</h2>
-  <p class="desc">QR · status</p>
-  <div class="persona" id="checkout-pix-e">
-    <h3><span class="ptag e">Exclusivo</span></h3>
-    <p class="psub">Monetiza / compra close · pack · liberação no privado</p>
-    <div class="row"><article class="card">
-    <div class="code">PIX</div>
-    <div class="name">Checkout</div>
-    <ul class="funcs"><li>Resumo</li><li>QR</li><li>Status</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box fill"><b>Close</b> · R$ 29,90</div>
-    <div class="img" style="min-height:100px">QR</div><div class="btn">copiar Pix</div>
-    <div class="box">aguardando</div></div></div></div>
-  </article><article class="card">
-    <div class="code">QR</div>
-    <div class="name">QR / copia-cola</div>
-    <ul class="funcs"><li>QR</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img" style="min-height:140px">QR</div><div class="btn inv">copiar</div></div></div></div>
-  </article><article class="card">
-    <div class="code">ST</div>
-    <div class="name">Status</div>
-    <ul class="funcs"><li>Aguardando·pago·expirado</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="chips"><span class="chip on">pago</span></div><div class="box fill">→ biblioteca</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="biblioteca">
-  <h2>Biblioteca</h2>
-  <p class="desc">Liberado · passe · renovar</p>
-  <div class="persona" id="biblioteca-e">
-    <h3><span class="ptag e">Exclusivo</span></h3>
-    <p class="psub">Monetiza / compra close · pack · liberação no privado</p>
-    <div class="row"><article class="card">
-    <div class="code">BIB</div>
-    <div class="name">Biblioteca</div>
-    <ul class="funcs"><li>Ativas/expiradas</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="chips"><span class="chip on">ativas</span><span class="chip">expiradas</span></div>
-    <div class="list-row"><div class="grow"><b>Close Lara</b></div><div class="btn" style="padding:3px 6px">abrir</div></div><div class="tab"><span class="">Reels</span><span class="">Explorar</span><span class="">+</span><span class="">Chat</span><span class="on">Conta</span></div></div></div></div>
-  </article><article class="card">
-    <div class="code">CONT</div>
-    <div class="name">Conteúdo liberado</div>
-    <ul class="funcs"><li>Viewer</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow">viewer</div><div class="list-row"><div class="grow">item 1</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">PASSE</div>
-    <div class="name">Passe do close</div>
-    <ul class="funcs"><li>Cobrança</li><li>Cancelar</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box"><b>Close</b><div class="muted">próxima 12/12</div></div><div class="btn">cancelar</div></div></div></div>
-  </article><article class="card">
-    <div class="code">REN</div>
-    <div class="name">Renovar / recomprar</div>
-    <ul class="funcs"><li>Renovar</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="grow">Pack expirado</div><div class="btn inv" style="padding:3px 6px">renovar</div></div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="conta">
-  <h2>Conta</h2>
-  <p class="desc">Identidade · prefs · quero vender</p>
-  <div class="persona" id="conta-e">
-    <h3><span class="ptag e">Exclusivo</span></h3>
-    <p class="psub">Monetiza / compra close · pack · liberação no privado</p>
-    <div class="row"><article class="card">
-    <div class="code">VEND</div>
-    <div class="name">Quero vender</div>
-    <ul class="funcs"><li>Atalho criador</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box fill">virar criador</div><div class="btn inv">onboarding</div></div></div></div>
-  </article></div>
-  </div><div class="persona" id="conta-c">
-    <h3><span class="ptag c">Comum</span></h3>
-    <p class="psub">Vale para qualquer perfil de uso</p>
-    <div class="row"><article class="card">
-    <div class="code">CONTA</div>
-    <div class="name">Conta</div>
-    <ul class="funcs"><li>Dados progressivos</li></ul>
+<div class="img grow hatch"><b style="font-size:12px">headline de rede</b></div>
+<div class="btn inv">explorar</div><div class="btn">criar presença</div>
+<div class="muted" style="text-align:center">termos · 18+</div></div></div></div></article><article class="card"><div class="code">AGE</div><div class="name">Age gate 18+</div><ul class="funcs"><li>1× aparelho</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body" style="justify-content:center;gap:10px"><div class="box" style="text-align:center;padding:14px"><div style="font:800 14px system-ui">18+</div><div>Você tem 18+?</div></div>
+<div class="btn inv">tenho 18+</div><div class="btn ghost">sair</div></div></div></div></article></div></div><div class="sec"><h3>Autenticação</h3><p class="desc">Identidade progressiva</p><div class="row"><article class="card"><div class="code">LOGIN</div><div class="name">Login / recuperação</div><ul class="funcs"><li>Login</li><li>Código</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="chips"><span class="chip on">login</span><span class="chip">código</span></div>
+<div class="box muted">e-mail / telefone</div><div class="box muted">senha</div>
+<div class="btn inv">entrar</div><div class="btn ghost">recuperar</div></div></div></div></article><article class="card"><div class="code">CAD</div><div class="name">Cadastro progressivo</div><ul class="funcs"><li>Dados</li><li>Vínculo fingerprint</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">completar conta</div><div class="chip">2/5</div></div>
+<div class="box muted">nome</div><div class="btn inv">continuar</div>
+<div class="box fill muted">vincula fingerprint → conta</div></div></div></div></article><article class="card"><div class="code">TERMOS</div><div class="name">Aceite Termos</div><ul class="funcs"><li>Versão + data</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box" style="min-height:120px;font-size:9px">Termos + Privacidade…</div>
+<div class="box">☑ aceito · <span class="muted">versão · data</span></div><div class="btn inv">continuar</div></div></div></div></article></div></div><div class="sec"><h3>Conta / sistema</h3><p class="desc">Gestão da conta</p><div class="row"><article class="card"><div class="code">CONTA</div><div class="name">Conta</div><ul class="funcs"><li>Identidade</li><li>Prefs</li></ul>
     <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="av lg"></div><div class="grow"><b>identidade</b></div></div>
-    <div class="list-row"><div class="grow">notificações</div><div class="ico">›</div></div><div class="tab"><span class="">Reels</span><span class="">Explorar</span><span class="">+</span><span class="">Chat</span><span class="on">Conta</span></div></div></div></div>
-  </article><article class="card">
-    <div class="code">PREF</div>
-    <div class="name">Prefs notificação</div>
-    <ul class="funcs"><li>Por tipo</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="grow">mensagem</div><div class="chip on">on</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">SAIR</div>
-    <div class="name">Sair / excluir</div>
-    <ul class="funcs"><li>Ações</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="btn">sair</div><div class="btn ghost">excluir</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="avisos">
-  <h2>Avisos</h2>
-  <p class="desc">Tipos · prefs</p>
-  <div class="persona" id="avisos-e">
-    <h3><span class="ptag e">Exclusivo</span></h3>
-    <p class="psub">Monetiza / compra close · pack · liberação no privado</p>
-    <div class="row"><article class="card">
-    <div class="code">AVI-E</div>
-    <div class="name">Avisos · Exclusivo</div>
-    <ul class="funcs"><li>Pagamento · saque · vencimento</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="grow"><b>pagamento confirmado</b></div></div>
-    <div class="list-row"><div class="grow"><b>saque disponível</b></div></div></div></div></div>
-  </article></div>
-  </div><div class="persona" id="avisos-c">
-    <h3><span class="ptag c">Comum</span></h3>
-    <p class="psub">Vale para qualquer perfil de uso</p>
-    <div class="row"><article class="card">
-    <div class="code">AVI</div>
-    <div class="name">Avisos</div>
-    <ul class="funcs"><li>Msg · close · pagamento</li></ul>
+<div class="list-row"><div class="grow">notificações</div><div class="ico">›</div></div>
+<div class="list-row"><div class="grow">sair</div></div><div class="tab"><span class="">Reels</span><span class="">Explorar</span><span class="">+</span><span class="">Chat</span><span class="on">Conta</span></div></div></div></div></article><article class="card"><div class="code">AVI</div><div class="name">Avisos</div><ul class="funcs"><li>Tipos</li><li>Sem preço/mídia bloqueada</li></ul>
     <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="grow"><b>mensagem</b></div><span class="dot"></span></div>
-    <div class="list-row hatch"><div class="grow muted">bloqueado: sem preço/mídia</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">APREF</div>
-    <div class="name">Prefs por tipo</div>
-    <ul class="funcs"><li>Toggles</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="grow">pagamento</div><div class="chip on">on</div></div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="ajuda-legal">
-  <h2>Ajuda / legal</h2>
-  <p class="desc">Termos · LGPD · DMCA</p>
-  <div class="persona" id="ajuda-legal-e">
-    <h3><span class="ptag e">Exclusivo</span></h3>
-    <p class="psub">Monetiza / compra close · pack · liberação no privado</p>
-    <div class="row"><article class="card">
-    <div class="code">DMCA</div>
-    <div class="name">DMCA</div>
-    <ul class="funcs"><li>Notificação</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box muted">descrever…</div><div class="btn inv">enviar</div></div></div></div>
-  </article></div>
-  </div><div class="persona" id="ajuda-legal-c">
-    <h3><span class="ptag c">Comum</span></h3>
-    <p class="psub">Vale para qualquer perfil de uso</p>
-    <div class="row"><article class="card">
-    <div class="code">AJU</div>
-    <div class="name">Ajuda / legal</div>
-    <ul class="funcs"><li>Termos · FAQ</li></ul>
+<div class="list-row hatch"><div class="grow muted">bloqueado: sem preço/mídia</div></div></div></div></div></article><article class="card"><div class="code">AJU</div><div class="name">Ajuda / legal</div><ul class="funcs"><li>Termos</li><li>LGPD</li><li>DMCA</li></ul>
     <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="grow">termos</div><div class="ico">›</div></div>
-    <div class="list-row"><div class="grow">LGPD</div><div class="ico">›</div></div>
-    <div class="list-row"><div class="grow">DMCA</div><div class="ico">›</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">LGPD</div>
-    <div class="name">LGPD</div>
-    <ul class="funcs"><li>Acesso · exclusão</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="btn">acesso</div><div class="btn ghost">exclusão</div></div></div></div>
-  </article><article class="card">
-    <div class="code">DMCA</div>
-    <div class="name">DMCA</div>
-    <ul class="funcs"><li>Notificação</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box muted">descrever…</div><div class="btn inv">enviar</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="denunciar">
-  <h2>Denunciar / bloquear</h2>
-  <p class="desc">Report · restringir</p>
-  <div class="persona" id="denunciar-r">
-    <h3><span class="ptag r">Relacionamento</span></h3>
-    <p class="psub">Conhecer gente · DM · salas · stories · chamada</p>
-    <div class="row"><article class="card">
-    <div class="code">RES</div>
-    <div class="name">Restringir / silenciar</div>
-    <ul class="funcs"><li>Opções</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="btn">restringir</div><div class="btn">silenciar</div><div class="btn inv">bloquear</div></div></div></div>
-  </article></div>
-  </div><div class="persona" id="denunciar-c">
-    <h3><span class="ptag c">Comum</span></h3>
-    <p class="psub">Vale para qualquer perfil de uso</p>
-    <div class="row"><article class="card">
-    <div class="code">DEN</div>
-    <div class="name">Denunciar</div>
-    <ul class="funcs"><li>Alvos</li><li>Motivos</li></ul>
+<div class="list-row"><div class="grow">LGPD</div><div class="ico">›</div></div>
+<div class="list-row"><div class="grow">DMCA</div><div class="ico">›</div></div></div></div></div></article><article class="card"><div class="code">DEN</div><div class="name">Denunciar / bloquear</div><ul class="funcs"><li>Report</li><li>Restringir</li></ul>
     <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box fill muted">perfil · msg · sala · roleta</div>
-    <div class="list-row"><div class="grow">☐ spam</div></div>
-    <div class="row3"><div class="btn">bloquear</div><div class="btn">restringir</div><div class="btn">silenciar</div></div>
-    <div class="btn inv">enviar</div></div></div></div>
-  </article><article class="card">
-    <div class="code">RES</div>
-    <div class="name">Restringir / silenciar</div>
-    <ul class="funcs"><li>Opções</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="btn">restringir</div><div class="btn">silenciar</div><div class="btn inv">bloquear</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="onboarding-criador">
-  <h2>Onboarding criador</h2>
-  <p class="desc">Verificação · Pix</p>
-  <div class="persona" id="onboarding-criador-e">
-    <h3><span class="ptag e">Exclusivo</span></h3>
-    <p class="psub">Monetiza / compra close · pack · liberação no privado</p>
-    <div class="row"><article class="card">
-    <div class="code">ONB</div>
-    <div class="name">Onboarding</div>
-    <ul class="funcs"><li>Dados · termos · status</li></ul>
+<div class="list-row"><div class="grow">☐ spam</div></div>
+<div class="row3"><div class="btn">bloquear</div><div class="btn">restringir</div><div class="btn">silenciar</div></div>
+<div class="btn inv">enviar</div></div></div></div></article></div></div>
+</section><section class="persona-block wrap" id="viewer">
+  <h2>Viewer / Stalker</h2>
+  <p class="who">Acompanha de graça; ainda não paga.</p>
+  <p class="evo">Funil: Viewer / Stalker → Assinante</p>
+  <div class="sec"><h3>Presença</h3><p class="desc">Ver sem pagar</p><div class="row"><article class="card"><div class="code">REELS</div><div class="name">Feed Reels</div><ul class="funcs"><li>Sem login</li><li>Sem +18</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column"><div class="img grow hatch" style="flex:1;border:0;border-radius:0;position:relative;min-height:0">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:10px">
+<div class="flex"><div class="av"></div><div class="box" style="font-weight:700">@lara</div></div>
+<div class="box fill" style="margin-top:6px">presença · sem +18</div></div></div><div class="tab"><span class="on">Reels</span><span class="">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div></article><article class="card"><div class="code">MMTV</div><div class="name">MMTV</div><ul class="funcs"><li>Canal</li><li>Entrar/sair</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">MMTV</div></div>
+<div class="img grow hatch">canal contínuo · sem +18</div>
+<div class="btn inv">entrar no canal</div><div class="tab"><span class="on">Reels</span><span class="">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div></article><article class="card"><div class="code">EXP</div><div class="name">Explorar</div><ul class="funcs"><li>Grade sem preço</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">Explorar</div><div class="ico">Q</div></div>
+<div class="chips"><span class="chip on">tudo</span><span class="chip">dança</span></div>
+<div class="row2 grow"><div class="img grow">perfil</div><div class="img grow">perfil</div></div><div class="tab"><span class="">Reels</span><span class="on">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div></article><article class="card"><div class="code">BUSCA</div><div class="name">Pesquisar</div><ul class="funcs"><li>@ / nome</li><li>Limite</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box" style="display:flex;gap:6px"><span class="ico">Q</span><span class="grow muted">nome ou @</span></div>
+<div class="list-row"><div class="av"></div><div class="grow"><b>@marina</b></div></div>
+<div class="box" style="border-style:dashed">limite: complete a conta</div></div></div></div></article></div></div><div class="sec"><h3>Interações</h3><p class="desc">Engajar de graça</p><div class="row"><article class="card"><div class="code">CUR</div><div class="name">Curtir</div><ul class="funcs"><li>♡</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column"><div class="img grow hatch" style="flex:1;border:0;border-radius:0;position:relative;min-height:0">
+<div style="position:absolute;right:10px;bottom:80px" class="ico on">♡</div>
+<div style="position:absolute;left:10px;bottom:20px" class="box">curtido</div></div><div class="tab"><span class="on">Reels</span><span class="">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div></article><article class="card"><div class="code">COM</div><div class="name">Comentar</div><ul class="funcs"><li>Folha</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img hatch" style="min-height:100px">reel</div>
+<div class="list-row"><div class="av"></div><div class="grow"><b>@ana</b> top</div></div>
+<div class="flex"><div class="box grow muted">escrever…</div><div class="btn inv" style="padding:6px 8px">→</div></div></div></div></div></article><article class="card"><div class="code">SAL</div><div class="name">Salvar</div><ul class="funcs"><li>Salvos</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column"><div class="img grow hatch" style="flex:1;border:0;border-radius:0;position:relative;min-height:0">
+<div style="position:absolute;right:10px;bottom:80px" class="ico on">⬇</div>
+<div style="position:absolute;left:10px;bottom:20px" class="box fill">salvo</div></div><div class="tab"><span class="on">Reels</span><span class="">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div></article><article class="card"><div class="code">FOL</div><div class="name">Seguir</div><ul class="funcs"><li>Ainda não paga</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="flex"><div class="av lg"></div><div class="grow"><b>@lara</b></div><div class="btn inv">seguindo</div></div>
+<div class="box fill">Viewer · ainda não paga</div></div></div></div></article></div></div><div class="sec"><h3>Perfil</h3><p class="desc">Acompanhar presença</p><div class="row"><article class="card"><div class="code">PV</div><div class="name">Perfil (view)</div><ul class="funcs"><li>Seguir</li><li>Sem chat/preço obrigatório</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column">
+<div class="img" style="height:64px;border:0;border-bottom:1px solid #000;border-radius:0">capa</div>
+<div class="body"><div class="flex"><div class="av lg"></div><div class="grow"><b>@criadora</b><div class="muted">só presença</div></div></div>
+<div class="btn inv">seguir</div>
+<div class="muted">sem CTA de chat / preço</div>
+<div class="row3 grow"><div class="img">reel</div><div class="img">reel</div><div class="img">reel</div></div><div class="tab"><span class="">Reels</span><span class="on">Explorar</span><span class="">+</span><span class="">Chat</span><span class="">Conta</span></div></div></div></div></div></article></div></div>
+</section><section class="persona-block wrap" id="flertador">
+  <h2>Flertador</h2>
+  <p class="who">Busca proximidade e atenção de verdade.</p>
+  <p class="evo">Funil: Flertador → Viewer→Assinante *ou* Influencer→Vendedor</p>
+  <div class="sec"><h3>Caminho</h3><p class="desc">Escolha de evolução</p><div class="row"><article class="card"><div class="code">PATH</div><div class="name">Escolher caminho</div><ul class="funcs"><li>Um ou outro</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body" style="justify-content:center;gap:10px">
+<div class="box" style="text-align:center;padding:12px"><b>Flertador</b><div class="muted" style="margin-top:6px">escolhe um caminho</div></div>
+<div class="btn inv">virar Viewer → Assinante</div>
+<div class="btn">virar Influencer → Vendedor</div></div></div></div></article></div></div><div class="sec"><h3>Relacionamento</h3><p class="desc">Conhecer e conversar</p><div class="row"><article class="card"><div class="code">DMS</div><div class="name">Conversas</div><ul class="funcs"><li>DMs</li><li>Pedidos</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">conversas</div></div>
+<div class="list-row"><div class="av"></div><div class="grow"><b>@marina</b> <span class="dot"></span></div></div><div class="tab"><span class="">Reels</span><span class="">Explorar</span><span class="">+</span><span class="on">Chat</span><span class="">Conta</span></div></div></div></div></article><article class="card"><div class="code">CHAT</div><div class="name">Chat 1:1</div><ul class="funcs"><li>Texto</li><li>Foto temp</li><li>Call</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="ico">←</div><div class="t">@pessoa</div><div class="ico">call</div></div>
+<div class="stack"><div class="msg them">oi</div><div class="msg me hatch">foto temp</div></div>
+<div class="flex"><div class="box grow">…</div><div class="btn inv" style="padding:6px 8px">→</div></div></div></div></div></article><article class="card"><div class="code">ST</div><div class="name">Stories</div><ul class="funcs"><li>Close/lista</li><li>Reagir</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column"><div class="img grow hatch" style="border:0;border-radius:0;flex:1;position:relative;min-height:0">
+<div style="position:absolute;top:8px;left:8px" class="chips"><span class="chip on">close</span></div>
+<div style="position:absolute;bottom:12px;left:8px;right:8px" class="row3"><div class="btn">😂</div><div class="btn">🔥</div><div class="btn">💬</div></div></div></div></div></div></article><article class="card"><div class="code">CF</div><div class="name">Close friends</div><ul class="funcs"><li>Círculos</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">close friends</div><div class="btn inv" style="padding:4px 8px">+</div></div>
+<div class="list-row"><div class="av"></div><div class="grow"><b>@m</b></div><div class="btn ghost" style="padding:3px 6px">remover</div></div></div></div></div></article></div></div><div class="sec"><h3>Encontro</h3><p class="desc">Salas e ao vivo</p><div class="row"><article class="card"><div class="code">BP</div><div class="name">Bate-papo</div><ul class="funcs"><li>Salas por categoria</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="chips"><span class="chip on">música</span><span class="chip">games</span></div>
+<div class="list-row"><div class="grow"><b>Sala Pop</b></div><div class="btn inv" style="padding:4px 8px">entrar</div></div><div class="tab"><span class="">Reels</span><span class="">Explorar</span><span class="">+</span><span class="on">Chat</span><span class="">Conta</span></div></div></div></div></article><article class="card"><div class="code">SALA</div><div class="name">Sala</div><ul class="funcs"><li>Msgs</li><li>Pedir DM</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">Sala Pop</div><div class="btn" style="padding:3px 6px">sair</div></div>
+<div class="list-row"><div class="av"></div><div class="grow"><b>@a</b> oi · pedir DM</div></div>
+<div class="flex"><div class="box grow">…</div><div class="btn inv" style="padding:6px 8px">→</div></div></div></div></div></article><article class="card"><div class="code">ROL</div><div class="name">Roleta</div><ul class="funcs"><li>Parear</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow hatch">pareamento</div>
+<div class="row3"><div class="btn">pular</div><div class="btn inv">aceitar</div><div class="btn">encerrar</div></div></div></div></div></article><article class="card"><div class="code">CALL</div><div class="name">Ligação / vídeo</div><ul class="funcs"><li>Consentimento</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box fill" style="text-align:center">convite · consentimento</div>
+<div class="img grow hatch">vídeo / áudio</div>
+<div class="row3"><div class="btn">mudo</div><div class="btn inv">encerrar</div><div class="btn">câmera</div></div></div></div></div></article></div></div>
+</section><section class="persona-block wrap" id="assinante">
+  <h2>Assinante</h2>
+  <p class="who">Paga o close; fica no círculo privado.</p>
+  <p class="evo">Vem de: Viewer / Stalker (e pode vir do Flertador via esse caminho)</p>
+  <div class="sec"><h3>Compra</h3><p class="desc">Virar assinante</p><div class="row"><article class="card"><div class="code">OFE</div><div class="name">Oferta (comprador)</div><ul class="funcs"><li>Preview</li><li>Pagar</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow hatch lock">preview</div>
+<div class="box"><b>Close</b> · R$ 29,90</div><div class="btn inv">pagar</div>
+<div class="muted">Viewer → Assinante</div></div></div></div></article><article class="card"><div class="code">PIX</div><div class="name">Checkout / Pix</div><ul class="funcs"><li>QR</li><li>Status</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box fill"><b>Close</b> · R$ 29,90</div>
+<div class="img" style="min-height:100px">QR</div><div class="btn">copiar Pix</div>
+<div class="box">status: aguardando</div></div></div></div></article></div></div><div class="sec"><h3>Acesso</h3><p class="desc">O que liberou</p><div class="row"><article class="card"><div class="code">BIB</div><div class="name">Biblioteca</div><ul class="funcs"><li>Ativas/expiradas</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="chips"><span class="chip on">ativas</span><span class="chip">expiradas</span></div>
+<div class="list-row"><div class="grow"><b>Close Lara</b></div><div class="btn" style="padding:3px 6px">abrir</div></div><div class="tab"><span class="">Reels</span><span class="">Explorar</span><span class="">+</span><span class="">Chat</span><span class="on">Conta</span></div></div></div></div></article><article class="card"><div class="code">CONT</div><div class="name">Conteúdo liberado</div><ul class="funcs"><li>Viewer</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow">viewer liberado</div>
+<div class="list-row"><div class="grow">item 1</div></div></div></div></div></article><article class="card"><div class="code">PASSE</div><div class="name">Passe do close</div><ul class="funcs"><li>Cobrança</li><li>Cancelar</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box"><b>Close · @lara</b><div class="muted">próxima 12/12</div></div>
+<div class="btn">cancelar</div><div class="muted">acesso até fim do período</div></div></div></div></article></div></div>
+</section><section class="persona-block wrap" id="influencer">
+  <h2>Influencer</h2>
+  <p class="who">Presença pública; pode abrir close e vender no privado.</p>
+  <p class="evo">Funil: Influencer → Vendedor de conteúdos</p>
+  <div class="sec"><h3>Presença</h3><p class="desc">Publicar e ser visto</p><div class="row"><article class="card"><div class="code">PINF</div><div class="name">Perfil influencer</div><ul class="funcs"><li>Publicar</li><li>Ainda não vende</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column">
+<div class="img" style="height:64px;border:0;border-bottom:1px solid #000;border-radius:0">capa</div>
+<div class="body"><div class="flex"><div class="av lg"></div><div class="grow"><b>@voce</b><div class="muted">influencer</div></div><div class="ico">⚙</div></div>
+<div class="row2"><div class="btn inv">＋ publicar</div><div class="btn">editar</div></div>
+<div class="box fill muted">ainda não vende · pode abrir close depois</div>
+<div class="row3 grow"><div class="img">post</div><div class="img">post</div><div class="img">＋</div></div><div class="tab"><span class="">Reels</span><span class="">Explorar</span><span class="">+</span><span class="">Chat</span><span class="on">Conta</span></div></div></div></div></div></article><article class="card"><div class="code">PUB</div><div class="name">Publicar reels</div><ul class="funcs"><li>Corte</li><li>Capa</li><li>Legenda</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">publicar reel</div></div>
+<div class="img grow hatch">clip · corte</div>
+<div class="box muted">legenda…</div><div class="chip">sem +18</div>
+<div class="btn inv">publicar</div></div></div></div></article><article class="card"><div class="code">VIEWS</div><div class="name">Quem visualizou</div><ul class="funcs"><li>Lista</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">quem visualizou</div></div>
+<div class="list-row"><div class="av"></div><div class="grow"><b>@ana</b></div></div>
+<div class="list-row hatch"><div class="av"></div><div class="grow"><b>•••••</b><div class="meta">complete a conta</div></div></div></div></div></article><article class="card"><div class="code">PED</div><div class="name">Pedidos de seguir</div><ul class="funcs"><li>Aceitar/recusar</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="list-row"><div class="av"></div><div class="grow"><b>@joao</b></div>
+<div class="btn inv" style="padding:4px 6px">aceitar</div><div class="btn" style="padding:4px 6px">recusar</div></div></div></div></div></article></div></div><div class="sec"><h3>Próximo passo</h3><p class="desc">Abrir monetização</p><div class="row"><article class="card"><div class="code">QV</div><div class="name">Quero vender</div><ul class="funcs"><li>Onboarding</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box fill">Influencer → Vendedor</div>
+<div class="btn inv">quero vender / onboarding</div></div></div></div></article></div></div>
+</section><section class="persona-block wrap" id="vendedor">
+  <h2>Vendedor de conteúdos</h2>
+  <p class="who">Vive de close, pack e liberação.</p>
+  <p class="evo">Vem de: Influencer (e pode vir do Flertador via esse caminho)</p>
+  <div class="sec"><h3>Onboarding / Studio</h3><p class="desc">Operar a venda</p><div class="row"><article class="card"><div class="code">ONB</div><div class="name">Onboarding criador</div><ul class="funcs"><li>Verificação</li><li>Pix</li></ul>
     <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">virar criador</div><div class="chip">2/3</div></div>
-    <div class="box muted">dados</div><div class="img" style="min-height:64px">verificação</div>
-    <div class="box muted">chave Pix</div><div class="btn inv">enviar</div>
-    <div class="box fill">análise → ativa</div></div></div></div>
-  </article><article class="card">
-    <div class="code">VER</div>
-    <div class="name">Verificação</div>
-    <ul class="funcs"><li>Selfie + doc</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="img grow">selfie + doc</div><div class="btn inv">enviar</div></div></div></div>
-  </article><article class="card">
-    <div class="code">PIXK</div>
-    <div class="name">Chave Pix</div>
-    <ul class="funcs"><li>Chave</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box muted">chave Pix</div><div class="btn inv">salvar</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="studio">
-  <h2>Studio</h2>
-  <p class="desc">Saldo · ofertas · saque</p>
-  <div class="persona" id="studio-a">
-    <h3><span class="ptag a">Atenção</span></h3>
-    <p class="psub">Publica e quer ser visto · presença sem obrigação de chat</p>
-    <div class="row"><article class="card">
-    <div class="code">EDIT</div>
-    <div class="name">Editar perfil</div>
-    <ul class="funcs"><li>Campos</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box muted">nome</div><div class="box muted">bio</div><div class="btn inv">salvar</div></div></div></div>
-  </article></div>
-  </div><div class="persona" id="studio-e">
-    <h3><span class="ptag e">Exclusivo</span></h3>
-    <p class="psub">Monetiza / compra close · pack · liberação no privado</p>
-    <div class="row"><article class="card">
-    <div class="code">STU</div>
-    <div class="name">Studio</div>
-    <ul class="funcs"><li>Saldo · vendas · membros</li></ul>
+<div class="box muted">dados</div><div class="img" style="min-height:64px">verificação</div>
+<div class="box muted">chave Pix</div><div class="btn inv">enviar</div>
+<div class="box fill">análise → ativa</div></div></div></div></article><article class="card"><div class="code">STU</div><div class="name">Studio</div><ul class="funcs"><li>Saldo</li><li>Vendas</li><li>Membros</li></ul>
     <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="row3">
-      <div class="box" style="text-align:center"><b>R$</b><div class="muted">saldo</div></div>
-      <div class="box" style="text-align:center"><b>12</b><div class="muted">vendas</div></div>
-      <div class="box" style="text-align:center"><b>84</b><div class="muted">membros</div></div></div>
-    <div class="list-row"><div class="grow">ofertas</div><div class="ico">›</div></div>
-    <div class="list-row"><div class="grow"><b>extrato / saque</b></div><div class="ico">›</div></div></div></div></div>
-  </article><article class="card">
-    <div class="code">EDIT</div>
-    <div class="name">Editar perfil</div>
-    <ul class="funcs"><li>Campos</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box muted">nome</div><div class="box muted">bio</div><div class="btn inv">salvar</div></div></div></div>
-  </article><article class="card">
-    <div class="code">OFERTAS</div>
-    <div class="name">Ofertas</div>
-    <ul class="funcs"><li>Prévia · close · pago</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="chips"><span class="chip on">close</span><span class="chip">pago</span></div><div class="btn inv">+ oferta</div></div></div></div>
-  </article><article class="card">
-    <div class="code">EXT</div>
-    <div class="name">Extrato / saque</div>
-    <ul class="funcs"><li>Pix</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box fill"><b>R$ 420</b></div><div class="btn inv">sacar Pix</div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="gamificacao">
-  <h2>Gamificação</h2>
-  <p class="desc">Progresso · badges</p>
-  <div class="persona" id="gamificacao-a">
-    <h3><span class="ptag a">Atenção</span></h3>
-    <p class="psub">Publica e quer ser visto · presença sem obrigação de chat</p>
-    <div class="row"><article class="card">
-    <div class="code">GAM-A</div>
-    <div class="name">Gamificação · Atenção</div>
-    <ul class="funcs"><li>Alcance</li><li>Badges de presença</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box"><b>nível presença 3</b><div class="line w60" style="margin-top:8px"></div></div>
-    <div class="row3"><div class="box" style="text-align:center">🏅 views</div><div class="box" style="text-align:center">⭐ posts</div><div class="box" style="text-align:center">🔒</div></div></div></div></div>
-  </article></div>
-  </div><div class="persona" id="gamificacao-r">
-    <h3><span class="ptag r">Relacionamento</span></h3>
-    <p class="psub">Conhecer gente · DM · salas · stories · chamada</p>
-    <div class="row"><article class="card">
-    <div class="code">GAM-R</div>
-    <div class="name">Gamificação · Relacionamento</div>
-    <ul class="funcs"><li>Conexões</li><li>Salas</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box"><b>nível social 2</b></div>
-    <div class="row2"><div class="box" style="text-align:center">💬 chats</div><div class="box" style="text-align:center">🎲 roleta</div></div></div></div></div>
-  </article></div>
-  </div>
-</section><section class="flow wrap" id="afiliados">
-  <h2>Afiliados</h2>
-  <p class="desc">Indicação · comissão</p>
-  <div class="persona" id="afiliados-e">
-    <h3><span class="ptag e">Exclusivo</span></h3>
-    <p class="psub">Monetiza / compra close · pack · liberação no privado</p>
-    <div class="row"><article class="card">
-    <div class="code">AFI</div>
-    <div class="name">Afiliados</div>
-    <ul class="funcs"><li>Link</li><li>Comissões</li></ul>
+<div class="box" style="text-align:center"><b>R$</b><div class="muted">saldo</div></div>
+<div class="box" style="text-align:center"><b>12</b><div class="muted">vendas</div></div>
+<div class="box" style="text-align:center"><b>84</b><div class="muted">membros</div></div></div>
+<div class="list-row"><div class="grow">ofertas</div><div class="ico">›</div></div>
+<div class="list-row"><div class="grow"><b>extrato / saque</b></div><div class="ico">›</div></div></div></div></div></article><article class="card"><div class="code">OFV</div><div class="name">Oferta (vendedor)</div><ul class="funcs"><li>Montar</li><li>Enviar no DM</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">nova oferta</div></div>
+<div class="box muted">close / pack / item</div><div class="box muted">preço</div>
+<div class="btn inv">enviar no privado</div></div></div></div></article><article class="card"><div class="code">LTE</div><div class="name">Lista transmissão</div><ul class="funcs"><li>VIP</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">listas transmissão</div><div class="btn inv" style="padding:4px 8px">+</div></div>
+<div class="list-row"><div class="grow"><b>VIP</b><div class="meta">12</div></div></div></div></div></div></article></div></div><div class="sec"><h3>Privado</h3><p class="desc">Venda sem cartaz</p><div class="row"><article class="card"><div class="code">CHATE</div><div class="name">Chat com oferta</div><ul class="funcs"><li>Oferta no fio</li><li>Sem cartaz</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">@assinante</div></div>
+<div class="stack"><div class="msg them">quero o close</div>
+<div class="msg me" style="border-style:dashed">oferta<br><span class="muted">sem cartaz</span></div></div>
+<div class="btn inv">enviar oferta</div></div></div></div></article></div></div>
+</section><section class="persona-block wrap" id="agente">
+  <h2>Agente de marketing</h2>
+  <p class="who">Traz gente nova e empurra oferta sem virar loja na capa.</p>
+  
+  <div class="sec"><h3>Aquisição</h3><p class="desc">Tração discreta</p><div class="row"><article class="card"><div class="code">AG</div><div class="name">Campanha</div><ul class="funcs"><li>Link</li><li>Oferta no privado</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="top"><div class="t">campanha</div></div>
+<div class="box fill">trazer gente · sem loja na capa</div>
+<div class="box muted">link / criativo</div>
+<div class="btn inv">empurrar oferta (privado)</div></div></div></div></article></div></div>
+</section><section class="persona-block wrap" id="afiliado">
+  <h2>Afiliado parceiro</h2>
+  <p class="who">Indica o criador; comissão com rastreio claro.</p>
+  
+  <div class="sec"><h3>Indicação</h3><p class="desc">Link e comissão</p><div class="row"><article class="card"><div class="code">AFI</div><div class="name">Afiliados</div><ul class="funcs"><li>Link</li><li>Comissões</li></ul>
     <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body"><div class="box fill">clozzy.app/r/voce</div><div class="btn">copiar</div>
-    <div class="list-row"><div class="grow">comissões</div><div class="muted">R$ 0</div></div></div></div></div>
-  </article></div>
-  </div>
+<div class="list-row"><div class="grow">comissões</div><div class="muted">R$ …</div></div></div></div></div></article></div></div>
 </section>
-<footer class="wrap">Fonte: visão (3 perfis) · screens.md · árvore d2dad285</footer>
+<footer class="wrap">Fonte: clozzy/README.md (personas + funil)</footer>
 </body>
 </html>

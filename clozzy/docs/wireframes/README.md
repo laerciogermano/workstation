@@ -1,26 +1,22 @@
 # Clozzy — Wireframes
 
 **Por quê:** estrutura visual das telas antes de componentes e protótipo.  
-**Fonte:** [visão](../../README.md) · [telas](../screens.md) · árvore de funcionalidades.
+**Fonte:** [visão](../../README.md) · [telas](../screens.md).
 
 | Arquivo | Papel |
 |---------|--------|
-| [`completo.html`](completo.html) | **Documento completo** — seções × personas |
-| [`index.html`](index.html) | Índice + atalhos por persona |
+| [`completo.html`](completo.html) | Documento completo — **por persona** (+ comuns) |
+| [`index.html`](index.html) | Índice por persona |
 
-## Personas (visão)
+## Organização
 
-| Tag | Perfil |
-|-----|--------|
-| Atenção | Publica / ser visto · presença sem chat obrigatório |
-| Relacionamento | DM · salas · stories · chamada |
-| Exclusivo | Close / pack / liberação no privado (vende ou compra) |
-| Comum | Vale para qualquer perfil |
-
-Em cada seção, as telas são agrupadas por persona.
+1. **Comum** — landing, auth, conta, legal, denúncia  
+2. **Viewer / Stalker** → funil **Assinante**  
+3. **Flertador** → Viewer→Assinante *ou* Influencer→Vendedor  
+4. **Assinante** · **Influencer** → **Vendedor** · **Agente** · **Afiliado**
 
 ## Rollback
 
 ```bash
-git checkout -- clozzy/docs/wireframes clozzy/docs/README.md
+git checkout -- clozzy/docs/wireframes clozzy/docs/README.md clozzy/README.md
 ```

@@ -9,7 +9,8 @@ Em **Ver**, escolha **Ambos**, **Mobile** ou **Web** (link direto: `?ver=web`; a
 
 - Abertura, galeria por épico com filtro de persona, decisões e rastreabilidade (padrão do [v2](../prototipo-v2/README.md) e do [mobile](../prototipo-mobile/index.html)).
 - Modo navegável: lista · telas · notas; celular e navegador andam juntos. `← →` telas, `⌫` voltar, `H` áreas clicáveis, `T` próximo tema, `F` tela cheia (só em Web), `Esc` fechar.
-- Temas só na barra do topo (e no player): Preto, Meia-rosa, Branco, Branco preto, Branco preto rosa, Branco cinza, Invertido, Pink, Roxo (`?tema=invertido`). Sem galeria “Temas para escolher” embaixo.
+- Temas só na barra do topo (e no player): Preto, Meia-rosa, Branco, Branco preto, Branco preto rosa, Branco rosa borda, Branco cinza, Invertido, Pink, Roxo (`?tema=branco-rosa-borda`). Sem galeria “Temas para escolher” embaixo.
+- **Branco rosa borda:** como Branco preto rosa, com botão branco + borda cinza + texto preto. Antes: sem este tema. Reverter: entrada `branco-rosa-borda` em `js/app.js` + bloco CSS em `styles.css`.
 - **Invertido:** espelho do Preto (preto↔branco nos tokens; rosa/roxo/verde iguais). Foto/vídeo/overlay continuam escuros. Antes: sem este tema. Reverter: entrada `invertido` em `js/app.js` + bloco CSS `data-t=invertido` em `styles.css`.
 - **Branco preto rosa:** texto dos botões pretos branco; rosa só nos ícones do menu. Antes: `--btn-fg` rosa. Reverter: `--btn-fg:var(--detail)` no bloco `branco-preto-rosa` em `styles.css`.
 - **Branco cinza:** botão idle cinza; selecionado e hover = preto + texto branco. Card `.peer` do Random Call: preto, Seguir branco, `@handle` em Pink Deep (texto). Antes: badge rosa com texto branco. Reverter: `.peer .handle` / `.handle.nm` no bloco `branco-cinza` em `styles.css`.

@@ -5,13 +5,19 @@
 
 | Arquivo | Papel |
 |---------|--------|
-| [`completo.html`](completo.html) | **Documento completo** — 26 seções · 86 telas P&B |
-| [`index.html`](index.html) | Índice com âncoras para cada seção |
-| [`secoes/reels-publico.html`](secoes/reels-publico.html) | Piloto isolado (Reels Público) |
+| [`completo.html`](completo.html) | **Documento completo** — seções × personas |
+| [`index.html`](index.html) | Índice + atalhos por persona |
 
-## Fidelidade
+## Personas (visão)
 
-Baixa, clássica: **só preto e branco**. Hachura = mídia. Labels = ações reais.
+| Tag | Perfil |
+|-----|--------|
+| Atenção | Publica / ser visto · presença sem chat obrigatório |
+| Relacionamento | DM · salas · stories · chamada |
+| Exclusivo | Close / pack / liberação no privado (vende ou compra) |
+| Comum | Vale para qualquer perfil |
+
+Em cada seção, as telas são agrupadas por persona.
 
 ## Rollback
 

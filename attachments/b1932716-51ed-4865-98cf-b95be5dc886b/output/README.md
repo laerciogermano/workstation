@@ -1,6 +1,5 @@
-# Clozzy — Wireframes completos
+# Clozzy — Wireframes
 
-26 seções · 86 telas P&B.
+26 seções × personas (Atenção · Relacionamento · Exclusivo · Comum).
 
-- [`completo.html`](completo.html) / [`wireframes.html`](wireframes.html)
-- Canônico: [`clozzy/docs/wireframes/completo.html`](../../../clozzy/docs/wireframes/completo.html)
+[`completo.html`](completo.html) · canônico: `clozzy/docs/wireframes/completo.html`

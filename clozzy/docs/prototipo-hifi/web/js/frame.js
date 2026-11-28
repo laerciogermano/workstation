@@ -2,7 +2,7 @@
 'use strict';
 
 const URLS = { F54: 'clozzy.app/@lara', F55: 'clozzy.app/@mel', F57: 'clozzy.app/@lara', F103: 'clozzy.app/@duda', F137: 'clozzy.app/l/lara', F152: 'clozzy.app/r/voce/lara-close', F160: 'clozzy.app/live/marina', F161: 'clozzy.app/live/marina' };
-const MENU = [['Random Call', 'globe', 'F06'], ['Random Like', 'heart', 'F17'], ['Shorts', 'shorts', 'F83'], ['Lives', 'live', 'F159'], ['Explorar', 'compass', 'F91'], ['Criar', 'plus', 'F63'], ['Direct', 'chat', 'F09'], ['Conta', 'user', 'F02']];
+const MENU = [['Random Call', 'users', 'F06'], ['Random Like', 'heart', 'F17'], ['Shorts', 'shorts', 'F83'], ['Lives', 'live', 'F159'], ['Explorar', 'compass', 'F91'], ['Criar', 'plus', 'F63'], ['Direct', 'chat', 'F09'], ['Conta', 'user', 'F02']];
 
 /* Direct: tela → conversa (ou solicitação) aberta, marcada na lista */
 const OPEN = { F09: 'duda', F11: 'duda', F12: 'duda', F13: 'duda', F14: 'tati', F15: 'tati', F16: '', F32: 'duda', F33: 'duda', F34: 'mel', F35: 'duda', F36: 'duda', F37: 'mel', F38: 'bia', F39: 'bia', F40: 'duda', F41: 'duda', F42: 'duda', F43: 'duda', F44: 'duda', F45: 'duda', F46: 'duda' };

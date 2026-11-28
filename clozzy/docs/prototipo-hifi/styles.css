@@ -233,7 +233,6 @@ kbd{font:700 11px ui-monospace,monospace;border:1px solid var(--c3);border-radiu
 .meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;color:var(--muted);font-size:12px;font-weight:600;white-space:nowrap}
 .note{display:flex;gap:12px;align-items:flex-start;background:var(--s2);border-radius:14px;padding:14px;font-size:13px;line-height:1.4;text-align:left}
 .note .i{width:20px;height:20px}
-.headline{font-weight:900;font-size:26px;line-height:1.05;letter-spacing:-.03em}
 
 /* avatar e selos */
 .av{display:block;flex:none;width:var(--s);height:var(--s);border-radius:50%;overflow:hidden;position:relative}
@@ -627,10 +626,15 @@ button[data-like].save.on .i{color:var(--fg);fill:var(--fg)}
 .phone:not(.win) .body.rvcall{gap:10px}
 .phone:not(.win) .body.rvcall>.rv{flex:1 1 0;min-height:180px}
 .phone:not(.win) .body.rvcall>.thread{margin-top:0}
+.peer{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:18px;background:var(--s2)}
+.peer .who{flex:1}
+.peer .av{overflow:hidden}
+.peer .av .ph{transform:scale(2.8);transform-origin:58% 9%}
+.peer .who :is(b,small){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .callbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px}
 .callbar .btn{min-height:46px;padding:0 8px;gap:6px;font-size:14px}
 
-/* menu com 7 itens */
+/* menu com 8 itens */
 .phone:not(.win) .tabs button{flex:1 1 0;min-width:0;font-size:9.5px;white-space:nowrap}
 .phone:not(.win) .tabs button[aria-label="Random Call"]{flex-grow:1.45}
 .phone:not(.win) .tabs button.mk .i{width:40px;padding:5px 9px}
@@ -714,6 +718,22 @@ button[data-like].save.on .i{color:var(--fg);fill:var(--fg)}
 .pcard .plate{position:absolute;left:8px;bottom:8px;right:8px;border-radius:14px;padding:7px 10px}
 .pcard .plate b{font-size:15px}
 
+/* presença: cheio = online, anel = offline (vale também nos temas Pink e Roxo) */
+.pdot{display:inline-block;flex:none;width:12px;height:12px;border-radius:50%}
+.pdot.online{background:var(--close)}
+.pdot.offline{background:var(--bg);border:2px solid var(--muted)}
+.avp{position:relative;flex:none;display:block}
+.avp>.pdot{position:absolute;right:0;bottom:0;width:14px;height:14px;box-shadow:0 0 0 2px var(--bg)}
+.who small .pdot{width:8px;height:8px;margin-right:5px}
+.pcard .presence{position:absolute;left:8px;top:8px;display:inline-flex;align-items:center;gap:6px;background:#000;color:#fff;border-radius:999px;padding:4px 10px;font:800 12px var(--display)}
+.pcard .presence .pdot{width:8px;height:8px}
+.pcard .presence .online{background:#69C353}
+.pcard .presence .offline{background:#000;border-color:#8C8C8C}
+/* card de pessoa: igual ao das lives — foto inteira, presença em cima, nome e @ na placa (só da largura do texto) */
+.pcard.person .plate{right:auto;max-width:calc(100% - 16px)}
+.person .plate :is(b,small){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.screen[data-show=on] [data-on="0"],.screen[data-show=off] [data-on="1"]{display:none}
+
 /* destaques */
 .hls{display:flex;gap:16px;justify-content:center}
 .hl{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;font-weight:600}
@@ -757,8 +777,21 @@ button[data-like].save.on .i{color:var(--fg);fill:var(--fg)}
 .screen,.sheet{--bg:#000;--s2:#141414;--chip:#222;--line:#2A2A2A;--muted:#8C8C8C;--fg:#fff;--texto:#E6E6E6;--btn:#fff;--btn-fg:#000;--detail:#E0005A;--on-detail:#fff;--accent:#E0005A;--on-accent:#fff;--close:#69C353;--on-close:#fff;--sheet:#141414;--knob:#fff;--marca:#E0005A}
 .screen.creator{--accent:#7C48C4}
 .phone[data-t=meia-rosa] .screen.creator{--accent:#E0005A}
-.phone[data-t=branco] :is(.screen,.sheet){--bg:#fff;--s2:#F2F2F2;--chip:#E9E9E9;--line:#E0E0E0;--muted:#666;--fg:#000;--texto:#1A1A1A;--btn:#E0005A;--btn-fg:#fff;--detail:#E0005A;--on-detail:#fff;--accent:#E0005A;--on-accent:#fff;--close:#69C353;--on-close:#fff;--sheet:#fff;--knob:#fff;--marca:#E0005A}
-.phone[data-t=branco] .screen.creator{--accent:#7C48C4;--btn:#7C48C4;--detail:#7C48C4}
+.phone:is([data-t=branco],[data-t=branco-preto],[data-t=branco-preto-rosa],[data-t=branco-cinza]) :is(.screen,.sheet){--bg:#fff;--s2:#F2F2F2;--chip:#E9E9E9;--line:#E0E0E0;--muted:#666;--fg:#000;--texto:#1A1A1A;--btn:#E0005A;--btn-fg:#fff;--detail:#E0005A;--on-detail:#fff;--accent:#E0005A;--on-accent:#fff;--close:#69C353;--on-close:#fff;--sheet:#fff;--knob:#fff;--marca:#E0005A}
+.phone:is([data-t=branco],[data-t=branco-preto],[data-t=branco-preto-rosa],[data-t=branco-cinza]) .screen.creator{--accent:#7C48C4;--btn:#7C48C4;--detail:#7C48C4}
+/* branco preto: o branco com todo botão em preto; rosa (roxo no Studio) só em detalhe */
+.phone:is([data-t=branco-preto],[data-t=branco-preto-rosa]) :is(.screen,.sheet,.screen.creator){--btn:#000;--btn-fg:#fff}
+.phone:is([data-t=branco-preto],[data-t=branco-cinza]) .screen:not(.photo) :is(.rail,.tabs) button:not(.mk) .i{color:var(--fg)}
+/* branco preto rosa: espelho do branco preto, com ícones do menu e texto e ícone dos botões pretos em rosa (roxo no Studio); balão e aviso seguem brancos */
+.phone[data-t=branco-preto-rosa] :is(.screen,.sheet,.screen.creator){--btn-fg:var(--detail)}
+.phone[data-t=branco-preto-rosa] .screen:not(.photo) :is(.rail,.tabs) button:not(.mk) .i{color:var(--detail)}
+.phone[data-t=branco-preto-rosa] .screen:not(.photo) :is(.msg.me,.toast,.toastfix,.stk){color:#fff}
+.phone[data-t=branco-preto-rosa] .screen:not(.photo) .btn.close::before{background-image:url(brand/close-estrela-no-preto.svg)}
+/* branco cinza: o branco preto com todo botão em cinza claro, sem borda; marcado = cinza mais escuro; controle, balão e aviso seguem pretos */
+.phone[data-t=branco-cinza] :is(.screen,.sheet,.screen.creator){--btn:#E9E9E9;--btn-fg:#000}
+.phone[data-t=branco-cinza] .screen:not(.photo) .btn.ghost{border:0;background:var(--chip)}
+.phone[data-t=branco-cinza] .screen:not(.photo) :is(.chip.on,.sources button.on,.tools button.on){--btn:#D4D4D4}
+.phone[data-t=branco-cinza] .screen:not(.photo) :is(.sw.on,.cb.on,.rd.on,.msg.me,.toast,.toastfix,.stk,.tile.sel .tick){--btn:#000;--btn-fg:#fff}
 .phone[data-t=rosa] :is(.screen,.sheet,.screen.creator){--bg:#E0005A;--s2:rgba(255,255,255,.16);--chip:rgba(255,255,255,.2);--line:rgba(255,255,255,.32);--muted:rgba(255,255,255,.88);--fg:#fff;--texto:#fff;--btn:#fff;--btn-fg:#E0005A;--detail:#fff;--on-detail:#E0005A;--accent:#fff;--on-accent:#E0005A;--close:#fff;--on-close:#E0005A;--sheet:#E0005A;--knob:#fff;--marca:#fff}
 .phone[data-t=roxo] :is(.screen,.sheet,.screen.creator){--bg:#7C48C4;--s2:rgba(255,255,255,.14);--chip:rgba(255,255,255,.2);--line:rgba(255,255,255,.32);--muted:rgba(255,255,255,.88);--fg:#fff;--texto:#fff;--btn:#fff;--btn-fg:#7C48C4;--detail:#fff;--on-detail:#7C48C4;--accent:#fff;--on-accent:#7C48C4;--close:#fff;--on-close:#7C48C4;--sheet:#7C48C4;--knob:#fff;--marca:#fff}
 .phone[data-t] .screen.pink{--bg:#E0005A;--s2:rgba(255,255,255,.16);--chip:rgba(255,255,255,.2);--line:rgba(255,255,255,.32);--muted:rgba(255,255,255,.88);--fg:#fff;--texto:#fff;--btn:#fff;--btn-fg:#E0005A;--detail:#fff;--on-detail:#E0005A;--accent:#fff;--on-accent:#E0005A;--close:#fff;--on-close:#E0005A;--sheet:#E0005A;--knob:#fff;--marca:#fff;--sheet:#E0005A}

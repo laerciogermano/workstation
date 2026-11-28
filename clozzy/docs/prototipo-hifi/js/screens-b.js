@@ -150,24 +150,27 @@ def('F89', pick('Capa', 3, `<div class="preview tall">${ph('danca-tripe', '', '5
 def('F90', pick('Legenda', 4, `<div class="capt"><span class="thumb lg tall">${ph('danca-tripe')}</span><textarea placeholder="escreva a legenda…">coreô nova, repara no refrão</textarea></div>${list([{ i: 'user', t: 'Abrir meu perfil pelo short', sw: true }, { i: 'chat', t: 'Permitir comentários', sw: true }])}${note('shield', 'Shorts públicos aceitam só conteúdo livre.')}`, 'F83', { dock: btn('Publicar', go('F83') + toast('Short publicado'), 'primary') }));
 
 /* ================= EP20 · explorar ================= */
-const person = (k, age, tags, f = 'F54') => `<button class="pcard"${go(f)}>${ph(PEOPLE[k][2], '', '50% 25%')}<span class="plate"><b>${PEOPLE[k][0].split(' ')[0]}, ${age}</b><small>${tags}</small></span></button>`;
+/* enquadramento no card: [posição da foto, zoom no rosto] */
+const FOCO = { duda: ['50% 12%', 1.15], mel: ['50% 10%', 1.1], ju: ['50% 78%', 1.7, '55% 42%'], bia: ['50% 28%', 1.7, '55% 32%'], tati: ['30% 50%'], lara: ['85% 50%'], nina: ['50% 5%'] };
+const shot = (k) => { const [p, z, o] = FOCO[k]; return `<img class="ph" src="${A}img/${PEOPLE[k][2]}.jpg" alt="" loading="lazy" style="object-position:${p}${z ? `;transform:scale(${z});transform-origin:${o || '50% 35%'}` : ''}">`; };
+const person = (k, f = 'F54') => `<button class="pcard person" data-on="${isOn(k)}"${go(f)}>${shot(k)}<span class="presence">${dot(k)}${isOn(k) ? 'online agora' : 'offline'}</span><span class="plate"><b>${PEOPLE[k][0]}</b><small>@${PEOPLE[k][1]}</small></span></button>`;
 const searchBar = (v = '', attrs = '') => `<label class="search"${attrs}>${ico('search')}<input placeholder="nome ou @" value="${v}"></label>`;
 
 def('F91', brandTop(ib('search', 'Pesquisar', go('F92')) + ib('heart', 'Random Like', go('F17'))) + body(`
-  <h2 class="headline">Gente que você ainda<br>não conhece</h2>
+  ${presenceTabs()}
   ${chips([['Tudo'], ['Dança', 'F93'], ['Make'], ['Moda'], ['Viagem']])}
-  <div class="pgrid">${person('duda', 21, 'dança e café')}${person('mel', 22, 'make')}${person('ju', 20, 'provador')}${person('bia', 19, 'dança')}${person('tati', 21, 'viagem')}${person('lara', 22, 'conversa boa')}</div>`) + tabs('Explorar'));
+  <div class="pgrid">${person('duda')}${person('mel')}${person('ju')}${person('bia')}${person('tati')}${person('lara')}</div>`) + tabs('Explorar'));
 
 def('F92', head('Pesquisar') + body(`
   ${searchBar('ma')}
-  ${list([{ av: 'lara', t: 'Mariana Alves', s: '@marina', go: 'F54' }, { av: 'mel', t: 'Mel Costa', s: '@mel', go: 'F55' }, { av: 'ju', t: 'Maju Reis', s: '@majureis', go: 'F54' }])}
+  ${list([{ av: 'lara', presence: true, t: 'Mariana Alves', s: '@marina · online', go: 'F54' }, { av: 'mel', presence: true, t: 'Mel Costa', s: '@mel · offline', go: 'F55' }, { av: 'ju', presence: true, t: 'Maju Reis', s: '@majureis · offline', go: 'F54' }])}
   <div class="limit">${ico('lock')}<b>Você chegou ao limite de buscas</b><span>Complete sua conta para continuar procurando.</span>${btn('Completar conta', go('F94'), 'primary sm')}</div>`));
 
 def('F93', head('Filtrar') + body(`
   <h3>Categorias</h3>
   ${chips(['Dança', 'Música', 'Make', 'Moda', 'Viagem', 'Games', 'Humor'], 0, 'wrap')}
   <h3>24 pessoas em Dança</h3>
-  <div class="pgrid">${person('bia', 19, 'coreô')}${person('duda', 21, 'vlog e dança')}${person('ju', 20, 'ensaio')}${person('nina', 18, 'freestyle')}</div>`) + dock(btn('Aplicar filtro', go('F91'), 'primary')) + tabs('Explorar'));
+  <div class="pgrid">${person('bia')}${person('duda')}${person('ju')}${person('nina')}</div>`) + dock(btn('Aplicar filtro', go('F91'), 'primary')) + tabs('Explorar'));
 
 /* ================= EP21 · completar cadastro ================= */
 def('F94', head('Completar cadastro', { right: '<span class="stepno">1/4</span>' }) + body(`

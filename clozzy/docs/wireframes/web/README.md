@@ -12,6 +12,7 @@
 - **Random Call (F06–F08):** três colunas — menu · vídeos (um em cima do outro) · chat. No celular segue em tela inteira
 - **Notificações (F20–F31):** menu lateral (sem item aceso) e conteúdo no centro
 - **Assistente IA (F174–F180):** menu lateral (sem item aceso) e conteúdo no centro
+- **Transferência (F181–F187):** menu lateral (sem item aceso) e conteúdo no centro
 - Demais telas: só chrome + conteúdo centrado
 - Sem sugestões, sem “Mais”, sem nav inventada
 

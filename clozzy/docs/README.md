@@ -27,7 +27,7 @@ Marca / benchmarking: [`../marca/README.md`](../marca/README.md) · [concorrente
 | Plano de implementação EP01 | [`../implementation-plan/EP-01-conta-simplificada.md`](../implementation-plan/EP-01-conta-simplificada.md) | Front + backend · TSK-002…016 · Como utilizar · árvore · BDDs | Pronto |
 | Gantt tasks EP01 | [`../7.tasks.md`](../7.tasks.md) · [`../tasks/`](../tasks/README.md) | Ordem de execução EP01 | Pronto |
 | Boas práticas componentes (FE) | [`frontend/boas-praticas-componentes.md`](frontend/boas-praticas-componentes.md) | Mercado vs inventário UI — EP01 Conta | Pronto |
-| Wireframes | [`wireframes/`](wireframes/README.md) · [`completo.html`](wireframes/completo.html) · [`web/`](wireframes/web/README.md) | Mobile + web na mesma página · foto antes de Random Like · vídeo no Feed · EP33 Lives · EP34 região · EP35 Assistente IA | Pronto (v8 · 35 EP + Publicar foto · 179 F) |
+| Wireframes | [`wireframes/`](wireframes/README.md) · [`completo.html`](wireframes/completo.html) · [`web/`](wireframes/web/README.md) | Mobile + web na mesma página · foto antes de Random Like · vídeo no Feed · EP33 Lives · EP34 região · EP35 Assistente IA · EP36 Transferência | Pronto (v9 · 36 EP + Publicar foto · 186 F) |
 | Screens BDD | `screens-bdd.md` | Mesmos critérios, agrupados por tela | A produzir |
 | Componentes UI (EP01 Conta) | [`components.md`](components.md) | Inventário primitives → features F01–F05 | Pronto |
 | Protótipo | [`prototype.html`](prototype.html) | Validação visual/interativa do que foi especificado | Pronto (v1, a partir de `functionalities.md` + [manual de uso da marca](../marca/uso-da-marca/README.md)) |

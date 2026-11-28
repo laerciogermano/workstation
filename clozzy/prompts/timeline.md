@@ -54,3 +54,4 @@ Como registrar: [`README.md`](README.md).
 | 046 | 2026-11-28 | Épico de IA no wireframe | [046-2026-11-28-epico-assistente-ia.md](046-2026-11-28-epico-assistente-ia.md) | EP35 · Assistente IA (F174–F180) no wireframe mobile e web. |
 | 047 | 2026-11-28 | Random Video passa a Random Call | [047-2026-11-28-renomear-random-call.md](047-2026-11-28-renomear-random-call.md) | Wireframes e protótipo: nome trocado no menu, no EP02 e nas telas. |
 | 048 | 2026-11-28 | Plano de implementação front e backend | [048-2026-11-28-plano-implementacao-front-backend.md](048-2026-11-28-plano-implementacao-front-backend.md) | Plano único do EP01 Conta (web + API), TSK-002…016 e Gantt. |
+| 049 | 2026-11-28 | Épico de transferência no wireframe | [049-2026-11-28-epico-transferencia.md](049-2026-11-28-epico-transferencia.md) | EP36 · Transferência (F181–F187) no wireframe mobile e web. |

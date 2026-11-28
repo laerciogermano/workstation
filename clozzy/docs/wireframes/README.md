@@ -30,7 +30,7 @@ Landing removida do wireframe.
 
 ## Ordem
 
-`EP01` Conta → `EP02` → `EP03` → `EP05` … `EP10` → `EP12` → `EP13` → **`EP11` Mensagem temporária** → `EP14` Bate-papo → **Publicar foto** → `EP04` Random Like → `EP15` Perfil → … → `EP34` Limitar por região → `EP35` Assistente IA (códigos mantidos). Contagens: **35 EP + Publicar foto · 179 F**.
+`EP01` Conta → `EP02` → `EP03` → `EP05` … `EP10` → `EP12` → `EP13` → **`EP11` Mensagem temporária** → `EP14` Bate-papo → **Publicar foto** → `EP04` Random Like → `EP15` Perfil → … → `EP34` Limitar por região → `EP35` Assistente IA → `EP36` Transferência (códigos mantidos). Contagens: **36 EP + Publicar foto · 186 F**.
 
 - **Publicar foto** (antes de Random Like): F63–F66. Os dois ficam antes de Perfil.
 - **Feed (EP16):** ver + interações + **Publicar vídeo** F170–F173 (separado da foto).
@@ -42,5 +42,6 @@ Landing removida do wireframe.
 - **Notificações (F20–F31) na web:** menu lateral e notificações no centro.
 - **Limitar por região (EP34):** detectar país · bloqueio · feed filtrado · config do criador · close/oferta.
 - **Assistente IA (EP35):** F174–F180 — início, conversa, tirar dúvidas, assistente pessoal, legenda, histórico e privacidade. Sem item no menu ainda (web: menu lateral, nada aceso).
+- **Transferência (EP36):** F181–F187 — entrada (perfil/Direct), valor, confirmar, pagar Pix, enviada, receber, extrato. Envia valor entre contas; **não** é presente/mimo. Sem item no menu (web: menu lateral, nada aceso).
 - **Clozzy Link:** página de links (Linktree) — cadastrar, ordenar, compartilhar.
 

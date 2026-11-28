@@ -784,10 +784,8 @@ button[data-like].save.on .i{color:var(--fg);fill:var(--fg)}
 /* branco preto: o branco com todo botão em preto; rosa (roxo no Studio) só em detalhe */
 .phone:is([data-t=branco-preto],[data-t=branco-preto-rosa]) :is(.screen,.sheet,.screen.creator){--btn:#000;--btn-fg:#fff}
 .phone:is([data-t=branco-preto],[data-t=branco-cinza]) .screen:not(.photo) :is(.rail,.tabs) button:not(.mk) .i{color:var(--fg)}
-/* branco preto rosa: espelho do branco preto, com ícones do menu e texto e ícone dos botões pretos em rosa (roxo no Studio); balão e aviso seguem brancos */
-.phone[data-t=branco-preto-rosa] :is(.screen,.sheet,.screen.creator){--btn-fg:var(--detail)}
+/* branco preto rosa: branco preto + ícones do menu em rosa (roxo no Studio); texto dos botões pretos branco */
 .phone[data-t=branco-preto-rosa] .screen:not(.photo) :is(.rail,.tabs) button:not(.mk) .i{color:var(--detail)}
-.phone[data-t=branco-preto-rosa] .screen:not(.photo) :is(.msg.me,.toast,.toastfix,.stk){color:#fff}
 .phone[data-t=branco-preto-rosa] .screen:not(.photo) .btn.close::before{background-image:url(brand/close-estrela-no-preto.svg)}
 /* branco cinza: botão cinza; selecionado e hover = preto com texto branco; card do Random Call = preto com botão branco */
 .phone[data-t=branco-cinza] :is(.screen,.sheet,.screen.creator){--btn:#E9E9E9;--btn-fg:#000}

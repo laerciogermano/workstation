@@ -27,6 +27,7 @@ const ICONS = {
   camera: '<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7h2.3L9.5 5h5l1.7 2h2.3A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.5"/>',
   video: '<rect x="3.500" y="6.500" width="12" height="11" rx="2.500"/><path d="M15.500 10.500l5-3v9l-5-3z"/>',
   videooff: '<rect x="3.500" y="6.500" width="12" height="11" rx="2.500"/><path d="M15.500 10.500l5-3v9l-5-3zM4 4l16 16"/>',
+  tv: '<rect x="3.5" y="5" width="17" height="12" rx="2"/><path d="M8 20h8M12 17v3"/>',
   phone: '<path d="M6.500 4.500h3l1.500 4-2 1.500a11 11 0 0 0 5 5l1.500-2 4 1.500v3a2 2 0 0 1-2 2A14 14 0 0 1 4.500 6.500a2 2 0 0 1 2-2z"/>',
   mic: '<rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M6 11.500a6 6 0 0 0 12 0M12 17.500v3"/>',
   micoff: '<rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M6 11.500a6 6 0 0 0 12 0M12 17.500v3M4 4l16 16"/>',
@@ -114,7 +115,7 @@ const head = (title, o = {}) => `<header class="top">${o.noback ? '' : back(o.cl
 const brandTop = (right = '', studio = false) => `<header class="top brand">${brand(studio ? 'logo-estrela-criadora-no-preto-transparente' : 'logo-estrela-preto-transparente', 'logo')}${studio ? '<span class="pill-creator">CRIADORA</span>' : ''}<span class="sp"></span>${right}</header>`;
 const body = (inner, cls = '') => `<div class="body ${cls}">${inner}</div>`;
 const dock = (inner) => `<div class="dock">${inner}</div>`;
-const TABS = [['Random Call', 'video', 'F06'], ['Random Like', 'heart', 'F17'], ['Shorts', 'shorts', 'F83'], ['Lives', 'live', 'F159'], ['Explorar', 'compass', 'F91'], ['Criar', 'plus', 'F63'], ['Bate-papo', 'rooms', 'F51'], ['Direct', 'chat', 'F09'], ['Conta', 'user', 'F02']];
+const TABS = [['Random Call', 'tv', 'F06'], ['Random Like', 'heart', 'F17'], ['Shorts', 'shorts', 'F83'], ['Lives', 'live', 'F159'], ['Explorar', 'compass', 'F91'], ['Criar', 'plus', 'F63'], ['Bate-papo', 'rooms', 'F51'], ['Direct', 'chat', 'F09'], ['Conta', 'user', 'F02']];
 const tabs = (on) => `<nav class="tabs">${TABS.map(([t, i, f]) => `<button class="${t === on ? 'on' : ''}${t === 'Criar' ? ' mk' : ''}" aria-label="${t}"${go(f)}>${ico(i)}${t === 'Criar' ? '' : `<span>${t}</span>`}${t === 'Direct' && on !== 'Direct' ? '<i class="unread"></i>' : ''}</button>`).join('')}</nav>`;
 
 /* chips: items = ['a','b'] ou [['a','F01'],…] */

@@ -15,7 +15,7 @@ Em **Ver**, escolha **Ambos**, **Mobile** ou **Web** (link direto: `?ver=web`; a
 - **Branco preto rosa:** texto dos botões pretos branco; rosa só nos ícones do menu. Antes: `--btn-fg` rosa. Reverter: `--btn-fg:var(--detail)` no bloco `branco-preto-rosa` em `styles.css`.
 - **Branco cinza:** botão idle cinza; selecionado e hover = preto + texto branco. Card `.peer` do Random Call: preto, Seguir branco, `@handle` em Pink Deep (texto). Antes: badge rosa com texto branco. Reverter: `.peer .handle` / `.handle.nm` no bloco `branco-cinza` em `styles.css`.
 - Card do Random Call: só nome + `@handle` (sem cidade). Antes: `· Curitiba`. Reverter: segundo arg em `peerCard` em `js/ui.js`.
-- Random Call: **Stop** e **Denunciar** em `ghost` (cinza). Antes: Stop `primary`. Reverter em `call2`/`call3`.
+- Random Call web (`call3`): **Stop** e **Denunciar** em `sec` (fundo cinza, como **Pular**). Antes: `ghost` (borda). Mobile `call2` segue `ghost`. Reverter em `web/js/screens.js`.
 - Base: [`../wireframes/completo.html`](../wireframes/completo.html) · [identidade final](../../marca/identidade-final/README.md).
 - Fotos Pexels: **uso interno apenas** ([origem](../../marca/fotos-criadoras/README.md)).
 - Cards do Explorar (F91/F93): placa só com **nome** e **@** (sem idade/categoria). Antes: `Nome, idade` + tag; reverter em `person` em `js/screens-b.js`.

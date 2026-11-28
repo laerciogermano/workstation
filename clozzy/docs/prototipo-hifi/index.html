@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clozzy · protótipo de alta fidelidade</title>
+<link rel="icon" href="brand/favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="wrap masthead">
+  <div>
+    <img class="wm" src="brand/logo-horizontal-preto-transparente.svg" alt="Clozzy">
+    <h1>Protótipo <span>hi-fi</span></h1>
+    <p class="lede-xl"><b>Chega mais perto.</b> Wireframe no celular, identidade final.</p>
+    <div class="actions">
+      <button type="button" class="sbtn p" data-start="F158">Começar do início</button>
+      <button type="button" class="sbtn" data-start="F83">Navegar nos Shorts</button>
+      <button type="button" class="sbtn" data-start="F54">Perfil e close</button>
+      <button type="button" class="sbtn" data-start="F128">Abrir o Studio</button>
+      <a class="sbtn" href="../../marca/identidade-final/identidade-clozzy-final.pdf">Manual da marca</a>
+    </div>
+    <div class="themebar" data-themes><span>Tema</span></div>
+  </div>
+  <div class="kpis">
+    <div><b id="st-screens">–</b><span>telas navegáveis</span></div>
+    <div><b id="st-eps">–</b><span>épicos</span></div>
+    <div><b id="st-p">–</b><span>personas</span></div>
+    <div><b id="st-themes">–</b><span>temas</span></div>
+  </div>
+</header>
+
+<div class="bar-top">
+  <div class="wrap filters">
+    <div id="personas"></div>
+    <button type="button" class="sbtn sm" id="all">todas</button><button type="button" class="sbtn sm" id="nobody">nenhuma</button>
+    <span id="count"></span>
+  </div>
+  <nav id="nav" class="wrap" aria-label="épicos"></nav>
+</div>
+
+<p id="none" hidden>Nenhuma tela: marque ao menos uma persona.</p>
+<main id="gallery"></main>
+
+<section class="wrap doc" id="temas">
+  <h2>Temas para escolher</h2>
+  <p>Cinco direções dentro da paleta fechada. Foto, vídeo e story continuam escuros em todos; “Vocês se curtiram” e “Você está no close” continuam em Pink Deep.</p>
+  <div id="themes"></div>
+</section>
+
+<section class="wrap doc" id="decisoes">
+  <h2>Decisões</h2>
+  <div class="cols">
+    <div><h3>Identidade aplicada</h3><ul>
+      <li><b>Preto é o padrão.</b> Botão branco; rosa só em arco, não lida, ao vivo, curtida e story</li>
+      <li><b>Criadora em roxo</b>, só em forma (arco, gráfico, selo), nunca em texto</li>
+      <li><b>Verde é o close:</b> anel, selo, trancado e liberado</li>
+      <li><b>Superfícies chapadas:</b> sem degradê ou sombra; texto sobre foto em bloco sólido</li>
+      <li><b>Gabarito + Figtree</b>, ícones de linha 1,8, botões em pílula</li>
+    </ul></div>
+    <div><h3>Discrição</h3><ul>
+      <li><b>Sem preço</b> em Shorts, Explorar, feed, perfil público e Clozzy Link</li>
+      <li><b>Preço um toque depois:</b> folha do close, checkout, link de afiliado e área de criadora</li>
+      <li><b>Trancado</b> com desfoque que não deixa adivinhar</li>
+      <li><b>Tela bloqueada</b> sem valor nem mídia</li>
+    </ul></div>
+    <div><h3>A validar</h3><ul>
+      <li><b>“Entrar no close” no perfil público</b>, sem preço (manual); o wireframe não traz o botão</li>
+      <li><b>Meia-rosa</b> como exceção: arco rosa também no Studio (pendência da identidade)</li>
+      <li><b>Textos de anotação</b> do wireframe viraram microcopy para quem usa</li>
+      <li><b>Atalhos extras</b> na Conta, no Studio e nas notificações, para alcançar todas as telas</li>
+    </ul></div>
+  </div>
+</section>
+
+<section class="wrap doc" id="rastreio">
+  <h2>Rastreabilidade</h2>
+  <p>Mesmos códigos do wireframe. Clique numa linha para abrir a tela.</p>
+  <div class="tablewrap"><table><thead><tr><th>Tela</th><th>Nome</th><th>Épico</th><th>Personas</th></tr></thead><tbody id="trace"></tbody></table></div>
+</section>
+
+<footer class="wrap site">Clozzy · protótipo de alta fidelidade · 2026-11-28 · base: <code>docs/wireframes/completo.html</code> e <code>marca/identidade-final</code> · pessoas e fotos ilustrativas (Pexels, só uso interno)</footer>
+
+<div id="player" role="dialog" aria-modal="true" aria-label="Protótipo navegável">
+  <nav id="plist" aria-label="Telas"></nav>
+  <div id="stage">
+    <div class="stagebar"><button type="button" class="sbtn sm" id="close">← Galeria</button><button type="button" class="sbtn sm" id="pn-toggle">Notas</button></div>
+    <div class="stage-themes" data-themes aria-label="Tema"></div>
+    <div id="live"></div>
+  </div>
+  <aside id="pnotes">
+    <div id="info"></div>
+    <div class="ctl"><button type="button" class="sbtn sm" id="prev" aria-label="tela anterior">←</button><select id="jump" aria-label="ir para a tela"></select><button type="button" class="sbtn sm" id="next" aria-label="próxima tela">→</button></div>
+    <div><h4>Tema</h4><div class="themebar" data-themes></div></div>
+    <p class="keys"><kbd>←</kbd> <kbd>→</kbd> telas · <kbd>⌫</kbd> voltar · <kbd>H</kbd> áreas clicáveis · <kbd>T</kbd> próximo tema · <kbd>Esc</kbd> fechar<br>Link direto: <code>#F62</code> · <code>?tema=branco</code></p>
+  </aside>
+</div>
+
+<script src="js/meta.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/screens-a.js"></script>
+<script src="js/screens-b.js"></script>
+<script src="js/screens-c.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

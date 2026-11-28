@@ -5,7 +5,8 @@
 
 | Arquivo | Papel |
 |---------|--------|
-| [`completo.html`](completo.html) | Por **feature** · checkbox de persona filtra o que aparece |
+| [`completo.html`](completo.html) | Mobile (telefone) · por **feature** · filtro por persona |
+| [`web/completo.html`](web/completo.html) | Web (desktop / navegador) · mesmas seções × personas |
 | [`index.html`](index.html) | Índice das features |
 
 ## Uso
@@ -34,4 +35,4 @@ Landing removida do wireframe.
 - **Limitar por região (EP34):** detectar país · bloqueio · feed filtrado · config do criador · close/oferta.
 - **Clozzy Link:** página de links (Linktree) — cadastrar, ordenar, compartilhar.
 
-Rollback: `git checkout -- clozzy/docs/wireframes`.
+Rollback: `git checkout -- clozzy/docs/wireframes` (inclui `web/`).

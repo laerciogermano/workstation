@@ -1,7 +1,7 @@
-# Frontend — docs
+# Clozzy — Frontend (refinamento)
 
 | Artefato | Papel |
-|----------|--------|
-| [`boas-praticas-setup.md`](boas-praticas-setup.md) | Mercado vs setup (React · auth cliente · feature folders · EP01) |
-
-Voltar: remover o arquivo do EP e a linha deste índice.
+|----------|-------|
+| [`boas-praticas-tendencias.md`](boas-praticas-tendencias.md) | Tendências 2025–26 + implicações p/ stack Conta |
+| [`boas-praticas-componentes.md`](boas-praticas-componentes.md) | Mercado vs inventário UI (EP01 Conta) |
+| [`boas-praticas-setup.md`](boas-praticas-setup.md) | Mercado vs setup (React · auth · feature folders) |

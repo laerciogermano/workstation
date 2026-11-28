@@ -13,6 +13,7 @@ Marca / benchmarking: [`../marca/README.md`](../marca/README.md) · [concorrente
 |----------|---------|----------------|--------|
 | Tecnologia backend | [`backend/tecnologia.md`](backend/tecnologia.md) | Stack API (NestJS · PG · TypeORM) — EP01 Conta | Pronto |
 | Componentes arquiteturais (backend) | [`backend/componentes-arquiteturais.md`](backend/componentes-arquiteturais.md) | C4 L1–L3 + módulos Nest — EP01 Conta | Pronto |
+| Diagramas de sequência (backend) | [`backend/diagramas-sequencia-conta-simplificada.md`](backend/diagramas-sequencia-conta-simplificada.md) | Sequências Mermaid F01–F05 + Guard JWT | Pronto |
 | Funcionalidades | [`functionalities.md`](functionalities.md) | Capacidades de cada seção e página em bullets | Pronto (v1) |
 | Épicos | [`epics.md`](epics.md) | Blocos de valor em bullets (visão atual: rede primeiro) | Proposto (alinhado à visão; functionalities a alinhar) |
 | Histórias de usuário | `user-stories.md` | O *quê* desejado pelo usuário (Como… quero… para…) | A produzir |
@@ -20,7 +21,7 @@ Marca / benchmarking: [`../marca/README.md`](../marca/README.md) · [concorrente
 | Telas | [`screens.md`](screens.md) | Tela → funcionalidades (objetivo) | Pronto (v1; `functionalities.md` ainda legado) |
 | Modelagem Conta (EP01) | [`backend/modelagem-conta-simplificada.md`](backend/modelagem-conta-simplificada.md) | Schema PG: accounts / sessions / media_assets (F01–F05) | Pronto |
 | Endpoints Conta (EP01) | [`backend/endpoints-conta-simplificada.md`](backend/endpoints-conta-simplificada.md) | REST `/v1` + contratos F01–F05 | Pronto |
-| Wireframes | [`wireframes/`](wireframes/README.md) · [`completo.html`](wireframes/completo.html) · [`web/`](wireframes/web/README.md) | Mobile + web na mesma página · foto antes de Random Like · vídeo no Feed · EP33 Lives · EP34 região | Pronto (v8 · 34 EP + Publicar foto · 172 F) |
+| Wireframes | [`wireframes/`](wireframes/README.md) · [`completo.html`](wireframes/completo.html) · [`web/`](wireframes/web/README.md) | Mobile + web na mesma página · foto antes de Random Like · vídeo no Feed · EP33 Lives · EP34 região · EP35 Assistente IA | Pronto (v8 · 35 EP + Publicar foto · 179 F) |
 | Screens BDD | `screens-bdd.md` | Mesmos critérios, agrupados por tela | A produzir |
 | Componentes | `components.md` | Inventário de UI para implementar | A produzir |
 | Protótipo | [`prototype.html`](prototype.html) | Validação visual/interativa do que foi especificado | Pronto (v1, a partir de `functionalities.md` + [manual de uso da marca](../marca/uso-da-marca/README.md)) |

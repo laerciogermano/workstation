@@ -83,6 +83,8 @@ Crachá (F04) = projeção no front a partir de `GET /me` — sem módulo.
 
 ## 5. Fluxos críticos
 
+Sequências completas (todos os ramos F01–F05 + Guard): [`diagramas-sequencia-conta-simplificada.md`](diagramas-sequencia-conta-simplificada.md).
+
 ### F01 — Abrir / entrar (`POST /v1/sessions`)
 
 ```mermaid

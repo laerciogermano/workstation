@@ -22,7 +22,7 @@ const addRows = (id, rows, first) => {
 const call3 = (title, them, msgs, note, next, o) => `
   <section class="rvcall" aria-label="Vídeos">
     <div class="duo"><div>${ph(them, '', '50% 30%')}<span class="nm handle">@bia</span><span class="live">ao vivo</span></div><div>${ph('selfie-sueter', '', '50% 25%')}<span class="nm">você</span></div></div>
-    <div class="callbar">${btn('Pular', go(next) + toast('Nova pessoa na chamada'), 'sec', 'skip')}${btn('Stop', go('F83') + toast('Chamada encerrada'), 'sec', 'x')}${btn('Denunciar', go('F19'), 'sec', 'flag')}</div>
+    <div class="callbar">${btn('Pular', go(next) + toast('Nova pessoa na chamada'), 'sec', 'skip')}${btn('Stop', ' data-call-stop', 'sec', 'x')}${btn('Denunciar', go('F19'), 'sec', 'flag')}</div>
   </section>
   <section class="rvchat" aria-label="Chat">
     ${head(title, { noback: true })}

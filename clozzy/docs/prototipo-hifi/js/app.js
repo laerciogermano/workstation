@@ -165,7 +165,7 @@ function notify(t) {
 
 /* interações genéricas dentro do aparelho */
 function onPhone(e) {
-  const t = e.target.closest('[data-go],[data-back],[data-toast],[data-pick],[data-toggle],[data-radio],[data-multi],[data-like],[data-play],[data-up],[data-step]');
+  const t = e.target.closest('[data-go],[data-back],[data-toast],[data-pick],[data-toggle],[data-radio],[data-multi],[data-like],[data-play],[data-up],[data-step],[data-call-stop]');
   if (!t) return;
   const scr = t.closest('.screen');
   if (t.matches('[data-pick]')) {
@@ -181,6 +181,14 @@ function onPhone(e) {
   if (t.matches('[data-multi]')) t.classList.toggle('sel');
   if (t.matches('[data-like="1"]') && !t.dataset.go) t.classList.toggle('on');
   if (t.matches('[data-play]')) t.classList.toggle('playing');
+  if (t.matches('[data-call-stop]')) {
+    const paused = t.classList.toggle('paused');
+    const label = $('span', t);
+    const icon = $('.i', t);
+    if (label) label.textContent = paused ? 'Play' : 'Stop';
+    if (icon) icon.outerHTML = ico(paused ? 'play' : 'x');
+    notify(paused ? 'Vídeo pausado' : 'Vídeo retomado');
+  }
   if (t.matches('[data-up]')) { const r = t.closest('.row'); if (r.previousElementSibling) r.parentElement.insertBefore(r, r.previousElementSibling); }
   if (t.matches('[data-step]')) {
     const p = $('[data-price]', scr), v = Math.max(5, +p.dataset.price + +t.dataset.step);

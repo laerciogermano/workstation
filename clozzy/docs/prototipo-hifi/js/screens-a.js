@@ -54,7 +54,7 @@ def('F05', head('Sair') + body(`
 /* tela inteira, sem menu: vídeo, pular / stop / denunciar e mensagens; a barra de texto fecha a tela */
 const call2 = (them, inner, cls = '') => body(`
   <div class="rv"><div class="rv-a">${ph(them, '', '50% 25%')}<span class="live">ao vivo</span><span class="nm handle">@bia</span></div><div class="rv-me">${ph('selfie-sueter', '', '50% 25%')}<span>você</span></div></div>
-  <div class="callbar">${btn('Pular', go(cls) + toast('Nova pessoa na chamada'), 'sec', 'skip')}${btn('Stop', go('F83') + toast('Chamada encerrada'), 'ghost', 'x')}${btn('Denunciar', go('F19'), 'ghost', 'flag')}</div>
+  <div class="callbar">${btn('Pular', go(cls) + toast('Nova pessoa na chamada'), 'sec', 'skip')}${btn('Stop', ' data-call-stop', 'ghost', 'x')}${btn('Denunciar', go('F19'), 'ghost', 'flag')}</div>
   ${peerCard('bia')}
   ${inner}`, 'chat rvcall');
 

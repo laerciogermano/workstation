@@ -22,6 +22,8 @@ crachá = projeção (account + avatar) — sem tabela
 
 ### `accounts`
 
+Conta implícita criada no 1º UUID do aparelho: identidade pública (`public_id`, handle, nome), ponteiro do avatar e ciclo de vida (ativa / desativada / excluída).
+
 | Coluna | Tipo | Regra | Descrição |
 |--------|------|--------|-----------|
 | `id` | `bigint generated always as identity` | PK interna | Identificador interno; não exposto na API |
@@ -37,6 +39,8 @@ crachá = projeção (account + avatar) — sem tabela
 Constraints: `CHECK (status IN (…))`; `CHECK (handle IS NULL OR handle ~ '^[a-z0-9_]{3,30}$')`; unique parcial `(lower(handle)) WHERE deleted_at IS NULL AND handle IS NOT NULL`.
 
 ### `sessions`
+
+Sessão de um aparelho ligada à conta: UUID local do cliente, hash do token, metadados de origem e revogação (sair deste aparelho).
 
 | Coluna | Tipo | Regra | Descrição |
 |--------|------|--------|-----------|
@@ -54,6 +58,8 @@ Constraints: `CHECK (status IN (…))`; `CHECK (handle IS NULL OR handle ~ '^[a-
 Unique parcial: `(client_uuid) WHERE revoked_at IS NULL`.
 
 ### `media_assets`
+
+Metadados de arquivo no object storage (neste EP só avatar): dono, chave, mime, tamanho e soft delete; o binário não fica no Postgres.
 
 | Coluna | Tipo | Regra | Descrição |
 |--------|------|--------|-----------|

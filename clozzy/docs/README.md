@@ -18,7 +18,7 @@ Marca / benchmarking: [`../marca/README.md`](../marca/README.md) · [concorrente
 | Cenários BDD | `bdd.md` | Critérios de aceite por história (Dado / Quando / Então) | A produzir |
 | Telas | [`screens.md`](screens.md) | Tela → funcionalidades (objetivo) | Pronto (v1; `functionalities.md` ainda legado) |
 | Modelagem Conta (EP01) | [`backend/modelagem-conta-simplificada.md`](backend/modelagem-conta-simplificada.md) | Schema PG: accounts / sessions / media_assets (F01–F05) | Pronto |
-| Wireframes | [`wireframes/`](wireframes/README.md) · [`completo.html`](wireframes/completo.html) · [`web/`](wireframes/web/README.md) | Mobile + web · por feature · filtro por persona · EP33 Lives · EP34 região | Pronto (v7 · 34 EP · 169 F · web) |
+| Wireframes | [`wireframes/`](wireframes/README.md) · [`completo.html`](wireframes/completo.html) · [`web/`](wireframes/web/README.md) | Mobile + web · foto antes de Random Like · vídeo no Feed · EP33 Lives · EP34 região | Pronto (v8 · 34 EP + Publicar foto · 173 F) |
 | Screens BDD | `screens-bdd.md` | Mesmos critérios, agrupados por tela | A produzir |
 | Componentes | `components.md` | Inventário de UI para implementar | A produzir |
 | Protótipo | [`prototype.html`](prototype.html) | Validação visual/interativa do que foi especificado | Pronto (v1, a partir de `functionalities.md` + [manual de uso da marca](../marca/uso-da-marca/README.md)) |

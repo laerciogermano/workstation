@@ -5,7 +5,7 @@
 
 | Arquivo | Papel |
 |---------|--------|
-| [`completo.html`](completo.html) | 34 EP · 169 F · filtro por persona |
+| [`completo.html`](completo.html) | Espelho do mobile · 34 EP + Publicar foto · 173 F |
 
 ## Espelho
 

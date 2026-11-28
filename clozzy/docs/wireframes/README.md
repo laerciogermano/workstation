@@ -29,7 +29,10 @@ Landing removida do wireframe.
 
 ## Ordem
 
-`EP01` Conta → … → `EP34` Limitar por região. Contagens: **34 EP · 169 F**.
+`EP01` Conta → … → `EP34` Limitar por região. Contagens: **34 EP + Publicar foto · 173 F**.
+
+- **Publicar foto** (antes de Random Like): F63–F66.
+- **Feed (EP16):** ver + interações + **Publicar vídeo** F170–F173 (separado da foto).
 
 - **Lives (EP33):** presença contínua (ex-MMTV) — grade, assistir, perfil do host, iniciar, no ar, fim. Separado de **Random Video Chat (EP02)** (roleta).
 - **Limitar por região (EP34):** detectar país · bloqueio · feed filtrado · config do criador · close/oferta.

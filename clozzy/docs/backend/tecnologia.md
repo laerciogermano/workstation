@@ -10,7 +10,7 @@
 | Runtime | Node.js 22 LTS + TypeScript `strict` | Padrão do workspace + [`core/definir-projeto-moderno`](../../../core/definir-projeto-moderno/README.md) |
 | API | NestJS 11 (modular monolith) | Mesmo padrão de `conectmax/vendas/api` e `board` |
 | Contrato | REST JSON + ValidationPipe / class-validator | Contratos: [`endpoints-conta-simplificada.md`](endpoints-conta-simplificada.md); OpenAPI na implementação Nest |
-| Auth / sessão | JWT em cookie httpOnly + UUID de aparelho (conta implícita) | F01–F05: já entra cadastrado; sair / desativar / excluir |
+| Auth / sessão | JWT Bearer + UUID de aparelho (conta implícita) | F01–F05: já entra cadastrado; sair / desativar / excluir; transporte sem cookie |
 | Banco | PostgreSQL 16 | Fonte da verdade; schema `clozzy` |
 | ORM | TypeORM | Alinhado a `conectmax/vendas/api` |
 | Mídia (foto) | Object storage S3-compatible (MinIO local · S3/R2 prod) + URL assinada | F03 foto de perfil |
@@ -35,7 +35,8 @@ Redis/BullMQ, WebRTC, Pix, streaming de mídia — outros EPs.
 
 | Antes | Depois |
 |-------|--------|
-| Sem stack backend Clozzy | NestJS + PG 16 + TypeORM + JWT/UUID + S3-compatible |
+| Sem stack backend Clozzy | NestJS + PG 16 + TypeORM + JWT Bearer/UUID + S3-compatible |
+| JWT em cookie httpOnly | JWT no body (`accessToken`) + header `Authorization: Bearer` |
 
 ## Rollback
 

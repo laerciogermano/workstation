@@ -12,6 +12,7 @@ const ICONS = {
   shorts: '<rect x="5" y="3.5" width="14" height="17" rx="4"/><path d="M10 9v6l5-3z"/>',
   compass: '<circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
   chat: '<path d="M5 18.5V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v7.5a2 2 0 0 1-2 2H8.5z"/>',
+  rooms: '<path d="M4 15V6.5a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2V11a2 2 0 0 1-2 2H7z"/><path d="M18 9.500a2 2 0 0 1 2 2V20l-3-2h-5.500a2 2 0 0 1-2-2"/>',
   user: '<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.3 7.5-5.3s6.3 1.7 7.5 5.3"/>',
   users: '<circle cx="9" cy="9" r="3.2"/><path d="M3.5 19c.9-3 3-4.5 5.5-4.5s4.6 1.5 5.5 4.5"/><path d="M15 5.8a3.2 3.2 0 0 1 0 6.4M17 14.6c1.8.4 3 1.9 3.5 4.4"/>',
   bell: '<path d="M6.5 16.5V11a5.5 5.5 0 0 1 11 0v5.5l1.5 1.5H5z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',
@@ -96,6 +97,15 @@ const PEOPLE = {
 /* anel: '' · 'story' (cinza) · 'close' (verde) */
 const av = (k, size = 44, ring = '') => `<span class="av ${ring ? 'ring ' + ring : ''}" style="--s:${size}px">${ph(PEOPLE[k][2])}</span>`;
 
+/* presença: quem está online agora */
+const ONLINE = new Set(['duda', 'lara', 'bia', 'tati']);
+const isOn = (k) => (ONLINE.has(k) ? 1 : 0);
+const status = (k) => (isOn(k) ? 'online' : 'offline');
+const dot = (k) => `<i class="pdot ${status(k)}" aria-hidden="true"></i>`;
+const avp = (k, size = 44, ring = '') => `<span class="avp">${av(k, size, ring)}<i class="pdot ${status(k)}" role="img" aria-label="${status(k)}"></i></span>`;
+/* aba Todos · Online · Offline: filtra tudo que tem data-on na tela */
+const presenceTabs = () => `<div class="chips seg">${[['Todos', 'all'], ['Online', 'on'], ['Offline', 'off']].map(([t, v], i) => `<button class="chip${i ? '' : ' on'}" data-pick data-presence="${v}">${t}</button>`).join('')}</div>`;
+
 /* controles */
 const btn = (t, attrs = '', v = '', i = '') => `<button class="btn ${v}"${attrs}>${i ? ico(i) : ''}<span>${t}</span></button>`;
 const ib = (i, label, attrs = '', v = '') => `<button class="ib ${v}" aria-label="${label}"${attrs}>${ico(i)}</button>`;
@@ -104,7 +114,7 @@ const head = (title, o = {}) => `<header class="top">${o.noback ? '' : back(o.cl
 const brandTop = (right = '', studio = false) => `<header class="top brand">${brand(studio ? 'logo-estrela-criadora-no-preto-transparente' : 'logo-estrela-preto-transparente', 'logo')}${studio ? '<span class="pill-creator">CRIADORA</span>' : ''}<span class="sp"></span>${right}</header>`;
 const body = (inner, cls = '') => `<div class="body ${cls}">${inner}</div>`;
 const dock = (inner) => `<div class="dock">${inner}</div>`;
-const TABS = [['Random Call', 'shuffle', 'F06'], ['Shorts', 'shorts', 'F83'], ['Lives', 'live', 'F159'], ['Explorar', 'compass', 'F91'], ['Criar', 'plus', 'F63'], ['Direct', 'chat', 'F09'], ['Conta', 'user', 'F02']];
+const TABS = [['Random Call', 'shuffle', 'F06'], ['Random Like', 'heart', 'F17'], ['Shorts', 'shorts', 'F83'], ['Lives', 'live', 'F159'], ['Explorar', 'compass', 'F91'], ['Criar', 'plus', 'F63'], ['Bate-papo', 'rooms', 'F51'], ['Direct', 'chat', 'F09'], ['Conta', 'user', 'F02']];
 const tabs = (on) => `<nav class="tabs">${TABS.map(([t, i, f]) => `<button class="${t === on ? 'on' : ''}${t === 'Criar' ? ' mk' : ''}" aria-label="${t}"${go(f)}>${ico(i)}${t === 'Criar' ? '' : `<span>${t}</span>`}${t === 'Direct' && on !== 'Direct' ? '<i class="unread"></i>' : ''}</button>`).join('')}</nav>`;
 
 /* chips: items = ['a','b'] ou [['a','F01'],…] */
@@ -115,10 +125,10 @@ const radio = (on) => `<span class="rd${on ? ' on' : ''}"></span>`;
 
 /* linha de lista */
 const row = (o) => {
-  const lead = o.av ? av(o.av, o.size || 44, o.ring) : o.i ? `<span class="lead">${ico(o.i)}</span>` : o.img ? `<span class="thumb">${ph(o.img)}</span>` : o.lead || '';
+  const lead = o.av ? (o.presence ? avp : av)(o.av, o.size || 44, o.ring) : o.i ? `<span class="lead">${ico(o.i)}</span>` : o.img ? `<span class="thumb">${ph(o.img)}</span>` : o.lead || '';
   const right = o.sw !== undefined ? sw(o.sw) : o.cb !== undefined ? check(o.cb) : o.rd !== undefined ? radio(o.rd) : o.right !== undefined ? o.right : ico('chev', 'chv');
   const attrs = (o.sw !== undefined || o.cb !== undefined ? ' data-toggle' : '') + (o.rd !== undefined ? ' data-radio' : '') + go(o.go) + (o.toast ? toast(o.toast) : '');
-  return `<div class="row ${o.cls || ''}"${attrs} role="button" tabindex="0">${lead}<span class="tx"><b>${o.t}</b>${o.s ? `<small>${o.s}</small>` : ''}</span>${right}</div>`;
+  return `<div class="row ${o.cls || ''}"${o.presence ? ` data-on="${isOn(o.av)}"` : ''}${attrs} role="button" tabindex="0">${lead}<span class="tx"><b>${o.t}</b>${o.s ? `<small>${o.s}</small>` : ''}</span>${right}</div>`;
 };
 const list = (rows) => `<div class="list">${rows.map(row).join('')}</div>`;
 const mini = (t, attrs = '', v = '') => `<button class="mini ${v}"${attrs}>${t}</button>`;
@@ -140,7 +150,9 @@ const msg = (t, me, cls = '') => `<div class="msg ${me ? 'me' : 'them'} ${cls}">
 const day = (t) => `<div class="day">${t}</div>`;
 const thread = (inner) => `<div class="thread">${inner}</div>`;
 const composer = (o = {}) => `<div class="composer">${ib('plus', 'Anexar', go(o.plus || 'F33'), 'solid')}<div class="inp pill"><input placeholder="${o.ph || 'mensagem'}" value="${o.val || ''}">${o.timer ? ico('timer', 'on') : ''}${ib('smile', 'Emoji', go('F40'), 'sm')}${ib('mic', 'Áudio', go('F38'), 'sm')}</div>${ib('send', 'Enviar', o.send ? go(o.send) : toast('Mensagem enviada'), 'primary')}</div>`;
-const chatHead = (k, o = {}) => head(PEOPLE[k][0], { av: k, sub: o.sub || 'ativa agora', right: o.right !== undefined ? o.right : ib('phone', 'Ligar', go('F49')) + ib('video', 'Videochamada', go('F47')) + ib('more', 'Mais', go('F127')) });
+/* card de quem está na chamada, em cima da conversa */
+const peerCard = (k, s) => `<div class="peer"><button class="who"${go('F54')}>${av(k, 44)}<span><b>${PEOPLE[k][0]}</b><small><span class="handle">@${PEOPLE[k][1]}</span> · ${s}</small></span></button>${mini('Seguir', toast(`Você segue @${PEOPLE[k][1]}`), 'primary')}</div>`;
+const chatHead = (k, o = {}) => head(PEOPLE[k][0], { av: k, sub: o.sub || dot(k) + status(k), right: o.right !== undefined ? o.right : ib('phone', 'Ligar', go('F49')) + ib('video', 'Videochamada', go('F47')) + ib('more', 'Mais', go('F127')) });
 
 /* mídia em tela cheia (shorts, stories, chamada) */
 const full = (f, inner = '', o = {}) => `<div class="full ${o.cls || ''}">${ph(f, 'bg', o.pos)}<div class="over">${inner}</div></div>`;

@@ -21,18 +21,19 @@ const addRows = (id, rows, first) => {
 /* ================= EP02 · menu · vídeos (um em cima do outro) · chat ao lado ================= */
 const call3 = (title, them, msgs, note, next, o) => `
   <section class="rvcall" aria-label="Vídeos">
-    <div class="duo"><div>${ph(them, '', '50% 30%')}<span class="nm">@?</span><span class="live">ao vivo</span></div><div>${ph('selfie-sueter', '', '50% 25%')}<span class="nm">você</span></div></div>
+    <div class="duo"><div>${ph(them, '', '50% 30%')}<span class="nm handle">@bia</span><span class="live">ao vivo</span></div><div>${ph('selfie-sueter', '', '50% 25%')}<span class="nm">você</span></div></div>
     <div class="callbar">${btn('Pular', go(next) + toast('Nova pessoa na chamada'), 'sec', 'skip')}${btn('Stop', go('F83') + toast('Chamada encerrada'), 'primary', 'x')}${btn('Denunciar', go('F19'), 'ghost', 'flag')}</div>
   </section>
   <section class="rvchat" aria-label="Chat">
     ${head(title, { noback: true })}
+    ${peerCard('bia', 'Curitiba')}
     ${body(`${msgs ? thread(msgs) : ''}<p class="hint">${note}</p>`, 'chat')}
     ${composer(o)}
   </section>`;
 
-def('F06', call3('Random Call', 'amigas-video', '', 'As mensagens ficam só nesta chamada.', 'F07', { send: 'F08' }));
-def('F07', call3('@? · random', 'danca-janela', msg('oi, tudo bem?', false) + msg('e aí! de onde você é?', true), 'O vídeo é ao vivo e não fica salvo na conversa.', 'F06', { send: 'F08' }));
-def('F08', call3('@? · random', 'danca-janela', msg('e aí 👋', false) + msg('puxa assunto: qual a última música que você ouviu?', false, 'tip'), 'O vídeo é ao vivo e não fica salvo na conversa.', 'F06', { val: 'e aí! tava ouvindo agora mesmo', send: 'F07' }));
+def('F06', call3('Random Call', 'danca-janela', '', 'As mensagens ficam só nesta chamada.', 'F07', { send: 'F08' }));
+def('F07', call3('@bia · random', 'danca-janela', msg('oi, tudo bem?', false) + msg('e aí! de onde você é?', true), 'O vídeo é ao vivo e não fica salvo na conversa.', 'F06', { send: 'F08' }));
+def('F08', call3('@bia · random', 'danca-janela', msg('e aí 👋', false) + msg('puxa assunto: qual a última música que você ouviu?', false, 'tip'), 'O vídeo é ao vivo e não fica salvo na conversa.', 'F06', { val: 'e aí! tava ouvindo agora mesmo', send: 'F07' }));
 
 /* ================= publicar foto ================= */
 const PHOTOS = ['amigas-cafe', 'make-sorriso', 'danca-tripe', 'selfie-chapeu', 'amigas-selfie', 'compras-selfie', 'espelho-casaco', 'make-mesa', 'selfie-sueter', 'selfie-perto'];

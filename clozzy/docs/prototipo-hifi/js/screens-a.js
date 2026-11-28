@@ -53,20 +53,22 @@ def('F05', head('Sair') + body(`
 
 /* tela inteira, sem menu: vídeo, pular / stop / denunciar e mensagens; a barra de texto fecha a tela */
 const call2 = (them, inner, cls = '') => body(`
-  <div class="rv"><div class="rv-a">${ph(them, '', '50% 25%')}<span class="live">ao vivo</span><span class="nm">@?</span></div><div class="rv-me">${ph('selfie-sueter', '', '50% 25%')}<span>você</span></div></div>
+  <div class="rv"><div class="rv-a">${ph(them, '', '50% 25%')}<span class="live">ao vivo</span><span class="nm handle">@bia</span></div><div class="rv-me">${ph('selfie-sueter', '', '50% 25%')}<span>você</span></div></div>
   <div class="callbar">${btn('Pular', go(cls) + toast('Nova pessoa na chamada'), 'sec', 'skip')}${btn('Stop', go('F83') + toast('Chamada encerrada'), 'primary', 'x')}${btn('Denunciar', go('F19'), 'ghost', 'flag')}</div>
+  ${peerCard('bia', 'Curitiba')}
   ${inner}`, 'chat rvcall');
 
-def('F06', head('Random Call') + call2('amigas-video', `<p class="hint">As mensagens ficam só nesta chamada.</p>`, 'F07') + composer({ send: 'F08' }));
+def('F06', head('Random Call') + call2('danca-janela', `<p class="hint">As mensagens ficam só nesta chamada.</p>`, 'F07') + composer({ send: 'F08' }));
 
-def('F07', head('@? · random') + call2('danca-janela', thread(msg('oi, tudo bem?', false) + msg('e aí! de onde você é?', true)) + `<p class="hint">O vídeo é ao vivo e não fica salvo na conversa.</p>`, 'F06') + composer({ send: 'F08' }));
+def('F07', head('@bia · random') + call2('danca-janela', thread(msg('oi, tudo bem?', false) + msg('e aí! de onde você é?', true)) + `<p class="hint">O vídeo é ao vivo e não fica salvo na conversa.</p>`, 'F06') + composer({ send: 'F08' }));
 
-def('F08', head('@? · random') + call2('danca-janela', thread(msg('e aí 👋', false) + msg('puxa assunto: qual a última música que você ouviu?', false, 'tip')), 'F06') + composer({ val: 'e aí! tava ouvindo agora mesmo', send: 'F07' }));
+def('F08', head('@bia · random') + call2('danca-janela', thread(msg('e aí 👋', false) + msg('puxa assunto: qual a última música que você ouviu?', false, 'tip')), 'F06') + composer({ val: 'e aí! tava ouvindo agora mesmo', send: 'F07' }));
 
 /* ================= EP03 · direct ================= */
-const convo = (k, last, time, o = {}) => ({ av: k, size: 54, ring: o.ring || '', t: PEOPLE[k][0], s: last, right: `<span class="meta">${time}${o.n ? '<i class="unread"></i>' : ''}</span>`, go: o.go || 'F11', cls: o.n ? 'new' : '' });
+const convo = (k, last, time, o = {}) => ({ av: k, presence: true, size: 54, ring: o.ring || '', t: PEOPLE[k][0], s: last, right: `<span class="meta">${time}${o.n ? '<i class="unread"></i>' : ''}</span>`, go: o.go || 'F11', cls: o.n ? 'new' : '' });
 
-def('F09', head('Direct', { noback: true, right: ib('users', 'Salas', go('F51')) + ib('edit', 'Nova conversa', go('F92')) }) + body(`
+def('F09', head('Direct', { noback: true, right: ib('edit', 'Nova conversa', go('F92')) }) + body(`
+  ${presenceTabs()}
   <button class="request"${go('F16')}><span>${ico('mail')}Solicitações</span><b>2</b></button>
   ${list([
     convo('duda', 'danço! de onde você surgiu? 👀', 'agora', { n: true }),
@@ -93,7 +95,7 @@ def('F15', chatHead('tati') + body(thread(`<div class="sys">${ico('check')}Solic
 def('F16', head('Solicitações') + body(`
   ${hint('Gente que você ainda não conhece. Você decide quem entra.')}
   <div class="list">
-    ${[['tati', 'oi! vi seu comentário no short', 'agora'], ['nina', 'você é de Curitiba também?', '1 h'], ['ju', 'amei o vídeo de ontem', '3 h'], ['mel', 'posso te mandar uma coisa?', 'ontem']].map(([k, s, h]) => `<div class="req"${go('F14')} role="button" tabindex="0">${av(k, 50)}<span class="tx"><b>${PEOPLE[k][0]}</b><small>${s} · ${h}</small></span>${mini('Aceitar', go('F15'), 'primary')}${ib('x', 'Recusar', toast('Solicitação recusada'), 'sm')}</div>`).join('')}
+    ${[['tati', 'oi! vi seu comentário no short', 'agora'], ['nina', 'você é de Curitiba também?', '1 h'], ['ju', 'amei o vídeo de ontem', '3 h'], ['mel', 'posso te mandar uma coisa?', 'ontem']].map(([k, s, h]) => `<div class="req"${go('F14')} role="button" tabindex="0">${avp(k, 50)}<span class="tx"><b>${PEOPLE[k][0]}</b><small>${s} · ${h}</small></span>${mini('Aceitar', go('F15'), 'primary')}${ib('x', 'Recusar', toast('Solicitação recusada'), 'sm')}</div>`).join('')}
   </div>`));
 
 /* ================= EP04 · random like ================= */
@@ -105,7 +107,7 @@ def('F17', head('Random Like', { right: ib('flag', 'Denunciar', go('F19')) }) + 
     <button class="round"${go('F91')} aria-label="Encerrar">${ico('out')}</button>
   </div>
   <div class="like-lbl"><span>pular</span><span>curtir</span><span>encerrar</span></div>
-`));
+`) + tabs('Random Like'));
 
 def('F18', body(`
   <div class="pair">${av('voce', 128, 'story')}${av('tati', 128, 'story')}</div>
@@ -237,7 +239,7 @@ def('F50', ringing('duda', 'chamada de áudio…', 'F49'));
 
 /* ================= EP14 · salas e grupos ================= */
 const room = (t, s, n, img) => `<div class="room"${go('F52')} role="button" tabindex="0"><span class="thumb">${ph(img)}</span><span class="tx"><b>${t}</b><small><i class="livedot"></i>${n} agora · ${s}</small></span>${mini('Entrar', go('F52'), 'primary')}</div>`;
-def('F51', head('Bate-papo', { right: ib('users', 'Criar grupo', go('F53')) }) + body(`
+def('F51', head('Bate-papo', { noback: true, right: ib('users', 'Criar grupo', go('F53')) }) + body(`
   ${chips(['Música', 'Games', 'Cidades', 'Cinema', 'Papo livre'])}
   <div class="list">
     ${room('Sala Pop', 'lançamentos da semana', 42, 'amigas-video')}
@@ -245,7 +247,7 @@ def('F51', head('Bate-papo', { right: ib('users', 'Criar grupo', go('F53')) }) +
     ${room('Make em 5 min', 'produto bom e barato', 18, 'make-mesa')}
     ${room('Curitiba hoje', 'rolês perto', 12, 'amigas-cafe')}
     ${room('Sofá e série', 'sem spoiler', 9, 'selfie-sueter')}
-  </div>`) + tabs('Direct'));
+  </div>`) + tabs('Bate-papo'));
 
 const said = (k, t) => `<div class="said">${av(k, 34)}<div><b>@${PEOPLE[k][1]}</b><p>${t}</p></div></div>`;
 def('F52', head('Sala Pop', { right: mini('Sair', go('F51')) + ib('more', 'Moderar', go('F127')) }) + body(`

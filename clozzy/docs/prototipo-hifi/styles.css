@@ -637,7 +637,8 @@ button[data-like].save.on .i{color:var(--fg);fill:var(--fg)}
 
 /* menu com 8 itens */
 .phone:not(.win) .tabs button{flex:1 1 0;min-width:0;font-size:9.5px;white-space:nowrap}
-.phone:not(.win) .tabs button[aria-label="Random Call"]{flex-grow:1.45}
+.phone:not(.win) .tabs button[aria-label="Random Call"],
+.phone:not(.win) .tabs button[aria-label="Random Like"]{flex-grow:1.45}
 .phone:not(.win) .tabs button.mk .i{width:40px;padding:5px 9px}
 .phone:not(.win) .tabs .unread{right:8px}
 
@@ -793,6 +794,8 @@ button[data-like].save.on .i{color:var(--fg);fill:var(--fg)}
 .phone[data-t=branco-cinza] .screen:not(.photo) .btn.ghost{border:0;background:var(--chip)}
 .phone[data-t=branco-cinza] .screen:not(.photo) .peer{background:#000;color:#fff}
 .phone[data-t=branco-cinza] .screen:not(.photo) .peer .who :is(b,small){color:#fff}
+.phone[data-t=branco-cinza] .screen:not(.photo) .peer .handle{color:var(--detail)}
+.phone[data-t=branco-cinza] .screen .handle.nm{color:var(--detail)}
 .phone[data-t=branco-cinza] .screen:not(.photo) .peer .mini.primary{background:#fff;color:#000}
 .phone[data-t=branco-cinza] .screen:not(.photo) :is(.chip.on,.sources button.on,.tools button.on,.rail button.on,.inbox .row.on,.call.on .i){--btn:#000;--btn-fg:#fff;background:#000;color:#fff}
 .phone[data-t=branco-cinza] .screen:not(.photo) :is(.sw.on,.cb.on,.rd.on,.msg.me,.toast,.toastfix,.stk,.tile.sel .tick){--btn:#000;--btn-fg:#fff}

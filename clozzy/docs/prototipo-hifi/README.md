@@ -10,10 +10,11 @@ Em **Ver**, escolha **Ambos**, **Mobile** ou **Web** (link direto: `?ver=web`; a
 - Abertura, galeria por épico com filtro de persona, decisões e rastreabilidade (padrão do [v2](../prototipo-v2/README.md) e do [mobile](../prototipo-mobile/index.html)).
 - Modo navegável: lista · telas · notas; celular e navegador andam juntos. `← →` telas, `⌫` voltar, `H` áreas clicáveis, `T` próximo tema, `F` tela cheia (só em Web), `Esc` fechar.
 - Temas só na barra do topo (e no player): Preto, Meia-rosa, Branco, Branco preto, Branco preto rosa, Branco cinza, Pink, Roxo (`?tema=branco-preto`). Sem galeria “Temas para escolher” embaixo.
-- **Branco cinza:** botão idle cinza; selecionado e hover = preto + texto branco. Card `.peer` do Random Call: preto com botão Seguir branco. Antes: card cinza como os botões. Reverter: bloco `branco-cinza` em `styles.css`.
+- **Branco cinza:** botão idle cinza; selecionado e hover = preto + texto branco. Card `.peer` do Random Call: preto, Seguir branco, `@handle` rosa. Antes: card cinza; handle branco. Reverter: bloco `branco-cinza` em `styles.css` + `.handle` em `peerCard`/`call2`/`call3`.
 - Base: [`../wireframes/completo.html`](../wireframes/completo.html) · [identidade final](../../marca/identidade-final/README.md).
 - Fotos Pexels: **uso interno apenas** ([origem](../../marca/fotos-criadoras/README.md)).
 - Cards do Explorar (F91/F93): placa só com **nome** e **@** (sem idade/categoria). Antes: `Nome, idade` + tag; reverter em `person` em `js/screens-b.js`.
+- **Random Like** no menu (mobile + web), logo após Random Call → F17. Antes: só ícone ♡ no Explorar; reverter `TABS`/`MENU` + atalho em F91.
 - F91 Explorar: **barra pesquisar** no centro superior (abre F92). Antes: só ícone Q no `brandTop`; reverter em `def('F91')` em `js/screens-b.js` + wireframe `#ep20-f91`.
 
 | Arquivo | O que é |

@@ -12,7 +12,7 @@
 
 | Parte | Hoje | Falta |
 |-------|------|-------|
-| `clozzy/api/` | [scaffold](../api/README.md) (TSK-002): Common, `/health`, compose | TSK-003…009 |
+| `clozzy/api/` | [implementada](../api/README.md) (TSK-002…009), BDD e2e verde no lab | — (CI na TSK-016) |
 | `clozzy/web/` | scaffold: sessão, rotas, `Button`, tokens; telas placeholder | TSK-010…015 |
 | Integração | web testada só com API simulada | TSK-016 (e2e real + CI) |
 
@@ -51,10 +51,9 @@ Sessions ─→ Accounts ─→ Media ─→ Storage
 
 ### Rodar (lab)
 
-Os comandos da API passam a valer após TSK-002/003.
-
 ```bash
 cd clozzy/api && cp .env.example .env
+echo "JWT_SECRET=$(openssl rand -base64 32)" >> .env
 docker compose up -d                              # postgres · minio
 npm install && npm run migration:run && npm run start:dev   # http://localhost:3000
 
@@ -468,7 +467,7 @@ Cenário: saída em outra aba
 
 ## Viabilidade e riscos
 
-**Viável** com a stack definida. Verificado em 2026-11-28 (arm64): a imagem MinIO de D4 sobe e o CORS libera só a origem configurada. API ainda não implementada, então o restante não foi testado integrado.
+**Viável** com a stack definida. Verificado em 2026-11-28 (arm64): a imagem MinIO de D4 sobe e o CORS libera só a origem configurada. API implementada e testada integrada (PG + MinIO reais); falta a integração com a web (TSK-016).
 
 | Risco | Tratamento |
 |-------|------------|

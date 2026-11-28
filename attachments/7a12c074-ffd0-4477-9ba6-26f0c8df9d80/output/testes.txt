@@ -1,0 +1,14 @@
+# Testes — 2026-11-28
+## npm test
+Test Suites: 9 passed, 9 total
+Tests:       65 passed, 65 total
+Snapshots:   0 total
+Time:        1.365 s
+Ran all test suites.
+
+## npm run test:e2e
+Test Suites: 7 passed, 7 total
+Tests:       40 passed, 40 total
+Snapshots:   0 total
+Time:        2.257 s
+Ran all test suites.

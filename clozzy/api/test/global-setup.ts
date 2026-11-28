@@ -1,0 +1,11 @@
+import { DataSource } from 'typeorm'
+import { typeormOptions } from '../src/database/typeorm.options'
+import { recreateDatabase } from './support/database'
+import { databaseUrl } from './support/test-env'
+
+export default async function globalSetup(): Promise<void> {
+  await recreateDatabase('clozzy_test')
+  const db = await new DataSource(typeormOptions(databaseUrl('clozzy_test'))).initialize()
+  await db.runMigrations()
+  await db.destroy()
+}

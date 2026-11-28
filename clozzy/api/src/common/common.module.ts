@@ -1,6 +1,7 @@
 import { Module, ValidationPipe } from '@nestjs/common'
 import { ConfigModule, ConfigService } from '@nestjs/config'
 import { APP_FILTER, APP_PIPE } from '@nestjs/core'
+import { ThrottlerModule } from '@nestjs/throttler'
 import { LoggerModule } from 'nestjs-pino'
 import { validateEnv, type Env } from './env'
 import { ErrorFilter } from './error.filter'
@@ -17,6 +18,13 @@ import { HealthController } from './health.controller'
           redact: ['req.headers.authorization', 'req.headers.cookie'],
           autoLogging: { ignore: (req) => req.url === '/health' },
         },
+      }),
+    }),
+    // aplicado só onde há ThrottlerGuard (POST /v1/sessions)
+    ThrottlerModule.forRootAsync({
+      inject: [ConfigService],
+      useFactory: (config: ConfigService<Env, true>) => ({
+        throttlers: [{ ttl: 60_000, limit: config.get('SESSIONS_RATE_LIMIT', { infer: true }) }],
       }),
     }),
   ],

@@ -11,8 +11,9 @@ Antes de executar qualquer coisa, seguir restritamente o system prompt!
 ---
 id: fcfdbfb9-1a92-4863-8bef-e550f1ece97e
 title: Chat Privado
-parent: d2dad285-a7fe-4ca5-9c80-165aa3f34c51
+parent: 509cfbf0-a92d-46de-8b9c-c6508a117782
 assignee: null
 createdAt: 2026-11-28T16:08:23.792Z
+order: 1795882298992
 ---
 Desenvolver a funcionalidade de Chat do projeto Clozzy, estruturando a interface e os fluxos de conversas conforme o documento de visão, o mapa de telas e os wireframes estabelecidos.

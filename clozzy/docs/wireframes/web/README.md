@@ -1,11 +1,18 @@
 # Wireframes web (desktop)
 
-**Por quê:** mesma cobertura do mobile em janela de navegador (chrome + conteúdo; nav lateral quando havia tab).  
-**Fonte:** [`../completo.html`](../completo.html) · [visão](../../../README.md) · [telas](../../screens.md).
+**Por quê:** mesmas telas e funções do [`../completo.html`](../completo.html), em janela desktop.  
+**Regra:** espelho 1:1 do mobile — sem rail/sugestões/itens que não existam no mobile.
 
 | Arquivo | Papel |
 |---------|--------|
-| [`completo.html`](completo.html) | 34 EP · 169 F · filtro por persona · layout desktop |
+| [`completo.html`](completo.html) | 34 EP · 169 F · filtro por persona |
+
+## Espelho
+
+- Conteúdo de cada F = mobile (nome, personas, funcs, UI)
+- Tab inferior do mobile → rail esquerdo **só** nessas telas (16)
+- Demais telas: só chrome + conteúdo centrado
+- Sem sugestões, sem “Mais”, sem nav inventada
 
 ## Rollback
 

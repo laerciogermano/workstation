@@ -11,6 +11,7 @@ Marca / benchmarking: [`../marca/README.md`](../marca/README.md) · [concorrente
 
 | Artefato | Arquivo | Papel no fluxo | Status |
 |----------|---------|----------------|--------|
+| Tecnologia backend | [`backend/tecnologia.md`](backend/tecnologia.md) | Stack API (NestJS · PG · TypeORM) — EP01 Conta | Pronto |
 | Funcionalidades | [`functionalities.md`](functionalities.md) | Capacidades de cada seção e página em bullets | Pronto (v1) |
 | Épicos | [`epics.md`](epics.md) | Blocos de valor em bullets (visão atual: rede primeiro) | Proposto (alinhado à visão; functionalities a alinhar) |
 | Histórias de usuário | `user-stories.md` | O *quê* desejado pelo usuário (Como… quero… para…) | A produzir |

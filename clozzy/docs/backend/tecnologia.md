@@ -1,0 +1,42 @@
+# Clozzy — Tecnologia backend
+
+**Escopo:** EP01 Conta simplificada (base para o restante).  
+**Visão:** [`../../README.md`](../../README.md) · **Wireframe:** [`../wireframes/completo.html`](../wireframes/completo.html)#ep01
+
+## Decisão
+
+| Camada | Tecnologia | Motivo |
+|--------|------------|--------|
+| Runtime | Node.js 22 LTS + TypeScript `strict` | Padrão do workspace + [`core/definir-projeto-moderno`](../../../core/definir-projeto-moderno/README.md) |
+| API | NestJS 11 (modular monolith) | Mesmo padrão de `conectmax/vendas/api` e `board` |
+| Contrato | REST JSON + ValidationPipe / class-validator | EP01 é CRUD/sessão; OpenAPI no refinamento de endpoints |
+| Auth / sessão | JWT em cookie httpOnly + UUID de aparelho (conta implícita) | F01–F05: já entra cadastrado; sair / desativar / excluir |
+| Banco | PostgreSQL 16 | Fonte da verdade; schema `clozzy` |
+| ORM | TypeORM | Alinhado a `conectmax/vendas/api` |
+| Mídia (foto) | Object storage S3-compatible (MinIO local · S3/R2 prod) + URL assinada | F03 foto de perfil |
+| Logs | Pino (stdout, redact de segredos) | Twelve-Factor |
+| Testes | Jest (unit + e2e Nest) | Stack Nest do lab |
+
+## Viabilidade EP01
+
+| Feature | Cobre? |
+|---------|--------|
+| F01 Sessão UUID / conta implícita | Sim — device UUID → conta + JWT |
+| F02 Hub conta | Sim — REST `/me` |
+| F03 Foto perfil | Sim — upload → object storage |
+| F04 Crachá | Sim — dados da conta (PDF/imagem no front) |
+| F05 Sair / desativar / excluir | Sim — invalidate JWT + flags na conta |
+
+## Fora deste corte
+
+Redis/BullMQ, WebRTC, Pix, streaming de mídia — outros EPs.
+
+## Antes → depois
+
+| Antes | Depois |
+|-------|--------|
+| Sem stack backend Clozzy | NestJS + PG 16 + TypeORM + JWT/UUID + S3-compatible |
+
+## Rollback
+
+Remover este arquivo; ignorar a stack até nova ADR. Sem código de API ainda.

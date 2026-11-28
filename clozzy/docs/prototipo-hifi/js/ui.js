@@ -151,7 +151,7 @@ const day = (t) => `<div class="day">${t}</div>`;
 const thread = (inner) => `<div class="thread">${inner}</div>`;
 const composer = (o = {}) => `<div class="composer">${ib('plus', 'Anexar', go(o.plus || 'F33'), 'solid')}<div class="inp pill"><input placeholder="${o.ph || 'mensagem'}" value="${o.val || ''}">${o.timer ? ico('timer', 'on') : ''}${ib('smile', 'Emoji', go('F40'), 'sm')}${ib('mic', 'Áudio', go('F38'), 'sm')}</div>${ib('send', 'Enviar', o.send ? go(o.send) : toast('Mensagem enviada'), 'primary')}</div>`;
 /* card de quem está na chamada, em cima da conversa */
-const peerCard = (k, s) => `<div class="peer"><button class="who"${go('F54')}>${av(k, 44)}<span><b>${PEOPLE[k][0]}</b><small><span class="handle">@${PEOPLE[k][1]}</span> · ${s}</small></span></button>${mini('Seguir', toast(`Você segue @${PEOPLE[k][1]}`), 'primary')}</div>`;
+const peerCard = (k) => `<div class="peer"><button class="who"${go('F54')}>${av(k, 44)}<span><b>${PEOPLE[k][0]}</b><small><span class="handle">@${PEOPLE[k][1]}</span></small></span></button>${mini('Seguir', toast(`Você segue @${PEOPLE[k][1]}`), 'primary')}</div>`;
 const chatHead = (k, o = {}) => head(PEOPLE[k][0], { av: k, sub: o.sub || dot(k) + status(k), right: o.right !== undefined ? o.right : ib('phone', 'Ligar', go('F49')) + ib('video', 'Videochamada', go('F47')) + ib('more', 'Mais', go('F127')) });
 
 /* mídia em tela cheia (shorts, stories, chamada) */

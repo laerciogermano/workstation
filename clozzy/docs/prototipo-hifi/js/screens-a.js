@@ -55,7 +55,7 @@ def('F05', head('Sair') + body(`
 const call2 = (them, inner, cls = '') => body(`
   <div class="rv"><div class="rv-a">${ph(them, '', '50% 25%')}<span class="live">ao vivo</span><span class="nm handle">@bia</span></div><div class="rv-me">${ph('selfie-sueter', '', '50% 25%')}<span>você</span></div></div>
   <div class="callbar">${btn('Pular', go(cls) + toast('Nova pessoa na chamada'), 'sec', 'skip')}${btn('Stop', go('F83') + toast('Chamada encerrada'), 'primary', 'x')}${btn('Denunciar', go('F19'), 'ghost', 'flag')}</div>
-  ${peerCard('bia', 'Curitiba')}
+  ${peerCard('bia')}
   ${inner}`, 'chat rvcall');
 
 def('F06', head('Random Call') + call2('danca-janela', `<p class="hint">As mensagens ficam só nesta chamada.</p>`, 'F07') + composer({ send: 'F08' }));

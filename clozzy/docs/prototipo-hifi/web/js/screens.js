@@ -26,7 +26,7 @@ const call3 = (title, them, msgs, note, next, o) => `
   </section>
   <section class="rvchat" aria-label="Chat">
     ${head(title, { noback: true })}
-    ${peerCard('bia', 'Curitiba')}
+    ${peerCard('bia')}
     ${body(`${msgs ? thread(msgs) : ''}<p class="hint">${note}</p>`, 'chat')}
     ${composer(o)}
   </section>`;

@@ -783,9 +783,9 @@ button[data-like].save.on .i{color:var(--fg);fill:var(--fg)}
 .phone:is([data-t=branco],[data-t=branco-preto],[data-t=branco-preto-rosa],[data-t=branco-rosa-borda],[data-t=branco-cinza]) .screen.creator{--accent:#7C48C4;--btn:#7C48C4;--detail:#7C48C4}
 /* branco preto: o branco com todo botão em preto; rosa (roxo no Studio) só em detalhe */
 .phone:is([data-t=branco-preto],[data-t=branco-preto-rosa]) :is(.screen,.sheet,.screen.creator){--btn:#000;--btn-fg:#fff}
-.phone:is([data-t=branco-preto],[data-t=branco-cinza]) .screen:not(.photo) :is(.rail,.tabs) button:not(.mk) .i{color:var(--fg)}
-/* branco preto rosa: branco preto + ícones do menu em rosa (roxo no Studio); texto dos botões pretos branco; Criar (mk) cinza; selecionado = preto + branco */
-.phone[data-t=branco-preto-rosa] .screen:not(.photo) :is(.rail,.tabs) button:not(.mk) .i{color:var(--detail)}
+.phone[data-t=branco-cinza] .screen:not(.photo) :is(.rail,.tabs) button:not(.mk) .i{color:var(--fg)}
+/* branco preto / branco preto rosa: ícones do menu em rosa (roxo no Studio); no rosa: Criar cinza + selecionado preto */
+.phone:is([data-t=branco-preto],[data-t=branco-preto-rosa]) .screen:not(.photo) :is(.rail,.tabs) button:not(.mk) .i{color:var(--detail)}
 .phone[data-t=branco-preto-rosa] .screen:not(.photo) .rail button.mk{background:var(--chip);color:var(--detail)}
 .phone[data-t=branco-preto-rosa] .screen:not(.photo) .tabs button.mk .i{background:var(--chip);color:var(--detail)}
 .phone[data-t=branco-preto-rosa] .screen:not(.photo) :is(.rail button.on,.tabs button.on){background:#000;color:#fff}
@@ -812,14 +812,14 @@ button[data-like].save.on .i{color:var(--fg);fill:var(--fg)}
 .phone[data-t=branco-cinza] .screen:not(.photo) :is(.btn,.mini,.chip,.ib,.round,.lk-btn,.rail button):not([disabled]):hover{background:#000;color:#fff;filter:none}
 .phone[data-t=branco-cinza] .screen:not(.photo) .peer .mini.primary:hover{background:var(--chip);color:#000;filter:none}
 .phone[data-t=branco-cinza] .screen:not(.photo) .rail button:hover .i{color:#fff}
-/* invertido: espelho do Preto (preto↔branco); foto/vídeo/overlay seguem escuros; rosa/roxo/verde intactos; Criar cinza + ícone preto; selecionado = preto + branco */
+/* invertido: espelho do Preto (preto↔branco); foto/vídeo/overlay seguem escuros; rosa/roxo/verde intactos; Criar cinza + ícone preto; selecionado = cinza (--chip) + texto/ícone preto */
 .phone[data-t=invertido] :is(.screen,.sheet){--bg:#fff;--s2:#EBEBEB;--chip:#DDD;--line:#D5D5D5;--muted:#8C8C8C;--fg:#000;--texto:#191919;--btn:#000;--btn-fg:#fff;--detail:#E0005A;--on-detail:#fff;--accent:#E0005A;--on-accent:#fff;--close:#69C353;--on-close:#fff;--sheet:#fff;--knob:#000;--marca:#E0005A}
 .phone[data-t=invertido] .screen.creator{--accent:#7C48C4}
 .phone[data-t=invertido] .screen:not(.photo) :is(.rail,.tabs) button:not(.mk) .i{color:var(--fg)}
 .phone[data-t=invertido] .screen:not(.photo) .rail button.mk{background:var(--chip);color:#000}
 .phone[data-t=invertido] .screen:not(.photo) .tabs button.mk .i{background:var(--chip);color:#000}
-.phone[data-t=invertido] .screen:not(.photo) :is(.rail button.on,.tabs button.on){background:#000;color:#fff}
-.phone[data-t=invertido] .screen:not(.photo) :is(.rail,.tabs) button.on .i{color:#fff}
+.phone[data-t=invertido] .screen:not(.photo) :is(.rail button.on,.tabs button.on){background:var(--chip);color:var(--fg)}
+.phone[data-t=invertido] .screen:not(.photo) :is(.rail,.tabs) button.on .i{color:var(--fg)}
 .phone[data-t=invertido] .screen:not(.photo) :is(.push,.bigcheck){background:#000;color:#fff}
 .phone[data-t=invertido] .screen:not(.photo) .rv>.rv-me{border-color:#fff}
 .phone[data-t=rosa] :is(.screen,.sheet,.screen.creator){--bg:#E0005A;--s2:rgba(255,255,255,.16);--chip:rgba(255,255,255,.2);--line:rgba(255,255,255,.32);--muted:rgba(255,255,255,.88);--fg:#fff;--texto:#fff;--btn:#fff;--btn-fg:#E0005A;--detail:#fff;--on-detail:#E0005A;--accent:#fff;--on-accent:#E0005A;--close:#fff;--on-close:#E0005A;--sheet:#E0005A;--knob:#fff;--marca:#fff}

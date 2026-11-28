@@ -10,6 +10,9 @@ const THEMES = [
   { id: 'preto', nome: 'Preto', sw: ['#000', '#fff', '#E0005A', '#7C48C4'], desc: 'Padrão. O app nasce no preto: botão branco, rosa só em detalhe e roxo no lado da criadora.' },
   { id: 'meia-rosa', nome: 'Meia-rosa', sw: ['#000', '#fff', '#E0005A', '#69C353'], desc: 'O mesmo preto com o arco rosa em tudo, inclusive no Studio. Sem roxo.' },
   { id: 'branco', nome: 'Branco', sw: ['#fff', '#000', '#E0005A', '#7C48C4'], desc: 'Branco com texto preto e Pink Deep no botão. Studio troca o rosa pelo roxo.' },
+  { id: 'branco-preto', nome: 'Branco preto', sw: ['#fff', '#000', '#E0005A', '#7C48C4'], desc: 'O Branco com botão preto. Pink Deep fica só em detalhe; no Studio o detalhe é roxo.' },
+  { id: 'branco-preto-rosa', nome: 'Branco preto rosa', sw: ['#E0005A', '#000', '#fff', '#7C48C4'], desc: 'O Branco preto com ícones do menu e texto e ícone dos botões pretos em Pink Deep; no Studio, roxo.' },
+  { id: 'branco-cinza', nome: 'Branco cinza', sw: ['#fff', '#D4D4D4', '#E0005A', '#7C48C4'], desc: 'Botão cinza; selecionado e hover em preto com texto branco (menu, chips e card do Random Call). Pink Deep só em detalhe; no Studio, roxo.' },
   { id: 'rosa', nome: 'Pink', sw: ['#E0005A', '#fff'], desc: 'Pink Deep em tudo e tudo branco em cima. Sem preto e sem verde.' },
   { id: 'roxo', nome: 'Roxo', sw: ['#7C48C4', '#fff'], desc: 'Roxo inteiro com tudo branco. Pensado para a criadora, vale para o app todo.' },
 ];
@@ -38,7 +41,7 @@ function brandFor(html, cls, t) {
   if (photo) return html; /* o logo sobre foto fica na pílula preta */
   const logos = /(logo-estrela|simbolo)-(criadora-no-preto|preto)-transparente/g;
   if (flat) return html.replace(logos, '$1-uma-cor-branca-transparente');
-  if (t === 'branco') return html.replace(logos, (m, peca, v) => `${peca}-${v === 'preto' ? 'branco' : 'uma-cor-preta'}-transparente`);
+  if (t.startsWith('branco')) return html.replace(logos, (m, peca, v) => `${peca}-${v === 'preto' ? 'branco' : 'uma-cor-preta'}-transparente`);
   if (t === 'meia-rosa') return html.replace(/(logo-estrela|simbolo)-criadora-no-preto/g, '$1-preto');
   return html;
 }
@@ -167,6 +170,7 @@ function onPhone(e) {
     $$('[data-pick]', t.parentElement).forEach((c) => c.classList.toggle('on', c === t));
     if (t.closest('.skin')) $('.mini-page', scr).dataset.skin = t.textContent.toLowerCase();
   }
+  if (t.dataset.presence) $$('#live .screen').forEach((s) => { s.dataset.show = t.dataset.presence; $$('[data-presence]', s).forEach((c) => c.classList.toggle('on', c.dataset.presence === t.dataset.presence)); });
   if (t.matches('[data-toggle]')) $$('.sw,.cb', t).concat(t.matches('.call') ? [t] : []).forEach((s) => s.classList.toggle('on'));
   if (t.matches('[data-radio]')) {
     [...t.parentElement.children].forEach((c) => { c.classList.toggle('on', c === t); c.classList.toggle('sel', c === t); const r = $('.rd', c); if (r) r.classList.toggle('on', c === t); });

@@ -2,8 +2,7 @@
 
 **Escopo:** sessão por UUID do aparelho, hub Conta, foto, crachá (derivado), sair/desativar/excluir.  
 **Fora:** e-mail, senha, termos, completar cadastro (EP21).  
-**Banco:** PostgreSQL · defaults `core/definir-projeto-moderno/06-banco-postgresql/POSTGRES.md`.  
-**Canônico:** `clozzy/docs/backend/modelagem-conta-simplificada.md`
+**Banco:** PostgreSQL · defaults [`core/…/06-banco-postgresql/POSTGRES.md`](../../../core/definir-projeto-moderno/06-banco-postgresql/POSTGRES.md).
 
 ## Modelo
 
@@ -23,48 +22,50 @@ crachá = projeção (account + avatar) — sem tabela
 
 ### `accounts`
 
-| Coluna | Tipo | Regra |
-|--------|------|--------|
-| `id` | `bigint generated always as identity` | PK interna |
-| `public_id` | `uuid` NOT NULL UNIQUE | ID API (uuidv7) |
-| `handle` | `text` NULL | `@`; unique parcial ativo; placeholder UI até setar |
-| `display_name` | `text` NULL | |
-| `avatar_asset_id` | `bigint` NULL FK → `media_assets` | ON DELETE SET NULL |
-| `status` | `text` NOT NULL | `active` \| `deactivated` \| `deleted` |
-| `created_at` / `updated_at` | `timestamptz` NOT NULL | |
-| `deleted_at` | `timestamptz` NULL | soft delete (excluir) |
+| Coluna | Tipo | Regra | Descrição |
+|--------|------|--------|-----------|
+| `id` | `bigint generated always as identity` | PK interna | Identificador interno; não exposto na API |
+| `public_id` | `uuid` NOT NULL UNIQUE | ID API (uuidv7) | Identificador estável da conta para clientes e crachá |
+| `handle` | `text` NULL | `@`; unique parcial ativo; placeholder UI até setar | Apelido público (`@voce` na UI enquanto null) |
+| `display_name` | `text` NULL | | Nome exibido no hub / crachá |
+| `avatar_asset_id` | `bigint` NULL FK → `media_assets` | ON DELETE SET NULL | Foto de perfil atual; null = sem foto |
+| `status` | `text` NOT NULL | `active` \| `deactivated` \| `deleted` | Ciclo de vida: ativa, desativada ou excluída |
+| `created_at` | `timestamptz` NOT NULL | | Quando a conta implícita nasceu (1º UUID) |
+| `updated_at` | `timestamptz` NOT NULL | | Última alteração de dados da conta |
+| `deleted_at` | `timestamptz` NULL | soft delete (excluir) | Momento da exclusão; null = não excluída |
 
 Constraints: `CHECK (status IN (…))`; `CHECK (handle IS NULL OR handle ~ '^[a-z0-9_]{3,30}$')`; unique parcial `(lower(handle)) WHERE deleted_at IS NULL AND handle IS NOT NULL`.
 
 ### `sessions`
 
-| Coluna | Tipo | Regra |
-|--------|------|--------|
-| `id` | `bigint generated always as identity` | PK |
-| `public_id` | `uuid` NOT NULL UNIQUE | |
-| `account_id` | `bigint` NOT NULL FK → `accounts` | ON DELETE CASCADE |
-| `client_uuid` | `uuid` NOT NULL | UUID local do aparelho |
-| `token_hash` | `text` NOT NULL | hash do token de sessão |
-| `user_agent` | `text` NULL | |
-| `ip` | `inet` NULL | |
-| `created_at` / `last_seen_at` | `timestamptz` NOT NULL | |
-| `revoked_at` | `timestamptz` NULL | sair deste aparelho |
+| Coluna | Tipo | Regra | Descrição |
+|--------|------|--------|-----------|
+| `id` | `bigint generated always as identity` | PK | Identificador interno da sessão |
+| `public_id` | `uuid` NOT NULL UNIQUE | | ID público da sessão (listar / revogar aparelhos) |
+| `account_id` | `bigint` NOT NULL FK → `accounts` | ON DELETE CASCADE | Conta dona desta sessão de aparelho |
+| `client_uuid` | `uuid` NOT NULL | UUID local do aparelho | UUID gerado/persistido no cliente (F01) |
+| `token_hash` | `text` NOT NULL | hash do token de sessão | Hash do JWT/cookie; nunca o token em claro |
+| `user_agent` | `text` NULL | | UA do aparelho no login/abertura (auditoria) |
+| `ip` | `inet` NULL | | IP de origem na criação/último uso |
+| `created_at` | `timestamptz` NOT NULL | | Quando a sessão foi criada |
+| `last_seen_at` | `timestamptz` NOT NULL | | Última atividade autenticada neste aparelho |
+| `revoked_at` | `timestamptz` NULL | sair deste aparelho | Fim da sessão; null = ainda válida |
 
 Unique parcial: `(client_uuid) WHERE revoked_at IS NULL`.
 
 ### `media_assets`
 
-| Coluna | Tipo | Regra |
-|--------|------|--------|
-| `id` | `bigint generated always as identity` | PK |
-| `public_id` | `uuid` NOT NULL UNIQUE | |
-| `account_id` | `bigint` NOT NULL FK → `accounts` | ON DELETE CASCADE |
-| `kind` | `text` NOT NULL | só `avatar` neste EP |
-| `storage_key` | `text` NOT NULL | objeto privado |
-| `mime_type` | `text` NOT NULL | |
-| `byte_size` | `bigint` NOT NULL CHECK > 0 | |
-| `created_at` | `timestamptz` NOT NULL | |
-| `deleted_at` | `timestamptz` NULL | remover foto |
+| Coluna | Tipo | Regra | Descrição |
+|--------|------|--------|-----------|
+| `id` | `bigint generated always as identity` | PK | Identificador interno do arquivo |
+| `public_id` | `uuid` NOT NULL UNIQUE | | ID público do asset (URLs assinadas) |
+| `account_id` | `bigint` NOT NULL FK → `accounts` | ON DELETE CASCADE | Dono do arquivo (upload da foto) |
+| `kind` | `text` NOT NULL | só `avatar` neste EP | Tipo de mídia; neste EP apenas avatar |
+| `storage_key` | `text` NOT NULL | objeto privado | Chave no object storage (S3/MinIO/R2) |
+| `mime_type` | `text` NOT NULL | | Content-Type (ex.: `image/jpeg`) |
+| `byte_size` | `bigint` NOT NULL CHECK > 0 | | Tamanho em bytes do objeto |
+| `created_at` | `timestamptz` NOT NULL | | Quando o upload foi gravado |
+| `deleted_at` | `timestamptz` NULL | remover foto | Soft delete da foto; null = vigente |
 
 `CHECK (kind IN ('avatar'))`.
 
@@ -150,9 +151,9 @@ alter table accounts
 
 ## Fora deste EP (ganchos)
 
-- `email`, `password_hash`, aceite de termos → EP21
-- Multi-device com login formal → várias `sessions` no mesmo `account_id` após vínculo
+- `email`, `password_hash`, aceite de termos → EP21 (colunas/tabelas futuras em `accounts` / `legal_acceptances`).
+- Multi-device com login formal → várias `sessions` no mesmo `account_id` após vínculo.
 
 ## Rollback
 
-Remover tabelas `sessions`, `media_assets`, `accounts` (nessa ordem após dropar FK de avatar) ou reverter a migration.
+Remover tabelas `sessions`, `media_assets`, `accounts` (nessa ordem após dropar FK de avatar) ou reverter a migration que as criou.

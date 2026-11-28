@@ -11,7 +11,7 @@ const THEMES = [
   { id: 'meia-rosa', nome: 'Meia-rosa', sw: ['#000', '#fff', '#E0005A', '#69C353'], desc: 'O mesmo preto com o arco rosa em tudo, inclusive no Studio. Sem roxo.' },
   { id: 'branco', nome: 'Branco', sw: ['#fff', '#000', '#E0005A', '#7C48C4'], desc: 'Branco com texto preto e Pink Deep no botão. Studio troca o rosa pelo roxo.' },
   { id: 'branco-preto', nome: 'Branco preto', sw: ['#fff', '#000', '#E0005A', '#7C48C4'], desc: 'O Branco com botão preto. Pink Deep fica só em detalhe; no Studio o detalhe é roxo.' },
-  { id: 'branco-preto-rosa', nome: 'Branco preto rosa', sw: ['#E0005A', '#000', '#fff', '#7C48C4'], desc: 'O Branco preto com ícones do menu em Pink Deep e texto dos botões pretos em branco; no Studio, roxo.' },
+  { id: 'branco-preto-rosa', nome: 'Branco preto rosa', sw: ['#E0005A', '#000', '#fff', '#7C48C4'], desc: 'O Branco preto com ícones do menu em Pink Deep, Criar cinza e texto dos botões pretos em branco; no Studio, roxo.' },
   { id: 'branco-rosa-borda', nome: 'Branco rosa borda', sw: ['#fff', '#E0E0E0', '#E0005A', '#000'], desc: 'Como o Branco preto rosa, mas botão branco com borda cinza e texto preto. Ícones do menu em Pink Deep; no Studio, roxo.' },
   { id: 'branco-cinza', nome: 'Branco cinza', sw: ['#fff', '#D4D4D4', '#E0005A', '#7C48C4'], desc: 'Botão cinza; selecionado e hover em preto com texto branco. Card do Random Call preto com botão branco. Pink Deep só em detalhe; no Studio, roxo.' },
   { id: 'invertido', nome: 'Invertido', sw: ['#fff', '#000', '#E0005A', '#7C48C4'], desc: 'Espelho do Preto: preto vira branco e branco vira preto. Rosa, roxo e verde ficam iguais.' },

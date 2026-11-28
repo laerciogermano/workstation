@@ -784,8 +784,10 @@ button[data-like].save.on .i{color:var(--fg);fill:var(--fg)}
 /* branco preto: o branco com todo botão em preto; rosa (roxo no Studio) só em detalhe */
 .phone:is([data-t=branco-preto],[data-t=branco-preto-rosa]) :is(.screen,.sheet,.screen.creator){--btn:#000;--btn-fg:#fff}
 .phone:is([data-t=branco-preto],[data-t=branco-cinza]) .screen:not(.photo) :is(.rail,.tabs) button:not(.mk) .i{color:var(--fg)}
-/* branco preto rosa: branco preto + ícones do menu em rosa (roxo no Studio); texto dos botões pretos branco */
+/* branco preto rosa: branco preto + ícones do menu em rosa (roxo no Studio); texto dos botões pretos branco; Criar (mk) cinza como sec */
 .phone[data-t=branco-preto-rosa] .screen:not(.photo) :is(.rail,.tabs) button:not(.mk) .i{color:var(--detail)}
+.phone[data-t=branco-preto-rosa] .screen:not(.photo) .rail button.mk{background:var(--chip);color:var(--detail)}
+.phone[data-t=branco-preto-rosa] .screen:not(.photo) .tabs button.mk .i{background:var(--chip);color:var(--detail)}
 .phone[data-t=branco-preto-rosa] .screen:not(.photo) .btn.close::before{background-image:url(brand/close-estrela-no-preto.svg)}
 /* branco rosa borda: como o branco preto rosa, mas botão branco + borda cinza + texto preto */
 .phone[data-t=branco-rosa-borda] :is(.screen,.sheet,.screen.creator){--btn:#fff;--btn-fg:#000}

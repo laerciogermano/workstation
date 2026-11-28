@@ -22,7 +22,7 @@ Em **Ver**, escolha **Ambos**, **Mobile** ou **Web** (link direto: `?ver=web`; a
 - Fotos Pexels: **uso interno apenas** ([origem](../../marca/fotos-criadoras/README.md)).
 - Cards do Explorar (F91/F93): placa só com **nome** e **@** (sem idade/categoria). Antes: `Nome, idade` + tag; reverter em `person` em `js/screens-b.js`.
 - **Random Like** no menu (mobile + web), logo após Random Call → F17. Antes: só ícone ♡ no Explorar; reverter `TABS`/`MENU` + atalho em F91.
-- **Random Call** no menu: ícone `globe` (mundo/público). Antes: `users`. Reverter em `TABS` (`js/ui.js`) e `MENU` (`web/js/frame.js`).
+- **Random Call** no menu: ícone `shuffle` (setas cruzadas). Antes: `globe`. Reverter em `TABS` (`js/ui.js`) e `MENU` (`web/js/frame.js`).
 - F91 Explorar: **barra pesquisar** no centro superior (abre F92). Antes: só ícone Q no `brandTop`; reverter em `def('F91')` em `js/screens-b.js` + wireframe `#ep20-f91`.
 
 | Arquivo | O que é |

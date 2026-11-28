@@ -12,6 +12,7 @@ Marca / benchmarking: [`../marca/README.md`](../marca/README.md) · [concorrente
 | Artefato | Arquivo | Papel no fluxo | Status |
 |----------|---------|----------------|--------|
 | Tecnologia backend | [`backend/tecnologia.md`](backend/tecnologia.md) | Stack API (NestJS · PG · TypeORM) — EP01 Conta | Pronto |
+| Boas práticas frontend | [`frontend/boas-praticas-tendencias.md`](frontend/boas-praticas-tendencias.md) | Tendências 2025–26 + implicações p/ stack Conta | Pronto |
 | Componentes arquiteturais (backend) | [`backend/componentes-arquiteturais.md`](backend/componentes-arquiteturais.md) | C4 L1–L3 + módulos Nest — EP01 Conta | Pronto |
 | Diagramas de sequência (backend) | [`backend/diagramas-sequencia-conta-simplificada.md`](backend/diagramas-sequencia-conta-simplificada.md) | Sequências Mermaid F01–F05 + Guard JWT | Pronto |
 | Funcionalidades | [`functionalities.md`](functionalities.md) | Capacidades de cada seção e página em bullets | Pronto (v1) |

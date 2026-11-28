@@ -7,5 +7,5 @@
 | [`boas-praticas-componentes.md`](boas-praticas-componentes.md) | Mercado vs inventário UI (EP01 Conta) |
 | [`boas-praticas-setup.md`](boas-praticas-setup.md) | Mercado vs setup (React · auth · feature folders) |
 | [`../components.md`](../components.md) | Inventário UI F01–F05 (primitives → features) |
-| [`../../web/`](../../web/README.md) | App web (setup do scaffold) |
+| [`../../web/`](../../web/README.md) | App web EP01 Conta (F01–F05; e2e/CI = TSK-016) |
 | [`../../implementation-plan/EP-01-conta-simplificada.md`](../../implementation-plan/EP-01-conta-simplificada.md) | Plano de implementação front + backend |

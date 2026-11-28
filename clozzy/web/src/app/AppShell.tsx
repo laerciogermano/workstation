@@ -1,10 +1,17 @@
-import { Outlet } from 'react-router'
+import { Outlet, useLocation } from 'react-router'
+import { Rail, accountNavItems } from '@/shared/ui/TabBar'
 import styles from './AppShell.module.css'
 
 export function AppShell() {
+  const { pathname } = useLocation()
+  const hub = pathname === '/conta'
+
   return (
-    <main className={styles.shell}>
-      <Outlet />
-    </main>
+    <div className={hub ? styles.withRail : styles.solo}>
+      {hub ? <Rail items={accountNavItems} activeId="conta" /> : null}
+      <main className={styles.main}>
+        <Outlet />
+      </main>
+    </div>
   )
 }

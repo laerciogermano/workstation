@@ -1,0 +1,13 @@
+
+> clozzy-web@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 /Users/laerciogermano/Documents/works/clozzy/web
+
+
+ Test Files  7 passed (7)
+      Tests  16 passed (16)
+   Start at  19:11:46
+   Duration  1.32s (transform 570ms, setup 1.62s, import 742ms, tests 731ms, environment 4.39s)
+

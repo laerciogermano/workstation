@@ -1,0 +1,15 @@
+.text {
+  margin: 0;
+}
+.ink {
+  color: var(--color-ink);
+}
+.muted {
+  color: var(--color-muted);
+}
+.regular {
+  font: var(--cz-tipo-corpo);
+}
+.strong {
+  font: var(--cz-tipo-corpo-forte);
+}

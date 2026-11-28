@@ -1,0 +1,23 @@
+.editor {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+}
+.hint {
+  margin: 0;
+  color: var(--color-muted);
+  font: var(--cz-tipo-apoio);
+}
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  width: 100%;
+}
+.input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}

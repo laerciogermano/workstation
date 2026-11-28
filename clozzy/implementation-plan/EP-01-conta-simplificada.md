@@ -13,8 +13,8 @@
 | Parte | Hoje | Falta |
 |-------|------|-------|
 | `clozzy/api/` | [implementada](../api/README.md) (TSK-002…009), BDD e2e verde no lab | — (CI na TSK-016) |
-| `clozzy/web/` | scaffold: sessão, rotas, `Button`, tokens; telas placeholder | TSK-010…015 |
-| Integração | web testada só com API simulada | TSK-016 (e2e real + CI) |
+| `clozzy/web/` | TSK-010…015: UI + F01–F05 (MSW) | TSK-016 |
+| Integração | web testada com API simulada (MSW) | TSK-016 (e2e real + CI) |
 
 ## Escopo
 

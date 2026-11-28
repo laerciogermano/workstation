@@ -17,6 +17,7 @@ Marca / benchmarking: [`../marca/README.md`](../marca/README.md) · [concorrente
 | Histórias de usuário | `user-stories.md` | O *quê* desejado pelo usuário (Como… quero… para…) | A produzir |
 | Cenários BDD | `bdd.md` | Critérios de aceite por história (Dado / Quando / Então) | A produzir |
 | Telas | [`screens.md`](screens.md) | Tela → funcionalidades (objetivo) | Pronto (v1; `functionalities.md` ainda legado) |
+| Modelagem Conta (EP01) | [`backend/modelagem-conta-simplificada.md`](backend/modelagem-conta-simplificada.md) | Schema PG: accounts / sessions / media_assets (F01–F05) | Pronto |
 | Wireframes | [`wireframes/`](wireframes/README.md) · [`completo.html`](wireframes/completo.html) · [`web/`](wireframes/web/README.md) | Mobile + web · por feature · filtro por persona · EP33 Lives · EP34 região | Pronto (v7 · 34 EP · 169 F · web) |
 | Screens BDD | `screens-bdd.md` | Mesmos critérios, agrupados por tela | A produzir |
 | Componentes | `components.md` | Inventário de UI para implementar | A produzir |

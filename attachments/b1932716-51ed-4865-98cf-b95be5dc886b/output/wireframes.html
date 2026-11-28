@@ -81,7 +81,7 @@ footer{padding:28px 0 48px;border-top:2px solid #000;font-size:12px;color:#444;t
 <header class="hero wrap">
   <h1>Clozzy — wireframes</h1>
   <p>Organizado por <b>feature</b>. Marque as personas para mostrar só o que é delas (Comum = compartilhado).</p>
-  <div class="meta">27 features · 59 telas · funil Viewer→Assinante · Influencer→Vendedor</div>
+  <div class="meta">27 features · 60 telas · funil Viewer→Assinante · Influencer→Vendedor</div>
 </header>
 <div class="filters">
   <div class="label">Personas <button type="button" id="all" style="margin-left:8px;font:700 11px system-ui;border:1px solid #000;background:#fff;padding:2px 8px;cursor:pointer">todas</button> <button type="button" id="none" style="font:700 11px system-ui;border:1px solid #000;background:#fff;padding:2px 8px;cursor:pointer">nenhuma</button></div>
@@ -197,12 +197,24 @@ footer{padding:28px 0 48px;border-top:2px solid #000;font-size:12px;color:#444;t
 <div class="muted">sem preço na capa</div></div></div></div></article></div>
 </section><section class="flow wrap" id="stories" data-feature>
   <h2>Stories</h2>
-  <p class="desc">Ver · reagir · close/lista</p>
+  <p class="desc">Ver · reagir · close/lista · destaques</p>
   <div class="row"><article class="card" data-p="flertador influencer assinante viewer"><div class="code">ST</div><div class="name">Stories</div>
     <div class="ptags"><span>Flertador</span><span>Influencer</span><span>Assinante</span><span>Viewer / Stalker</span></div><ul class="funcs"><li>Público/close</li><li>Reagir</li></ul>
-    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column"><div class="img grow hatch" style="border:0;border-radius:0;flex:1;position:relative;min-height:0">
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body nopad" style="display:flex;flex-direction:column"><div class="img grow hatch" style="flex:1;border:0;border-radius:0;position:relative;min-height:0">
 <div style="position:absolute;top:8px;left:8px" class="chips"><span class="chip on">público</span><span class="chip">close</span></div>
-<div style="position:absolute;bottom:12px;left:8px;right:8px" class="row3"><div class="btn">reagir</div><div class="btn">💬</div><div class="btn inv">＋</div></div></div></div></div></div></article></div>
+<div style="position:absolute;bottom:12px;left:8px;right:8px" class="row3"><div class="btn">reagir</div><div class="btn">💬</div><div class="btn inv">＋</div></div></div></div></div></div></article><article class="card" data-p="influencer vendedor viewer assinante flertador"><div class="code">DEST</div><div class="name">Destaques</div>
+    <div class="ptags"><span>Influencer</span><span>Vendedor</span><span>Viewer / Stalker</span><span>Assinante</span><span>Flertador</span></div><ul class="funcs"><li>Fixar story</li><li>Capa / nome</li><li>Ver no perfil</li></ul>
+    <div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div><div class="body">
+<div class="top"><div class="ico">←</div><div class="t">destaques</div><div class="btn inv" style="padding:4px 8px">+</div></div>
+<div class="muted">no perfil · ficam após o story expirar</div>
+<div class="flex" style="gap:10px;padding:8px 0;overflow:hidden">
+  <div class="stack" style="flex:none;align-items:center;width:56px"><div class="av lg"></div><div class="muted">viagens</div></div>
+  <div class="stack" style="flex:none;align-items:center;width:56px"><div class="av lg"></div><div class="muted">bastidores</div></div>
+  <div class="stack" style="flex:none;align-items:center;width:56px"><div class="av lg" style="border-style:dashed"></div><div class="muted">novo</div></div>
+</div>
+<div class="img grow hatch">story do destaque</div>
+<div class="row2"><div class="btn">editar capa</div><div class="btn ghost">remover</div></div>
+</div></div></div></article></div>
 </section><section class="flow wrap" id="feed" data-feature>
   <h2>Feed</h2>
   <p class="desc">Posts · publicar · interações</p>

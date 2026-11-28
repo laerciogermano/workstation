@@ -114,7 +114,7 @@ const head = (title, o = {}) => `<header class="top">${o.noback ? '' : back(o.cl
 const brandTop = (right = '', studio = false) => `<header class="top brand">${brand(studio ? 'logo-estrela-criadora-no-preto-transparente' : 'logo-estrela-preto-transparente', 'logo')}${studio ? '<span class="pill-creator">CRIADORA</span>' : ''}<span class="sp"></span>${right}</header>`;
 const body = (inner, cls = '') => `<div class="body ${cls}">${inner}</div>`;
 const dock = (inner) => `<div class="dock">${inner}</div>`;
-const TABS = [['Random Call', 'shuffle', 'F06'], ['Random Like', 'heart', 'F17'], ['Shorts', 'shorts', 'F83'], ['Lives', 'live', 'F159'], ['Explorar', 'compass', 'F91'], ['Criar', 'plus', 'F63'], ['Bate-papo', 'rooms', 'F51'], ['Direct', 'chat', 'F09'], ['Conta', 'user', 'F02']];
+const TABS = [['Random Call', 'video', 'F06'], ['Random Like', 'heart', 'F17'], ['Shorts', 'shorts', 'F83'], ['Lives', 'live', 'F159'], ['Explorar', 'compass', 'F91'], ['Criar', 'plus', 'F63'], ['Bate-papo', 'rooms', 'F51'], ['Direct', 'chat', 'F09'], ['Conta', 'user', 'F02']];
 const tabs = (on) => `<nav class="tabs">${TABS.map(([t, i, f]) => `<button class="${t === on ? 'on' : ''}${t === 'Criar' ? ' mk' : ''}" aria-label="${t}"${go(f)}>${ico(i)}${t === 'Criar' ? '' : `<span>${t}</span>`}${t === 'Direct' && on !== 'Direct' ? '<i class="unread"></i>' : ''}</button>`).join('')}</nav>`;
 
 /* chips: items = ['a','b'] ou [['a','F01'],…] */

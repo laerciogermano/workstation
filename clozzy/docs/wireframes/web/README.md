@@ -7,7 +7,7 @@
 
 ## Layout web
 
-- Menu: Random Call · Shorts · Lives · Explorar · + · Direct · Conta (mesmo do mobile), no rail esquerdo (57 telas)
+- Menu: Random Call · Random Like · Shorts · Lives · Explorar · + · Direct · Conta (mesmo do mobile), no rail esquerdo; F17 com rail
 - **Direct (F09, F11–F16 e F32–F46):** três colunas na mesma tela — menu · últimas conversas · mensagem
 - **Random Call (F06–F08):** três colunas — menu · vídeos (um em cima do outro) · chat. No celular segue em tela inteira
 - **Notificações (F20–F31):** menu lateral (sem item aceso) e conteúdo no centro

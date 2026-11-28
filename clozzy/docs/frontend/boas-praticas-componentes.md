@@ -2,7 +2,7 @@
 
 **Escopo:** subsidiar inventário e API de componentes UI (card *Definir componentes*).  
 **Alvo:** [`../screens.md`](../screens.md) TELA-22 · wireframe [`../wireframes/completo.html`](../wireframes/completo.html)#ep01 · marca Clozzy.  
-**Nota:** stack FE ainda em [`Definir Tecnologia frontend`](../../../activities/bc849a41-aca5-481f-b4c7-886257ef820d.md) — práticas abaixo são **agnósticas**; exemplos React/RN só como referência de mercado.
+**Nota:** stack canônica em [`tecnologia.md`](tecnologia.md) (React 19 + Vite SPA). Práticas abaixo seguem agnósticas onde couber; exemplos alinhados à decisão.
 
 ## Veredito vs Clozzy hoje
 

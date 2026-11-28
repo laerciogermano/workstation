@@ -18,7 +18,7 @@
 | `401` → novo `POST /sessions` (se não saiu) e substitui JWT | ✅ | Interceptor HTTP único; evita waterfall por tela |
 | Env só `API_BASE_URL` (sem secrets no bundle) | — | `VITE_` / `EXPO_PUBLIC_` / equivalente; sem chave JWT no front |
 | Monorepo só com ≥2 apps deployáveis | wire mobile+web | **App único** no EP01; monorepo quando nativo+web divergirem de verdade |
-| Vite SPA vs Next vs Expo | não decidido | Ver recomendações abaixo (não congela stack) |
+| Vite SPA vs Next vs Expo | ✅ [`tecnologia.md`](tecnologia.md): Vite SPA | Next/Expo fora do EP01 |
 
 ## Tendências úteis (2025–2026)
 

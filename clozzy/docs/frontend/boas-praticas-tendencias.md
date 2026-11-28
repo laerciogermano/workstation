@@ -30,17 +30,9 @@
 7. **Calm product UI** — tipografia da marca; motion só confirmação/foco; anti-slop (sem purple glow / fade-up em tudo).
 8. **CWV / INP** — listas virtuais só quando feed/reels; EP01 = telas curtas, bundle enxuto, imagens com dimensão.
 
-## Implicações p/ Definir Tecnologia (próximo card)
+## Decisão (congelada)
 
-| Camada | Direção recomendada | Motivo |
-|--------|---------------------|--------|
-| UI | React 19 + Vite 6 + TS strict | Lab + HMR; API Nest já separada |
-| Rotas | React Router 7 | SPA Conta + expansão reels/DM |
-| Dados remotos | TanStack Query v5 | `/me`, mutações F03/F05 |
-| HTTP | `fetch` tipado ou Axios + Bearer | Alinha ao envelope `{ error: { code } }` |
-| Estilo | CSS modules / tokens da marca Clozzy | Identidade verde; não shadcn default |
-| Teste | Vitest + Testing Library | Pirâmide leve |
-| Fora do EP01 | Next/RSC, Capacitor/RN, SW complexo, WebRTC | Outros EPs |
+Ver [`tecnologia.md`](tecnologia.md) — React 19 + Vite 6 + TS + React Router 7 + TanStack Query v5 + fetch Bearer + CSS modules + Vitest/RTL.
 
 ## Fontes
 

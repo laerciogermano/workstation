@@ -12,6 +12,7 @@ Marca / benchmarking: [`../marca/README.md`](../marca/README.md) · [concorrente
 | Artefato | Arquivo | Papel no fluxo | Status |
 |----------|---------|----------------|--------|
 | Tecnologia backend | [`backend/tecnologia.md`](backend/tecnologia.md) | Stack API (NestJS · PG · TypeORM) — EP01 Conta | Pronto |
+| Tecnologia frontend | [`frontend/tecnologia.md`](frontend/tecnologia.md) | Stack FE (React 19 · Vite · Router · Query) — EP01 Conta | Pronto |
 | Boas práticas setup frontend | [`frontend/boas-praticas-setup.md`](frontend/boas-praticas-setup.md) | Mercado vs scaffold (React · auth cliente · features) — EP01 Conta | Pronto |
 | Boas práticas frontend | [`frontend/boas-praticas-tendencias.md`](frontend/boas-praticas-tendencias.md) | Tendências 2025–26 + implicações p/ stack Conta | Pronto |
 | Componentes arquiteturais (backend) | [`backend/componentes-arquiteturais.md`](backend/componentes-arquiteturais.md) | C4 L1–L3 + módulos Nest — EP01 Conta | Pronto |
@@ -23,6 +24,8 @@ Marca / benchmarking: [`../marca/README.md`](../marca/README.md) · [concorrente
 | Telas | [`screens.md`](screens.md) | Tela → funcionalidades (objetivo) | Pronto (v1; `functionalities.md` ainda legado) |
 | Modelagem Conta (EP01) | [`backend/modelagem-conta-simplificada.md`](backend/modelagem-conta-simplificada.md) | Schema PG: accounts / sessions / media_assets (F01–F05) | Pronto |
 | Endpoints Conta (EP01) | [`backend/endpoints-conta-simplificada.md`](backend/endpoints-conta-simplificada.md) | REST `/v1` + contratos F01–F05 | Pronto |
+| Plano de implementação EP01 | [`../implementation-plan/EP-01-conta-simplificada.md`](../implementation-plan/EP-01-conta-simplificada.md) | Passos TSK-002…009 · Como utilizar · árvore · BDDs | Pronto |
+| Gantt tasks backend | [`../7.tasks.md`](../7.tasks.md) · [`../tasks/`](../tasks/README.md) | Ordem de execução EP01 | Pronto |
 | Boas práticas componentes (FE) | [`frontend/boas-praticas-componentes.md`](frontend/boas-praticas-componentes.md) | Mercado vs inventário UI — EP01 Conta | Pronto |
 | Wireframes | [`wireframes/`](wireframes/README.md) · [`completo.html`](wireframes/completo.html) · [`web/`](wireframes/web/README.md) | Mobile + web na mesma página · foto antes de Random Like · vídeo no Feed · EP33 Lives · EP34 região · EP35 Assistente IA | Pronto (v8 · 35 EP + Publicar foto · 179 F) |
 | Screens BDD | `screens-bdd.md` | Mesmos critérios, agrupados por tela | A produzir |

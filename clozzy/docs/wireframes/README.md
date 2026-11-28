@@ -26,3 +26,7 @@ git checkout -- clozzy/docs/wireframes clozzy/docs/README.md
 
 Landing removida do wireframe.
 
+## Ordem
+
+`EP01` Age gate → `EP02` Conta → `EP03` Shorts públicos → … · Perfil antes de Explorar
+- **Conta (EP02):** usuário já entra cadastrado via UUID; crachá + dados; e-mail/senha opcionais. Sem EP Autenticação separado.

@@ -155,7 +155,7 @@ Regra: rede primeiro; exclusivo no privado; área pública sem +18.
 - Aceite Termos + Privacidade (versão + data)
 - Vincular histórico da sessão à conta
 
-## TELA-24 — Avisos
+## TELA-24 — Notificações
 
 - Mensagem, aceite, close, pagamento, vencimento, saque
 - Preferências por tipo

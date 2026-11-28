@@ -3,7 +3,9 @@
 | Artefato | Papel |
 |----------|--------|
 | [`tecnologia.md`](tecnologia.md) | Stack EP01 (NestJS · PG · TypeORM) |
+| [`componentes-arquiteturais.md`](componentes-arquiteturais.md) | C4 L1–L3 + módulos Nest EP01 |
 | [`modelagem-conta-simplificada.md`](modelagem-conta-simplificada.md) | Schema EP01 Conta (F01–F05) |
+| [`boas-praticas-modelagem-conta.md`](boas-praticas-modelagem-conta.md) | Mercado vs schema (accounts/sessions/media) |
 | [`endpoints-conta-simplificada.md`](endpoints-conta-simplificada.md) | REST `/v1` · contratos F01–F05 |
 
 Voltar: remover o arquivo do EP e a linha deste índice.

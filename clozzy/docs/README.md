@@ -12,6 +12,7 @@ Marca / benchmarking: [`../marca/README.md`](../marca/README.md) · [concorrente
 | Artefato | Arquivo | Papel no fluxo | Status |
 |----------|---------|----------------|--------|
 | Tecnologia backend | [`backend/tecnologia.md`](backend/tecnologia.md) | Stack API (NestJS · PG · TypeORM) — EP01 Conta | Pronto |
+| Componentes arquiteturais (backend) | [`backend/componentes-arquiteturais.md`](backend/componentes-arquiteturais.md) | C4 L1–L3 + módulos Nest — EP01 Conta | Pronto |
 | Funcionalidades | [`functionalities.md`](functionalities.md) | Capacidades de cada seção e página em bullets | Pronto (v1) |
 | Épicos | [`epics.md`](epics.md) | Blocos de valor em bullets (visão atual: rede primeiro) | Proposto (alinhado à visão; functionalities a alinhar) |
 | Histórias de usuário | `user-stories.md` | O *quê* desejado pelo usuário (Como… quero… para…) | A produzir |
@@ -19,12 +20,12 @@ Marca / benchmarking: [`../marca/README.md`](../marca/README.md) · [concorrente
 | Telas | [`screens.md`](screens.md) | Tela → funcionalidades (objetivo) | Pronto (v1; `functionalities.md` ainda legado) |
 | Modelagem Conta (EP01) | [`backend/modelagem-conta-simplificada.md`](backend/modelagem-conta-simplificada.md) | Schema PG: accounts / sessions / media_assets (F01–F05) | Pronto |
 | Endpoints Conta (EP01) | [`backend/endpoints-conta-simplificada.md`](backend/endpoints-conta-simplificada.md) | REST `/v1` + contratos F01–F05 | Pronto |
-| Wireframes | [`wireframes/`](wireframes/README.md) · [`completo.html`](wireframes/completo.html) · [`web/`](wireframes/web/README.md) | Mobile + web · foto antes de Random Like · vídeo no Feed · EP33 Lives · EP34 região | Pronto (v8 · 34 EP + Publicar foto · 173 F) |
+| Wireframes | [`wireframes/`](wireframes/README.md) · [`completo.html`](wireframes/completo.html) · [`web/`](wireframes/web/README.md) | Mobile + web na mesma página · foto antes de Random Like · vídeo no Feed · EP33 Lives · EP34 região | Pronto (v8 · 34 EP + Publicar foto · 172 F) |
 | Screens BDD | `screens-bdd.md` | Mesmos critérios, agrupados por tela | A produzir |
 | Componentes | `components.md` | Inventário de UI para implementar | A produzir |
 | Protótipo | [`prototype.html`](prototype.html) | Validação visual/interativa do que foi especificado | Pronto (v1, a partir de `functionalities.md` + [manual de uso da marca](../marca/uso-da-marca/README.md)) |
 | Site público | [`site/`](site/README.md) · https://clozzy.laerciogermano.com/ · [`deploy/`](../deploy/README.md) | Home (logo + links) · protótipo · manual da marca | Pronto |
-| Protótipo hi-fi | [`prototipo-hifi/`](prototipo-hifi/README.md) | Wireframe EP01–EP32 (F01–F158) na identidade final 1.0, galeria + navegável | Pronto (158 telas, 5 temas) |
+| Protótipo hi-fi | [`prototipo-hifi/`](prototipo-hifi/README.md) | Mobile + web na mesma página (seletor Ambos · Mobile · Web), identidade final 1.0, galeria + navegável | Pronto (172 telas, 5 temas) |
 | Protótipo v2 | [`prototipo-v2/`](prototipo-v2/README.md) · https://clozzy.laerciogermano.com/prototipo/ | Todas as funcionalidades na identidade mais recente (verde · letras redondas), 7 temas, padrão Fitness/RoleGo | Pronto (40 telas, 6 fluxos, P01–P15 + pós-v1) |
 | Manual da marca | [`../marca/identidade-verde-letras-redondas/`](../marca/identidade-verde-letras-redondas/README.md) · https://clozzy.laerciogermano.com/marca/ | Identidade atual (estrela macia · verde · letras redondas), HTML + PDF | Pronto |
 | Protótipo mobile | [`prototipo-mobile/`](prototipo-mobile/index.html) · [PDF](prototipo-mobile/prototipo-mobile-clozzy.pdf) | Telas do app para fã e criador, galeria por fluxo + modo navegável | Pronto (44 telas, 6 temas; feed, stories e chat marcados pós-v1) |

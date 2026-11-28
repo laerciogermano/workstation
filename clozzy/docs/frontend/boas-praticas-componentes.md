@@ -47,8 +47,8 @@
 
 ## Recomendações p/ *Definir componentes*
 
-- Publicar `components.md` com a tabela acima + props canônicas + estados (loading/empty/error).
-- Mapear cada F01–F05 do wireframe → 1 tela feature + primitivos reusados.
+- ~~Publicar `components.md`~~ → [`../components.md`](../components.md) (props + estados F01–F05).
+- Mapear cada F01–F05 do wireframe → 1 tela feature + primitivos reusados (feito no inventário).
 - Contratos alinhados ao envelope API: UI ramifica em `error.code`, não em string livre.
 - Adiar design system completo (Storybook, todos os atoms); EP01 = kit mínimo acima.
 - Stack FE: escolher kit copy-in compatível (web: Radix/shadcn-like; RN: primitives + NativeWind/Unistyles) **depois** da decisão de tecnologia — não antes.

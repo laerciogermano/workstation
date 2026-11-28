@@ -12,7 +12,7 @@ Em **Ver**, escolha **Ambos**, **Mobile** ou **Web** (link direto: `?ver=web`; a
 - Temas só na barra do topo (e no player): Preto, Meia-rosa, Branco, Branco preto, Branco preto rosa, Branco cinza, Invertido, Pink, Roxo (`?tema=invertido`). Sem galeria “Temas para escolher” embaixo.
 - **Invertido:** espelho do Preto (preto↔branco nos tokens; rosa/roxo/verde iguais). Foto/vídeo/overlay continuam escuros. Antes: sem este tema. Reverter: entrada `invertido` em `js/app.js` + bloco CSS `data-t=invertido` em `styles.css`.
 - **Branco preto rosa:** texto dos botões pretos branco; rosa só nos ícones do menu. Antes: `--btn-fg` rosa. Reverter: `--btn-fg:var(--detail)` no bloco `branco-preto-rosa` em `styles.css`.
-- **Branco cinza:** botão idle cinza; selecionado e hover = preto + texto branco. Card `.peer` do Random Call: preto, Seguir branco, badge `@handle` rosa com texto branco. Antes: texto do handle rosa / card cinza. Reverter: bloco `branco-cinza` em `styles.css`.
+- **Branco cinza:** botão idle cinza; selecionado e hover = preto + texto branco. Card `.peer` do Random Call: preto, Seguir branco, `@handle` em Pink Deep (texto). Antes: badge rosa com texto branco. Reverter: `.peer .handle` / `.handle.nm` no bloco `branco-cinza` em `styles.css`.
 - Base: [`../wireframes/completo.html`](../wireframes/completo.html) · [identidade final](../../marca/identidade-final/README.md).
 - Fotos Pexels: **uso interno apenas** ([origem](../../marca/fotos-criadoras/README.md)).
 - Cards do Explorar (F91/F93): placa só com **nome** e **@** (sem idade/categoria). Antes: `Nome, idade` + tag; reverter em `person` em `js/screens-b.js`.

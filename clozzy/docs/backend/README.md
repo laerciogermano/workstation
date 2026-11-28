@@ -9,5 +9,6 @@
 | [`boas-praticas-modelagem-conta.md`](boas-praticas-modelagem-conta.md) | Mercado vs schema (accounts/sessions/media) |
 | [`endpoints-conta-simplificada.md`](endpoints-conta-simplificada.md) | REST `/v1` · contratos F01–F05 |
 | [`boas-praticas-endpoints.md`](boas-praticas-endpoints.md) | Mercado vs endpoints (Nest · JWT · REST · S3) |
+| [`../../implementation-plan/EP-01-conta-simplificada.md`](../../implementation-plan/EP-01-conta-simplificada.md) | Plano de implementação + Gantt TSK |
 
 Voltar: remover o arquivo do EP e a linha deste índice.

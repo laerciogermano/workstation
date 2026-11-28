@@ -26,6 +26,8 @@ Marca / benchmarking: [`../marca/README.md`](../marca/README.md) · [concorrente
 | Endpoints Conta (EP01) | [`backend/endpoints-conta-simplificada.md`](backend/endpoints-conta-simplificada.md) | REST `/v1` + contratos F01–F05 | Pronto |
 | Plano de implementação EP01 | [`../implementation-plan/EP-01-conta-simplificada.md`](../implementation-plan/EP-01-conta-simplificada.md) | Passos TSK-002…009 · Como utilizar · árvore · BDDs | Pronto |
 | Gantt tasks backend | [`../7.tasks.md`](../7.tasks.md) · [`../tasks/`](../tasks/README.md) | Ordem de execução EP01 | Pronto |
+| Plano de implementação EP01 | [`../implementation-plan/EP-01-conta-simplificada.md`](../implementation-plan/EP-01-conta-simplificada.md) | Passos TSK-002…009 · Como utilizar · árvore · BDDs | Pronto |
+| Gantt tasks backend | [`../7.tasks.md`](../7.tasks.md) · [`../tasks/`](../tasks/README.md) | Ordem de execução EP01 | Pronto |
 | Boas práticas componentes (FE) | [`frontend/boas-praticas-componentes.md`](frontend/boas-praticas-componentes.md) | Mercado vs inventário UI — EP01 Conta | Pronto |
 | Wireframes | [`wireframes/`](wireframes/README.md) · [`completo.html`](wireframes/completo.html) · [`web/`](wireframes/web/README.md) | Mobile + web na mesma página · foto antes de Random Like · vídeo no Feed · EP33 Lives · EP34 região · EP35 Assistente IA | Pronto (v8 · 35 EP + Publicar foto · 179 F) |
 | Screens BDD | `screens-bdd.md` | Mesmos critérios, agrupados por tela | A produzir |

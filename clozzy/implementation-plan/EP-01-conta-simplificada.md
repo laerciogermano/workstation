@@ -12,7 +12,7 @@
 
 | Parte | Hoje | Falta |
 |-------|------|-------|
-| `clozzy/api/` | não existe | TSK-002…009 |
+| `clozzy/api/` | [scaffold](../api/README.md) (TSK-002): Common, `/health`, compose | TSK-003…009 |
 | `clozzy/web/` | scaffold: sessão, rotas, `Button`, tokens; telas placeholder | TSK-010…015 |
 | Integração | web testada só com API simulada | TSK-016 (e2e real + CI) |
 

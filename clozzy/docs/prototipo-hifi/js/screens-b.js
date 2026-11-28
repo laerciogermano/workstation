@@ -156,7 +156,8 @@ const shot = (k) => { const [p, z, o] = FOCO[k]; return `<img class="ph" src="${
 const person = (k, f = 'F54') => `<button class="pcard person" data-on="${isOn(k)}"${go(f)}>${shot(k)}<span class="presence">${dot(k)}${isOn(k) ? 'online agora' : 'offline'}</span><span class="plate"><b>${PEOPLE[k][0]}</b><small>@${PEOPLE[k][1]}</small></span></button>`;
 const searchBar = (v = '', attrs = '') => `<label class="search"${attrs}>${ico('search')}<input placeholder="nome ou @" value="${v}"></label>`;
 
-def('F91', brandTop(ib('search', 'Pesquisar', go('F92')) + ib('heart', 'Random Like', go('F17'))) + body(`
+def('F91', brandTop(ib('heart', 'Random Like', go('F17'))) + body(`
+  ${searchBar('', go('F92'))}
   ${presenceTabs()}
   ${chips([['Tudo'], ['Dança', 'F93'], ['Make'], ['Moda'], ['Viagem']])}
   <div class="pgrid">${person('duda')}${person('mel')}${person('ju')}${person('bia')}${person('tati')}${person('lara')}</div>`) + tabs('Explorar'));

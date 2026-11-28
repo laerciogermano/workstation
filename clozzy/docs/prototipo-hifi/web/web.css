@@ -70,6 +70,7 @@
 .win .pcard{height:260px}
 .win [data-screen=F93] .pgrid,.win .pgrid.lives{grid-template-columns:repeat(4,1fr)}
 .win [data-screen=F93] .pcard{height:300px}
+.win [data-screen=F91] .search{max-width:420px;align-self:center;width:100%}
 .win .pgrid.lives .pcard{height:360px}
 .win .grid.g4{grid-template-columns:repeat(4,1fr);gap:8px}
 .win .grid.g4 .tile{aspect-ratio:4/5}

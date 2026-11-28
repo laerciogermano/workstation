@@ -794,8 +794,8 @@ button[data-like].save.on .i{color:var(--fg);fill:var(--fg)}
 .phone[data-t=branco-cinza] .screen:not(.photo) .btn.ghost{border:0;background:var(--chip)}
 .phone[data-t=branco-cinza] .screen:not(.photo) .peer{background:#000;color:#fff}
 .phone[data-t=branco-cinza] .screen:not(.photo) .peer .who :is(b,small){color:#fff}
-.phone[data-t=branco-cinza] .screen:not(.photo) .peer .handle{color:var(--detail)}
-.phone[data-t=branco-cinza] .screen .handle.nm{color:var(--detail)}
+.phone[data-t=branco-cinza] .screen:not(.photo) .peer .handle{display:inline-flex;align-items:center;background:var(--detail);color:#fff;border-radius:999px;padding:1px 8px}
+.phone[data-t=branco-cinza] .screen .handle.nm{background:var(--detail);color:#fff}
 .phone[data-t=branco-cinza] .screen:not(.photo) .peer .mini.primary{background:#fff;color:#000}
 .phone[data-t=branco-cinza] .screen:not(.photo) :is(.chip.on,.sources button.on,.tools button.on,.rail button.on,.inbox .row.on,.call.on .i){--btn:#000;--btn-fg:#fff;background:#000;color:#fff}
 .phone[data-t=branco-cinza] .screen:not(.photo) :is(.sw.on,.cb.on,.rd.on,.msg.me,.toast,.toastfix,.stk,.tile.sel .tick){--btn:#000;--btn-fg:#fff}

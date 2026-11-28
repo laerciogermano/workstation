@@ -1,4 +1,5 @@
-// Play: abre um terminal à parte com uma IA trabalhando numa atividade do projeto.
+// Play: abre um terminal à parte com uma IA trabalhando numa atividade do projeto,
+// ou o Cursor local com o pedido já colado no chat (deeplink).
 //
 // O front só escolhe a IA (de uma lista fechada) e o id da atividade. O programa, o texto do pedido e as
 // opções são fixos aqui: título e descrição do cartão nunca entram numa linha de comando.
@@ -9,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"net/url"
 	"os"
 	osexec "os/exec"
 	"path/filepath"
@@ -23,13 +25,14 @@ const PlayProgram = "plans-play"
 
 type playAgent struct {
 	name string
-	// args monta os argumentos: sessão interativa já com o pedido, sem opções que pulem as permissões da IA
+	// args monta os argumentos da sessão em terminal; nil = abre o Cursor via deeplink
 	args func(prompt string) []string
 }
 
 var playAgents = map[string]playAgent{
 	"claude": {name: "Claude", args: func(p string) []string { return []string{p} }},
 	"gemini": {name: "Gemini", args: func(p string) []string { return []string{"--prompt-interactive", p} }},
+	"cursor": {name: "Cursor"},
 }
 
 var activityID = regexp.MustCompile(`^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}$`)
@@ -37,10 +40,10 @@ var activityID = regexp.MustCompile(`^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-f
 // CheckPlay exige exatamente uma IA conhecida e o id de uma atividade.
 func CheckPlay(args []string) error {
 	if len(args) != 2 {
-		return errors.New("uso: " + PlayProgram + " <claude|gemini> <id da atividade>")
+		return errors.New("uso: " + PlayProgram + " <claude|gemini|cursor> <id da atividade>")
 	}
 	if _, ok := playAgents[args[0]]; !ok {
-		return fmt.Errorf("IA não suportada: %q (use claude ou gemini)", args[0])
+		return fmt.Errorf("IA não suportada: %q (use claude, gemini ou cursor)", args[0])
 	}
 	if !activityID.MatchString(args[1]) {
 		return errors.New("id de atividade inválido")
@@ -57,6 +60,15 @@ func playPrompt(id string) string {
 		"grave o que produzir em attachments/" + id + "/output/ e um resumo da entrega em um arquivo .md novo em comments/" + id + "/."
 }
 
+// promptDeeplink monta o URL que abre o Cursor com o pedido já colado no chat (sem executar).
+func promptDeeplink(prompt string) string {
+	u := url.URL{Scheme: "cursor", Host: "anysphere.cursor-deeplink", Path: "/prompt"}
+	q := u.Query()
+	q.Set("text", prompt)
+	u.RawQuery = q.Encode()
+	return u.String()
+}
+
 // playSession é o que será aberto no terminal.
 type playSession struct {
 	Binary string   // caminho absoluto da IA
@@ -68,7 +80,10 @@ type playSession struct {
 // openWindow abre a sessão numa janela de terminal nova. Trocado nos testes.
 var openWindow = openTerminal
 
-// Play valida o pedido e abre o terminal. Não espera a IA terminar.
+// openCursorApp abre o projeto no Cursor e o chat com o pedido colado. Trocado nos testes.
+var openCursorApp = openCursor
+
+// Play valida o pedido e abre o terminal ou o Cursor. Não espera a IA terminar.
 func Play(root string, args []string, out io.Writer) error {
 	if err := CheckPlay(args); err != nil {
 		return err
@@ -81,6 +96,13 @@ func Play(root string, args []string, out io.Writer) error {
 	file := "activities/" + id + ".md"
 	if info, err := os.Stat(filepath.Join(dir, "activities", id+".md")); err != nil || !info.Mode().IsRegular() {
 		return fmt.Errorf("atividade não encontrada na pasta do projeto: %s", file)
+	}
+	if who.args == nil {
+		if err := openCursorApp(dir, playPrompt(id)); err != nil {
+			return fmt.Errorf("não abriu o Cursor: %w", err)
+		}
+		fmt.Fprintf(out, "Cursor aberto: prompt colado para %s. Revise e envie por lá.\n", file)
+		return nil
 	}
 	binary, err := osexec.LookPath(args[0])
 	if err == nil {

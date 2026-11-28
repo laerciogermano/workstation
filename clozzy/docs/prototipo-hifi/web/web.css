@@ -1,0 +1,195 @@
+/* Clozzy hi-fi web — sobre ../styles.css (mesmos tokens e temas), só o que muda no desktop; tudo preso a .win */
+
+/* ---------- janela ---------- */
+.phone.win{width:1282px;height:802px;border-radius:16px;padding:0;overflow:hidden;display:flex;flex-direction:column;border:1px solid #3a3a3a}
+.chrome{flex:none;height:44px;display:grid;grid-template-columns:100px 1fr 100px;align-items:center;padding:0 16px;background:#141414;border-bottom:1px solid #2A2A2A}
+.chrome .dots{display:flex;gap:8px}
+.chrome .dots i{width:12px;height:12px;border-radius:50%;background:#2A2A2A}
+.chrome .url{justify-self:center;display:flex;align-items:center;justify-content:center;gap:8px;width:420px;height:28px;border-radius:999px;background:#000;font:600 13px var(--ui);color:#E6E6E6}
+.chrome .url .i{width:14px;height:14px;color:#8C8C8C}
+.win .screen{width:100%;height:auto;flex:1;min-height:0;border-radius:0}
+.win .screen.has-rail{flex-direction:row}
+.win .screen::after{display:none}
+.win .page{--col:560px;--pad:max(24px,calc((100% - var(--col))/2));flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;position:relative}
+
+/* ---------- menu lateral (só nas telas marcadas no wireframe web) ---------- */
+.win .rail{flex:none;width:232px;display:flex;flex-direction:column;gap:4px;padding:20px 12px;border-right:1px solid var(--line);background:var(--bg)}
+.win .rail .logo{height:36px;align-self:flex-start;margin:0 0 20px 6px}
+.win .rail button{position:relative;display:flex;align-items:center;gap:14px;height:52px;padding:0 16px;border-radius:999px;font:800 16px var(--display);color:var(--muted)}
+.win .rail button.on{background:var(--chip);color:var(--fg)}
+.win .rail button.on .i{stroke-width:2.4}
+.win .rail button.mk{order:9;justify-content:center;background:var(--btn);color:var(--btn-fg);margin-top:12px}
+.win .rail button.mk .i{stroke-width:2.6}
+.win .rail .unread{position:absolute;right:18px;top:21px}
+
+/* ---------- coluna central ---------- */
+.win .top{padding:16px var(--pad) 4px;min-height:72px}
+.win .top h1{font-size:24px}
+.win .top h1.big{font-size:32px;padding-left:4px}
+.win .top.brand{padding-left:var(--pad);padding-right:var(--pad)}
+.win .top.brand h1{font-size:32px;padding-left:4px;flex:0 1 auto}
+.win .body{flex:0 1 auto;padding:8px var(--pad) 20px}
+.win .body.chat,.win .body:has(>.thread),.win .body:has(>.rv){flex:1}
+.win .body.nopad{padding:0 var(--pad) 16px}
+.win .dock{padding:4px var(--pad) 24px}
+.win .page:has(>.body.center){justify-content:center}
+.win .page:has(>.body.center)>.top{position:absolute;inset:0 0 auto}
+.win .body.center>*{max-width:100%}
+.win .body.center>.two,.win .body.center>.card,.win .body.center>.balance,.win .body.center>.linkbox,.win .body.center>.lk-list{align-self:stretch}
+.win .page:has(>.body.chat)>.composer,.win .page>.composer{padding:8px var(--pad) 20px}
+.win .chips.above{margin:0 var(--pad) 4px}
+.win .recorder,.win .picker{width:calc(100% - var(--pad)*2);margin:0 auto;padding-bottom:20px}
+.win .picker .emojis{grid-template-columns:repeat(12,1fr)}
+.win .picker .stickers{grid-template-columns:repeat(6,1fr)}
+.win .chips.floating{top:20px}
+
+/* larguras por tela */
+.win [data-screen] .page{--col:560px}
+.win :is([data-screen=F04],[data-screen=F17],[data-screen=F137]) .page{--col:440px}
+.win :is([data-screen=F54],[data-screen=F55],[data-screen=F57],[data-screen=F103],[data-screen=F109]) .page{--col:760px}
+.win :is([data-screen=F162],[data-screen=F144],[data-screen=F155]) .page{--col:760px}
+.win :is([data-screen=F51],[data-screen=F63],[data-screen=F74],[data-screen=F87],[data-screen=F91],[data-screen=F93],[data-screen=F128],[data-screen=F159],[data-screen=F167],[data-screen=F170]) .page{--col:920px}
+
+/* Direct em três colunas: menu · últimas conversas · mensagem */
+.win .has-inbox .rail{width:204px}
+.win .inbox{flex:none;width:340px;display:flex;flex-direction:column;gap:8px;padding:16px 12px;border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:none}
+.win .inbox>*{flex-shrink:0}
+.win .inbox header{display:flex;align-items:center;gap:4px;min-height:48px;padding-left:8px}
+.win .inbox h2{flex:1;font-weight:900;font-size:24px;letter-spacing:-.02em}
+.win .inbox .row{padding-inline:8px}
+.win .inbox .row.on{background:var(--chip);border-radius:18px}
+.win .inbox .tx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win .inbox .tx{min-width:0}
+.win [data-screen].has-inbox .page{--col:690px}
+.win .has-inbox .page .top [aria-label=Voltar]{display:none}
+.win .has-inbox .picker .emojis{grid-template-columns:repeat(8,1fr)}
+.win .has-inbox .picker .stickers{grid-template-columns:repeat(4,1fr)}
+
+/* grades largas */
+.win .pgrid{grid-template-columns:repeat(3,1fr);gap:12px}
+.win .pcard{height:260px}
+.win [data-screen=F93] .pgrid,.win .pgrid.lives{grid-template-columns:repeat(4,1fr)}
+.win [data-screen=F93] .pcard{height:300px}
+.win .pgrid.lives .pcard{height:360px}
+.win .grid.g4{grid-template-columns:repeat(4,1fr);gap:8px}
+.win .grid.g4 .tile{aspect-ratio:4/5}
+.win .publish .grid{grid-template-columns:repeat(5,1fr);margin:0}
+.win .publish .tile.story{aspect-ratio:4/5}
+.win .publish .sources{max-width:560px;width:100%;align-self:center}
+.win .publish .chips.kind{width:280px;align-self:center}
+.win .publish:has(.grid) .tile{aspect-ratio:1}
+.win [data-screen=F51] .list{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
+.win [data-screen=F128] .body{display:grid;grid-template-columns:1fr 1fr;align-content:start;column-gap:24px}
+.win [data-screen=F128] .balance{grid-column:1;grid-row:1}
+.win [data-screen=F128] .stats{grid-column:1;grid-row:2;align-self:start}
+.win [data-screen=F128] .list{grid-column:2;grid-row:1/span 3}
+
+/* perfil */
+.win .cover{height:200px;border-radius:0 0 24px 24px;overflow:hidden}
+.win .cover.tall{height:240px}
+.win .cover>.ib{top:12px}
+.win .cover.edit{border-radius:18px;height:180px}
+.win .cover.edit>.ib{top:auto}
+.win .two.pad,.win .nopad>.pad{width:420px;max-width:100%;align-self:flex-start}
+.win .body.nopad:has(>.cover)>.grid .tile{aspect-ratio:4/3}
+.win .hls{justify-content:flex-start;padding:0 16px}
+.win [data-screen=F78] .hls{justify-content:center}
+.phone.win[data-t] .screen .page>.body>.cover.tall{--bg:#000;--fg:#fff;--line:#2A2A2A}
+
+/* feed */
+.win .stories{justify-content:center}
+.win .post .media{height:520px;border-radius:18px;overflow:hidden}
+.win [data-screen=F67] .post .media,.win [data-screen=F69] .post .media{height:440px}
+.win .post header,.win .post>p{padding-inline:4px}
+.win .post .acts{padding-inline:0}
+
+/* publicar: prévia à esquerda, opções à direita */
+.win .page:has(>.publish>.preview){--col:880px}
+.win .body.publish:has(>.preview){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr;column-gap:24px;align-content:start}
+.win .publish:has(>.preview)>*{grid-column:2}
+.win .publish:has(>.preview)>.steps{grid-column:1/-1}
+.win .publish>.preview{grid-column:1;grid-row:2/span 4;height:500px}
+.win .page:has(>.publish>.preview.tall){--col:700px}
+.win .publish:has(>.preview.tall){grid-template-columns:300px minmax(0,1fr)}
+.win .publish>.preview.tall{height:520px}
+.win .page:has(>.publish>.preview)>.dock{--pad:max(24px,calc((100% - 560px)/2))}
+.win .preview{height:380px}
+
+/* Random Video: menu · vídeos (um em cima do outro) · chat */
+.win :is([data-screen=F06],[data-screen=F07],[data-screen=F08]) .page{flex-direction:row}
+.win .rvcall{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px;padding:16px;border-right:1px solid var(--line)}
+.win .duo .ph{position:absolute;inset:0}
+.win .rvcall .callbar{flex:none;align-self:center;width:100%;max-width:480px}
+.win .rvchat{--pad:16px;flex:0 0 400px;min-width:0;min-height:0;display:flex;flex-direction:column}
+.win .rvchat .body{flex:1}
+
+/* conversa */
+.win .duo{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.win .duo>div{position:relative;min-height:0;border-radius:24px;overflow:hidden;background:var(--s2)}
+.win .duo span{position:absolute;left:12px;bottom:12px;background:#000;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
+.win .duo .live{top:12px;bottom:auto;background:#E0005A}
+.win .msg{max-width:70%}
+.win .msg.media{width:220px;height:260px}
+
+/* tela cheia: shorts e stories em coluna vertical, chamada e câmera em paisagem */
+.win .full:not(.sheeted){flex:1;width:430px;max-width:100%;margin:12px auto;border-radius:24px}
+.win .full.wide{width:calc(100% - 32px)}
+.win .full.short{overflow:visible;margin-block:16px}
+.win .full.short>.bg{border-radius:24px}
+.win .full.short .over{padding-bottom:16px}
+.win .over{padding:16px 12px}
+.win .full.short .side{right:-76px;bottom:0}
+.win .short-top .logo{display:none}
+.win .short-top{justify-content:space-between}
+.win .short-top .sp{display:none}
+.win .full .toastfix{bottom:90px}
+.win .full.short .toastfix{top:68px;bottom:auto}
+.win .full.wide .selfview{width:240px;height:150px}
+.win .full.wide .calls,.win .full.wide .consent{align-self:center}
+.win .full.wide .calls{width:360px}
+.win .full.wide .selfview+.consent{margin-top:auto}
+.win .viewer{display:flex;justify-content:center;background:#000}
+.win .viewer>.ph{width:430px;height:calc(100% - 24px);margin:12px 0;border-radius:24px}
+.win .viewer.solo{flex:1}
+.win .viewer-top{top:28px;left:50%;right:auto;width:406px;transform:translateX(-50%)}
+.win .line{display:flex;align-items:center;gap:8px}
+.win .line>.btn{width:auto}
+.win .onair{display:inline-flex;align-items:center;gap:6px;background:#000;color:#fff;border-radius:999px;padding:4px 10px;font:800 12px var(--display);white-space:nowrap}
+.win .onair i{width:8px;height:8px;border-radius:50%;background:#E0005A}
+.win .pcard .onair{position:absolute;left:8px;top:8px}
+.win .lchat{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.win .lmsg{background:#000;color:#fff;border-radius:14px;padding:6px 12px;font-size:13px;max-width:320px}
+.win .live-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:360px;align-self:center}
+.win .live-acts .btn{background:#000;color:#fff}
+.win [data-screen=F163] .lchat~.live-acts{margin-top:4px}
+.win .cam{position:relative;flex:none;height:320px;border-radius:24px;overflow:hidden}
+.win .cam .plate{position:absolute;left:12px;top:12px}
+.phone.win[data-t] .screen :is(.onair,.lmsg,.live-acts,.duo span){--fg:#fff;--bg:#000}
+
+/* folhas viram diálogo; comentários viram painel */
+.win .sheeted{justify-content:center;align-items:center}
+.win .sheet{width:480px;max-width:calc(100% - 48px);max-height:calc(100% - 48px);border-radius:24px;padding:24px}
+.win .sheet .grab{display:none}
+.win .sheeted>.short-top{display:none}
+.win [data-screen=F85] .sheeted{flex-direction:row;align-items:stretch;justify-content:flex-end}
+.win [data-screen=F85] .sheeted>.bg{width:430px;height:calc(100% - 32px);left:calc(50% - 405px);top:16px;filter:none;border-radius:24px;transform:none}
+.win [data-screen=F85] .shade{background:none}
+.win [data-screen=F85] .sheet{width:440px;max-height:none;border-radius:0;border-left:1px solid var(--line)}
+.win [data-screen=F85] .sheet .composer{margin-top:auto}
+
+/* avisos */
+.win .toast,.win .toastfix{left:0;right:0;margin-inline:auto;width:max-content;max-width:calc(100% - 48px)}
+.win .toast{top:auto;bottom:24px}
+.win .page>.body>.toastfix,.win .page>.toastfix{bottom:24px}
+
+/* permissão do navegador */
+.win .desk{flex:1;position:relative;display:flex;align-items:center;justify-content:center;background:var(--bg)}
+.win .desk .osdialog{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:400px;margin:0;background:var(--s2);text-align:left}
+.win .desk .push{position:absolute;right:20px;bottom:20px;width:360px;margin:0}
+
+/* ponteiro */
+.win :is(.btn,.mini,.chip,.ib,.round,.lk-btn):not([disabled]):hover{filter:brightness(.86)}
+.win :is(.row[data-go],.row[data-toggle],.row[data-radio],.req[data-go],.room):hover{background:var(--s2);box-shadow:0 0 0 8px var(--s2);border-radius:10px}
+.win .rail button:not(.mk):hover{background:var(--s2);color:var(--fg)}
+.win :is(.tile,.pcard,.rail .mk):hover{filter:brightness(.88)}
+.win input[disabled],.win button[disabled]{cursor:default}

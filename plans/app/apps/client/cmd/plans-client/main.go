@@ -25,7 +25,7 @@ import (
 	"github.com/laerciogermano/plans-client/internal/service"
 )
 
-var version = "0.2.0"
+var version = "0.3.0"
 
 const defaultHub = "wss://plans.laerciogermano.com/ws"
 
@@ -37,7 +37,7 @@ const usage = `plans-client — executa na sua máquina os comandos pedidos pelo
   plans-client allow --any-args -- <programa>             libera o programa com quaisquer argumentos
   plans-client allow --script <texto> [--shell <nome>]    libera um script exato
   plans-client allow --list | --clear                     mostra ou apaga as liberações
-  plans-client play <claude|gemini> <id da atividade>     abre um terminal com a IA na atividade
+  plans-client play <claude|gemini|cursor> <id>           terminal (claude/gemini) ou Cursor com prompt colado
   plans-client allow --any-args -- plans-play             libera o botão play em qualquer atividade
   plans-client start | stop                               liga ou desliga o início junto com o login
   plans-client status                                     mostra o pareamento
@@ -266,7 +266,7 @@ func allow(args []string) error {
 	return nil
 }
 
-// playActivity abre o terminal com a IA. É o que o client chama quando o front pede "plans-play".
+// playActivity abre o terminal (claude/gemini) ou o Cursor com o prompt colado. É o que o client chama quando o front pede "plans-play".
 func playActivity(args []string) error {
 	fs := flag.NewFlagSet("play", flag.ContinueOnError)
 	dir := fs.String("dir", "", "pasta do projeto (padrão: a pareada)")

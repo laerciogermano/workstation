@@ -4,12 +4,12 @@ import type { Assignee } from './format.ts';
 /** Programa reservado, atendido pelo próprio client (apps/client/internal/play). */
 export const PLAY_PROGRAM = 'plans-play';
 
-export const PLAY_AGENTS = { claude: 'Claude', gemini: 'Gemini' } as const;
+export const PLAY_AGENTS = { claude: 'Claude', gemini: 'Gemini', cursor: 'Cursor' } as const;
 export type PlayAgent = keyof typeof PLAY_AGENTS;
 
 /**
- * Qual IA o responsável é: precisa ser do tipo `ai` e ter "claude" ou "gemini" como palavra no id ou no nome.
- * Devolve null para pessoas, máquinas, outras IAs e nomes que citam as duas.
+ * Qual IA o responsável é: precisa ser do tipo `ai` e ter "claude", "gemini" ou "cursor" como palavra no id ou no nome.
+ * Devolve null para pessoas, máquinas, outras IAs e nomes que citam mais de uma.
  */
 export function agentOf(assignee: Assignee | undefined): PlayAgent | null {
   if (assignee?.type !== 'ai') return null;
@@ -21,8 +21,8 @@ export function agentOf(assignee: Assignee | undefined): PlayAgent | null {
 /** Só a IA e o id: título e descrição nunca vão no comando. */
 export const playCommand = (agent: PlayAgent, activityId: string) => ({ program: PLAY_PROGRAM, args: [agent, activityId] });
 
-/** Primeira versão do client que sabe atender o play; as anteriores procuram "plans-play" no PATH. */
-export const PLAY_MIN_CLIENT = [0, 2] as const;
+/** Primeira versão do client que sabe atender o play com Cursor; as anteriores procuram "plans-play" no PATH ou não conhecem cursor. */
+export const PLAY_MIN_CLIENT = [0, 3] as const;
 
 /** false só quando a versão é reconhecidamente antiga: uma versão fora do formato fica por conta do client. */
 export function supportsPlay(version: string): boolean {

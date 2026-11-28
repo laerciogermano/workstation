@@ -620,6 +620,37 @@ button[data-like].save.on .i{color:var(--fg);fill:var(--fg)}
 .rv .live{top:12px;bottom:auto;background:var(--detail);color:var(--on-detail)}
 .body:has(>.rv){flex-shrink:1}
 .body>.rv{flex-shrink:1}
+/* chamada: o outro em tela cheia, você no canto */
+.phone:not(.win) .rv{position:relative}
+.rv>.rv-me{position:absolute;top:10px;right:10px;width:84px;height:112px;border:2px solid #000;border-radius:14px;overflow:hidden}
+.rv>.rv-me span{left:6px;bottom:6px;padding:2px 8px;font-size:10px}
+.phone:not(.win) .body.rvcall{gap:10px}
+.phone:not(.win) .body.rvcall>.rv{flex:1 1 0;min-height:180px}
+.phone:not(.win) .body.rvcall>.thread{margin-top:0}
+.callbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:6px}
+.callbar .btn{min-height:46px;padding:0 8px;gap:6px;font-size:14px}
+
+/* menu com 7 itens */
+.phone:not(.win) .tabs button{flex:1 1 0;min-width:0;font-size:9.5px;white-space:nowrap}
+.phone:not(.win) .tabs button[aria-label="Random Video"]{flex-grow:1.45}
+.phone:not(.win) .tabs button.mk .i{width:40px;padding:5px 9px}
+.phone:not(.win) .tabs .unread{right:8px}
+
+/* lives */
+.phone:not(.win) .line{display:flex;align-items:center;gap:8px}
+.phone:not(.win) .line>.btn{width:auto}
+.phone:not(.win) .onair{display:inline-flex;align-items:center;gap:6px;background:#000;color:#fff;border-radius:999px;padding:4px 10px;font:800 12px var(--display);white-space:nowrap}
+.phone:not(.win) .onair i{width:8px;height:8px;border-radius:50%;background:#E0005A}
+.phone:not(.win) .pcard .onair{position:absolute;left:8px;top:8px}
+.phone:not(.win) .lchat{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.phone:not(.win) .lmsg{background:#000;color:#fff;border-radius:14px;padding:6px 12px;font-size:13px;max-width:300px}
+.phone:not(.win) .live-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.phone:not(.win) .live-acts .btn{background:#000;color:#fff}
+.phone:not(.win) .composer.on-photo .like.on .i{color:#E0005A;fill:#E0005A}
+.phone:not(.win) .cam{position:relative;flex:none;height:300px;border-radius:24px;overflow:hidden}
+.phone:not(.win) .cam .plate{position:absolute;left:12px;top:12px}
+.phone[data-t]:not(.win) .screen :is(.onair,.lmsg,.live-acts,.cam .plate){--fg:#fff;--bg:#000}
+
 .like-card{position:relative;height:480px;border-radius:24px;overflow:hidden}
 .like-card .plate{position:absolute;left:12px;right:12px;bottom:12px}
 .like-acts{display:flex;justify-content:space-around;align-items:center;margin-top:4px}

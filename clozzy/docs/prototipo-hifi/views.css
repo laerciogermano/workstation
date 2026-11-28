@@ -1,0 +1,36 @@
+/* ver: ambos · mobile · web — o celular segue styles.css; aqui entra o que muda com a janela de navegador */
+.viewbar{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--c4)}
+.viewbar span{margin-right:6px}
+.vbtn{height:32px;padding:0 14px;border-radius:999px;border:1px solid var(--c3);font:800 13px var(--display);color:#fff;background:#000}
+.vbtn.on{background:#fff;border-color:#fff;color:#000}
+.filters .viewbar{margin-right:16px}
+.versoes{display:flex;align-items:flex-start;gap:12px}
+#stage .versoes{align-items:center;gap:24px}
+body[data-ver=mobile] .versoes>.phone.win,body[data-ver=web] .versoes>.phone:not(.win){display:none}
+body:not([data-ver=web]) #fs{display:none}
+body[data-ver=mobile] .web-only{display:none}
+
+/* galeria */
+body:not([data-ver=mobile]) .shot{width:513px}
+body:not([data-ver=mobile]) .shot:not([hidden])~.shot:not([hidden])::before{top:150px}
+body:not([data-ver=mobile]) .thumbph{width:513px;height:321px;border-radius:8px}
+body:not([data-ver=mobile]) .thumbph .phone{zoom:.4}
+body[data-ver=ambos] .shot,body[data-ver=ambos] .thumbph{width:680px}
+body[data-ver=ambos] .shot:not([hidden])~.shot:not([hidden]){margin-left:12px}
+
+/* player */
+body:not([data-ver=mobile]) .stage-themes{right:auto;top:auto;left:50%;bottom:16px;transform:translateX(-50%);flex-direction:row}
+.stagebar{flex-wrap:wrap;right:12px;align-items:center}
+@media(min-width:1101px){body:not([data-ver=mobile]) #player{grid-template-columns:240px minmax(0,1fr) 280px}}
+body #player.full{grid-template-columns:minmax(0,1fr);grid-template-areas:"stage"}
+#player.full #plist,#player.full #pnotes,#player.full .stage-themes{display:none}
+#player.full #pn-toggle{display:none}
+body[data-ver=web] #player.full .phone.win{zoom:1;width:100%;height:100%;border:0;border-radius:0;padding-top:0}
+body[data-ver=web] #player.full #stage{padding-top:60px;align-items:stretch}
+body[data-ver=web] #player.full .versoes{width:100%;height:100%}
+@media(max-width:760px){
+  body:not([data-ver=mobile]) .shot,body:not([data-ver=mobile]) .thumbph{width:333px}
+  body:not([data-ver=mobile]) .thumbph{height:209px}
+  body:not([data-ver=mobile]) .thumbph .phone{zoom:.26}
+  body[data-ver=ambos] .shot,body[data-ver=ambos] .thumbph{width:442px}
+}

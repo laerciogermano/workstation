@@ -10,6 +10,7 @@
 | `/apresentacao/` | [`../docs/apresentacao/`](../docs/apresentacao/README.md) |
 | `/wireframes/` | [`../docs/wireframes/`](../docs/wireframes/README.md) |
 | `/prototipo-hifi/` | [`../docs/prototipo-hifi/`](../docs/prototipo-hifi/README.md) |
+| `/prototipo-hifi/web/` | redireciona para `/prototipo-hifi/?ver=web` |
 | `/prototipo/` | [`../docs/prototipo-v2/`](../docs/prototipo-v2/README.md) |
 | `/marca/` | [`../marca/identidade-verde-letras-redondas/`](../marca/identidade-verde-letras-redondas/README.md) |
 

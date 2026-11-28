@@ -20,3 +20,14 @@ func openTerminal(s playSession) error {
 	}
 	return nil
 }
+
+// openCursor abre a pasta do projeto no Cursor e o chat com o pedido já colado (deeplink; não executa).
+func openCursor(dir, prompt string) error {
+	if out, err := osexec.Command("/usr/bin/open", "-a", "Cursor", dir).CombinedOutput(); err != nil {
+		return fmt.Errorf("abra o Cursor ou instale o app: %w: %s", err, strings.TrimSpace(string(out)))
+	}
+	if out, err := osexec.Command("/usr/bin/open", promptDeeplink(prompt)).CombinedOutput(); err != nil {
+		return fmt.Errorf("%w: %s", err, strings.TrimSpace(string(out)))
+	}
+	return nil
+}

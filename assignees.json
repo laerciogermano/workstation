@@ -17,6 +17,11 @@
       "type": "ai"
     },
     {
+      "id": "cursor",
+      "name": "Cursor",
+      "type": "ai"
+    },
+    {
       "id": "terminal",
       "name": "Terminal",
       "type": "machine"

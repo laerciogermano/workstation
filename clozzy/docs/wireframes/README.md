@@ -30,15 +30,16 @@ Landing removida do wireframe.
 
 ## Ordem
 
-`EP01` Conta → … → `EP34` Limitar por região. Contagens: **34 EP + Publicar foto · 172 F**.
+`EP01` Conta → `EP02` → `EP03` → `EP05` … `EP10` → `EP12` → `EP13` → **`EP11` Mensagem temporária** → `EP14` Bate-papo → **Publicar foto** → `EP04` Random Like → `EP15` Perfil → … → `EP34` Limitar por região (códigos mantidos). Contagens: **34 EP + Publicar foto · 172 F**.
 
-- **Publicar foto** (antes de Random Like): F63–F66.
+- **Publicar foto** (antes de Random Like): F63–F66. Os dois ficam antes de Perfil.
 - **Feed (EP16):** ver + interações + **Publicar vídeo** F170–F173 (separado da foto).
 
 - **Menu:** Random Video · Shorts · Lives · Explorar · + · Direct · Conta — Random Video em primeiro; Shorts e Lives separados.
 - **Direct ≠ Random Video:** são coisas distintas, cada um com item próprio no menu; o Direct não tem aba random (F10 removida; numeração mantida).
 - **Lives (EP33):** item próprio no menu; presença contínua (ex-MMTV) — grade, assistir, perfil do host, iniciar, no ar, fim. Separado de **Random Video (EP02)** (tela = chamada; pular / stop / denunciar; vídeo+msgs; stream efêmero; sem “entrar”).
-- **Random Video em tela inteira:** sem menu fixo (nem embaixo no celular, nem lateral na web); a barra de texto é a última coisa da tela; sai por ← ou stop.
+- **Random Video:** no celular, tela inteira sem menu, com a barra de texto por último (sai por ← ou stop); na web, três colunas: menu · vídeos empilhados · chat.
+- **Notificações (F20–F31) na web:** menu lateral e notificações no centro.
 - **Limitar por região (EP34):** detectar país · bloqueio · feed filtrado · config do criador · close/oferta.
 - **Clozzy Link:** página de links (Linktree) — cadastrar, ordenar, compartilhar.
 

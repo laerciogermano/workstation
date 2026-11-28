@@ -1,0 +1,31 @@
+# Clozzy — Protótipo de alta fidelidade
+
+**Por quê:** ver as telas do wireframe já na identidade final, no celular e no navegador, num só lugar.  
+**Importante:** 172 telas, mesmos códigos do wireframe (EP01–EP34 + Publicar foto · F01–F173, sem F10); tema padrão preto.  
+**No fluxo:** wireframes + identidade → **protótipo hi-fi** → componentes → desenvolvimento.
+
+Abrir: [`index.html`](index.html) (direto no navegador). Link de uma tela: `index.html#F62`.  
+Em **Ver**, escolha **Ambos**, **Mobile** ou **Web** (link direto: `?ver=web`; a escolha fica salva).
+
+- Abertura, galeria por épico com filtro de persona, decisões e rastreabilidade (padrão do [v2](../prototipo-v2/README.md) e do [mobile](../prototipo-mobile/index.html)).
+- Modo navegável: lista · telas · notas; celular e navegador andam juntos. `← →` telas, `⌫` voltar, `H` áreas clicáveis, `T` próximo tema, `F` tela cheia (só em Web), `Esc` fechar.
+- Temas só na barra do topo (e no player): Preto, Meia-rosa, Branco, Pink, Roxo (`?tema=branco`). Sem galeria “Temas para escolher” embaixo.
+- Base: [`../wireframes/completo.html`](../wireframes/completo.html) · [identidade final](../../marca/identidade-final/README.md).
+- Fotos Pexels: **uso interno apenas** ([origem](../../marca/fotos-criadoras/README.md)).
+
+| Arquivo | O que é |
+|---|---|
+| `js/meta.js` | Épicos, códigos, nomes, personas e telas com menu na web (extraídos do wireframe) |
+| `js/ui.js` | Componentes |
+| `js/screens-a.js` · `b` · `c` | Telas F01–F53 · F54–F101 · F102–F158 |
+| `js/screens-d.js` | F159–F173 e ajustes do wireframe atual (só mobile) |
+| [`web/`](web/README.md) | Telas, moldura e estilo do navegador |
+| `js/sets.js` · `js/views.js` | Dois conjuntos de telas na mesma página e o seletor **Ver** |
+| `views.css` | Layout de cada visualização |
+| `js/app.js` · `styles.css` | Galeria, player e tokens |
+
+## Rollback
+
+```bash
+rm -rf clozzy/docs/prototipo-hifi
+```

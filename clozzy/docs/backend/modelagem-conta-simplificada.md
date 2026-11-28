@@ -15,7 +15,7 @@ crachá = projeção (account + avatar) — sem tabela
 | Entidade | Papel |
 |----------|--------|
 | `accounts` | Conta criada no 1º UUID (F01); hub (F02); status (F05) |
-| `sessions` | Aparelho/sessão ativa (F01, F05 sair) |
+| `sessions` | Sessões e vínculo UUID do aparelho → conta (F01, F05) |
 | `media_assets` | Foto de perfil (F03) |
 
 ## Tabelas
@@ -40,22 +40,21 @@ Constraints: `CHECK (status IN (…))`; `CHECK (handle IS NULL OR handle ~ '^[a-
 
 ### `sessions`
 
-Sessão de um aparelho ligada à conta: UUID local do cliente, hash do token, metadados de origem e revogação (sair deste aparelho).
+Sessão de um aparelho ligada à conta: hash do UUID local, metadados de origem e revogação. As linhas revogadas guardam o vínculo aparelho → conta: **não expurgar** o hash de conta não excluída.
 
 | Coluna | Tipo | Regra | Descrição |
 |--------|------|--------|-----------|
 | `id` | `bigint generated always as identity` | PK | Identificador interno da sessão |
 | `public_id` | `uuid` NOT NULL UNIQUE | | ID público da sessão (listar / revogar aparelhos) |
 | `account_id` | `bigint` NOT NULL FK → `accounts` | ON DELETE CASCADE | Conta dona desta sessão de aparelho |
-| `client_uuid` | `uuid` NOT NULL | UUID local do aparelho | UUID gerado/persistido no cliente (F01) |
-| `token_hash` | `text` NOT NULL | hash do token de sessão | Hash do JWT/cookie; nunca o token em claro |
+| `client_uuid_hash` | `bytea` NULL | SHA-256 do UUID v4; null = desvinculado (conta excluída) | Credencial do aparelho; nunca em claro |
 | `user_agent` | `text` NULL | | UA do aparelho no login/abertura (auditoria) |
 | `ip` | `inet` NULL | | IP de origem na criação/último uso |
 | `created_at` | `timestamptz` NOT NULL | | Quando a sessão foi criada |
 | `last_seen_at` | `timestamptz` NOT NULL | | Última atividade autenticada neste aparelho |
-| `revoked_at` | `timestamptz` NULL | sair deste aparelho | Fim da sessão; null = ainda válida |
+| `revoked_at` | `timestamptz` NULL | sair / desativar / excluir | Fim da sessão; null = ainda válida |
 
-Unique parcial: `(client_uuid) WHERE revoked_at IS NULL`.
+Unique parcial: `(client_uuid_hash) WHERE revoked_at IS NULL`. Conta do aparelho = linha mais recente (`id` maior) com o hash.
 
 ### `media_assets`
 
@@ -71,7 +70,7 @@ Metadados de arquivo no object storage (neste EP só avatar): dono, chave, mime,
 | `mime_type` | `text` NOT NULL | | Content-Type (ex.: `image/jpeg`) |
 | `byte_size` | `bigint` NOT NULL CHECK > 0 | | Tamanho em bytes do objeto |
 | `created_at` | `timestamptz` NOT NULL | | Quando o upload foi gravado |
-| `deleted_at` | `timestamptz` NULL | remover foto | Soft delete da foto; null = vigente |
+| `deleted_at` | `timestamptz` NULL | remover / trocar / excluir conta | Soft delete (objeto sai do storage); null = vigente |
 
 `CHECK (kind IN ('avatar'))`.
 
@@ -100,8 +99,7 @@ create table sessions (
   id bigint generated always as identity primary key,
   public_id uuid not null unique,
   account_id bigint not null references accounts (id) on delete cascade,
-  client_uuid uuid not null,
-  token_hash text not null,
+  client_uuid_hash bytea,
   user_agent text,
   ip inet,
   created_at timestamptz not null default now(),
@@ -111,8 +109,10 @@ create table sessions (
 
 create index sessions_account_id_idx on sessions (account_id);
 create unique index sessions_client_uuid_active_uidx
-  on sessions (client_uuid)
+  on sessions (client_uuid_hash)
   where revoked_at is null;
+create index sessions_client_uuid_idx
+  on sessions (client_uuid_hash, id desc);
 
 create table media_assets (
   id bigint generated always as identity primary key,
@@ -137,7 +137,7 @@ alter table accounts
 
 | # | Query | Índice |
 |---|--------|--------|
-| 1 | Abrir app: sessão ativa por `client_uuid` | `sessions_client_uuid_active_uidx` |
+| 1 | Abrir app: última sessão por `client_uuid_hash` | `sessions_client_uuid_idx` |
 | 2 | Hub Conta por `accounts.public_id` | unique `public_id` |
 | 3 | Sessões do account (sair / listar aparelhos) | `sessions_account_id_idx` |
 | 4 | Handle disponível | `accounts_handle_active_uidx` |
@@ -147,13 +147,13 @@ alter table accounts
 
 | F | Regra de dados |
 |---|----------------|
-| F01 | Sem sessão ativa p/ `client_uuid` → cria `accounts` + `sessions` |
+| F01 | Hash conhecido → mesma conta (reusa sessão ativa ou insere outra); desconhecido → cria `accounts` + `sessions`; desativada só volta com `reactivate` (`status = active`) |
 | F02 | Lê account (+ avatar); handle null → UI `@voce` |
 | F03 | Insert `media_assets` (avatar); aponta `avatar_asset_id`; remover → `deleted_at` + SET NULL |
 | F04 | Sem persistência — monta de `public_id`, handle, avatar |
-| F05 sair | `sessions.revoked_at = now()`; cliente apaga UUID local |
-| F05 desativar | `status = deactivated` |
-| F05 excluir | `status = deleted`, `deleted_at = now()`; revoga sessões |
+| F05 sair | `sessions.revoked_at = now()`; hash mantido |
+| F05 desativar | `status = deactivated`; revoga sessões; hash mantido |
+| F05 excluir | `status = deleted`, `deleted_at = now()`; `handle`, `display_name`, `avatar_asset_id` = null; avatar soft-delete + apaga objeto; sessões revogadas com `client_uuid_hash = null` |
 
 ## Fora deste EP (ganchos)
 

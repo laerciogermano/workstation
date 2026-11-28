@@ -148,6 +148,7 @@ export const DEFAULT_ASSIGNEES: Assignee[] = [
   { id: 'eu', name: 'Eu', type: 'person' },
   { id: 'claude', name: 'Claude', type: 'ai' },
   { id: 'gemini', name: 'Gemini', type: 'ai' },
+  { id: 'cursor', name: 'Cursor', type: 'ai' },
   { id: 'terminal', name: 'Terminal', type: 'machine' },
 ];
 

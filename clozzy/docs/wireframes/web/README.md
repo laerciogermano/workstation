@@ -7,8 +7,10 @@
 
 ## Layout web
 
-- Menu: Random Video · Shorts · Lives · Explorar · + · Direct · Conta (mesmo do mobile), no rail esquerdo (36 telas)
+- Menu: Random Video · Shorts · Lives · Explorar · + · Direct · Conta (mesmo do mobile), no rail esquerdo (50 telas)
 - **Direct (F09, F11–F16 e F32–F46):** três colunas na mesma tela — menu · últimas conversas · mensagem
+- **Random Video (F06–F08):** três colunas — menu · vídeos (um em cima do outro) · chat. No celular segue em tela inteira
+- **Notificações (F20–F31):** menu lateral (sem item aceso) e conteúdo no centro
 - Demais telas: só chrome + conteúdo centrado
 - Sem sugestões, sem “Mais”, sem nav inventada
 

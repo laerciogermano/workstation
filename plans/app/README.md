@@ -37,14 +37,15 @@ Com a chave configurada, **criar um card pelo título já preenche a descrição
 
 ## Play: executar a atividade com a IA
 
-Quando o responsável é uma IA, o cartão ganha um botão **▶** (na árvore, no Kanban e no cartão aberto). Ele abre uma janela de terminal à parte, no seu computador, com a IA trabalhando na atividade: o **Claude** (`claude "<pedido>"`) ou o **Gemini** (`gemini --prompt-interactive "<pedido>"`). A sessão é interativa e usa as permissões normais da IA: acompanhe e aprove as ações por lá.
+Quando o responsável é uma IA, o cartão ganha um botão **▶** (na árvore, no Kanban e no cartão aberto). **Claude** e **Gemini** abrem um terminal à parte (`claude "<pedido>"` / `gemini --prompt-interactive "<pedido>"`). **Cursor** abre o app local neste projeto e cola o pedido no chat via deeplink (`cursor://anysphere.cursor-deeplink/prompt?text=…`) — não executa sozinho; revise e envie no Cursor.
 
-- **Quem é IA:** responsável de tipo `ai` em `assignees.json` com a palavra `claude` ou `gemini` no id ou no nome. Projetos novos já trazem os dois; num projeto antigo, acrescente `{ "id": "gemini", "name": "Gemini", "type": "ai" }` em `items`. Outras IAs não têm o botão.
-- **Preparar:** instale os comandos (`claude`; Gemini com `npm install -g @google/gemini-cli`), com login feito; recompile o client (`npm run client:build`) e rode `plans-client run` de novo num terminal que os enxergue no `PATH`.
+- **Quem é IA:** responsável de tipo `ai` em `assignees.json` com a palavra `claude`, `gemini` ou `cursor` no id ou no nome. Projetos novos já trazem os três; num projeto antigo, acrescente `{ "id": "cursor", "name": "Cursor", "type": "ai" }` (ou gemini/claude) em `items`. Outras IAs não têm o botão.
+- **Preparar:** client **≥ 0.3.0** (`npm run client:build` + `plans-client run`). Claude/Gemini: comandos no `PATH` com login. Cursor: app instalado (macOS) ou CLI/`xdg-open` (Linux).
 - **Liberar:** como qualquer comando, o play pergunta no terminal do client (`u` uma vez, `s` sempre para aquela atividade e IA, `n` negar). Para não perguntar em nenhuma atividade: `plans-client allow --any-args -- plans-play`.
-- **Botão:** sem client, abre o pareamento; pulsando, espera a sua aprovação; vermelho, o último play não abriu (o motivo aparece ao passar o mouse e na lista de comandos). Sem client rodando num terminal, só funciona o que já foi liberado.
-- **O que vai no comando:** `plans-play <claude|gemini> <id>`, e só. O client monta o pedido (um texto fixo que manda ler `activities/<id>.md` — inclusive o bloco `SYSTEM PROMPT` embutido —, os pais e os anexos); título e descrição nunca entram numa linha de comando. A saída da execução registra só a abertura do terminal, não o trabalho da IA, e cancelar ali não fecha a janela.
-- **Sistemas:** testado no macOS (app Terminal). No Linux usa o primeiro emulador encontrado (não testado); no Windows ainda não abre.
+- **Botão:** sem client, abre o pareamento; pulsando, espera a sua aprovação; vermelho, o último play não abriu (o motivo aparece ao passar o mouse e na lista de comandos). Sem client rodando num terminal, só funciona o que já foi liberado. Client &lt; 0.3 pede atualização (play com Cursor).
+- **O que vai no comando:** `plans-play <claude|gemini|cursor> <id>`, e só. O client monta o pedido fixo (ler `activities/<id>.md`, pais e anexos); título e descrição nunca entram na linha de comando nem no deeplink além desse texto fixo. A saída registra só a abertura (terminal ou Cursor), não o trabalho da IA; cancelar no client não fecha a janela/app.
+- **Sistemas:** Claude/Gemini testados no macOS (Terminal); Linux via primeiro emulador (não testado); Windows ainda sem terminal. Cursor: macOS via `open -a Cursor` + deeplink; Linux via CLI/`xdg-open`; Windows via `cursor` + `start` no deeplink.
+- **Antes → depois:** play só Claude/Gemini em terminal → também Cursor com prompt colado; client mínimo `0.2` → `0.3`. Voltar: remover `cursor` de `PLAY_AGENTS`/`playAgents`/`DEFAULT_ASSIGNEES` e restaurar versão `0.2.0` / `PLAY_MIN_CLIENT [0,2]`.
 
 ## Client
 
@@ -52,7 +53,7 @@ Quando o responsável é uma IA, o cartão ganha um botão **▶** (na árvore, 
 plans-client pair <código> --dir <pasta> [--hub <url>]
 plans-client run [--no-prompt]
 plans-client allow -- <programa> [argumentos]     | --any-args -- <programa> | --script <texto> | --list | --clear
-plans-client play <claude|gemini> <id>            (o que o botão ▶ executa; também serve à mão)
+plans-client play <claude|gemini|cursor> <id>     (o que o botão ▶ executa; também serve à mão)
 plans-client start | stop | status | unpair | version
 ```
 

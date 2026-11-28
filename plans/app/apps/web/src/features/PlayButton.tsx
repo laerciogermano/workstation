@@ -18,6 +18,7 @@ export function PlayButton({ activity, app, tabIndex, wide }: Props) {
   const agent = agentOf(app.snapshot.assignees.find((a) => a.id === activity.assignee));
   if (!agent) return null;
   const name = PLAY_AGENTS[agent];
+  const viaCursor = agent === 'cursor';
   const ready = app.link.state === 'ready';
   const old = app.link.state === 'ready' && !supportsPlay(app.link.info.version);
   // as execuções vêm da mais nova para a mais antiga
@@ -26,8 +27,10 @@ export function PlayButton({ activity, app, tabIndex, wide }: Props) {
   const failed = !!last && FAILED.includes(last.record.status);
 
   let state = '';
-  let text = `Executar com ${name}`;
-  let hint = `Abre um terminal no seu computador com o ${name} trabalhando nesta atividade`;
+  let text = viaCursor ? 'Executar no Cursor' : `Executar com ${name}`;
+  let hint = viaCursor
+    ? 'Abre o Cursor neste projeto com o pedido já colado no chat'
+    : `Abre um terminal no seu computador com o ${name} trabalhando nesta atividade`;
   if (!ready) hint = `Conecte o client para executar com o ${name}`;
   else if (old) {
     state = ' failed';
@@ -35,7 +38,7 @@ export function PlayButton({ activity, app, tabIndex, wide }: Props) {
     hint = oldClientHelp();
   } else if (open) {
     state = ' waiting';
-    text = last.record.status === 'waiting' ? 'Aprove no terminal do client' : 'Abrindo terminal…';
+    text = last.record.status === 'waiting' ? 'Aprove no terminal do client' : viaCursor ? 'Abrindo Cursor…' : 'Abrindo terminal…';
     hint = text;
   } else if (failed) {
     state = ' failed';

@@ -3,6 +3,7 @@
 package exec
 
 import (
+	"net/url"
 	"os"
 	osexec "os/exec"
 	"path/filepath"
@@ -94,6 +95,42 @@ func TestPlayStartsTheChosenAgentInTheProject(t *testing.T) {
 		if _, err := os.Stat(p); !os.IsNotExist(err) {
 			t.Fatalf("texto virou comando: %s existe", p)
 		}
+	}
+}
+
+func TestPlayOpensCursorWithPromptDeeplink(t *testing.T) {
+	root, _, _ := playProject(t)
+	var gotDir, gotPrompt string
+	previous := openCursorApp
+	openCursorApp = func(dir, prompt string) error {
+		gotDir, gotPrompt = dir, prompt
+		return nil
+	}
+	t.Cleanup(func() { openCursorApp = previous })
+
+	var out strings.Builder
+	if err := Play(root, []string{"cursor", playID}, &out); err != nil {
+		t.Fatal(err)
+	}
+	real, err := filepath.Abs(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if gotDir != real || gotPrompt != playPrompt(playID) {
+		t.Fatalf("dir=%q prompt=%q", gotDir, gotPrompt)
+	}
+	if !strings.Contains(out.String(), "Cursor aberto") || !strings.Contains(out.String(), "activities/"+playID+".md") {
+		t.Fatal(out.String())
+	}
+	link := promptDeeplink(playPrompt(playID))
+	if !strings.HasPrefix(link, "cursor://anysphere.cursor-deeplink/prompt?text=") {
+		t.Fatal(link)
+	}
+	if got, err := url.Parse(link); err != nil || got.Query().Get("text") != playPrompt(playID) {
+		t.Fatalf("deeplink: %q %v", link, err)
+	}
+	if len(link) > 10000 {
+		t.Fatalf("deeplink longo demais: %d", len(link))
 	}
 }
 

@@ -86,15 +86,6 @@ const S = [
     ${tab(0)}
   </div>`)},
 
-{id:'PUB',name:'Publicar reels',funcs:['Corte / capa / legenda','Publicar clip','Sem +18'],html:()=>phone(`
-  <div class="body">
-    <div class="top"><div class="ico">×</div><div class="t">publicar reel</div><div class="btn inv" style="padding:4px 8px">ok</div></div>
-    <div class="img grow hatch">clip · corte</div>
-    <div class="flex"><div class="img" style="width:56px;min-height:56px">capa</div><div class="box grow muted">legenda…</div></div>
-    <div class="chip">sem +18</div>
-    <div class="btn inv">publicar</div>
-  </div>`)},
-
 {id:'CUR',name:'Curtir',funcs:['Toque no ♡','Estado curtido','Contagem'],html:()=>phone(`
   <div class="body nopad" style="display:flex;flex-direction:column">
     <div class="img grow hatch" style="flex:1;border:0;border-radius:0;position:relative;min-height:0">
@@ -133,6 +124,15 @@ const S = [
     </div>
     ${tab(0)}
   </div>`)},
+
+{id:'PUB',name:'Publicar reels',funcs:['Corte / capa / legenda','Publicar clip','Sem +18'],html:()=>phone(`
+  <div class="body">
+    <div class="top"><div class="ico">×</div><div class="t">publicar reel</div><div class="btn inv" style="padding:4px 8px">ok</div></div>
+    <div class="img grow hatch">clip · corte</div>
+    <div class="flex"><div class="img" style="width:56px;min-height:56px">capa</div><div class="box grow muted">legenda…</div></div>
+    <div class="chip">sem +18</div>
+    <div class="btn inv">publicar</div>
+  </div>`)}
 ];
 
 document.getElementById('row').innerHTML = S.map(s => `

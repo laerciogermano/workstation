@@ -734,7 +734,6 @@ button[data-like].save.on .i{color:var(--fg);fill:var(--fg)}
 /* card de pessoa: igual ao das lives — foto inteira, presença em cima, nome e @ na placa (só da largura do texto) */
 .pcard.person .plate{right:auto;max-width:calc(100% - 16px)}
 .person .plate :is(b,small){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.screen[data-show=on] [data-on="0"],.screen[data-show=off] [data-on="1"]{display:none}
 
 /* destaques */
 .hls{display:flex;gap:16px;justify-content:center}

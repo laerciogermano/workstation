@@ -24,6 +24,7 @@ Em **Ver**, escolha **Ambos**, **Mobile** ou **Web** (link direto: `?ver=web`; a
 - **Random Like** no menu (mobile + web), logo após Random Call → F17. Antes: só ícone ♡ no Explorar; reverter `TABS`/`MENU` + atalho em F91.
 - **Random Call** no menu: ícone `shuffle` (setas cruzadas). Antes: `globe`. Reverter em `TABS` (`js/ui.js`) e `MENU` (`web/js/frame.js`).
 - **Bate-papo** no menu web (já existia no mobile), após Criar → F51; RAIL F51–F53 = `Bate-papo`. Antes: só no mobile; F51 marcado como Direct. Reverter `MENU` + `RAIL` em `meta.js`.
+- Removidas as abas **Todos / Online / Offline** do Direct (F09) e Explorar (F91). Antes: `presenceTabs()` + filtro `data-show`. Reverter em `screens-a/b.js`, `ui.js`, `app.js`, `styles.css`.
 - F91 Explorar: **barra pesquisar** no centro superior (abre F92). Antes: só ícone Q no `brandTop`; reverter em `def('F91')` em `js/screens-b.js` + wireframe `#ep20-f91`.
 
 | Arquivo | O que é |

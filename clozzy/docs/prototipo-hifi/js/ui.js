@@ -104,9 +104,6 @@ const isOn = (k) => (ONLINE.has(k) ? 1 : 0);
 const status = (k) => (isOn(k) ? 'online' : 'offline');
 const dot = (k) => `<i class="pdot ${status(k)}" aria-hidden="true"></i>`;
 const avp = (k, size = 44, ring = '') => `<span class="avp">${av(k, size, ring)}<i class="pdot ${status(k)}" role="img" aria-label="${status(k)}"></i></span>`;
-/* aba Todos · Online · Offline: filtra tudo que tem data-on na tela */
-const presenceTabs = () => `<div class="chips seg">${[['Todos', 'all'], ['Online', 'on'], ['Offline', 'off']].map(([t, v], i) => `<button class="chip${i ? '' : ' on'}" data-pick data-presence="${v}">${t}</button>`).join('')}</div>`;
-
 /* controles */
 const btn = (t, attrs = '', v = '', i = '') => `<button class="btn ${v}"${attrs}>${i ? ico(i) : ''}<span>${t}</span></button>`;
 const ib = (i, label, attrs = '', v = '') => `<button class="ib ${v}" aria-label="${label}"${attrs}>${ico(i)}</button>`;

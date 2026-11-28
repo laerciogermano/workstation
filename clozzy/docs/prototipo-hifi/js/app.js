@@ -172,7 +172,6 @@ function onPhone(e) {
     $$('[data-pick]', t.parentElement).forEach((c) => c.classList.toggle('on', c === t));
     if (t.closest('.skin')) $('.mini-page', scr).dataset.skin = t.textContent.toLowerCase();
   }
-  if (t.dataset.presence) $$('#live .screen').forEach((s) => { s.dataset.show = t.dataset.presence; $$('[data-presence]', s).forEach((c) => c.classList.toggle('on', c.dataset.presence === t.dataset.presence)); });
   if (t.matches('[data-toggle]')) $$('.sw,.cb', t).concat(t.matches('.call') ? [t] : []).forEach((s) => s.classList.toggle('on'));
   if (t.matches('[data-radio]')) {
     [...t.parentElement.children].forEach((c) => { c.classList.toggle('on', c === t); c.classList.toggle('sel', c === t); const r = $('.rd', c); if (r) r.classList.toggle('on', c === t); });

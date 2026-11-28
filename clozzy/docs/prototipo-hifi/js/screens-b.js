@@ -158,7 +158,6 @@ const searchBar = (v = '', attrs = '') => `<label class="search"${attrs}>${ico('
 
 def('F91', brandTop() + body(`
   ${searchBar('', go('F92'))}
-  ${presenceTabs()}
   ${chips([['Tudo'], ['Dança', 'F93'], ['Make'], ['Moda'], ['Viagem']])}
   <div class="pgrid">${person('duda')}${person('mel')}${person('ju')}${person('bia')}${person('tati')}${person('lara')}</div>`) + tabs('Explorar'));
 

@@ -68,7 +68,6 @@ def('F08', head('@bia · random') + call2('danca-janela', thread(msg('e aí 👋
 const convo = (k, last, time, o = {}) => ({ av: k, presence: true, size: 54, ring: o.ring || '', t: PEOPLE[k][0], s: last, right: `<span class="meta">${time}${o.n ? '<i class="unread"></i>' : ''}</span>`, go: o.go || 'F11', cls: o.n ? 'new' : '' });
 
 def('F09', head('Direct', { noback: true, right: ib('edit', 'Nova conversa', go('F92')) }) + body(`
-  ${presenceTabs()}
   <button class="request"${go('F16')}><span>${ico('mail')}Solicitações</span><b>2</b></button>
   ${list([
     convo('duda', 'danço! de onde você surgiu? 👀', 'agora', { n: true }),

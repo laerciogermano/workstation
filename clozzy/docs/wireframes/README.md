@@ -29,4 +29,4 @@ Landing removida do wireframe.
 ## Ordem
 
 `EP01` Age gate → `EP02` Conta → `EP03` Shorts públicos → … · Perfil antes de Explorar
-- **Conta (EP02):** usuário já entra cadastrado via UUID; crachá + dados; e-mail/senha opcionais. Sem EP Autenticação separado.
+- **Conta simplificada (EP02):** UUID + hub + crachá + sair. **Cadastro (EP03):** completar dados, e-mail/senha, termos, quero vender.

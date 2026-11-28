@@ -1,0 +1,10 @@
+npm error code EEXIST
+npm error syscall rename
+npm error path /Users/laerciogermano/.npm/_cacache/tmp/c11044ad
+npm error dest /Users/laerciogermano/.npm/_cacache/content-v2/sha512/9c/0f/a8d7f592fcc82105a4b13f17125e0a0a4da1577bf1101cb10ac9bcebd88c07cf9bbe97cb74cf9fb3946584f7ca16dadd8378ba3a3f05c204167836094252
+npm error errno EEXIST
+npm error Invalid response body while trying to fetch https://registry.npmjs.org/skills: EACCES: permission denied, rename '/Users/laerciogermano/.npm/_cacache/tmp/c11044ad' -> '/Users/laerciogermano/.npm/_cacache/content-v2/sha512/9c/0f/a8d7f592fcc82105a4b13f17125e0a0a4da1577bf1101cb10ac9bcebd88c07cf9bbe97cb74cf9fb3946584f7ca16dadd8378ba3a3f05c204167836094252'
+npm error File exists: /Users/laerciogermano/.npm/_cacache/content-v2/sha512/9c/0f/a8d7f592fcc82105a4b13f17125e0a0a4da1577bf1101cb10ac9bcebd88c07cf9bbe97cb74cf9fb3946584f7ca16dadd8378ba3a3f05c204167836094252
+npm error Remove the existing file and try again, or run npm
+npm error with --force to overwrite files recklessly.
+npm error A complete log of this run can be found in: /Users/laerciogermano/.npm/_logs/2026-11-28T18_35_17_052Z-debug-0.log

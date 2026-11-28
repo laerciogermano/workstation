@@ -1,0 +1,460 @@
+===== feature-dev =====
+feature-dev 1.0.1
+  Description: Comprehensive feature development workflow with specialized agents for codebase exploration, architecture design, and quality review
+  Source: feature-dev@claude-plugins-official
+
+Component inventory
+  Skills (1)  feature-dev
+  Agents (3)  code-reviewer, code-explorer, code-architect
+  Hooks (0)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~240 tok   added to every session
+
+Per-component (rounded)
+  component       always-on  on-invoke
+  code-reviewer         ~70       ~850
+  code-explorer         ~70       ~570
+  code-architect        ~80       ~610
+  feature-dev           ~30      ~1.6k
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+
+===== code-review =====
+code-review 1.0.1
+  Description: Automated code review for pull requests using multiple specialized agents with confidence-based scoring to filter false positives
+  Source: code-review@claude-plugins-official
+
+Component inventory
+  Skills (1)  code-review
+  Agents (0)
+  Hooks (0)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~22 tok   added to every session
+
+Per-component (rounded)
+  component    always-on  on-invoke
+  code-review        ~20      ~2.4k
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+
+===== commit-commands =====
+commit-commands 1.0.1
+  Description: Commands for git commit workflows including commit, push, and PR creation
+  Source: commit-commands@claude-plugins-official
+
+Component inventory
+  Skills (3)  clean_gone, commit, commit-push-pr
+  Agents (0)
+  Hooks (0)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~105 tok   added to every session
+
+Per-component (rounded)
+  component       always-on  on-invoke
+  commit-push-pr        ~20       ~210
+  clean_gone            ~70       ~600
+  commit               < 20       ~180
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+
+===== code-simplifier =====
+code-simplifier 1.0.0
+  Description: Agent that simplifies and refines code for clarity, consistency, and maintainability while preserving functionality. Focuses on recently modified code.
+  Source: code-simplifier@claude-plugins-official
+
+Component inventory
+  Skills (0)
+  Agents (1)  code-simplifier
+  Hooks (0)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~66 tok   added to every session
+
+Per-component (rounded)
+  component        always-on  on-invoke
+  code-simplifier        ~70       ~910
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+
+===== frontend-design =====
+frontend-design 1.1.1
+  Description: Create distinctive, production-grade frontend interfaces with high design quality. Generates creative, polished code that avoids generic AI aesthetics.
+  Source: frontend-design@claude-plugins-official
+
+Component inventory
+  Skills (1)  frontend-design
+  Agents (0)
+  Hooks (0)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~80 tok   added to every session
+
+Per-component (rounded)
+  component        always-on  on-invoke
+  frontend-design        ~80      ~2.7k
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+
+===== claude-code-setup =====
+claude-code-setup 1.0.0
+  Description: Analyze codebases and recommend tailored Claude Code automations such as hooks, skills, MCP servers, and subagents.
+  Source: claude-code-setup@claude-plugins-official
+
+Component inventory
+  Skills (1)  claude-automation-recommender
+  Agents (0)
+  Hooks (0)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~141 tok   added to every session
+
+Per-component (rounded)
+  component                      always-on  on-invoke
+  claude-automation-recommender       ~140      ~4.1k
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+
+===== claude-md-management =====
+claude-md-management 1.0.0
+  Description: Tools to maintain and improve CLAUDE.md files - audit quality, capture session learnings, and keep project memory current.
+  Source: claude-md-management@claude-plugins-official
+
+Component inventory
+  Skills (2)  claude-md-improver, revise-claude-md
+  Agents (0)
+  Hooks (0)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~177 tok   added to every session
+
+Per-component (rounded)
+  component           always-on  on-invoke
+  claude-md-improver       ~140      ~2.2k
+  revise-claude-md          ~30       ~500
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+
+===== agent-sdk-dev =====
+agent-sdk-dev 1.0.1
+  Description: Development kit for working with the Claude Agent SDK
+  Source: agent-sdk-dev@claude-plugins-official
+
+Component inventory
+  Skills (1)  new-sdk-app
+  Agents (2)  agent-sdk-verifier-ts, agent-sdk-verifier-py
+  Hooks (0)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~235 tok   added to every session
+
+Per-component (rounded)
+  component              always-on  on-invoke
+  agent-sdk-verifier-ts       ~110      ~1.8k
+  agent-sdk-verifier-py       ~100      ~1.7k
+  new-sdk-app                  ~30      ~2.7k
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+
+===== hookify =====
+hookify 0.1.1
+  Description: Easily create custom hooks to prevent unwanted behaviors by analyzing conversation patterns or from explicit instructions. Define rules via simple markdown files.
+  Source: hookify@claude-plugins-official
+
+Component inventory
+  Skills (5)  configure, help, hookify, list, writing-rules
+  Agents (1)  conversation-analyzer
+  Hooks (4)  PreToolUse, PostToolUse, Stop, UserPromptSubmit  (harness-only — no model context cost)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~294 tok   added to every session
+
+Per-component (rounded)
+  component              always-on  on-invoke
+  writing-rules                ~70      ~3.3k
+  conversation-analyzer       ~130      ~2.1k
+  help                        < 20      ~1.8k
+  list                        < 20       ~760
+  configure                    ~20      ~1.1k
+  hookify                      ~40        ~3k
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+
+===== mattpocock-skills =====
+mattpocock-skills 1.3.1
+  Description: Matt Pocock's agent skills for real engineering — grilling, spec/ticket flows, TDD, code review, domain modelling and more. Plug-and-play, not vibe coding.
+  Source: mattpocock-skills@claude-plugins-official
+
+Component inventory
+  Skills (27)  ask-matt, code-review, codebase-design, diagnosing-bugs, domain-modeling, grill-me, grill-with-docs, grilling, handoff, implement, implement-spec, improve-codebase-architecture, pr, prototype, research, retro, setup-matt-pocock-skills, tdd, teach, to-questionnaire, to-spec, to-tickets, triage, wait-what, wayfinder, wizard, writing-for-agents
+  Agents (0)
+  Hooks (0)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~1,651 tok   added to every session
+
+Per-component (rounded)
+  component                      always-on  on-invoke
+  ask-matt                             ~40      ~4.2k
+  diagnosing-bugs                      ~70      ~2.9k
+  grill-with-docs                      ~50        ~20
+  triage                               ~60      ~2.2k
+  improve-codebase-architecture        ~60        ~2k
+  setup-matt-pocock-skills             ~80      ~2.3k
+  tdd                                  ~60      ~1.2k
+  to-spec                              ~60       ~960
+  to-tickets                          ~100      ~1.9k
+  wayfinder                            ~80      ~4.1k
+  implement                            ~30       ~170
+  implement-spec                       ~30       ~900
+  prototype                            ~70       ~920
+  research                             ~90       ~180
+  domain-modeling                      ~70        ~1k
+  codebase-design                     ~110        ~2k
+  code-review                         ~160      ~2.1k
+  pr                                  < 20      ~1.3k
+  retro                                ~20      ~1.5k
+  wizard                              ~120      ~1.3k
+  grill-me                             ~30       < 20
+  grilling                             ~60       ~630
+  handoff                              ~40       ~250
+  teach                                ~30      ~3.2k
+  to-questionnaire                     ~40       ~930
+  wait-what                            ~30        ~90
+  writing-for-agents                   ~50      ~3.6k
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+
+===== plugin-dev =====
+plugin-dev 0.1.2
+  Description: Comprehensive toolkit for developing Claude Code plugins. Includes 7 expert skills covering hooks, MCP integration, commands, agents, and best practices. AI-assisted plugin creation and validation.
+  Source: plugin-dev@claude-plugins-official
+
+Component inventory
+  Skills (8)  agent-development, command-development, create-plugin, hook-development, mcp-integration, plugin-settings, plugin-structure, skill-development
+  Agents (3)  agent-creator, skill-reviewer, plugin-validator
+  Hooks (0)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~2,351 tok   added to every session
+
+Per-component (rounded)
+  component            always-on  on-invoke
+  command-development       ~180      ~7.2k
+  skill-development         ~110      ~8.7k
+  plugin-settings           ~150      ~4.5k
+  plugin-structure          ~160      ~5.1k
+  hook-development          ~190      ~6.1k
+  mcp-integration           ~160      ~4.7k
+  agent-development         ~130      ~4.2k
+  agent-creator             ~410      ~2.4k
+  skill-reviewer            ~400      ~1.9k
+  plugin-validator          ~410      ~2.1k
+  create-plugin              ~40      ~6.1k
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+
+===== pr-review-toolkit =====
+pr-review-toolkit 1.0.1
+  Description: Comprehensive PR review agents specializing in comments, tests, error handling, type design, code quality, and code simplification
+  Source: pr-review-toolkit@claude-plugins-official
+
+Component inventory
+  Skills (1)  review-pr
+  Agents (6)  code-reviewer, silent-failure-hunter, code-simplifier, comment-analyzer, pr-test-analyzer, type-design-analyzer
+  Hooks (0)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~2,035 tok   added to every session
+
+Per-component (rounded)
+  component              always-on  on-invoke
+  code-reviewer               ~310       ~870
+  silent-failure-hunter       ~460      ~2.1k
+  code-simplifier             ~730       ~970
+  comment-analyzer            ~160      ~1.5k
+  pr-test-analyzer            ~170      ~1.3k
+  type-design-analyzer        ~180      ~1.5k
+  review-pr                    ~20      ~1.6k
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+
+===== skill-creator =====
+skill-creator
+  Description: Create new skills, improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, update or optimize an existing skill, run evals to test a skill, or benchmark skill performance with variance analysis.
+  Source: skill-creator@claude-plugins-official
+
+Component inventory
+  Skills (1)  skill-creator
+  Agents (0)
+  Hooks (0)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~114 tok   added to every session
+
+Per-component (rounded)
+  component      always-on  on-invoke
+  skill-creator       ~110     ~10.9k
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+
+===== security-guidance =====
+security-guidance 2.0.21
+  Description: Security review for Claude-generated code. Pattern-based warnings on edits, LLM-powered diff review on Stop, and an agentic commit reviewer that catches injection, XSS, SSRF, hardcoded secrets, and 25+ other vulnerability classes.
+  Source: security-guidance@claude-plugins-official
+
+Component inventory
+  Skills (0)
+  Agents (0)
+  Hooks (4)  SessionStart, UserPromptSubmit, PostToolUse, Stop  (harness-only — no model context cost)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~0 tok   added to every session
+
+===== ralph-loop =====
+ralph-loop 1.0.1
+  Description: Interactive self-referential AI loops for iterative development, implementing the Ralph Wiggum technique. Claude works on the same task repeatedly, seeing its previous work, until completion.
+  Source: ralph-loop@claude-plugins-official
+
+Component inventory
+  Skills (3)  cancel-ralph, help, ralph-loop
+  Agents (0)
+  Hooks (1)  Stop  (harness-only — no model context cost)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~86 tok   added to every session
+
+Per-component (rounded)
+  component     always-on  on-invoke
+  help                ~30      ~1.3k
+  cancel-ralph        ~20       ~200
+  ralph-loop          ~30       ~270
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+
+===== example-skills =====
+example-skills
+  Description: Collection of example skills demonstrating various capabilities including skill creation, MCP building, visual design, algorithmic art, internal communications, web testing, artifact building, Slack GIFs, and theme styling
+  Source: example-skills@anthropic-agent-skills
+
+Component inventory
+  Skills (12)  algorithmic-art, brand-guidelines, canvas-design, doc-coauthoring, frontend-design, internal-comms, mcp-builder, skill-creator, slack-gif-creator, theme-factory, web-artifacts-builder, webapp-testing
+  Agents (0)
+  Hooks (0)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~1,223 tok   added to every session
+
+Per-component (rounded)
+  component              always-on  on-invoke
+  algorithmic-art             ~120      ~6.7k
+  brand-guidelines             ~90       ~670
+  canvas-design               ~100        ~4k
+  doc-coauthoring             ~150      ~5.4k
+  frontend-design              ~80      ~3.2k
+  internal-comms              ~120       ~380
+  mcp-builder                 ~100      ~3.7k
+  skill-creator               ~110     ~11.4k
+  slack-gif-creator            ~90      ~2.6k
+  theme-factory               ~100       ~970
+  web-artifacts-builder       ~110       ~940
+  webapp-testing               ~80      ~1.3k
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+
+===== document-skills =====
+document-skills
+  Description: Collection of document processing suite including Excel, Word, PowerPoint, and PDF capabilities
+  Source: document-skills@anthropic-agent-skills
+
+Component inventory
+  Skills (4)  docx, pdf, pptx, xlsx
+  Agents (0)
+  Hooks (0)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~1,030 tok   added to every session
+
+Per-component (rounded)
+  component  always-on  on-invoke
+  xlsx            ~330      ~3.4k
+  docx            ~290      ~2.6k
+  pptx            ~260     ~10.8k
+  pdf             ~160        ~3k
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+
+===== claude-api =====
+claude-api
+  Description: Claude API and SDK documentation skill for building LLM-powered applications
+  Source: claude-api@anthropic-agent-skills
+
+Component inventory
+  Skills (1)  claude-api
+  Agents (0)
+  Hooks (0)
+  MCP servers (0)
+  LSP servers (0)
+
+Projected token cost
+  Always-on:   ~471 tok   added to every session
+
+Per-component (rounded)
+  component   always-on  on-invoke
+  claude-api       ~470     ~40.6k
+
+  On-invoke cost is paid each time a skill or agent fires.
+  Token counts are estimates and may differ from actual usage.
+

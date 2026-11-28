@@ -1,0 +1,220 @@
+[
+  {
+    "id": "agent-sdk-dev@claude-plugins-official",
+    "version": "1.0.1",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/claude-plugins-official/agent-sdk-dev/1.0.1",
+    "installedAt": "2026-11-28T18:34:32.655Z",
+    "lastUpdated": "2026-11-28T18:34:32.655Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "claude-api@anthropic-agent-skills",
+    "version": "e4bb5d960d87",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/anthropic-agent-skills/claude-api/e4bb5d960d87",
+    "installedAt": "2026-11-28T18:34:43.106Z",
+    "lastUpdated": "2026-11-28T18:34:43.106Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "claude-code-setup@claude-plugins-official",
+    "version": "1.0.0",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/claude-plugins-official/claude-code-setup/1.0.0",
+    "installedAt": "2026-11-28T18:34:31.355Z",
+    "lastUpdated": "2026-11-28T18:34:31.355Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "claude-md-management@claude-plugins-official",
+    "version": "1.0.0",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/claude-plugins-official/claude-md-management/1.0.0",
+    "installedAt": "2026-11-28T18:34:32.004Z",
+    "lastUpdated": "2026-11-28T18:34:32.004Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "code-review@claude-plugins-official",
+    "version": "1.0.1",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/claude-plugins-official/code-review/1.0.1",
+    "installedAt": "2026-11-28T18:34:28.673Z",
+    "lastUpdated": "2026-11-28T18:34:28.673Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "code-simplifier@claude-plugins-official",
+    "version": "1.0.0",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/claude-plugins-official/code-simplifier/1.0.0",
+    "installedAt": "2026-11-28T18:34:30.008Z",
+    "lastUpdated": "2026-11-28T18:34:30.008Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "commit-commands@claude-plugins-official",
+    "version": "1.0.1",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/claude-plugins-official/commit-commands/1.0.1",
+    "installedAt": "2026-11-28T18:34:29.341Z",
+    "lastUpdated": "2026-11-28T18:34:29.341Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "document-skills@anthropic-agent-skills",
+    "version": "e4bb5d960d87",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/anthropic-agent-skills/document-skills/e4bb5d960d87",
+    "installedAt": "2026-11-28T18:34:42.359Z",
+    "lastUpdated": "2026-11-28T18:34:42.359Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "example-skills@anthropic-agent-skills",
+    "version": "e4bb5d960d87",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/anthropic-agent-skills/example-skills/e4bb5d960d87",
+    "installedAt": "2026-11-28T18:34:41.606Z",
+    "lastUpdated": "2026-11-28T18:34:41.606Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "feature-dev@claude-plugins-official",
+    "version": "1.0.1",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/claude-plugins-official/feature-dev/1.0.1",
+    "installedAt": "2026-11-28T18:34:27.995Z",
+    "lastUpdated": "2026-11-28T18:34:27.995Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "frontend-design@claude-plugins-official",
+    "version": "1.1.1",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/claude-plugins-official/frontend-design/1.1.1",
+    "installedAt": "2026-11-28T18:34:30.676Z",
+    "lastUpdated": "2026-11-28T18:34:30.676Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "hookify@claude-plugins-official",
+    "version": "0.1.1",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/claude-plugins-official/hookify/0.1.1",
+    "installedAt": "2026-11-28T18:34:33.330Z",
+    "lastUpdated": "2026-11-28T18:34:33.330Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "mattpocock-skills@claude-plugins-official",
+    "version": "1.3.1",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/claude-plugins-official/mattpocock-skills/1.3.1",
+    "installedAt": "2026-11-28T18:34:35.990Z",
+    "lastUpdated": "2026-11-28T18:34:35.990Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "plugin-dev@claude-plugins-official",
+    "version": "0.1.2",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/claude-plugins-official/plugin-dev/0.1.2",
+    "installedAt": "2026-11-28T18:34:37.970Z",
+    "lastUpdated": "2026-11-28T18:34:37.970Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "pr-review-toolkit@claude-plugins-official",
+    "version": "1.0.1",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/claude-plugins-official/pr-review-toolkit/1.0.1",
+    "installedAt": "2026-11-28T18:34:38.692Z",
+    "lastUpdated": "2026-11-28T18:34:38.692Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "ralph-loop@claude-plugins-official",
+    "version": "1.0.1",
+    "scope": "user",
+    "enabled": false,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/claude-plugins-official/ralph-loop/1.0.1",
+    "installedAt": "2026-11-28T18:34:40.768Z",
+    "lastUpdated": "2026-11-28T18:34:40.768Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "security-guidance@claude-plugins-official",
+    "version": "2.0.21",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/claude-plugins-official/security-guidance/2.0.21",
+    "installedAt": "2026-11-28T18:34:40.094Z",
+    "lastUpdated": "2026-11-28T18:34:40.094Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "skill-creator@claude-plugins-official",
+    "version": "0fbfda5a91f4",
+    "scope": "user",
+    "enabled": true,
+    "installPath": "/Users/laerciogermano/.claude/plugins/cache/claude-plugins-official/skill-creator/0fbfda5a91f4",
+    "installedAt": "2026-11-28T18:34:39.387Z",
+    "lastUpdated": "2026-11-28T18:34:39.387Z",
+    "projectEnabled": false
+  },
+  {
+    "id": "cc-plugin-agents-md@builtin",
+    "version": "unknown",
+    "scope": "user",
+    "enabled": true,
+    "hasUserConfig": true
+  },
+  {
+    "id": "cc-plugin-easel@builtin",
+    "version": "unknown",
+    "scope": "user",
+    "enabled": true,
+    "hasUserConfig": true
+  },
+  {
+    "id": "cc-plugin-plugin-authoring@builtin",
+    "version": "unknown",
+    "scope": "user",
+    "enabled": true
+  },
+  {
+    "id": "cc-plugin-privacy@builtin",
+    "version": "unknown",
+    "scope": "user",
+    "enabled": true
+  },
+  {
+    "id": "cc-plugin-telemetry@builtin",
+    "version": "unknown",
+    "scope": "user",
+    "enabled": true
+  },
+  {
+    "id": "cc-plugin-you-should-know@builtin",
+    "version": "unknown",
+    "scope": "user",
+    "enabled": false
+  }
+]

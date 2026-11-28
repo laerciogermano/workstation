@@ -802,6 +802,12 @@ button[data-like].save.on .i{color:var(--fg);fill:var(--fg)}
 .phone[data-t=branco-cinza] .screen:not(.photo) :is(.btn,.mini,.chip,.ib,.round,.lk-btn,.rail button):not([disabled]):hover{background:#000;color:#fff;filter:none}
 .phone[data-t=branco-cinza] .screen:not(.photo) .peer .mini.primary:hover{background:var(--chip);color:#000;filter:none}
 .phone[data-t=branco-cinza] .screen:not(.photo) .rail button:hover .i{color:#fff}
+/* invertido: espelho do Preto (preto↔branco); foto/vídeo/overlay seguem escuros; rosa/roxo/verde intactos */
+.phone[data-t=invertido] :is(.screen,.sheet){--bg:#fff;--s2:#EBEBEB;--chip:#DDD;--line:#D5D5D5;--muted:#8C8C8C;--fg:#000;--texto:#191919;--btn:#000;--btn-fg:#fff;--detail:#E0005A;--on-detail:#fff;--accent:#E0005A;--on-accent:#fff;--close:#69C353;--on-close:#fff;--sheet:#fff;--knob:#000;--marca:#E0005A}
+.phone[data-t=invertido] .screen.creator{--accent:#7C48C4}
+.phone[data-t=invertido] .screen:not(.photo) :is(.rail,.tabs) button:not(.mk) .i{color:var(--fg)}
+.phone[data-t=invertido] .screen:not(.photo) :is(.push,.bigcheck){background:#000;color:#fff}
+.phone[data-t=invertido] .screen:not(.photo) .rv>.rv-me{border-color:#fff}
 .phone[data-t=rosa] :is(.screen,.sheet,.screen.creator){--bg:#E0005A;--s2:rgba(255,255,255,.16);--chip:rgba(255,255,255,.2);--line:rgba(255,255,255,.32);--muted:rgba(255,255,255,.88);--fg:#fff;--texto:#fff;--btn:#fff;--btn-fg:#E0005A;--detail:#fff;--on-detail:#E0005A;--accent:#fff;--on-accent:#E0005A;--close:#fff;--on-close:#E0005A;--sheet:#E0005A;--knob:#fff;--marca:#fff}
 .phone[data-t=roxo] :is(.screen,.sheet,.screen.creator){--bg:#7C48C4;--s2:rgba(255,255,255,.14);--chip:rgba(255,255,255,.2);--line:rgba(255,255,255,.32);--muted:rgba(255,255,255,.88);--fg:#fff;--texto:#fff;--btn:#fff;--btn-fg:#7C48C4;--detail:#fff;--on-detail:#7C48C4;--accent:#fff;--on-accent:#7C48C4;--close:#fff;--on-close:#7C48C4;--sheet:#7C48C4;--knob:#fff;--marca:#fff}
 .phone[data-t] .screen.pink{--bg:#E0005A;--s2:rgba(255,255,255,.16);--chip:rgba(255,255,255,.2);--line:rgba(255,255,255,.32);--muted:rgba(255,255,255,.88);--fg:#fff;--texto:#fff;--btn:#fff;--btn-fg:#E0005A;--detail:#fff;--on-detail:#E0005A;--accent:#fff;--on-accent:#E0005A;--close:#fff;--on-close:#E0005A;--sheet:#E0005A;--knob:#fff;--marca:#fff;--sheet:#E0005A}

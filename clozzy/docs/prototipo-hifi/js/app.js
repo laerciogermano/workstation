@@ -13,6 +13,7 @@ const THEMES = [
   { id: 'branco-preto', nome: 'Branco preto', sw: ['#fff', '#000', '#E0005A', '#7C48C4'], desc: 'O Branco com botão preto. Pink Deep fica só em detalhe; no Studio o detalhe é roxo.' },
   { id: 'branco-preto-rosa', nome: 'Branco preto rosa', sw: ['#E0005A', '#000', '#fff', '#7C48C4'], desc: 'O Branco preto com ícones do menu e texto e ícone dos botões pretos em Pink Deep; no Studio, roxo.' },
   { id: 'branco-cinza', nome: 'Branco cinza', sw: ['#fff', '#D4D4D4', '#E0005A', '#7C48C4'], desc: 'Botão cinza; selecionado e hover em preto com texto branco. Card do Random Call preto com botão branco. Pink Deep só em detalhe; no Studio, roxo.' },
+  { id: 'invertido', nome: 'Invertido', sw: ['#fff', '#000', '#E0005A', '#7C48C4'], desc: 'Espelho do Preto: preto vira branco e branco vira preto. Rosa, roxo e verde ficam iguais.' },
   { id: 'rosa', nome: 'Pink', sw: ['#E0005A', '#fff'], desc: 'Pink Deep em tudo e tudo branco em cima. Sem preto e sem verde.' },
   { id: 'roxo', nome: 'Roxo', sw: ['#7C48C4', '#fff'], desc: 'Roxo inteiro com tudo branco. Pensado para a criadora, vale para o app todo.' },
 ];
@@ -41,7 +42,7 @@ function brandFor(html, cls, t) {
   if (photo) return html; /* o logo sobre foto fica na pílula preta */
   const logos = /(logo-estrela|simbolo)-(criadora-no-preto|preto)-transparente/g;
   if (flat) return html.replace(logos, '$1-uma-cor-branca-transparente');
-  if (t.startsWith('branco')) return html.replace(logos, (m, peca, v) => `${peca}-${v === 'preto' ? 'branco' : 'uma-cor-preta'}-transparente`);
+  if (t.startsWith('branco') || t === 'invertido') return html.replace(logos, (m, peca, v) => `${peca}-${v === 'preto' ? 'branco' : 'uma-cor-preta'}-transparente`);
   if (t === 'meia-rosa') return html.replace(/(logo-estrela|simbolo)-criadora-no-preto/g, '$1-preto');
   return html;
 }

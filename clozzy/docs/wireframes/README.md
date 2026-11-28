@@ -30,3 +30,4 @@ Landing removida do wireframe.
 
 `EP01` Age gate → `EP02` Conta → `EP03` Shorts públicos → … · Perfil antes de Explorar
 - **Conta simplificada (EP02):** UUID + hub + crachá + sair. **Completar cadastro (EP03):** completar dados, e-mail/senha, termos, quero vender.
+- **Clozzy Link:** página de links (Linktree) — cadastrar, ordenar, compartilhar.

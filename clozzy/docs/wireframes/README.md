@@ -5,12 +5,13 @@
 
 | Arquivo | Papel |
 |---------|--------|
-| [`completo.html`](completo.html) | Mobile (telefone) · por **feature** · filtro por persona |
-| [`web/completo.html`](web/completo.html) | Web (desktop / navegador) · mesmas seções × personas |
+| [`completo.html`](completo.html) | **Mobile + web** lado a lado em cada tela · por **feature** · filtro por persona |
+| [`web/`](web/README.md) | Regras do layout web (a página antiga redireciona) |
 | [`index.html`](index.html) | Índice das features |
 
 ## Uso
 
+Em **Ver**, escolha **Ambos**, **Mobile** ou **Web** (link direto: `completo.html?ver=web`; a escolha fica salva no navegador).  
 Marque personas (Viewer, Assinante, Flertador, Influencer, Vendedor, Agente, Afiliado, Comum) para mostrar só as telas daquelas personas.
 
 ## Rollback
@@ -29,13 +30,15 @@ Landing removida do wireframe.
 
 ## Ordem
 
-`EP01` Conta → … → `EP34` Limitar por região. Contagens: **34 EP + Publicar foto · 173 F**.
+`EP01` Conta → … → `EP34` Limitar por região. Contagens: **34 EP + Publicar foto · 172 F**.
 
 - **Publicar foto** (antes de Random Like): F63–F66.
 - **Feed (EP16):** ver + interações + **Publicar vídeo** F170–F173 (separado da foto).
 
-- **Lives (EP33):** presença contínua (ex-MMTV) — grade, assistir, perfil do host, iniciar, no ar, fim. Separado de **Random Video Chat (EP02)** (tela = chamada; pular / stop / denunciar; vídeo+msgs; stream efêmero; sem “entrar”).
+- **Menu:** Random Video · Shorts · Lives · Explorar · + · Direct · Conta — Random Video em primeiro; Shorts e Lives separados.
+- **Direct ≠ Random Video:** são coisas distintas, cada um com item próprio no menu; o Direct não tem aba random (F10 removida; numeração mantida).
+- **Lives (EP33):** item próprio no menu; presença contínua (ex-MMTV) — grade, assistir, perfil do host, iniciar, no ar, fim. Separado de **Random Video (EP02)** (tela = chamada; pular / stop / denunciar; vídeo+msgs; stream efêmero; sem “entrar”).
+- **Random Video em tela inteira:** sem menu fixo (nem embaixo no celular, nem lateral na web); a barra de texto é a última coisa da tela; sai por ← ou stop.
 - **Limitar por região (EP34):** detectar país · bloqueio · feed filtrado · config do criador · close/oferta.
 - **Clozzy Link:** página de links (Linktree) — cadastrar, ordenar, compartilhar.
 
-Rollback: `git checkout -- clozzy/docs/wireframes` (inclui `web/`).

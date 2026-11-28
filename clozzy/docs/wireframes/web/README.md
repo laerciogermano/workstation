@@ -1,21 +1,19 @@
 # Wireframes web (desktop)
 
-**Por quê:** mesmas telas e funções do [`../completo.html`](../completo.html), em janela desktop.  
-**Regra:** espelho 1:1 do mobile — sem rail/sugestões/itens que não existam no mobile.
+**Por quê:** o web passou a ficar junto do mobile em [`../completo.html`](../completo.html), cada tela com telefone e navegador lado a lado.  
+**Regra:** mesmas telas e funções do mobile, sem itens extras; só o layout muda no desktop.
 
-| Arquivo | Papel |
-|---------|--------|
-| [`completo.html`](completo.html) | Espelho do mobile · 34 EP + Publicar foto · 173 F |
+[`completo.html`](completo.html) aqui apenas redireciona para a página única, já em **Ver → Web**.
 
-## Espelho
+## Layout web
 
-- Conteúdo de cada F = mobile (nome, personas, funcs, UI)
-- Tab inferior do mobile → rail esquerdo **só** nessas telas (16)
+- Menu: Random Video · Shorts · Lives · Explorar · + · Direct · Conta (mesmo do mobile), no rail esquerdo (36 telas)
+- **Direct (F09, F11–F16 e F32–F46):** três colunas na mesma tela — menu · últimas conversas · mensagem
 - Demais telas: só chrome + conteúdo centrado
 - Sem sugestões, sem “Mais”, sem nav inventada
 
 ## Rollback
 
 ```bash
-git checkout -- clozzy/docs/wireframes/web
+git checkout -- clozzy/docs/wireframes
 ```

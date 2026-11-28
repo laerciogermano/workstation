@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clozzy · Reels Público</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.45 system-ui,-apple-system,sans-serif;background:#fff;color:#000}
+a{color:#000}
+.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.hero{padding:32px 0 20px;border-bottom:2px solid #000}
+.hero h1{font:800 32px/1 system-ui;letter-spacing:-.03em}
+.hero .crumb{font-size:12px;margin-bottom:8px}
+.hero p{margin-top:8px;color:#333;max-width:560px}
+.meta{margin-top:10px;font-size:12px;color:#555}
+.row{display:flex;gap:24px;overflow-x:auto;padding:24px 0 40px}
+.card{flex:none;width:260px}
+.card .code{font:700 11px/1 ui-monospace,Menlo,monospace;margin-bottom:4px}
+.card .name{font:800 16px/1.15 system-ui;margin-bottom:4px}
+.card .funcs{font-size:11px;color:#333;line-height:1.35;margin-bottom:10px;min-height:48px}
+.card .funcs li{margin-left:14px}
+.phone{width:260px;height:520px;border:2px solid #000;border-radius:28px;padding:4px;background:#fff}
+.scr{width:100%;height:100%;border:1px solid #000;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;background:#fff;font-size:10px;line-height:1.3}
+.sb{height:22px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 14px 0;font:700 9px system-ui;border-bottom:1px solid #ddd}
+.body{flex:1;min-height:0;overflow:hidden;padding:8px;display:flex;flex-direction:column;gap:6px}
+.body.nopad{padding:0;gap:0}
+.img{background:repeating-linear-gradient(-45deg,#fff,#fff 4px,#e8e8e8 4px,#e8e8e8 8px);border:1px solid #000;display:flex;align-items:center;justify-content:center;text-align:center;font:600 9px system-ui;color:#222;min-height:40px}
+.box{border:1px solid #000;padding:5px 6px;background:#fff}
+.box.fill{background:#f3f3f3}
+.btn{border:1.5px solid #000;padding:7px 8px;text-align:center;font:700 10px system-ui;background:#fff}
+.btn.inv{background:#000;color:#fff}
+.btn.ghost{background:#fff;border-style:dashed}
+.flex{display:flex;gap:5px;align-items:center}
+.grow{flex:1;min-width:0}
+.stack{display:flex;flex-direction:column;gap:5px;flex:1;min-height:0;overflow:hidden}
+.av{width:28px;height:28px;border:1px solid #000;border-radius:50%;flex:none;background:repeating-linear-gradient(45deg,#fff,#fff 3px,#ddd 3px,#ddd 6px)}
+.ico{width:22px;height:22px;border:1px solid #000;display:grid;place-items:center;font:700 9px system-ui;flex:none;background:#fff}
+.ico.on{background:#000;color:#fff}
+.muted{color:#555;font-size:9px}
+.chip{border:1px solid #000;padding:3px 7px;font:600 9px system-ui;border-radius:999px;background:#fff}
+.chip.on{background:#000;color:#fff}
+.top{display:flex;align-items:center;gap:6px;min-height:24px}
+.top .t{font:800 11px system-ui;flex:1}
+.tab{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;border-top:1px solid #000;padding:5px 4px;flex:none;background:#fff}
+.tab span{text-align:center;font:700 8px system-ui;padding:4px 0;border:1px solid transparent}
+.tab span.on{border-color:#000;background:#000;color:#fff}
+.list-row{display:flex;align-items:center;gap:6px;border:1px solid #000;padding:5px;background:#fff}
+.hatch{position:relative}
+.hatch::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 6px,rgba(0,0,0,.12) 6px,rgba(0,0,0,.12) 7px);pointer-events:none}
+footer{padding:16px 0 40px;border-top:2px solid #000;font-size:12px;color:#444}
+</style>
+</head>
+<body>
+<header class="hero wrap">
+  <div class="crumb"><a href="../index.html">wireframes</a> · seção</div>
+  <h1>Reels Público</h1>
+  <p>Feed vertical sem login · sessão fingerprint · sem +18. Filhos: publicar · curtir · comentar · salvar.</p>
+  <div class="meta">TELA-01 · card <code>cff7be94</code> · P&amp;B estrutural</div>
+</header>
+
+<div class="row wrap" id="row"></div>
+<footer class="wrap">Fonte: visão · screens.md · filhos da seção</footer>
+
+<script>
+const tab = (i=0) => `<div class="tab">${['Reels','Explorar','+','Chat','Conta'].map((t,n)=>`<span class="${n===i?'on':''}">${t}</span>`).join('')}</div>`;
+const phone = (html) => `<div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div>${html}</div></div>`;
+
+const S = [
+{id:'SEC',name:'Feed Reels',funcs:['Entrada sem login','Fingerprint implícito','Abrir perfil','Sem +18'],html:()=>phone(`
+  <div class="body nopad" style="display:flex;flex-direction:column">
+    <div class="img grow hatch" style="flex:1;border:0;border-bottom:1px solid #000;border-radius:0;position:relative;min-height:0">
+      <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:10px;gap:6px">
+        <div class="flex" style="justify-content:space-between;align-items:flex-end">
+          <div class="stack" style="flex:none;gap:4px;max-width:70%">
+            <div class="flex"><div class="av"></div><div class="box" style="padding:3px 6px;font-weight:700">@lara → perfil</div></div>
+            <div class="box fill">legenda · presença · sem +18</div>
+            <div class="muted">sessão fingerprint</div>
+          </div>
+          <div class="stack" style="flex:none;width:36px;gap:6px;align-items:center">
+            <div class="ico">♡</div><div class="ico">💬</div><div class="ico">⬇</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    ${tab(0)}
+  </div>`)},
+
+{id:'PUB',name:'Publicar reels',funcs:['Corte / capa / legenda','Publicar clip','Sem +18'],html:()=>phone(`
+  <div class="body">
+    <div class="top"><div class="ico">×</div><div class="t">publicar reel</div><div class="btn inv" style="padding:4px 8px">ok</div></div>
+    <div class="img grow hatch">clip · corte</div>
+    <div class="flex"><div class="img" style="width:56px;min-height:56px">capa</div><div class="box grow muted">legenda…</div></div>
+    <div class="chip">sem +18</div>
+    <div class="btn inv">publicar</div>
+  </div>`)},
+
+{id:'CUR',name:'Curtir',funcs:['Toque no ♡','Estado curtido','Contagem'],html:()=>phone(`
+  <div class="body nopad" style="display:flex;flex-direction:column">
+    <div class="img grow hatch" style="flex:1;border:0;border-radius:0;position:relative;min-height:0">
+      <div style="position:absolute;right:10px;bottom:80px" class="stack" style="flex:none;width:40px;gap:8px;align-items:center">
+        <div class="ico on">♡</div>
+        <div class="muted" style="color:#000;font-weight:700">1,2k</div>
+        <div class="ico">💬</div>
+        <div class="ico">⬇</div>
+      </div>
+      <div style="position:absolute;left:10px;bottom:20px" class="box">curtido</div>
+    </div>
+    ${tab(0)}
+  </div>`)},
+
+{id:'COM',name:'Comentar',funcs:['Abrir folha','Lista de comentários','Enviar texto'],html:()=>phone(`
+  <div class="body">
+    <div class="img" style="min-height:120px" class="hatch">reel (fundo)</div>
+    <div class="box fill" style="font-weight:800">comentários</div>
+    <div class="stack">
+      <div class="list-row"><div class="av"></div><div class="grow"><b>@ana</b> top<div class="muted">há 2 min</div></div></div>
+      <div class="list-row"><div class="av"></div><div class="grow"><b>@bia</b> 🔥</div></div>
+    </div>
+    <div class="flex"><div class="box grow muted">escrever comentário…</div><div class="btn inv" style="padding:6px 8px">→</div></div>
+  </div>`)},
+
+{id:'SAL',name:'Salvar',funcs:['Salvar no aparelho/conta','Estado salvo','Acesso depois'],html:()=>phone(`
+  <div class="body nopad" style="display:flex;flex-direction:column">
+    <div class="img grow hatch" style="flex:1;border:0;border-radius:0;position:relative;min-height:0">
+      <div style="position:absolute;right:10px;bottom:80px" class="stack" style="flex:none;width:40px;gap:8px;align-items:center">
+        <div class="ico">♡</div>
+        <div class="ico">💬</div>
+        <div class="ico on">⬇</div>
+        <div class="muted" style="color:#000;font-weight:700">salvo</div>
+      </div>
+      <div style="position:absolute;left:10px;right:10px;bottom:20px" class="box fill">salvo · ver em Conta → salvos</div>
+    </div>
+    ${tab(0)}
+  </div>`)},
+];
+
+document.getElementById('row').innerHTML = S.map(s => `
+  <article class="card">
+    <div class="code">${s.id}</div>
+    <div class="name">${s.name}</div>
+    <ul class="funcs">${s.funcs.map(f=>`<li>${f}</li>`).join('')}</ul>
+    ${s.html()}
+  </article>`).join('');
+</script>
+</body>
+</html>

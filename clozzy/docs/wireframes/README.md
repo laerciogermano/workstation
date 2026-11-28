@@ -1,17 +1,20 @@
 # Clozzy — Wireframes
 
 **Por quê:** estrutura visual das telas antes de componentes e protótipo.  
-**Fonte:** [visão](../../README.md) · [telas](../screens.md).
+**Fonte:** [visão](../../README.md) · [telas](../screens.md) · árvore de funcionalidades.
 
 | Arquivo | Papel |
 |---------|--------|
-| [`index.html`](index.html) | 29 wireframes P&B (TELA-01…28 + Landing); cada funcionalidade do mapa aparece na UI |
-
-Abrir: `wireframes/index.html` (servir a pasta ou `docs/`).
+| [`index.html`](index.html) | Índice por **seção** (filhos da árvore) |
+| [`secoes/`](secoes/README.md) | Um HTML por seção · filhos da seção como telas |
 
 ## Fidelidade
 
-Baixa, clássica: **só preto e branco**. Hachura = mídia. Labels = ações reais do `screens.md` (não caixas genéricas).
+Baixa, clássica: **só preto e branco**. Hachura = mídia. Labels = ações reais.
+
+## Status
+
+Piloto: [`secoes/reels-publico.html`](secoes/reels-publico.html). Demais seções após validação do formato.
 
 ## Rollback
 

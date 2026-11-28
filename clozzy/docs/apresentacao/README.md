@@ -1,7 +1,6 @@
-# Clozzy — apresentação
+# Clozzy · apresentação
 
 **URL:** https://clozzy.laerciogermano.com/apresentacao/  
-**Por quê:** visão + wireframe + protótipo hi-fi numa página.  
 **Deploy:** [`../../deploy/README.md`](../../deploy/README.md)
 
 | Bloco | Origem |

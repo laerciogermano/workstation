@@ -28,9 +28,10 @@ Landing removida do wireframe.
 
 ## Ordem
 
-`EP01` Conta → … → `EP33` Lives. Contagens: **33 EP · 164 F**.
+`EP01` Conta → … → `EP34` Limitar por região. Contagens: **34 EP · 169 F**.
 
 - **Lives (EP33):** presença contínua (ex-MMTV) — grade, assistir, perfil do host, iniciar, no ar, fim. Separado de **Random Video Chat (EP02)** (roleta).
+- **Limitar por região (EP34):** detectar país · bloqueio · feed filtrado · config do criador · close/oferta.
 - **Clozzy Link:** página de links (Linktree) — cadastrar, ordenar, compartilhar.
 
-Antes → depois: sem épico Lives (MMTV só virava Random Video Chat) → Lives de volta como EP33. Rollback: `git checkout -- clozzy/docs/wireframes`.
+Rollback: `git checkout -- clozzy/docs/wireframes`.

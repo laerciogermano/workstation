@@ -189,6 +189,14 @@ Regra: rede primeiro; exclusivo no privado; área pública sem +18.
 - Círculos / listas; remover membro
 - Extrato e saque Pix
 
+## TELA-29 — Limitar por região
+
+- Detectar país (IP / sessão)
+- Bloquear conteúdo fora da região liberada
+- Feed / explorar só com criadores liberados
+- Criador configura países (permitir / bloquear)
+- Close / checkout herdam a lista
+
 ## Landing
 
 - Headline de rede / presença

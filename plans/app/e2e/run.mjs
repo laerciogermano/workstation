@@ -162,6 +162,7 @@ try {
   await until(async () => (await fileOf('Definir orçamento')).text.includes('status: doing'), 'status gravado pelo painel');
   await fecharCartao();
   await page.getByRole('button', { name: 'Status de Definir orçamento: Doing' }).click();
+  await page.getByRole('button', { name: 'Status de Definir orçamento: In Review' }).click();
   await page.getByRole('button', { name: 'Status de Definir orçamento: Done' }).waitFor();
   assert.equal(await cartaoAberto.count(), 0, 'o botão de status não abre o cartão');
   await until(async () => (await fileOf('Definir orçamento')).text.includes('status: done'), 'status gravado pelo cartão');
@@ -174,7 +175,7 @@ try {
   await page.getByLabel('Descrição', { exact: true }).fill('Até R$ 3.000\nsegunda linha');
   await page.getByRole('radio', { name: 'Doing' }).click();
   await until(async () => { const x = (await fileOf('Definir orçamento')).text; return x.includes('status: doing') && x.endsWith('segunda linha\n'); }, 'volta');
-  step('status To do, Doing e Done pelo painel e pelo cartão');
+  step('status To do, Doing, In Review e Done pelo painel e pelo cartão');
 
   await page.reload();
   await node('Definir orçamento').waitFor();
@@ -259,7 +260,7 @@ try {
   assert.equal(await node('Comprar celular').getAttribute('aria-expanded'), 'false');
   assert.equal(await node('Comprar celular').getAttribute('aria-selected'), 'true', 'a seleção sobe para o nó minimizado');
   const badges = await page.getByRole('button', { name: 'Expandir Comprar celular (2 ocultas)' }).locator('span').evaluateAll((els) => els.map((el) => [el.className, Number(el.textContent)]));
-  assert.ok(badges.every(([status]) => /^status-(todo|doing|done)$/.test(status)), 'um badge por status');
+  assert.ok(badges.every(([status]) => /^status-(todo|doing|review|done)$/.test(status)), 'um badge por status');
   assert.equal(badges.reduce((total, [, count]) => total + count, 0), 2);
   const depois = await node('Comprar celular').boundingBox();
   assert.ok(Math.abs(depois.y - parado.y) < 2 && Math.abs(depois.x - parado.x) < 2, 'o nó clicado não pode pular');
@@ -659,6 +660,8 @@ try {
   await page.screenshot({ path: path.join(root, 'test-results-cartao.png') });
   await fecharCartao();
   await page.getByRole('button', { name: `Status de ${titulo1}: Doing` }).click();
+  await coluna('In Review').getByRole('button', { name: titulo1, exact: true }).waitFor();
+  await page.getByRole('button', { name: `Status de ${titulo1}: In Review` }).click();
   await coluna('Done').getByRole('button', { name: titulo1, exact: true }).waitFor();
   await until(async () => JSON.parse(await fsRead('.plans/ui.json')).view === 'kanban', 'visão gravada em ui.json');
   await page.screenshot({ path: path.join(root, 'test-results-kanban.png') });

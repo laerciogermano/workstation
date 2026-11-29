@@ -15,7 +15,7 @@ export function StatusButton({ activity, disabled, tabIndex }: { activity: Activ
       title="Clique para mudar o status"
       onClick={(e) => {
         e.stopPropagation();
-        // To do → Doing → Done → To do
+        // To do → Doing → In Review → Done → To do
         void setStatus(activity.id, STATUSES[(STATUSES.indexOf(status) + 1) % STATUSES.length]!);
       }}
       onDoubleClick={(e) => e.stopPropagation()}

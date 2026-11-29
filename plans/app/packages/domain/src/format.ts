@@ -13,9 +13,9 @@ export const titleSchema = z
   .max(TITLE_MAX, `Título com no máximo ${TITLE_MAX} caracteres`)
   .refine((t) => !/[\r\n]/.test(t), 'Título em uma linha só');
 
-export const STATUSES = ['todo', 'doing', 'done'] as const;
+export const STATUSES = ['todo', 'doing', 'review', 'done'] as const;
 export type Status = (typeof STATUSES)[number];
-export const STATUS_LABEL: Record<Status, string> = { todo: 'To do', doing: 'Doing', done: 'Done' };
+export const STATUS_LABEL: Record<Status, string> = { todo: 'To do', doing: 'Doing', review: 'In Review', done: 'Done' };
 
 /** Escala de prioridade: quanto maior, mais urgente. */
 export const PRIORITIES = [1, 2, 3, 4, 5] as const;

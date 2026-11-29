@@ -23,7 +23,7 @@ export function DueChip({ activity }: { activity: Activity }) {
   const { dueDate, status } = activity;
   if (!dueDate) return null;
   const today = localDay(new Date().toISOString())!;
-  const state = dueState(dueDate, today, status === 'done');
+  const state = dueState(dueDate, today, status === 'review' || status === 'done');
   return (
     <time className={`due due-${state}`} dateTime={dueDate} title={`Data de entrega: ${dueLabel(dueDate, '')}`}>
       {PREFIX[state]}{dueLabel(dueDate, today)}

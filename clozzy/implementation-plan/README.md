@@ -7,7 +7,7 @@
 
 | ID | Épico | Plano |
 |----|-------|-------|
-| EP01 | Conta simplificada (front + backend F01–F05) | [`EP-01-conta-simplificada.md`](EP-01-conta-simplificada.md) |
+| EP01 | Conta simplificada (front + backend F01–F08) | [`EP-01-conta-simplificada.md`](EP-01-conta-simplificada.md) |
 
 ## Rollback
 

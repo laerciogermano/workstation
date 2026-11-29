@@ -1,10 +1,10 @@
-# Accounts F02 + F05
+# Accounts F02 + F08
 
 | Campo | Valor |
 |-------|--------|
-| Pasta | `TSK-007-accounts-f02-f05` |
+| Pasta | `TSK-007-accounts-f02-f08` |
 | TSK | [`TSK-007`](../../../7.tasks.md) |
-| Origem | F02 · F05 desativar/excluir |
+| Origem | F02 · F08 desativar/excluir |
 | Pai | [`TSK-001`](../README.md) |
 
 ## Entradas
@@ -25,4 +25,4 @@
 
 ## Documentação
 
-- Endpoints · modelagem F05 · sequências F02/F05
+- Endpoints · modelagem F08 · sequências F02/F08

@@ -1,10 +1,10 @@
-# Ciclo de vida F05
+# Ciclo de vida F08
 
 | Campo | Valor |
 |-------|--------|
-| Pasta | `TSK-015-web-ciclo-vida-f05` |
+| Pasta | `TSK-015-web-ciclo-vida-f08` |
 | TSK | [`TSK-015`](../../../7.tasks.md) |
-| Origem | F05 |
+| Origem | F08 |
 | Pai | [`TSK-001`](../README.md) |
 
 ## Entradas

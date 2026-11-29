@@ -9,7 +9,7 @@
 
 ## Entradas
 
-- TSK-009 · 013 · 014 · 015
+- TSK-017 · 018 · 020 · 021 · 022 · 023
 - BDDs web no [plano](../../../implementation-plan/EP-01-conta-simplificada.md#bdds-aceite)
 
 ## Execução

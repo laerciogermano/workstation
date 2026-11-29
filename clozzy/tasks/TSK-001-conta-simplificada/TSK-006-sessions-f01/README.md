@@ -4,7 +4,7 @@
 |-------|--------|
 | Pasta | `TSK-006-sessions-f01` |
 | TSK | [`TSK-006`](../../../7.tasks.md) |
-| Origem | F01 · F05 sair |
+| Origem | F01 · F08 sair |
 | Pai | [`TSK-001`](../README.md) |
 
 ## Entradas

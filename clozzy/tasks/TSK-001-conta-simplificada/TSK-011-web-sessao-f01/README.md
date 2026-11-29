@@ -4,7 +4,7 @@
 |-------|--------|
 | Pasta | `TSK-011-web-sessao-f01` |
 | TSK | [`TSK-011`](../../../7.tasks.md) |
-| Origem | F01 · F05 reativar |
+| Origem | F01 · F08 reativar |
 | Pai | [`TSK-001`](../README.md) |
 
 ## Entradas

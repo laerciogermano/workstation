@@ -34,7 +34,7 @@
 - **RN-10** A pessoa usa o produto sem cadastro formal.
 - **RN-11** O aparelho recebe uma conta automática no primeiro acesso.
 - **RN-12** O cadastro é progressivo. O histórico continua na mesma conta.
-- **RN-13** Só maiores de 18 anos usam o produto.
+- **RN-13** A entrada é direta, como no OmeTV. Os termos de uso limitam o produto a maiores de 18 anos.
 
 ### 4.2 Área pública e discrição
 

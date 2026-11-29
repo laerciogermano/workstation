@@ -6,14 +6,15 @@ const SCREENS = {};
 const def = (id, html, cls = '') => { SCREENS[id] = { html, cls }; };
 
 /* ================= EP01 · conta simplificada ================= */
-def('F01', body(`
+/* entrada: sessão silenciosa, sem botão; segue sozinha para o Random Call (toque adianta) */
+def('F01', `<div class="body center boot" data-auto="F188"${go('F188')} role="button" tabindex="0">
   <div class="hero-mark">${brand('simbolo-preto-transparente', 'symbol', 'Clozzy')}</div>
-  ${title('Você já está dentro.', 'Sua conta nasce neste aparelho. Sem cadastro para começar.')}
-  ${card(`<div class="kv"><span>sua conta</span><b class="mono">a1b2c3d4-7f3e</b></div><div class="kv"><span>situação</span><b>ativa</b></div>`)}
-`, 'center') + dock(btn('Começar', go('F83'), 'primary') + btn('Ver minha conta', go('F02'), 'ghost')));
+  ${title('Você já está dentro.', 'Sua conta nasce neste aparelho, sem cadastro.')}
+  <p class="booting" role="status"><i></i>Abrindo o Random Call…</p>
+</div>`);
 
 def('F02', head('Conta', { noback: true, right: ib('bell', 'Notificações', go('F20'), 'dot') }) + body(`
-  <button class="profile-card"${go('F03')}>${av('voce', 64, 'story')}<span><b>@voce</b><small>toque para trocar a foto</small></span></button>
+  <button class="profile-card"${go('F03')}>${av('voce', 64, 'story')}<span><b>@voce</b><small>toque para trocar a foto<br>conta a1b2c3d4-7f3e</small></span></button>
   ${list([
     { i: 'camera', t: 'Foto de perfil', go: 'F03' },
     { i: 'edit', t: 'Completar cadastro', s: 'recupere a conta em outro aparelho', go: 'F94' },
@@ -51,12 +52,30 @@ def('F05', head('Sair') + body(`
 
 /* ================= EP02 · random call ================= */
 
+const medal = (i, v = '') => `<span class="medal ${v}">${ico(i)}</span>`;
+
+/* entrada: a chamada já aparece montada (vídeo preto atrás do parceiro); a caixa pede câmera e microfone */
+/* caixa dentro do vídeo do parceiro (não é modal): fica sobre a área preta, sem cobrir a tela */
+const permModal = () => `<div class="perm" role="group" aria-label="Libere câmera e microfone"><div class="perm-card">
+  <h2>libere câmera e microfone</h2>
+  <p>precisamos disso para abrir sua prévia e te conectar na chamada</p>
+  ${list([
+    { i: 'camera', t: 'Câmera', cls: 'info', right: mini('Permitir', ' data-allow', 'primary') },
+    { i: 'mic', t: 'Microfone', cls: 'info', right: mini('Permitir', ' data-allow', 'primary') },
+  ])}
+  <div class="two">${btn('Agora não', ' data-back', 'sec')}${btn('Continuar', go('F06'), 'primary')}</div>
+  <p class="hint">sem liberar, a chamada não começa</p>
+</div></div>`;
+
 /* tela inteira, sem menu: vídeo, pular / stop / denunciar e mensagens; a barra de texto fecha a tela */
+/* sem them = F188 (permissão): sem PiP “você” — câmera ainda não liberada */
 const call2 = (them, inner, cls = '') => body(`
-  <div class="rv"><div class="rv-a">${ph(them, '', '50% 25%')}<span class="live">ao vivo</span><span class="nm handle">@bia</span></div><div class="rv-me">${ph('selfie-sueter', '', '50% 25%')}<span>você</span></div></div>
+  <div class="rv"><div class="rv-a"${them ? '' : ' style="background:#000"'}>${them ? ph(them, '', '50% 25%') : ''}<span class="live">ao vivo</span><span class="nm handle">@bia</span></div>${them ? `<div class="rv-me" data-pip title="Arraste para mover">${ph('selfie-sueter', '', '50% 25%')}<span>você</span></div>` : ''}</div>
   <div class="callbar">${btn('Pular', go(cls) + toast('Nova pessoa na chamada'), 'sec', 'skip')}${btn('Stop', ' data-call-stop', 'ghost', 'x')}${btn('Denunciar', go('F19'), 'ghost', 'flag')}</div>
   ${peerCard('bia')}
   ${inner}`, 'chat rvcall');
+
+def('F188', call2(null, '', 'F06').replace('<span class="live">', permModal() + '<span class="live">'));
 
 def('F06', head('Random Call') + call2('danca-janela', `<p class="hint">As mensagens ficam só nesta chamada.</p>`, 'F07') + composer({ send: 'F08' }));
 
@@ -142,7 +161,6 @@ def('F20', head('Notificações', { right: mini('Limpar', go('F29') + toast('Tud
   ])}`));
 
 const aviso = (lead, t, s, acts) => head('Aviso') + body(`<div class="aviso">${lead}<h2>${t}</h2>${s ? `<p>${s}</p>` : ''}</div>`, 'center') + dock(acts);
-const medal = (i, v = '') => `<span class="medal ${v}">${ico(i)}</span>`;
 
 def('F21', aviso(av('duda', 104, 'story'), 'Duda te mandou<br>mensagem', 'Abra para ler.', btn('Abrir conversa', go('F11'), 'primary')));
 def('F22', aviso(av('tati', 104, 'story'), 'Tati pediu para<br>te seguir', 'Seu perfil é privado. Você decide quem entra.', `<div class="two">${btn('Recusar', toast('Pedido recusado'), 'sec')}${btn('Aceitar', toast('Tati agora te segue'), 'primary')}</div>` + btn('Ver todos os pedidos', go('F60'), 'text')));
@@ -237,15 +255,15 @@ def('F49', body(`${av('duda', 152, 'story')}<h1>Duda Prado</h1><p class="timer">
 def('F50', ringing('duda', 'chamada de áudio…', 'F49'));
 
 /* ================= EP14 · salas e grupos ================= */
-const room = (t, s, n, img) => `<div class="room"${go('F52')} role="button" tabindex="0"><span class="thumb">${ph(img)}</span><span class="tx"><b>${t}</b><small><i class="livedot"></i>${n} agora · ${s}</small></span>${mini('Entrar', go('F52'), 'primary')}</div>`;
+const room = (t, s, n, img, who, msg, feat = '') => `<div class="rcard${feat}"${go('F52')} role="button" tabindex="0"><span class="rpic">${ph(img)}<span class="rlive"><i class="livedot"></i>${n} agora</span></span><span class="rbody"><b>${t}</b><small>${s}</small><span class="rmsg">${av(who[0], 24)}<span><b>@${PEOPLE[who[0]][1]}</b> ${msg}</span></span><span class="rfoot"><span class="stackav">${who.map((k) => av(k, 30)).join('')}</span><span class="rn">+${n - who.length}</span>${mini('Entrar', go('F52'), 'primary')}</span></span></div>`;
 def('F51', head('Bate-papo', { noback: true, right: ib('users', 'Criar grupo', go('F53')) }) + body(`
   ${chips(['Música', 'Games', 'Cidades', 'Cinema', 'Papo livre'])}
-  <div class="list">
-    ${room('Sala Pop', 'lançamentos da semana', 42, 'amigas-video')}
-    ${room('Dança sem vergonha', 'coreôs e tutoriais', 31, 'danca-janela')}
-    ${room('Make em 5 min', 'produto bom e barato', 18, 'make-mesa')}
-    ${room('Curitiba hoje', 'rolês perto', 12, 'amigas-cafe')}
-    ${room('Sofá e série', 'sem spoiler', 9, 'selfie-sueter')}
+  <div class="rgrid">
+    ${room('Sala Pop', 'lançamentos da semana', 42, 'amigas-video', ['bia', 'mel', 'nina'], 'alguém ouviu o álbum novo?', ' feat')}
+    ${room('Dança sem vergonha', 'coreôs e tutoriais', 31, 'danca-janela', ['duda', 'bia', 'ju'], 'ensaio às 20h, vem?')}
+    ${room('Make em 5 min', 'produto bom e barato', 18, 'make-mesa', ['mel', 'lara', 'tati'], 'achei um dupe ótimo')}
+    ${room('Curitiba hoje', 'rolês perto', 12, 'amigas-cafe', ['tati', 'ju', 'duda'], 'café no centro 17h')}
+    ${room('Sofá e série', 'sem spoiler', 9, 'selfie-sueter', ['nina', 'lara', 'mel'], 'vi só até o ep. 3!')}
   </div>`) + tabs('Bate-papo'));
 
 const said = (k, t) => `<div class="said">${av(k, 34)}<div><b>@${PEOPLE[k][1]}</b><p>${t}</p></div></div>`;

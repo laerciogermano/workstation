@@ -18,10 +18,11 @@ const addRows = (id, rows, first) => {
   console.error('lista sem fim', id);
 };
 
-/* ================= EP02 · menu · vídeos (um em cima do outro) · chat ao lado ================= */
+/* ================= EP02 · menu · stage (remoto cheio + você em PiP arrastável) · chat ao lado ================= */
+/* sem them = F188 (permissão): sem PiP “você” — câmera ainda não liberada */
 const call3 = (title, them, msgs, note, next, o) => `
   <section class="rvcall" aria-label="Vídeos">
-    <div class="duo"><div>${ph(them, '', '50% 30%')}<span class="nm handle">@bia</span><span class="live">ao vivo</span></div><div>${ph('selfie-sueter', '', '50% 25%')}<span class="nm">você</span></div></div>
+    <div class="rv"><div class="rv-a"${them ? '' : ' style="background:#000"'}>${them ? ph(them, '', '50% 30%') : ''}<span class="live">ao vivo</span><span class="nm handle">@bia</span></div>${them ? `<div class="rv-me" data-pip title="Arraste para mover">${ph('selfie-sueter', '', '50% 25%')}<span>você</span></div>` : ''}</div>
     <div class="callbar">${btn('Pular', go(next) + toast('Nova pessoa na chamada'), 'sec', 'skip')}${btn('Stop', ' data-call-stop', 'sec', 'x')}${btn('Denunciar', go('F19'), 'sec', 'flag')}</div>
   </section>
   <section class="rvchat" aria-label="Chat">
@@ -30,6 +31,11 @@ const call3 = (title, them, msgs, note, next, o) => `
     ${body(`${msgs ? thread(msgs) : ''}<p class="hint">${note}</p>`, 'chat')}
     ${composer(o)}
   </section>`;
+
+/* entrada: chamada montada (preto atrás do parceiro), caixa de permissão dentro do vídeo do parceiro; chat da direita apagado até liberar */
+def('F188', call3('Random Call', null, '', 'as mensagens aparecem aqui depois de liberar', 'F06', { send: 'F08' })
+  .replace('<span class="live">', permModal() + '<span class="live">')
+  .replace('<section class="rvchat"', '<section class="rvchat dim"'));
 
 def('F06', call3('Random Call', 'danca-janela', '', 'As mensagens ficam só nesta chamada.', 'F07', { send: 'F08' }));
 def('F07', call3('@bia · random', 'danca-janela', msg('oi, tudo bem?', false) + msg('e aí! de onde você é?', true), 'O vídeo é ao vivo e não fica salvo na conversa.', 'F06', { send: 'F08' }));

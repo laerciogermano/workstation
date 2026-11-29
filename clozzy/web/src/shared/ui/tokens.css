@@ -92,3 +92,23 @@ h1 {
   outline: 2px solid var(--color-title);
   outline-offset: 2px;
 }
+/* tudo o que responde ao clique mostra o cursor de mão */
+:is(
+    a[href],
+    button,
+    select,
+    label:has(input:is([type='radio'], [type='checkbox'], [type='color'], [type='file'])),
+    input:is([type='radio'], [type='checkbox'], [type='color'], [type='file'], [type='button'], [type='submit']),
+    [role='button']
+  ):not(:disabled),
+input[type='file']::file-selector-button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+}
+/* como no hi-fi, campo clicado não ganha borda: o cursor mostra onde se escreve
+   (rádio, cor e arquivo seguem com o contorno, que só aparece no teclado) */
+:is(input:not([type='radio'], [type='checkbox'], [type='color'], [type='file']), textarea, select):focus-visible {
+  outline: none;
+}

@@ -16,9 +16,9 @@ $ npm run typecheck && npm run lint && npm test && npm run build
 
 
  Test Files  8 passed (8)
-      Tests  26 passed (26)
-   Start at  16:43:08
-   Duration  5.22s (transform 1.46s, setup 2.22s, import 17.39s, tests 2.10s, environment 7.47s)
+      Tests  28 passed (28)
+   Start at  16:48:29
+   Duration  5.41s (transform 1.37s, setup 2.56s, import 17.54s, tests 2.40s, environment 7.13s)
 
 
 > clozzy-web@0.1.0 build
@@ -32,7 +32,7 @@ computing gzip size...
 dist/index.html                               0.53 kB │ gzip:   0.32 kB
 dist/assets/Figtree-Variable-nnuniQY3.ttf    62.71 kB
 dist/assets/Gabarito-Variable-BZAsugZl.ttf  158.14 kB
-dist/assets/index-CAAcpNr_.css               14.50 kB │ gzip:   3.67 kB
-dist/assets/index-87GklEB-.js               424.61 kB │ gzip: 132.98 kB
-✓ built in 3.22s
+dist/assets/index-DEj9Zinl.css               15.09 kB │ gzip:   3.83 kB
+dist/assets/index-cSon9M5u.js               424.61 kB │ gzip: 132.98 kB
+✓ built in 3.17s
 exit=0

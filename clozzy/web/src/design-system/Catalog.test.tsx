@@ -84,6 +84,7 @@ const editor = () => {
   fireEvent.click(screen.getByRole('button', { name: 'Personalizar marca' }))
   return within(screen.getByRole('complementary', { name: 'Personalizar marca' }))
 }
+const fields = () => within(screen.getByRole('group', { name: 'Campos da marca' }))
 const styleTag = () => document.getElementById('whitelabel')!.textContent
 
 it('trocar o nome troca o logo da marca pelo nome em todas as telas', () => {
@@ -132,4 +133,32 @@ it('marca importada não injeta CSS nem endereço externo', () => {
   expect(brand.fonts.display).toBeUndefined()
   expect(brand.colors.preto).toEqual({})
   expect(brand.iconSet).toBe('padrao')
+})
+
+it('o editor mostra a imagem em uso em cada logo e símbolo', () => {
+  open()
+  const panel = editor()
+  const slots = [
+    ['Logo · fundo escuro', defaultBrand.logo.dark],
+    ['Logo · fundo claro', defaultBrand.logo.light],
+    ['Símbolo · fundo escuro', defaultBrand.symbol.dark],
+    ['Símbolo · fundo claro', defaultBrand.symbol.light],
+  ]
+  for (const [label, src] of slots) {
+    expect(panel.getByRole('img', { name: `${label} em uso` }).getAttribute('src')).toBe(src)
+  }
+  fireEvent.click(panel.getByRole('button', { name: 'Só o nome' }))
+  expect(fields().queryAllByRole('img')).toEqual([])
+  expect(fields().getAllByText('Clozzy')).toHaveLength(2)
+})
+
+it('a prévia ao lado do editor acompanha a marca e troca de tela', () => {
+  open()
+  const panel = editor()
+  fireEvent.change(panel.getByRole('textbox', { name: 'Nome da plataforma' }), { target: { value: 'Acme' } })
+  expect(within(panel.getByRole('figure', { name: /Prévia F01/ })).getByRole('img', { name: 'Acme' })).toBeTruthy()
+  fireEvent.click(within(panel.getByRole('group', { name: 'Tela da prévia' })).getByRole('button', { name: 'F06' }))
+  expect(within(panel.getByRole('figure', { name: /Prévia F06/ })).getByText('Acme')).toBeTruthy()
+  fireEvent.click(panel.getByRole('button', { name: 'Fechar' }))
+  expect(screen.queryByRole('complementary', { name: 'Personalizar marca' })).toBeNull()
 })

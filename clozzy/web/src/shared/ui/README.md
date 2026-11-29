@@ -18,7 +18,7 @@ O padrão é [`src/brand.json`](../../brand.json); nenhum componente traz nome, 
 | `fonts` (`display`, `text`) · `customFonts` | Gabarito, Figtree, fontes do aparelho ou enviadas | Gabarito · Figtree |
 | `iconSet` | `padrao` · `lucide` · `tabler` · `phosphor` | `padrao` |
 
-**Editar:** no catálogo, **Personalizar marca** → muda na hora (salva neste navegador) → **Exportar brand.json** → substituir `src/brand.json`. O favicon é `public/favicon.svg`.
+**Editar:** no catálogo, **Personalizar marca** (campos à esquerda, prévia das telas à direita) → muda na hora (salva neste navegador) → **Exportar brand.json** → substituir `src/brand.json`. O favicon é `public/favicon.svg`.
 
 Nova biblioteca de ícones: criar um arquivo em [`icons/`](icons/index.ts) com os nomes de `icons/types.ts` e registrar em `ICON_SETS`.
 

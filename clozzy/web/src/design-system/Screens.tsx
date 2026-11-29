@@ -221,13 +221,15 @@ export const SCREENS: ScreenSpec[] = [
   },
 ]
 
+type FrameProps = { spec: ScreenSpec; device: Device; label?: string } & Pick<Context, 'name' | 'setName'>
+
 /** Uma tela com seletor de estado e avisos próprios. */
-function Frame({ spec, device, name, setName }: { spec: ScreenSpec; device: Device } & Pick<Context, 'name' | 'setName'>) {
+function Frame({ spec, device, label = `${spec.code} ${spec.title}`, name, setName }: FrameProps) {
   const [state, setState] = useState(spec.states[0]!)
   const [message, setMessage] = useState<string | null>(null)
   const content = spec.render({ state, setState, notify: setMessage, device, name, setName })
   return (
-    <figure className={styles.frame} aria-label={`${spec.code} ${spec.title}`}>
+    <figure className={styles.frame} aria-label={label}>
       <figcaption>
         <b>{spec.code}</b> {spec.title} · <code>{spec.view}</code>
       </figcaption>
@@ -254,18 +256,53 @@ function Frame({ spec, device, name, setName }: { spec: ScreenSpec; device: Devi
   )
 }
 
+function DevicePicker({ value, onValueChange }: { value: Device; onValueChange: (device: Device) => void }) {
+  return (
+    <div className={styles.devices}>
+      {(['celular', 'web'] as const).map((item) => (
+        <Button key={item} size="sm" variant={item === value ? 'primary' : 'sec'} onPress={() => onValueChange(item)}>
+          {item === 'web' ? 'Web' : 'Celular'}
+        </Button>
+      ))}
+    </div>
+  )
+}
+
+/** Uma tela por vez, para ver a marca mudando enquanto edita. */
+export function ScreenPreview() {
+  const [spec, setSpec] = useState(SCREENS[0]!)
+  const [device, setDevice] = useState<Device>('celular')
+  const [name, setName] = useState('')
+  return (
+    <section className={styles.preview} aria-label="Prévia">
+      <DevicePicker value={device} onValueChange={setDevice} />
+      <div className={styles.states} role="group" aria-label="Tela da prévia">
+        {SCREENS.map((item) => (
+          <button key={item.code} type="button" aria-pressed={item === spec} onClick={() => setSpec(item)}>
+            {item.code}
+          </button>
+        ))}
+      </div>
+      <div className={device === 'web' ? styles.previewWeb : styles.previewPhone}>
+        <Frame
+          key={`${device}-${spec.code}`}
+          label={`Prévia ${spec.code} ${spec.title}`}
+          spec={spec}
+          device={device}
+          name={name}
+          setName={setName}
+        />
+      </div>
+    </section>
+  )
+}
+
 export function Screens() {
   const [device, setDevice] = useState<Device>('celular')
   const [name, setName] = useState('')
   return (
     <>
-      <div className={styles.devices}>
-        {(['celular', 'web'] as const).map((item) => (
-          <Button key={item} size="sm" variant={item === device ? 'primary' : 'sec'} onPress={() => setDevice(item)}>
-            {item === 'web' ? 'Web' : 'Celular'}
-          </Button>
-        ))}
-      </div>
+      <DevicePicker value={device} onValueChange={setDevice} />
       <div className={device === 'web' ? styles.webScreens : styles.screens}>
         {SCREENS.map((spec) => (
           <Frame key={`${device}-${spec.code}`} spec={spec} device={device} name={name} setName={setName} />

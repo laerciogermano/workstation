@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import {
   colorKeys,
   defaultBrand,
@@ -18,6 +18,7 @@ import { Icon } from '@/shared/ui/Icon'
 import { ICON_SETS, iconNames, iconSetIds, type IconSetId } from '@/shared/ui/icons'
 import { Notice } from '@/shared/ui/Notice'
 import { TextField } from '@/shared/ui/TextField'
+import { ScreenPreview } from './Screens'
 import styles from './editor.module.css'
 
 const COLOR_LABELS: Record<ColorKey, string> = {
@@ -58,11 +59,45 @@ function toHex(value: string) {
   return /^#[0-9a-f]{6}$/.test(color) ? color : '#000000'
 }
 
-function FilePicker({ label, accept, onPick }: { label: string; accept: string; onPick: (file: File) => void }) {
+/** Como a imagem aparece no fundo em que será usada; sem imagem, o nome ou a inicial. */
+function ImagePreview({
+  brand,
+  slot,
+  side,
+  label,
+}: {
+  brand: BrandConfig
+  slot: 'logo' | 'symbol'
+  side: 'dark' | 'light'
+  label: string
+}) {
+  const name = brand.name.trim() || defaultBrand.name
+  const src = brand[slot][side] ?? brand[slot][side === 'dark' ? 'light' : 'dark']
+  return (
+    <span className={`${styles.thumb} ${styles[slot]}`} data-tema={side === 'dark' ? 'preto' : 'branco-preto'}>
+      {src ? <img src={src} alt={`${label} em uso`} /> : <b>{slot === 'logo' ? name : Array.from(name)[0]}</b>}
+    </span>
+  )
+}
+
+function FilePicker({
+  label,
+  accept,
+  onPick,
+  children,
+}: {
+  label: string
+  accept: string
+  onPick: (file: File) => void
+  /** prévia do que está em uso */
+  children?: ReactNode
+}) {
   return (
     <label className={styles.file}>
       <span>{label}</span>
+      {children}
       <input
+        aria-label={label}
         type="file"
         accept={accept}
         onChange={(event) => {
@@ -122,162 +157,167 @@ export function BrandEditor({ onClose }: { onClose: () => void }) {
 
   return (
     <aside className={styles.panel} aria-label="Personalizar marca">
-      <header className={styles.head}>
-        <h2>Marca</h2>
-        <Button size="sm" variant="sec" onPress={onClose}>
-          Fechar
-        </Button>
-      </header>
-      {error ? <Notice tone="error">{error}</Notice> : null}
+      <div className={styles.controls} role="group" aria-label="Campos da marca">
+        <header className={styles.head}>
+          <h2>Marca</h2>
+          <Button size="sm" variant="sec" onPress={onClose}>
+            Fechar
+          </Button>
+        </header>
+        {error ? <Notice tone="error">{error}</Notice> : null}
 
-      <section>
-        <h3>Plataforma</h3>
-        <TextField label="Nome da plataforma" value={brand.name} onValueChange={rename} maxLength={30} />
-        {IMAGES.map(({ slot, side, label }) => (
+        <section>
+          <h3>Plataforma</h3>
+          <TextField label="Nome da plataforma" value={brand.name} onValueChange={rename} maxLength={30} />
+          {IMAGES.map(({ slot, side, label }) => (
+            <FilePicker
+              key={label}
+              label={label}
+              accept="image/svg+xml,image/png,image/jpeg,image/webp"
+              onPick={(file) =>
+                void upload(
+                  file,
+                  (data) => update({ [slot]: { ...brand[slot], [side]: data } }),
+                  (data) => Boolean(parseBrand({ logo: { dark: data } }).logo.dark),
+                )
+              }
+            >
+              <ImagePreview brand={brand} slot={slot} side={side} label={label} />
+            </FilePicker>
+          ))}
+          <ButtonRow>
+            <Button size="sm" variant="sec" onPress={() => update({ logo: {}, symbol: {} })}>
+              Só o nome
+            </Button>
+            <Button
+              size="sm"
+              variant="sec"
+              onPress={() => update({ logo: defaultBrand.logo, symbol: defaultBrand.symbol })}
+            >
+              Logos padrão
+            </Button>
+          </ButtonRow>
+        </section>
+
+        <section>
+          <h3>Cores</h3>
+          <ButtonRow>
+            <Button size="sm" variant={theme === 'preto' ? 'primary' : 'sec'} onPress={() => setTheme('preto')}>
+              Tema escuro
+            </Button>
+            <Button
+              size="sm"
+              variant={theme === 'branco-preto' ? 'primary' : 'sec'}
+              onPress={() => setTheme('branco-preto')}
+            >
+              Tema claro
+            </Button>
+          </ButtonRow>
+          {colorKeys.map((key) => {
+            const value = toHex(brand.colors[theme][key] ?? computed[key] ?? '')
+            return (
+              <label key={key} className={styles.color}>
+                <span>{COLOR_LABELS[key]}</span>
+                <code>{value}</code>
+                <input
+                  type="color"
+                  aria-label={COLOR_LABELS[key]}
+                  value={value}
+                  onChange={(event) =>
+                    update({
+                      colors: { ...brand.colors, [theme]: { ...brand.colors[theme], [key]: event.target.value } },
+                    })
+                  }
+                />
+              </label>
+            )
+          })}
+          <Button size="sm" variant="ghost" onPress={() => update({ colors: { ...brand.colors, [theme]: {} } })}>
+            Restaurar cores deste tema
+          </Button>
+        </section>
+
+        <section>
+          <h3>Fontes</h3>
+          {(
+            [
+              ['display', 'Títulos e botões', 'Gabarito'],
+              ['text', 'Texto', 'Figtree'],
+            ] as const
+          ).map(([role, label, fallback]) => (
+            <label key={role} className={styles.select}>
+              <span>{label}</span>
+              <select
+                value={brand.fonts[role] ?? fallback}
+                onChange={(event) => update({ fonts: { ...brand.fonts, [role]: event.target.value } })}
+              >
+                {families.map((family) => (
+                  <option key={family} value={family}>
+                    {family}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ))}
           <FilePicker
-            key={label}
-            label={label}
-            accept="image/svg+xml,image/png,image/jpeg,image/webp"
-            onPick={(file) =>
+            label="Enviar fonte (TTF, OTF, WOFF, WOFF2)"
+            accept=".ttf,.otf,.woff,.woff2"
+            onPick={(file) => {
+              const family = file.name.replace(/\.[^.]+$/, '').replace(/[^\p{L}\p{N} _-]+/gu, ' ').trim().slice(0, 40)
               void upload(
                 file,
-                (data) => update({ [slot]: { ...brand[slot], [side]: data } }),
-                (data) => Boolean(parseBrand({ logo: { dark: data } }).logo.dark),
-              )
-            }
-          />
-        ))}
-        <ButtonRow>
-          <Button size="sm" variant="sec" onPress={() => update({ logo: {}, symbol: {} })}>
-            Só o nome
-          </Button>
-          <Button
-            size="sm"
-            variant="sec"
-            onPress={() => update({ logo: defaultBrand.logo, symbol: defaultBrand.symbol })}
-          >
-            Logos padrão
-          </Button>
-        </ButtonRow>
-      </section>
-
-      <section>
-        <h3>Cores</h3>
-        <ButtonRow>
-          <Button size="sm" variant={theme === 'preto' ? 'primary' : 'sec'} onPress={() => setTheme('preto')}>
-            Tema escuro
-          </Button>
-          <Button
-            size="sm"
-            variant={theme === 'branco-preto' ? 'primary' : 'sec'}
-            onPress={() => setTheme('branco-preto')}
-          >
-            Tema claro
-          </Button>
-        </ButtonRow>
-        {colorKeys.map((key) => {
-          const value = toHex(brand.colors[theme][key] ?? computed[key] ?? '')
-          return (
-            <label key={key} className={styles.color}>
-              <span>{COLOR_LABELS[key]}</span>
-              <code>{value}</code>
-              <input
-                type="color"
-                aria-label={COLOR_LABELS[key]}
-                value={value}
-                onChange={(event) =>
+                (src) =>
                   update({
-                    colors: { ...brand.colors, [theme]: { ...brand.colors[theme], [key]: event.target.value } },
-                  })
-                }
-              />
-            </label>
-          )
-        })}
-        <Button size="sm" variant="ghost" onPress={() => update({ colors: { ...brand.colors, [theme]: {} } })}>
-          Restaurar cores deste tema
-        </Button>
-      </section>
+                    customFonts: [...brand.customFonts.filter((font) => font.family !== family), { family, src }],
+                  }),
+                (src) => parseBrand({ customFonts: [{ family, src }] }).customFonts.length === 1,
+              )
+            }}
+          />
+          <Hint>A fonte enviada passa a aparecer nas duas listas.</Hint>
+        </section>
 
-      <section>
-        <h3>Fontes</h3>
-        {(
-          [
-            ['display', 'Títulos e botões', 'Gabarito'],
-            ['text', 'Texto', 'Figtree'],
-          ] as const
-        ).map(([role, label, fallback]) => (
-          <label key={role} className={styles.select}>
-            <span>{label}</span>
-            <select
-              value={brand.fonts[role] ?? fallback}
-              onChange={(event) => update({ fonts: { ...brand.fonts, [role]: event.target.value } })}
-            >
-              {families.map((family) => (
-                <option key={family} value={family}>
-                  {family}
+        <section>
+          <h3>Ícones</h3>
+          <label className={styles.select}>
+            <span>Biblioteca de ícones</span>
+            <select value={brand.iconSet} onChange={(event) => update({ iconSet: event.target.value as IconSetId })}>
+              {iconSetIds.map((id) => (
+                <option key={id} value={id}>
+                  {ICON_SETS[id].label}
                 </option>
               ))}
             </select>
           </label>
-        ))}
-        <FilePicker
-          label="Enviar fonte (TTF, OTF, WOFF, WOFF2)"
-          accept=".ttf,.otf,.woff,.woff2"
-          onPick={(file) => {
-            const family = file.name.replace(/\.[^.]+$/, '').replace(/[^\p{L}\p{N} _-]+/gu, ' ').trim().slice(0, 40)
-            void upload(
-              file,
-              (src) =>
-                update({
-                  customFonts: [...brand.customFonts.filter((font) => font.family !== family), { family, src }],
-                }),
-              (src) => parseBrand({ customFonts: [{ family, src }] }).customFonts.length === 1,
-            )
-          }}
-        />
-        <Hint>A fonte enviada passa a aparecer nas duas listas.</Hint>
-      </section>
-
-      <section>
-        <h3>Ícones</h3>
-        <label className={styles.select}>
-          <span>Biblioteca de ícones</span>
-          <select value={brand.iconSet} onChange={(event) => update({ iconSet: event.target.value as IconSetId })}>
-            {iconSetIds.map((id) => (
-              <option key={id} value={id}>
-                {ICON_SETS[id].label}
-              </option>
+          <div className={styles.preview}>
+            {iconNames.map((name) => (
+              <Icon key={name} name={name} />
             ))}
-          </select>
-        </label>
-        <div className={styles.preview}>
-          {iconNames.map((name) => (
-            <Icon key={name} name={name} />
-          ))}
-        </div>
-      </section>
+          </div>
+        </section>
 
-      <section>
-        <h3>Arquivo da marca</h3>
-        <Button size="sm" icon="download" onPress={exportBrand}>
-          Exportar brand.json
-        </Button>
-        <FilePicker
-          label="Importar brand.json"
-          accept="application/json,.json"
-          onPick={(file) => {
-            void file
-              .text()
-              .then((text) => update(parseBrand(JSON.parse(text))))
-              .catch(() => setError('Não deu para ler o arquivo.'))
-          }}
-        />
-        <Button size="sm" variant="ghost" onPress={resetBrand}>
-          Restaurar marca padrão
-        </Button>
-        <Hint>As mudanças ficam neste navegador. Para valer no app, substitua src/brand.json pelo arquivo exportado.</Hint>
-      </section>
+        <section>
+          <h3>Arquivo da marca</h3>
+          <Button size="sm" icon="download" onPress={exportBrand}>
+            Exportar brand.json
+          </Button>
+          <FilePicker
+            label="Importar brand.json"
+            accept="application/json,.json"
+            onPick={(file) => {
+              void file
+                .text()
+                .then((text) => update(parseBrand(JSON.parse(text))))
+                .catch(() => setError('Não deu para ler o arquivo.'))
+            }}
+          />
+          <Button size="sm" variant="ghost" onPress={resetBrand}>
+            Restaurar marca padrão
+          </Button>
+          <Hint>As mudanças ficam neste navegador. Para valer no app, substitua src/brand.json pelo arquivo exportado.</Hint>
+        </section>
+      </div>
+      <ScreenPreview />
     </aside>
   )
 }

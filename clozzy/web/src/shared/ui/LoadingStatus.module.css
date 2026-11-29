@@ -1,0 +1,27 @@
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--color-muted);
+  font: 800 13px/1.2 var(--font-display);
+}
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid var(--color-chip);
+  border-top-color: var(--color-detail);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
+}

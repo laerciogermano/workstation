@@ -3,10 +3,10 @@
   align-items: center;
   gap: var(--space-3);
   width: 100%;
-  min-height: var(--cz-controle-m);
-  padding: var(--space-3) 0;
+  min-height: 60px;
+  padding: var(--space-2) 0;
   border: 0;
-  border-bottom: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-surface-2);
   background: transparent;
   color: inherit;
   text-align: left;
@@ -14,14 +14,26 @@
   font: inherit;
   cursor: pointer;
 }
+.row:last-child {
+  border-bottom: 0;
+}
 .row:is(button):disabled,
 .disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: default;
 }
 .leading {
   display: inline-flex;
   flex: none;
+}
+.iconBox {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-chip);
+  color: var(--color-title);
 }
 .copy {
   display: grid;
@@ -31,14 +43,25 @@
 }
 .title {
   color: var(--color-title);
-  font: var(--cz-tipo-corpo-forte);
+  font: var(--type-row);
 }
 .meta {
+  overflow: hidden;
   color: var(--color-muted);
-  font: var(--cz-tipo-apoio);
+  font: var(--type-support);
+  white-space: nowrap;
+  text-overflow: ellipsis;
 }
 .chevron {
+  display: inline-flex;
   color: var(--color-muted);
-  font-size: 20px;
-  line-height: 1;
+}
+@media (hover: hover) {
+  a.row:hover,
+  button.row:enabled:hover,
+  label.row:hover {
+    border-radius: var(--radius-sm);
+    background: var(--color-surface-2);
+    box-shadow: 0 0 0 8px var(--color-surface-2);
+  }
 }

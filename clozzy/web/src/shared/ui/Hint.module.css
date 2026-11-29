@@ -1,0 +1,11 @@
+.hint {
+  margin: 0;
+  color: var(--color-muted);
+  font: var(--type-support);
+}
+.start {
+  text-align: left;
+}
+.center {
+  text-align: center;
+}

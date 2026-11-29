@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "ds": "vite --open /design-system.html",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",

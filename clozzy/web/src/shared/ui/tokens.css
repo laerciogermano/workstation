@@ -40,6 +40,35 @@
   --size-avatar-md: 64px;
   --size-avatar-lg: 104px;
   --size-avatar-xl: 184px;
+  --color-detail: var(--arco);
+  --radius-sm: var(--cz-raio-sm);
+  --radius-lg: var(--cz-raio-lg);
+  --radius-xl: var(--cz-raio-xl);
+  /* escala do protótipo hi-fi (igual no celular e na web) */
+  --type-lede: 900 32px/1.02 var(--font-display);
+  --type-card-title: 900 26px/1.1 var(--font-display);
+  --type-title-big: 900 28px/1.1 var(--font-display);
+  --type-title: 800 20px/1.2 var(--font-display);
+  --type-name: 800 18px/1.3 var(--font-display);
+  --type-button: 800 15px/1 var(--font-display);
+  --type-row: 700 15px/1.3 var(--font-ui);
+  --type-support: 400 13px/1.4 var(--font-ui);
+  --type-label: 700 13px/1.2 var(--font-ui);
+  --type-tag: 700 11px/1.2 var(--font-display);
+}
+
+/* tema Claro do hi-fi (“Branco preto”): botão preto, rosa só em detalhe */
+[data-tema='claro'] {
+  --superficie: #ffffff;
+  --superficie-2: #f2f2f2;
+  --chip: #e9e9e9;
+  --linha: #e0e0e0;
+  --titulo: #000000;
+  --texto: #1a1a1a;
+  --apoio: #666666;
+  --botao: #000000;
+  --botao-texto: #ffffff;
+  --arco: #e0005a;
 }
 
 *,

@@ -1,0 +1,18 @@
+.symbol {
+  display: block;
+  width: 148px;
+  height: 148px;
+}
+.logo {
+  display: block;
+  height: 34px;
+}
+.onLight {
+  display: none;
+}
+:global([data-tema='claro']) .onLight {
+  display: block;
+}
+:global([data-tema='claro']) .onDark {
+  display: none;
+}

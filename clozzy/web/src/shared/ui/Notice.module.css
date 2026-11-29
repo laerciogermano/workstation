@@ -1,17 +1,23 @@
 .notice {
   display: grid;
   gap: var(--space-3);
-  padding: var(--space-4);
+  width: 100%;
+  padding: 14px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--color-line);
+  border: 1px solid transparent;
+  text-align: left;
   background: var(--color-surface-2);
 }
 .info {
   color: var(--color-ink);
 }
 .error {
+  border-color: var(--color-line);
   color: var(--color-title);
 }
 .body {
-  font: var(--cz-tipo-corpo);
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  font: var(--type-support);
 }

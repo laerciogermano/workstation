@@ -1,0 +1,26 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  text-align: left;
+}
+.label {
+  color: var(--color-muted);
+  font: var(--type-label);
+}
+.input {
+  min-height: var(--cz-controle-g);
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-2);
+  color: var(--color-title);
+  font: 400 15px/1.5 var(--font-ui);
+}
+.input::placeholder {
+  color: var(--color-muted);
+}
+.input:disabled {
+  opacity: 0.5;
+}

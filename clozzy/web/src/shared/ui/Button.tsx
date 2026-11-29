@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icon, type IconName } from './Icon'
 import styles from './Button.module.css'
 
 type Props = {
@@ -8,6 +9,7 @@ type Props = {
   disabled?: boolean
   loading?: boolean
   onPress?: () => void
+  icon?: IconName
   children: ReactNode
 }
 
@@ -18,6 +20,7 @@ export function Button({
   disabled,
   loading,
   onPress,
+  icon,
   children,
 }: Props) {
   return (
@@ -28,6 +31,7 @@ export function Button({
       aria-busy={loading || undefined}
       onClick={onPress}
     >
+      {icon ? <Icon name={icon} size={20} /> : null}
       {children}
     </button>
   )

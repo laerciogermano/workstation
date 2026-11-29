@@ -1,0 +1,21 @@
+/* sempre preto no branco, nos dois temas */
+.qr {
+  border-radius: var(--radius-lg);
+  background: var(--cz-branco);
+  fill: var(--cz-preto);
+}
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.sm {
+  width: 132px;
+  height: 132px;
+  padding: 10px;
+}
+.md {
+  width: 208px;
+  height: 208px;
+  padding: var(--space-4);
+}

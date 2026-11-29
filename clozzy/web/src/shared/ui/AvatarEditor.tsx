@@ -1,6 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Avatar } from './Avatar'
 import { Button } from './Button'
+import { ButtonRow } from './ButtonRow'
+import { Hint } from './Hint'
 import styles from './AvatarEditor.module.css'
 
 const ACCEPT = 'image/jpeg,image/png,image/webp'
@@ -12,6 +14,7 @@ type Props = {
   onValueChange: (file: File | null) => void
   onInvalid: (code: 'unsupported_media_type' | 'payload_too_large') => void
   disabled?: boolean
+  hint?: string
 }
 
 function validate(file: File): 'unsupported_media_type' | 'payload_too_large' | null {
@@ -20,7 +23,14 @@ function validate(file: File): 'unsupported_media_type' | 'payload_too_large' | 
   return null
 }
 
-export function AvatarEditor({ currentUrl, value, onValueChange, onInvalid, disabled }: Props) {
+export function AvatarEditor({
+  currentUrl,
+  value,
+  onValueChange,
+  onInvalid,
+  disabled,
+  hint = 'toque para escolher',
+}: Props) {
   const galleryId = useId()
   const cameraId = useId()
   const galleryRef = useRef<HTMLInputElement>(null)
@@ -50,15 +60,15 @@ export function AvatarEditor({ currentUrl, value, onValueChange, onInvalid, disa
   return (
     <div className={styles.editor}>
       <Avatar src={preview ?? currentUrl} size="xl" alt="foto de perfil" />
-      <p className={styles.hint}>toque para escolher</p>
-      <div className={styles.row}>
-        <Button variant="sec" disabled={disabled} onPress={() => galleryRef.current?.click()}>
+      <Hint align="center">{hint}</Hint>
+      <ButtonRow>
+        <Button variant="sec" icon="image" disabled={disabled} onPress={() => galleryRef.current?.click()}>
           galeria
         </Button>
-        <Button variant="sec" disabled={disabled} onPress={() => cameraRef.current?.click()}>
+        <Button variant="sec" icon="camera" disabled={disabled} onPress={() => cameraRef.current?.click()}>
           câmera
         </Button>
-      </div>
+      </ButtonRow>
       <input
         id={galleryId}
         ref={galleryRef}

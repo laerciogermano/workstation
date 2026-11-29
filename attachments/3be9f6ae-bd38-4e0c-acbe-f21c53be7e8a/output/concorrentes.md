@@ -1,0 +1,125 @@
+- A lista traz o nome de cada concorrente.
+- O ofício é suprimentos corporativos B2B.
+- O ofício inclui MRO.
+- O ofício inclui revenda de tecnologia para empresa.
+- A lista cobre o Brasil e outros países.
+- A lista não inclui fabricante.
+- A lista não inclui distribuidor que vende só para revenda.
+- A lista não inclui consultoria de software.
+- A lista não inclui cada revenda local.
+- A data da lista é 2026-11-29.
+- Algumas marcas pertencem ao mesmo grupo. A lista mantém cada nome.
+
+- Brasil. Suprimentos corporativos.
+- BR Supply
+- Korpex
+- CorporativoSupply
+- Zamca
+- General Supri
+- Gimba
+- Espacial Suprimentos
+- FCW Distribuidora
+- Kalunga
+- Magalu Empresas
+- Onfinity
+- Viasupri
+- Columbia Suprimentos
+- Oceano B2B
+- Sodine
+- Nagem
+- R3 Suprimentos
+- Reis Office
+- PORT
+- Lepok
+- Superbuy
+- Mercado Livre
+
+- Brasil. MRO.
+- Ferramentas Gerais
+- Nortel
+- Anhanguera Ferramentas
+- Luitex
+- LF Máquinas e Ferramentas
+- Abecom
+- Mipe Supply
+- Ferramac
+- Esperança Nordeste
+- Evsa
+- Grainger Brasil
+- Soluparts
+- NEI
+
+- Brasil. Portal de compras.
+- Nimbi
+- OrçaAqui
+
+- Brasil. Revenda de tecnologia.
+- GOIG
+- iBrasill
+- Mundoware
+- Itcomtech
+- MultiNetwork
+
+- Outros países. Suprimentos de escritório e local de trabalho.
+- Staples
+- Staples Business Advantage
+- Quill
+- Office Depot
+- OfficeMax
+- ODP Business Solutions
+- Lyreco
+- Manutan
+- Raja
+- Viking
+- Bruneau
+- Bureau Vallée
+- Mondoffice
+- Welcome Office
+- Bernard
+- Bunzl
+- Amazon Business
+
+- Outros países. MRO.
+- Grainger
+- Zoro
+- Fastenal
+- MSC Industrial Supply
+- Motion
+- Applied Industrial Technologies
+- McMaster-Carr
+- Home Depot Pro
+- Vallen
+- DXP Enterprises
+- Global Industrial
+- Würth
+- RS Group
+- Rubix
+- MonotaRO
+- Misumi
+
+- Outros países. Revenda de tecnologia.
+- CDW
+- Insight Enterprises
+- Softchoice
+- SHI International
+- Connection
+- Zones
+- World Wide Technology
+- Computacenter
+- Bechtle
+
+- Mesmo grupo. BR Supply, Korpex e Staples Brasil.
+- Mesmo grupo. Staples, Staples Business Advantage e Quill.
+- Mesmo grupo. Office Depot, OfficeMax e ODP Business Solutions.
+- Mesmo grupo. Raja, Viking, Mondoffice, Welcome Office e Bernard.
+- Mesmo grupo. Grainger, Zoro e Grainger Brasil.
+
+- Nome já em uso. BR Supply.
+- Nome já em uso. CorporativoSupply.
+- Nome já em uso. General Supri.
+- Nome já em uso. Viasupri.
+- Nome já em uso. Mipe Supply.
+- Nome já em uso. R3 Suprimentos.
+- Nome já em uso. Columbia Suprimentos.
+- Nome já em uso. Espacial Suprimentos.
+- Nome já em uso. Connection.

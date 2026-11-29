@@ -21,9 +21,8 @@
 - **RN-01** A pessoa usa o produto sem cadastro formal.
 - **RN-02** O primeiro acesso do aparelho cria uma conta automática.
 - **RN-03** O mesmo aparelho volta para a mesma conta.
-- **RN-04** A entrada é direta, como no OmeTV. Os termos de uso limitam o produto a maiores de 18 anos.
-- **RN-05** O crachá dá acesso à conta. Quem tem o crachá entra.
-- **RN-06** Excluir a conta apaga nome, foto e vínculo com o aparelho. O crachá deixa de funcionar.
+- **RN-04** O crachá dá acesso à conta. Quem tem o crachá entra.
+- **RN-05** Excluir a conta apaga nome, foto e vínculo com o aparelho. O crachá deixa de funcionar.
 
 ## 4. Requisitos funcionais
 

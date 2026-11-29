@@ -25,7 +25,7 @@
 - **Assinante / Cliente:** paga o close.
 - **Vendedor:** publica, define preço e recebe.
 - **Agente de marketing:** traz pessoas novas.
-- **Afiliado:** indica um criador e recebe comissão rastreada.
+- **Afiliado:** indica um cliente. Se o cliente comprar, o afiliado recebe uma porcentagem da venda. A indicação é rastreada.
 
 ## 4. Regras de negócio
 

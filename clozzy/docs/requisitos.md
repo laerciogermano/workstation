@@ -6,8 +6,9 @@
 - Escopo: somente o EP01 (F01–F08), web e API.
 - Fontes: [hi-fi](prototipo-hifi/README.md), [wireframe](wireframes/completo.html), [plano EP01](../implementation-plan/EP-01-conta-simplificada.md), [endpoints](backend/endpoints-conta-simplificada.md), [modelagem](backend/modelagem-conta-simplificada.md) e pedidos de ajuste.
 - Em conflito, o pedido mais recente vale.
-- Telas, textos e visual: siga o hi-fi.
+- Telas, textos e visual: siga o hi-fi, salvo os conflitos da seção 11.
 - Comportamento: siga os contratos da API. As decisões do plano prevalecem.
+- **(plano)** marca um requisito do plano que o hi-fi não desenha ou mostra de outra forma.
 
 ## 2. Objetivo
 
@@ -28,76 +29,104 @@
 
 ### 4.1 Navegação
 
-- **RF-01** Depois da entrada, abra o Random Call. No EP01, use uma tela provisória.
+- **RF-01** Depois da entrada, abra o Random Call. No EP01, use uma tela provisória **(plano)**.
 - **RF-02** O menu tem somente Random Call e Configurações.
-- **RF-03** Celular: não mostre o menu em Configurações. Mostre a seta de voltar.
-- **RF-04** Desktop: mostre o menu lateral.
-- **RF-05** Esconda as funções de épicos posteriores.
+- **RF-03** Desktop: mostre o menu lateral, com o logo, somente em F02.
+- **RF-04** Celular: não mostre menu. F02 tem a seta de voltar ao Random Call.
+- **RF-05** F03 a F08 têm título e seta de voltar.
+- **RF-06** Não mostre itens de outros épicos: Notificações, Completar cadastro, Compartilhar e anel de stories.
 
 ### 4.2 F01 — Entrada
 
-- Abra a sessão sem toque.
-- Mostre o símbolo e “Você já está dentro.”.
-- Conta nova: espere 1,8 s ou um toque. Conta existente: siga direto.
-- Depois de sair: mostre **Entrar** e **Entrar com crachá**.
-- Conta desativada: pergunte se a pessoa quer reativar.
+- Mostre o símbolo e o título “Você já está dentro.”.
+- Texto: “Sua conta nasce neste aparelho, sem cadastro.”.
+- Mostre o indicador de carga com “Abrindo o Random Call…”.
+- Siga sem toque. Um toque na tela adianta.
+- Conta nova: siga após 1,8 s. Conta existente: siga direto **(plano)**.
+- Depois de sair: mostre **Entrar** e **Entrar com crachá** **(plano)**.
+- Conta desativada: pergunte se a pessoa quer reativar **(plano)**.
 
 ### 4.3 F02 — Configurações
 
-- Mostre foto e nome. Não mostre `@`.
-- Sem nome, mostre “Sem nome”.
-- O nome é um campo com aparência de texto. Salve ao sair do campo ou com Enter.
+- Título: “Configurações”.
+- Cartão do topo: foto, nome e cidade em selo. Veja C-02.
+- Não mostre `@`.
+- O nome é um campo com aparência de texto. Sem nome, mostre “Sem nome”.
+- Limite o campo a 30 caracteres.
+- Salve ao sair do campo ou com Enter **(plano)**.
 - A foto não tem anel de stories.
 - Um toque na foto abre F03.
+- Lista, nesta ordem: Alterar nome, Foto de perfil, Tema, Cartão de autenticação e Sair.
 
 ### 4.4 F03 — Foto de perfil
 
-- Envie uma foto da galeria ou da câmera.
-- Permita remover a foto.
+- Título: “Foto de perfil”.
+- Mostre a foto atual em círculo grande.
+- Texto: “É ela que aparece para quem você puxa assunto.”.
+- Botões: **Galeria** e **Câmera**.
+- Grave a foto somente com **Salvar foto**. Mostre “Foto atualizada”.
+- **Remover foto** apaga a foto. Mostre “Foto removida”.
 
 ### 4.5 F04 — Alterar nome
 
+- Título: “Alterar nome”. Campo: “Nome”, com “Sem nome” como exemplo.
+- Texto: “É o nome que aparece para quem você puxa assunto. Sem um nome, fica “Sem nome”.”.
 - Limite o nome a 30 caracteres.
-- Remova os espaços nas pontas. Nome vazio volta a “Sem nome”.
-- Salve com o botão e volte.
+- Remova os espaços nas pontas. Nome vazio volta a “Sem nome” **(plano)**.
+- **Salvar nome** grava, mostra “Nome atualizado” e volta a F02.
 
 ### 4.6 F05 — Tema
 
-- Ofereça Escuro e Claro.
-- Aplique na hora e salve no aparelho.
-- Aplique o tema antes de desenhar a tela.
+- Título: “Tema”.
+- Opções: **Escuro** (“padrão”) e **Claro** (“fundo branco”). Marque a opção em uso.
+- Texto: “Vale neste aparelho. A chamada fica sempre escura.”.
+- Aplique na hora, mostre “Tema aplicado” e salve no aparelho.
+- Aplique o tema antes de desenhar a tela **(plano)**.
 
 ### 4.7 F06 — Cartão de autenticação
 
-- Mostre foto, identificação, situação da conta e QR.
-- O QR contém somente o código.
-- Permita somente baixar o cartão.
-- Avise a pessoa para não compartilhar o cartão.
+- Título: “Cartão de autenticação”.
+- Cartão, nesta ordem: logo, foto, `@voce`, “conta ativa · `<8 caracteres>`”, QR e “mostre para entrar com sua conta”.
+- Os 8 caracteres são o fim do identificador da conta **(plano)**.
+- O QR contém somente o código **(plano)**.
+- **Baixar cartão** é a única ação. Mostre “Cartão salvo nas fotos”.
 
 ### 4.8 F07 — Entrar com crachá
 
-- Leia o QR com a câmera ou aceite o código digitado.
-- Aceite o código sem hífen e em minúsculas.
-- Sem câmera, abra o campo de código.
-- O aparelho passa a abrir a conta do crachá. A conta anterior não é apagada.
-- Código inválido: mostre o erro.
+- Título: “Entrar com crachá”.
+- Área de leitura: “aponte para o QR do crachá”.
+- Texto: “a sessão fica vinculada ao uuid desta conta”.
+- Botões: **Usar câmera** e **Digitar código**.
+- A entrada para F07 é a tela de quem saiu **(plano)**.
+- Aceite o código sem hífen e em minúsculas **(plano)**.
+- Sem câmera, abra o campo de código **(plano)**.
+- O aparelho passa a abrir a conta do crachá. A conta anterior não é apagada **(plano)**.
+- Código inválido: mostre o erro **(plano)**.
 
 ### 4.9 F08 — Sair
 
-- **Sair:** encerre a sessão sem pedir confirmação. Mantenha a conta do aparelho.
-- **Desativar:** peça confirmação. Permita reativar na próxima entrada.
-- **Excluir:** peça confirmação. A próxima entrada cria uma conta nova.
-- Não prometa aviso por e-mail.
-- Aplique a saída em todas as abas abertas.
+- Título: “Sair”. Pergunta: “Vai sair deste aparelho?”.
+- Texto: “Ao tocar em entrar, você volta para esta mesma conta.” **(plano)**. Veja C-01.
+- Botões, nesta ordem: **Sair deste aparelho** (principal), **Desativar conta** (contorno) e **Excluir conta** (texto).
+- Mensagens: “Você saiu”, “Conta desativada” e “Pedido de exclusão enviado”.
+- **Sair:** aja direto. Mantenha a conta do aparelho **(plano)**.
+- **Desativar:** peça confirmação. Permita reativar na próxima entrada **(plano)**.
+- **Excluir:** peça confirmação. A próxima entrada cria uma conta nova **(plano)**.
+- Aplique a saída em todas as abas abertas **(plano)**.
 
 ## 5. Interface e marca
 
 - **RM-01** Escreva “o Clozzy”, no masculino.
-- **RM-02** Temas: Preto (padrão) e Branco preto.
-- **RM-03** Use preto `#000`, branco, rosa `#E0005A` e cinzas neutros.
-- **RM-04** Use as fontes Gabarito (título e botão) e Figtree (texto).
-- **RM-05** Não use degradê. O arco do símbolo tem uma cor.
-- **RM-06** Cada tela trata carregamento, vazio e erro.
+- **RM-02** Temas: Preto (padrão, “Escuro”) e Branco preto (“Claro”).
+- **RM-03** Escuro: fundo preto e botão principal branco. Claro: fundo branco e botão principal preto.
+- **RM-04** Use preto `#000`, branco, rosa `#E0005A` e cinzas neutros. O rosa fica só em detalhe.
+- **RM-05** Símbolo em F01: no escuro, arco rosa e estrela branca; no claro, arco preto e estrela rosa.
+- **RM-06** Claro, desktop: o ícone do item selecionado no menu é rosa.
+- **RM-07** Use as fontes Gabarito (título e botão) e Figtree (texto).
+- **RM-08** Não use degradê. O arco do símbolo tem uma cor.
+- **RM-09** Celular: F03, F04 e F06 a F08 têm as ações principais na base da tela.
+- **RM-10** Desktop: F03 a F08 usam uma coluna central, sem menu.
+- **RM-11** Cada tela trata carregamento, vazio e erro **(plano)**.
 
 ## 6. Requisitos técnicos
 
@@ -144,7 +173,7 @@
 ## 7. Critério de pronto
 
 - F01–F08 funcionam na web com a API real, no celular e no desktop, nos dois temas.
-- As telas seguem o hi-fi do EP01, salvo as decisões do plano.
+- As telas seguem o hi-fi do EP01, salvo os conflitos resolvidos e as decisões do plano.
 - `typecheck`, `lint`, testes, build, BDD e Playwright passam no CI, sem simulação da API.
 - A documentação de backend e de componentes está atualizada.
 
@@ -164,13 +193,27 @@
 - O prazo de retenção de IP e dados do aparelho precisa de aprovação do jurídico.
 - A publicação exige HTTPS. A câmera só funciona com HTTPS ou localhost.
 
-## 10. Decisões abertas
+## 10. Falta desenhar no hi-fi
 
-- Identificação: a visão cita fingerprint; o EP01 usa UUID.
-- Cidade em Configurações: o hi-fi mostra; o plano exclui por falta de fonte do dado.
-- Identificação no cartão: Configurações não mostra `@`; o cartão mostra `@voce`.
+- Tela de quem saiu, com **Entrar** e **Entrar com crachá**. Hoje nenhuma tela leva a F07.
+- Campo para digitar o código do crachá.
+- Erros: código inválido, câmera negada e arquivo de foto recusado.
+- Pergunta para reativar a conta.
+- Confirmação de desativar e de excluir.
+- Carregamento, erro e conta sem foto.
+- Aviso para não compartilhar o cartão.
 
-## 11. Estado atual
+## 11. Conflitos e decisões abertas
+
+- **C-01** F08 no hi-fi: “Sem e-mail vinculado, uma conta nova pode ser criada na próxima abertura.” e “Vincule um e-mail antes e não perca nada.”. O e-mail é do EP21 e sair mantém a conta. Troque os textos no hi-fi.
+- **C-02** Cidade em F02: o hi-fi mostra “Curitiba”; o plano exclui por falta de fonte do dado.
+- **C-03** F02 não mostra `@`; o cartão em F06 mostra `@voce`, e o `@handle` é do EP21.
+- **C-04** F06 usa “Cartão de autenticação”; F07 usa “crachá”. Defina um só nome.
+- **C-05** F07 mostra “uuid”, um termo técnico. A frase também não diz que o aparelho muda de conta.
+- **C-06** F01 anuncia o Random Call; no EP01 a tela de destino é provisória.
+- **C-07** Identificação: a visão cita fingerprint; o EP01 usa UUID.
+
+## 12. Estado atual
 
 - Design system React: pronto.
 - API: sessão, conta, foto e ciclo de vida prontos.

@@ -4,7 +4,6 @@ import { http, HttpResponse } from 'msw'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { expect, test } from 'vitest'
 import { createQueryClient, sessionKey } from '@/app/queryClient'
-import { tokenStore } from '@/shared/auth/stores'
 import { errorResponse, server, sessionResponse } from '@/test/server'
 import { AvatarScreen } from './AvatarScreen'
 
@@ -12,9 +11,7 @@ const account = sessionResponse().account
 
 function readyClient() {
   const queryClient = createQueryClient()
-  const session = sessionResponse()
-  tokenStore.set(session.accessToken)
-  queryClient.setQueryData(sessionKey, session)
+  queryClient.setQueryData(sessionKey, sessionResponse())
   return queryClient
 }
 

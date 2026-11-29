@@ -1,9 +1,32 @@
-import { Controller, Get } from '@nestjs/common'
+import { Controller, Get, Res } from '@nestjs/common'
+import { SkipThrottle } from '@nestjs/throttler'
+import { InjectDataSource } from '@nestjs/typeorm'
+import type { Response } from 'express'
+import { DataSource } from 'typeorm'
+import { ObjectStorage } from '../storage/object-storage.port'
 
+@SkipThrottle()
 @Controller('health')
 export class HealthController {
-  @Get()
-  check() {
+  constructor(
+    @InjectDataSource() private readonly dataSource: DataSource,
+    private readonly storage: ObjectStorage,
+  ) {}
+
+  @Get('live')
+  live() {
     return { status: 'ok' }
+  }
+
+  @Get('ready')
+  async ready(@Res({ passthrough: true }) response: Response) {
+    try {
+      await this.dataSource.query('select 1')
+      await this.storage.probe()
+      return { status: 'ok' }
+    } catch {
+      response.status(503)
+      return { status: 'error' }
+    }
   }
 }

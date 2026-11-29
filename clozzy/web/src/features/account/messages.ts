@@ -29,4 +29,9 @@ export const errorMessages: Record<string, string> = {
   unsupported_media_type: 'Use JPEG, PNG ou WebP.',
   invalid_badge_code: 'Código inválido. Confira e tente de novo.',
   network_error: 'Não deu para entrar.',
+  unknown: 'Não deu para concluir. Tente de novo.',
+  not_found: 'Não deu para concluir. Tente de novo.',
+  internal_error: 'Não deu para concluir. Tente de novo.',
+  unauthorized: 'Entre de novo.',
+  csrf_rejected: 'Não deu para concluir. Tente de novo.',
 }

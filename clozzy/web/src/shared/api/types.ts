@@ -1,4 +1,3 @@
-// Espelha docs/backend/endpoints-conta-simplificada.md
 export type Account = {
   id: string
   handle: string | null
@@ -8,13 +7,17 @@ export type Account = {
   createdAt: string
 }
 
-export type Session = { id: string; createdAt: string; lastSeenAt: string }
+export type SessionInfo = {
+  id: string
+  createdAt: string
+  lastSeenAt: string
+  expiresAt: string
+}
 
 export type SessionResponse = {
-  accessToken: string
-  tokenType: 'Bearer'
-  expiresIn: number
   account: Account
-  session: Session
+  session: SessionInfo
   created: boolean
 }
+
+export type BadgeResponse = { code: string }

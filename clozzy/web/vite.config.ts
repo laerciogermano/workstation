@@ -11,10 +11,16 @@ export default defineConfig({
   ],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   // tokens e fontes vêm de ../marca (fonte única da identidade)
-  server: { fs: { allow: ['..'] } },
+  server: {
+    fs: { allow: ['..'] },
+    headers: { 'Permissions-Policy': 'camera=(self)' },
+    proxy: {
+      '/v1': { target: 'http://localhost:3000' },
+      '/health': { target: 'http://localhost:3000' },
+    },
+  },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
-    env: { VITE_API_BASE_URL: 'http://api.test' },
   },
 })

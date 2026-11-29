@@ -5,9 +5,11 @@ import { App } from '@/app/App'
 import { createQueryClient } from '@/app/queryClient'
 import { routes } from '@/app/routes'
 import { applyBrand, getBrand } from '@/shared/brand/brand'
+import { applyTheme, getTheme } from '@/shared/theme/theme'
 import '@/shared/ui/tokens.css'
 
 applyBrand()
+applyTheme(getTheme())
 document.title = getBrand().name
 
 const queryClient = createQueryClient()

@@ -9,17 +9,16 @@ import {
   UseInterceptors,
 } from '@nestjs/common'
 import { FileInterceptor } from '@nestjs/platform-express'
-import { ApiBearerAuth, ApiBody, ApiConsumes, ApiOkResponse, ApiTags } from '@nestjs/swagger'
+import { ApiBody, ApiConsumes, ApiOkResponse, ApiTags } from '@nestjs/swagger'
 import { CurrentAuth, type AuthContext } from '../auth/current-auth.decorator'
-import { JwtAuthGuard } from '../auth/jwt-auth.guard'
+import { SessionGuard } from '../auth/session.guard'
 import { AccountDto } from './account.dto'
 import { AccountsService } from './accounts.service'
 
 export const AVATAR_MAX_BYTES = 5 * 1024 * 1024
 
 @ApiTags('me')
-@ApiBearerAuth()
-@UseGuards(JwtAuthGuard)
+@UseGuards(SessionGuard)
 @Controller('me/avatar')
 export class AvatarController {
   constructor(private readonly accounts: AccountsService) {}
@@ -30,11 +29,9 @@ export class AvatarController {
   @ApiBody({ schema: { type: 'object', properties: { file: { type: 'string', format: 'binary' } } } })
   @ApiOkResponse({ type: AccountDto })
   // o guard roda antes: sem token válido o arquivo nem é lido
-  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: AVATAR_MAX_BYTES, files: 1, fields: 0 } }))
+  @UseInterceptors(FileInterceptor('file', { limits: { fileSize: AVATAR_MAX_BYTES, files: 1, fields: 2 } }))
   upload(@CurrentAuth() auth: AuthContext, @UploadedFile() file?: Express.Multer.File) {
-    if (!file) {
-      throw new BadRequestException({ code: 'validation_error', message: 'Envie a imagem no campo "file".' })
-    }
+    if (!file) throw new BadRequestException({ code: 'validation_error' })
     return this.accounts.replaceAvatar(auth.accountId, file.buffer)
   }
 

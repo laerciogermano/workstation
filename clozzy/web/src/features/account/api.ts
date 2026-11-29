@@ -37,8 +37,8 @@ export function useRemoveAvatar() {
 }
 
 /** D12: após 204 limpa aparelho, navega /conta e zera o cache. */
-function afterLifecycle(queryClient: ReturnType<typeof useQueryClient>, navigate: ReturnType<typeof useNavigate>, forgetDevice: boolean) {
-  endLocalSession({ forgetDevice })
+function afterLifecycle(queryClient: ReturnType<typeof useQueryClient>, navigate: ReturnType<typeof useNavigate>) {
+  endLocalSession()
   navigate('/conta', { replace: true })
   queryClient.setQueryData(sessionKey, null)
   queryClient.removeQueries({ predicate: (query) => query.queryKey[0] !== 'session' })
@@ -50,17 +50,17 @@ export function useAccountActions() {
 
   const signOut = useMutation({
     mutationFn: () => apiFetch<void>('/v1/sessions/current', { method: 'DELETE' }),
-    onSuccess: () => afterLifecycle(queryClient, navigate, false),
+    onSuccess: () => afterLifecycle(queryClient, navigate),
   })
 
   const deactivate = useMutation({
     mutationFn: () => apiFetch<void>('/v1/me/deactivate', { method: 'POST' }),
-    onSuccess: () => afterLifecycle(queryClient, navigate, false),
+    onSuccess: () => afterLifecycle(queryClient, navigate),
   })
 
   const remove = useMutation({
     mutationFn: () => apiFetch<void>('/v1/me', { method: 'DELETE' }),
-    onSuccess: () => afterLifecycle(queryClient, navigate, true),
+    onSuccess: () => afterLifecycle(queryClient, navigate),
   })
 
   return { signOut, deactivate, remove }

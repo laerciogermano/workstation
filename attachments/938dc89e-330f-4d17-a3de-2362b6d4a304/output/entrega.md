@@ -1,0 +1,28 @@
+- A web abre em `http://localhost:5173`.
+- A API escuta em `http://localhost:3000`.
+- O navegador fala com a API pela mesma origem. O proxy envia `/v1`.
+- A sessão fica em dois cookies `HttpOnly`.
+- O cookie de sessão é `__Host-cz_session`.
+- O cookie de aparelho é `__Secure-cz_device`.
+- O banco guarda só o hash de cada token.
+- Cada JSON de entrada e de saída usa `meta` e `body`.
+- F01 abre a conta em `/` sem cadastro.
+- Conta nova mostra “Você já está dentro.” por 1,8 s.
+- Conta existente segue para a tela inicial.
+- O estado “saiu” mostra Entrar e Entrar com crachá.
+- F02 fica em `/conta`.
+- F03 grava e remove a foto em `/conta/foto`.
+- F04 grava o nome em `/conta/nome`.
+- O nome no cartão de F02 salva ao sair do campo.
+- Nome vazio fica `null`. A tela mostra “Sem nome”.
+- F05 grava o tema no aparelho. Não chama a API.
+- F06 mostra o cartão com QR em `/conta/cracha`.
+- O toque em F06 só baixa o PNG.
+- F07 entra com o código em `/entrar/cracha`.
+- F08 sai, desativa ou exclui a conta em `/conta/sair`.
+- Sair age na hora.
+- Desativar e excluir pedem confirmação.
+- PostgreSQL 18 e NestJS 12 ficam fora deste lab.
+- O volume atual é PostgreSQL 16.
+- Node instalado é 22.
+- O armazenamento do lab continua MinIO, conforme D4.

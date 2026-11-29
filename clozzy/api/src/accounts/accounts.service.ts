@@ -1,6 +1,7 @@
-import { Injectable, UnauthorizedException } from '@nestjs/common'
+import { BadRequestException, Injectable, UnauthorizedException } from '@nestjs/common'
 import { DataSource, type EntityManager, IsNull } from 'typeorm'
 import { v7 as uuidv7 } from 'uuid'
+import { BadgeCodeService } from '../auth/badge-code'
 import { MediaService } from '../media/media.service'
 import type { AccountDto } from './account.dto'
 import { Account } from './entities/account.entity'
@@ -11,11 +12,43 @@ export class AccountsService {
   constructor(
     private readonly dataSource: DataSource,
     private readonly media: MediaService,
+    private readonly badges: BadgeCodeService,
   ) {}
 
-  /** F01: conta criada no 1º UUID do aparelho. */
-  createImplicit(db: EntityManager): Promise<Account> {
-    return db.save(db.create(Account, { publicId: uuidv7(), status: 'active' }))
+  /** F01: conta criada na primeira entrada do aparelho. O hash do crachá nasce junto. */
+  async createImplicit(db: EntityManager): Promise<Account> {
+    const account = await db.save(db.create(Account, { publicId: uuidv7(), status: 'active', badgeVersion: 1 }))
+    const badgeCodeHash = this.badges.hash(this.badges.derive(account.id, account.badgeVersion))
+    await db.update(Account, { id: account.id }, { badgeCodeHash })
+    account.badgeCodeHash = badgeCodeHash
+    return account
+  }
+
+  /** F04: vazio vira null. O DTO já cortou as pontas e recusou controle e tamanho. */
+  async rename(accountId: string, displayName: string | null): Promise<AccountDto> {
+    const name = displayName === null || displayName === '' ? null : displayName
+    if (name && (name.length > 30 || /[\p{Cc}]/u.test(name))) {
+      throw new BadRequestException({ code: 'validation_error' })
+    }
+    await this.dataSource.transaction(async (db) => {
+      await this.lockActive(db, accountId)
+      await db.update(Account, { id: accountId }, { displayName: name })
+    })
+    return this.getDto(accountId)
+  }
+
+  /** F06: o código é derivado de novo. Conta antiga sem hash recebe o hash agora. */
+  async badgeCode(accountId: string): Promise<string> {
+    const account = await this.dataSource.getRepository(Account).findOneByOrFail({ id: accountId, status: 'active' })
+    const code = this.badges.derive(account.id, account.badgeVersion)
+    if (!account.badgeCodeHash) {
+      await this.dataSource.getRepository(Account).update({ id: accountId }, { badgeCodeHash: this.badges.hash(code) })
+    }
+    return code
+  }
+
+  findByBadge(db: EntityManager, hash: Buffer): Promise<Account | null> {
+    return db.findOne(Account, { where: { badgeCodeHash: hash }, lock: { mode: 'pessimistic_write' } })
   }
 
   async reactivate(db: EntityManager, accountId: string): Promise<void> {
@@ -77,7 +110,7 @@ export class AccountsService {
     return this.getDto(accountId)
   }
 
-  /** F05: pausa a conta e revoga todas as sessões; o hash fica para reativar. */
+  /** F08: pausa a conta e revoga todas as sessões; o hash fica para reativar. */
   async deactivate(accountId: string): Promise<void> {
     await this.dataSource.transaction(async (db) => {
       await this.lockActive(db, accountId)
@@ -86,7 +119,7 @@ export class AccountsService {
     })
   }
 
-  /** F05: sem volta. Apaga PII e foto e desvincula o UUID; IP e datas ficam pelo prazo legal. */
+  /** F08: sem volta. Apaga PII e foto e desvincula o UUID; IP e datas ficam pelo prazo legal. */
   async softDelete(accountId: string): Promise<void> {
     const key = await this.dataSource.transaction(async (db) => {
       const { avatarAssetId } = await this.lockActive(db, accountId)
@@ -94,10 +127,10 @@ export class AccountsService {
       await db.update(
         Account,
         { id: accountId },
-        { status: 'deleted', deletedAt: now, handle: null, displayName: null, avatarAssetId: null },
+        { status: 'deleted', deletedAt: now, handle: null, displayName: null, avatarAssetId: null, badgeCodeHash: null },
       )
       await db.update(Session, { accountId, revokedAt: IsNull() }, { revokedAt: now })
-      await db.update(Session, { accountId }, { clientUuidHash: null })
+      await db.update(Session, { accountId }, { deviceTokenHash: null })
       return avatarAssetId ? this.media.discard(db, avatarAssetId) : null
     })
     if (key) await this.media.deleteObject(key)

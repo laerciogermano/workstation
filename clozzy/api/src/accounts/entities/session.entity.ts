@@ -16,9 +16,16 @@ export class Session {
   @JoinColumn({ name: 'account_id' })
   account?: Account
 
-  /** SHA-256 do UUID do aparelho; null = desvinculado (conta excluída). */
-  @Column({ name: 'client_uuid_hash', type: 'bytea', nullable: true })
-  clientUuidHash!: Buffer | null
+  /** SHA-256 do cookie de aparelho; null = desvinculado (conta excluída). */
+  @Column({ name: 'device_token_hash', type: 'bytea', nullable: true })
+  deviceTokenHash!: Buffer | null
+
+  /** SHA-256 do cookie de sessão. */
+  @Column({ name: 'session_token_hash', type: 'bytea' })
+  sessionTokenHash!: Buffer
+
+  @Column({ name: 'expires_at', type: 'timestamptz' })
+  expiresAt!: Date
 
   @Column({ name: 'user_agent', type: 'text', nullable: true })
   userAgent!: string | null

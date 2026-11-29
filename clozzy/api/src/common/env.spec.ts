@@ -33,8 +33,12 @@ describe('validateEnv', () => {
     expect(validateEnv({ ...base, TRUST_PROXY: value }).TRUST_PROXY).toBe(expected)
   })
 
-  it.each(['DATABASE_URL', 'JWT_SECRET', 'S3_ACCESS_KEY', 'S3_SECRET_KEY'])('exige %s', (name) => {
+  it.each(['DATABASE_URL', 'S3_ACCESS_KEY', 'S3_SECRET_KEY'])('exige %s', (name) => {
     expect(() => validateEnv({ ...base, [name]: '' })).toThrow(name)
+  })
+
+  it('exige BADGE_SECRET ou JWT_SECRET com 32 bytes', () => {
+    expect(() => validateEnv({ ...base, JWT_SECRET: '' })).toThrow('BADGE_SECRET')
   })
 
   it.each([

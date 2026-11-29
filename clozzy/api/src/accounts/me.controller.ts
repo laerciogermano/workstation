@@ -1,13 +1,15 @@
-import { Controller, Delete, Get, HttpCode, Post, UseGuards } from '@nestjs/common'
-import { ApiBearerAuth, ApiOkResponse, ApiTags } from '@nestjs/swagger'
+import { Body, Controller, Delete, Get, Header, HttpCode, Patch, Post, Res, UseGuards } from '@nestjs/common'
+import { ApiOkResponse, ApiTags } from '@nestjs/swagger'
+import type { Response } from 'express'
 import { CurrentAuth, type AuthContext } from '../auth/current-auth.decorator'
-import { JwtAuthGuard } from '../auth/jwt-auth.guard'
+import { SessionGuard } from '../auth/session.guard'
+import { clearDeviceCookie, clearSessionCookie } from '../auth/session-cookie'
+import { UpdateNameDto } from '../common/empty-meta.dto'
 import { AccountDto } from './account.dto'
 import { AccountsService } from './accounts.service'
 
 @ApiTags('me')
-@ApiBearerAuth()
-@UseGuards(JwtAuthGuard)
+@UseGuards(SessionGuard)
 @Controller('me')
 export class MeController {
   constructor(private readonly accounts: AccountsService) {}
@@ -18,15 +20,32 @@ export class MeController {
     return this.accounts.getDto(auth.accountId)
   }
 
+  @Patch()
+  @ApiOkResponse({ type: AccountDto })
+  updateMe(@CurrentAuth() auth: AuthContext, @Body() dto: UpdateNameDto) {
+    const name = dto.body.displayName
+    return this.accounts.rename(auth.accountId, name === '' ? null : name)
+  }
+
+  @Get('badge')
+  @Header('Cache-Control', 'no-store')
+  getBadge(@CurrentAuth() auth: AuthContext) {
+    return this.accounts.badgeCode(auth.accountId).then((code) => ({ code }))
+  }
+
   @Post('deactivate')
   @HttpCode(204)
-  deactivate(@CurrentAuth() auth: AuthContext) {
-    return this.accounts.deactivate(auth.accountId)
+  async deactivate(@CurrentAuth() auth: AuthContext, @Res({ passthrough: true }) response: Response) {
+    await this.accounts.deactivate(auth.accountId)
+    response.status(204)
   }
 
   @Delete()
   @HttpCode(204)
-  deleteMe(@CurrentAuth() auth: AuthContext) {
-    return this.accounts.softDelete(auth.accountId)
+  async deleteMe(@CurrentAuth() auth: AuthContext, @Res({ passthrough: true }) response: Response) {
+    await this.accounts.softDelete(auth.accountId)
+    clearSessionCookie(response)
+    clearDeviceCookie(response)
+    response.status(204)
   }
 }

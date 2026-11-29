@@ -1,17 +1,23 @@
+export const GLOBAL_RATE_LIMIT = 100
+export const SESSIONS_RATE_LIMIT = 10
+export const BADGE_RATE_LIMIT = 5
+
 export type Env = {
   PORT: number
   WEB_ORIGIN: string
   TRUST_PROXY: boolean | number
   LOG_LEVEL: string
   DATABASE_URL: string
-  JWT_SECRET: string
+  BADGE_SECRET: string
   S3_ENDPOINT: string
   S3_PUBLIC_ENDPOINT: string
   S3_REGION: string
   S3_BUCKET: string
   S3_ACCESS_KEY: string
   S3_SECRET_KEY: string
+  GLOBAL_RATE_LIMIT: number
   SESSIONS_RATE_LIMIT: number
+  BADGE_RATE_LIMIT: number
 }
 
 const LOG_LEVELS = ['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']
@@ -47,11 +53,14 @@ export function validateEnv(raw: Record<string, unknown>): Record<string, unknow
   const level = read('LOG_LEVEL', 'info')
   if (!LOG_LEVELS.includes(level)) throw new Error('LOG_LEVEL inválido')
 
-  const secret = required('JWT_SECRET')
-  if (Buffer.byteLength(secret) < 32) throw new Error('JWT_SECRET precisa de pelo menos 32 bytes')
+  const secret = read('BADGE_SECRET') || read('JWT_SECRET')
+  if (Buffer.byteLength(secret) < 32) throw new Error('BADGE_SECRET precisa de pelo menos 32 bytes')
 
-  const rateLimit = Number(read('SESSIONS_RATE_LIMIT', '10'))
-  if (!Number.isInteger(rateLimit) || rateLimit < 1) throw new Error('SESSIONS_RATE_LIMIT inválido')
+  const rate = (name: string, fallback: number) => {
+    const value = Number(read(name, String(fallback)))
+    if (!Number.isInteger(value) || value < 1) throw new Error(`${name} inválido`)
+    return value
+  }
 
   const endpoint = httpUrl('S3_ENDPOINT', read('S3_ENDPOINT', 'http://localhost:9000'))
 
@@ -62,13 +71,15 @@ export function validateEnv(raw: Record<string, unknown>): Record<string, unknow
     TRUST_PROXY: proxy === 'true' || (proxy === 'false' ? false : Number(proxy)),
     LOG_LEVEL: level,
     DATABASE_URL: required('DATABASE_URL'),
-    JWT_SECRET: secret,
+    BADGE_SECRET: secret,
     S3_ENDPOINT: endpoint,
     S3_PUBLIC_ENDPOINT: httpUrl('S3_PUBLIC_ENDPOINT', read('S3_PUBLIC_ENDPOINT', endpoint)),
     S3_REGION: read('S3_REGION', 'us-east-1'),
     S3_BUCKET: read('S3_BUCKET', 'clozzy-media'),
     S3_ACCESS_KEY: required('S3_ACCESS_KEY'),
     S3_SECRET_KEY: required('S3_SECRET_KEY'),
-    SESSIONS_RATE_LIMIT: rateLimit,
+    GLOBAL_RATE_LIMIT: rate('GLOBAL_RATE_LIMIT', GLOBAL_RATE_LIMIT),
+    SESSIONS_RATE_LIMIT: rate('SESSIONS_RATE_LIMIT', SESSIONS_RATE_LIMIT),
+    BADGE_RATE_LIMIT: rate('BADGE_RATE_LIMIT', BADGE_RATE_LIMIT),
   }
 }

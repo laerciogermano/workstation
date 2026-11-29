@@ -4,16 +4,13 @@ import { http, HttpResponse } from 'msw'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { expect, test } from 'vitest'
 import { createQueryClient, sessionKey } from '@/app/queryClient'
-import { tokenStore } from '@/shared/auth/stores'
 import { sessionResponse, server } from '@/test/server'
 import { AccountLifecycleScreen } from './AccountLifecycleScreen'
 
 test('sair limpa a sessão só após 204', async () => {
   server.use(http.delete('http://api.test/v1/sessions/current', () => new HttpResponse(null, { status: 204 })))
   const queryClient = createQueryClient()
-  const session = sessionResponse()
-  tokenStore.set(session.accessToken)
-  queryClient.setQueryData(sessionKey, session)
+  queryClient.setQueryData(sessionKey, sessionResponse())
   const router = createMemoryRouter(
     [
       { path: '/conta/sair', element: <AccountLifecycleScreen /> },

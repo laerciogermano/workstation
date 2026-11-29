@@ -1,111 +1,73 @@
-import { useEffect, useRef, useState } from 'react'
-import { useQueryClient } from '@tanstack/react-query'
-import { meKey } from '@/app/queryClient'
-import { ApiError } from '@/shared/api/http'
-import { brandSlug, useBrand } from '@/shared/brand/brand'
-import { Button } from '@/shared/ui/Button'
-import { Notice } from '@/shared/ui/Notice'
-import { Skeleton } from '@/shared/ui/Skeleton'
-import { TopBar } from '@/shared/ui/TopBar'
-import { useMe } from './api'
-import { BadgeCard } from './BadgeCard'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
+import { useRef } from 'react'
+import { codeOf } from '@/shared/api/http'
 import { renderBadge } from './badge'
-import { errorMessages } from './messages'
-import styles from './account.module.css'
+import { meKey } from './keys'
+import { badgeQuery, meQuery } from './queries'
+import { BadgeView } from './ui/BadgeView'
+import { useScreenTitle } from './useScreenTitle'
 
-function canShareFile(file: File) {
-  return typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })
-}
-
+/** F06: o PNG nasce ao abrir. O toque só baixa. */
 export function BadgeScreen() {
-  const me = useMe()
   const queryClient = useQueryClient()
-  const [png, setPng] = useState<Blob | null>(null)
-  const [shareOk, setShareOk] = useState(false)
-  const [renderError, setRenderError] = useState(false)
-  const retriedUrl = useRef<string | null>(null)
-  const { name: brandName } = useBrand()
-  const fileName = `cracha-${brandSlug(brandName)}.png`
+  const me = useQuery(meQuery())
+  const badge = useQuery(badgeQuery())
+  const failedUrl = useRef<string | null>(null)
+  const code = badge.data?.code
+  const png = useQuery({
+    queryKey: ['badge-png', me.data?.id, code],
+    enabled: Boolean(me.data && code),
+    staleTime: Infinity,
+    queryFn: () => renderBadge(me.data, code ?? ''),
+  })
+  const qr = useQuery({
+    queryKey: ['badge-qr', code],
+    enabled: Boolean(code),
+    staleTime: Infinity,
+    queryFn: async () => {
+      const qrcode = (await import('qrcode-generator')).default
+      const grid = qrcode(0, 'M')
+      grid.addData(code ?? '')
+      grid.make()
+      return {
+        count: grid.getModuleCount(),
+        isDark: (row: number, column: number) => grid.isDark(row, column),
+      }
+    },
+  })
+  useScreenTitle('Cartão de autenticação')
 
-  useEffect(() => {
-    if (!me.data) return
-    let cancelled = false
-    setRenderError(false)
-    void renderBadge(me.data)
-      .then((blob) => {
-        if (cancelled) return
-        setPng(blob)
-        const file = new File([blob], fileName, { type: 'image/png' })
-        setShareOk(canShareFile(file))
-      })
-      .catch(() => {
-        if (!cancelled) setRenderError(true)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [me.data, fileName])
+  const loadError = me.isError ? codeOf(me.error) : badge.isError ? codeOf(badge.error) : undefined
 
-  if (me.isPending) {
-    return (
-      <div className={styles.stack}>
-        <TopBar title="crachá" backTo="/conta" />
-        <Skeleton variant="block" />
-      </div>
-    )
-  }
-
-  if (me.isError) {
-    const code = me.error instanceof ApiError ? me.error.code : 'network_error'
-    return (
-      <div className={styles.stack}>
-        <TopBar title="crachá" backTo="/conta" />
-        <Notice tone="error" action={{ label: 'tentar de novo', onPress: () => void me.refetch() }}>
-          {errorMessages[code] ?? errorMessages.network_error}
-        </Notice>
-      </div>
-    )
-  }
-
-  const download = () => {
-    if (!png) return
-    const url = URL.createObjectURL(png)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = fileName
-    a.click()
+  function download() {
+    const blob = png.data
+    if (!blob) return
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'cartao-clozzy.png'
+    link.click()
     URL.revokeObjectURL(url)
   }
 
-  const share = async () => {
-    if (!png) return
-    const file = new File([png], fileName, { type: 'image/png' })
-    await navigator.share({ files: [file], title: brandName })
-  }
-
   return (
-    <div className={`${styles.stack} ${styles.center}`}>
-      <TopBar title="crachá" backTo="/conta" />
-      <BadgeCard
-        account={me.data}
-        onAvatarError={() => {
-          const url = me.data.avatar?.url
-          if (!url || retriedUrl.current === url) return
-          retriedUrl.current = url
-          void queryClient.invalidateQueries({ queryKey: meKey })
-        }}
-      />
-      {renderError ? <Notice tone="error">Não deu para gerar o cartão.</Notice> : null}
-      <div className={styles.actions}>
-        <Button disabled={!png} onPress={download}>
-          baixar cartão
-        </Button>
-        {shareOk ? (
-          <Button variant="sec" disabled={!png} onPress={() => void share()}>
-            compartilhar
-          </Button>
-        ) : null}
-      </div>
-    </div>
+    <BadgeView
+      accountId={me.data?.id ?? ''}
+      handle={me.data?.handle ?? null}
+      avatarUrl={me.data?.avatar?.url}
+      qr={qr.data}
+      loadError={loadError}
+      onRetry={() => {
+        void me.refetch()
+        void badge.refetch()
+      }}
+      onDownload={download}
+      onAvatarError={() => {
+        const url = me.data?.avatar?.url
+        if (!url || failedUrl.current === url) return
+        failedUrl.current = url
+        void queryClient.invalidateQueries({ queryKey: meKey })
+      }}
+    />
   )
 }

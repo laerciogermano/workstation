@@ -1,119 +1,140 @@
-import { ForbiddenException, Injectable } from '@nestjs/common'
+import { BadRequestException, ForbiddenException, Injectable } from '@nestjs/common'
 import { isIP } from 'node:net'
-import { DataSource, type EntityManager, IsNull, QueryFailedError } from 'typeorm'
+import { DataSource, type EntityManager, IsNull } from 'typeorm'
 import { v7 as uuidv7 } from 'uuid'
 import { AccountsService } from '../accounts/accounts.service'
+import type { AccountDto } from '../accounts/account.dto'
 import { Account } from '../accounts/entities/account.entity'
 import { Session } from '../accounts/entities/session.entity'
-import { TOKEN_TTL_SECONDS, TokenService } from '../auth/token.service'
-import type { SessionResponseDto } from './dto/session-response.dto'
+import { BadgeCodeService } from '../auth/badge-code'
+import { SecretToken } from '../auth/secret-token'
 
 export type RequestMeta = { ip?: string; userAgent?: string }
 
-type Opened = { account: Account; session: Session; created: boolean }
+const SESSION_TTL_MS = 30 * 24 * 60 * 60 * 1000
 
-/** O vínculo do UUID mudou de conta entre a leitura e a trava. */
-class StaleBindingError extends Error {}
+export type OpenedSession = {
+  body: {
+    account: AccountDto
+    session: { id: string; createdAt: string; lastSeenAt: string; expiresAt: string }
+    created: boolean
+  }
+  sessionToken: string
+  deviceToken: string
+}
+
+type Bound = { account: Account; session: Session; created: boolean; sessionToken: string; deviceToken: string }
 
 @Injectable()
 export class SessionsService {
   constructor(
     private readonly dataSource: DataSource,
-    private readonly tokens: TokenService,
+    private readonly tokens: SecretToken,
     private readonly accounts: AccountsService,
+    private readonly badges: BadgeCodeService,
   ) {}
 
-  /** F01 (e reativação do F05). */
-  async openSession(clientUuid: string, reactivate: boolean, meta: RequestMeta): Promise<SessionResponseDto> {
-    const hash = this.tokens.hashClientUuid(clientUuid)
-    const open = () => this.dataSource.transaction((db) => this.resolve(db, hash, reactivate, meta))
-
-    // dois requests com o mesmo UUID: repete a transação uma vez
-    const { account, session, created } = await open().catch((error: unknown) => {
-      if (isRetryable(error)) return open()
-      throw error
-    })
-
-    return {
-      accessToken: await this.tokens.sign(account.publicId, session.publicId),
-      tokenType: 'Bearer',
-      expiresIn: TOKEN_TTL_SECONDS,
-      account: await this.accounts.getDto(account.id),
-      session: {
-        id: session.publicId,
-        createdAt: session.createdAt.toISOString(),
-        lastSeenAt: session.lastSeenAt.toISOString(),
-      },
-      created,
-    }
+  /** F01. Cada entrada troca o token de sessão e renova o cookie de aparelho. */
+  async openSession(deviceToken: string | null, reactivate: boolean, meta: RequestMeta): Promise<OpenedSession> {
+    const bound = await this.dataSource.transaction((db) => this.bindDevice(db, deviceToken, reactivate, meta))
+    return this.toOpened(bound)
   }
 
-  /** F05 sair: revoga só esta sessão; o hash fica para o aparelho voltar. */
+  /** F07. Liga este aparelho à conta do código e troca os dois tokens. */
+  async openByBadge(deviceToken: string | null, code: string, reactivate: boolean, meta: RequestMeta): Promise<OpenedSession> {
+    const bound = await this.dataSource.transaction((db) => this.bindBadge(db, deviceToken, code, reactivate, meta))
+    return this.toOpened(bound)
+  }
+
+  /** F08 sair: revoga só esta sessão. O cookie de aparelho fica. */
   async revoke(sessionId: string): Promise<void> {
-    await this.dataSource
-      .getRepository(Session)
-      .update({ id: sessionId, revokedAt: IsNull() }, { revokedAt: new Date() })
+    await this.dataSource.getRepository(Session).update({ id: sessionId, revokedAt: IsNull() }, { revokedAt: new Date() })
   }
 
-  private async resolve(db: EntityManager, hash: Buffer, reactivate: boolean, meta: RequestMeta): Promise<Opened> {
-    const latest = () => db.findOne(Session, { where: { clientUuidHash: hash }, order: { id: 'DESC' } })
-
-    const found = await latest()
-    if (!found) return this.createAccount(db, hash, meta)
-
-    // trava a conta (mesma ordem de desativar/excluir) e relê o vínculo
-    const account = await db.findOne(Account, { where: { id: found.accountId }, lock: { mode: 'pessimistic_write' } })
-    const current = await latest()
-    if (!current) return this.createAccount(db, hash, meta)
-    if (!account || current.accountId !== account.id) throw new StaleBindingError()
-    if (account.status === 'deleted') return this.createAccount(db, hash, meta)
-
-    if (account.status === 'deactivated') {
-      if (!reactivate) {
-        throw new ForbiddenException({ code: 'account_deactivated', message: 'Conta desativada.' })
-      }
-      await this.accounts.reactivate(db, account.id)
-    }
-
-    if (current.revokedAt) {
-      return { account, session: await this.insertSession(db, account.id, hash, meta), created: false }
-    }
-
-    const seen = { lastSeenAt: new Date(), ...origin(meta) }
-    await db.update(Session, { id: current.id }, seen)
-    return { account, session: Object.assign(current, seen), created: false }
-  }
-
-  private async createAccount(db: EntityManager, hash: Buffer, meta: RequestMeta): Promise<Opened> {
-    const account = await this.accounts.createImplicit(db)
-    return { account, session: await this.insertSession(db, account.id, hash, meta), created: true }
-  }
-
-  private insertSession(db: EntityManager, accountId: string, hash: Buffer, meta: RequestMeta): Promise<Session> {
+  private async bindDevice(db: EntityManager, deviceToken: string | null, reactivate: boolean, meta: RequestMeta): Promise<Bound> {
     const now = new Date()
-    return db.save(
+    const deviceHash = deviceToken ? this.tokens.hash(deviceToken) : null
+    const current = deviceHash
+      ? await db.findOne(Session, { where: { deviceTokenHash: deviceHash }, order: { id: 'DESC' } })
+      : null
+
+    let account = current
+      ? await db.findOne(Account, { where: { id: current.accountId }, lock: { mode: 'pessimistic_write' } })
+      : null
+    let created = false
+
+    if (!account || account.status === 'deleted') {
+      account = await this.accounts.createImplicit(db)
+      created = true
+    } else if (account.status === 'deactivated') {
+      if (!reactivate) throw new ForbiddenException({ code: 'account_deactivated' })
+      await this.accounts.reactivate(db, account.id)
+      account.status = 'active'
+    }
+
+    if (current && !current.revokedAt) {
+      await db.update(Session, { id: current.id }, { revokedAt: now })
+    }
+    return { account, created, ...(await this.insertSession(db, account.id, now, meta)) }
+  }
+
+  private async bindBadge(db: EntityManager, deviceToken: string | null, code: string, reactivate: boolean, meta: RequestMeta): Promise<Bound> {
+    const account = await this.accounts.findByBadge(db, this.badges.hash(code))
+    if (!account || account.status === 'deleted' || !account.badgeCodeHash) {
+      throw new BadRequestException({ code: 'invalid_badge_code' })
+    }
+    if (account.status === 'deactivated') {
+      if (!reactivate) throw new ForbiddenException({ code: 'account_deactivated' })
+      await this.accounts.reactivate(db, account.id)
+      account.status = 'active'
+    }
+
+    const now = new Date()
+    const deviceHash = deviceToken ? this.tokens.hash(deviceToken) : null
+    if (deviceHash) {
+      await db.update(Session, { deviceTokenHash: deviceHash, revokedAt: IsNull() }, { revokedAt: now })
+    }
+    return { account, created: false, ...(await this.insertSession(db, account.id, now, meta)) }
+  }
+
+  private async insertSession(db: EntityManager, accountId: string, now: Date, meta: RequestMeta) {
+    const sessionToken = this.tokens.generate()
+    const deviceToken = this.tokens.generate()
+    const session = await db.save(
       db.create(Session, {
         publicId: uuidv7(),
         accountId,
-        clientUuidHash: hash,
+        deviceTokenHash: this.tokens.hash(deviceToken),
+        sessionTokenHash: this.tokens.hash(sessionToken),
         createdAt: now,
         lastSeenAt: now,
+        expiresAt: new Date(now.getTime() + SESSION_TTL_MS),
         revokedAt: null,
         ...origin(meta),
       }),
     )
+    return { session, sessionToken, deviceToken }
+  }
+
+  private async toOpened(bound: Bound): Promise<OpenedSession> {
+    return {
+      sessionToken: bound.sessionToken,
+      deviceToken: bound.deviceToken,
+      body: {
+        account: await this.accounts.getDto(bound.account.id),
+        session: {
+          id: bound.session.publicId,
+          createdAt: bound.session.createdAt.toISOString(),
+          lastSeenAt: bound.session.lastSeenAt.toISOString(),
+          expiresAt: bound.session.expiresAt.toISOString(),
+        },
+        created: bound.created,
+      },
+    }
   }
 }
 
 function origin({ ip, userAgent }: RequestMeta) {
-  // com TRUST_PROXY o IP vem de header: só grava o que o `inet` aceita
   const address = ip?.split('%')[0]
   return { ip: address && isIP(address) ? address : null, userAgent: userAgent?.slice(0, 512) ?? null }
-}
-
-function isRetryable(error: unknown): boolean {
-  if (error instanceof StaleBindingError) return true
-  if (!(error instanceof QueryFailedError)) return false
-  const { code, constraint } = error.driverError as { code?: string; constraint?: string }
-  return code === '23505' && constraint === 'sessions_client_uuid_active_uidx'
 }

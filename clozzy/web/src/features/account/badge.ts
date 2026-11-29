@@ -13,9 +13,13 @@ function loadImage(url: string) {
   })
 }
 
-/** Gera o PNG do crachá (D14: chamar ao abrir F04, após fonts.ready). */
-export async function renderBadge(account: Account | undefined): Promise<Blob> {
+/** Gera o PNG do crachá ao abrir F06, depois de `document.fonts.ready`. */
+export async function renderBadge(account: Account | undefined, code: string): Promise<Blob> {
   await document.fonts.ready
+  const qrcode = (await import('qrcode-generator')).default
+  const qr = qrcode(0, 'M')
+  qr.addData(code)
+  qr.make()
   const canvas = document.createElement('canvas')
   canvas.width = WIDTH
   canvas.height = HEIGHT
@@ -59,11 +63,28 @@ export async function renderBadge(account: Account | undefined): Promise<Blob> {
 
   ctx.fillStyle = '#8C8C8C'
   ctx.font = '600 28px Figtree, system-ui, sans-serif'
-  ctx.fillText(id ? `conta · ${id.slice(0, 8)}` : 'conta ativa', WIDTH / 2, 580)
+  ctx.fillText(id ? `conta ativa · ${id.slice(-8)}` : 'conta ativa', WIDTH / 2, 580)
+  drawQr(ctx, qr)
 
   return new Promise((resolve, reject) => {
     canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('blob_failed'))), 'image/png')
   })
+}
+
+function drawQr(ctx: CanvasRenderingContext2D, qr: { getModuleCount: () => number; isDark: (row: number, column: number) => boolean }) {
+  const count = qr.getModuleCount()
+  const size = 300
+  const cell = size / count
+  const x0 = (WIDTH - size) / 2
+  const y0 = 620
+  ctx.fillStyle = '#FFFFFF'
+  ctx.fillRect(x0 - 16, y0 - 16, size + 32, size + 32)
+  ctx.fillStyle = '#000000'
+  for (let row = 0; row < count; row += 1) {
+    for (let column = 0; column < count; column += 1) {
+      if (qr.isDark(row, column)) ctx.fillRect(x0 + column * cell, y0 + row * cell, cell + 0.5, cell + 0.5)
+    }
+  }
 }
 
 function drawPlaceholder(ctx: CanvasRenderingContext2D) {

@@ -28,6 +28,12 @@ export class Account {
   @Column({ type: 'text', default: 'active' })
   status!: AccountStatus
 
+  @Column({ name: 'badge_version', type: 'int', default: 1 })
+  badgeVersion!: number
+
+  @Column({ name: 'badge_code_hash', type: 'bytea', nullable: true })
+  badgeCodeHash!: Buffer | null
+
   @CreateDateColumn({ name: 'created_at', type: 'timestamptz' })
   createdAt!: Date
 

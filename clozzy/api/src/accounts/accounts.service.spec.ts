@@ -1,5 +1,6 @@
 import { UnauthorizedException } from '@nestjs/common'
 import type { DataSource } from 'typeorm'
+import type { BadgeCodeService } from '../auth/badge-code'
 import type { MediaService } from '../media/media.service'
 import { AccountsService } from './accounts.service'
 import { Account } from './entities/account.entity'
@@ -23,7 +24,12 @@ describe('AccountsService', () => {
     deleteObject: jest.fn(),
     signedUrl: jest.fn(),
   }
-  const service = new AccountsService(dataSource as unknown as DataSource, media as unknown as MediaService)
+  const badges = { derive: () => 'AAAA-BBBB-CCCC-DDDD', hash: () => Buffer.alloc(32), normalize: (value: string) => value }
+  const service = new AccountsService(
+    dataSource as unknown as DataSource,
+    media as unknown as MediaService,
+    badges as unknown as BadgeCodeService,
+  )
 
   beforeEach(() => {
     jest.resetAllMocks()
@@ -90,7 +96,7 @@ describe('AccountsService', () => {
       { id: '1' },
       expect.objectContaining({ status: 'deleted', handle: null, displayName: null, avatarAssetId: null }),
     )
-    expect(db.update).toHaveBeenCalledWith(Session, { accountId: '1' }, { clientUuidHash: null })
+    expect(db.update).toHaveBeenCalledWith(Session, { accountId: '1' }, { deviceTokenHash: null })
     expect(media.deleteObject).toHaveBeenCalledWith('antigo')
   })
 

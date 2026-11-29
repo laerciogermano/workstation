@@ -1,19 +1,12 @@
 import { MutationCache, QueryCache, QueryClient } from '@tanstack/react-query'
+import { sessionGateKey, sessionKey } from '@/features/account/keys'
 import { ApiError } from '@/shared/api/http'
-import { tokenStore } from '@/shared/auth/stores'
 
-export const sessionKey = ['session'] as const
-export const sessionGateKey = ['sessionGate'] as const
-export const meKey = ['me'] as const
+export { meKey, sessionGateKey, sessionKey } from '@/features/account/keys'
 
-function isDeactivated(error: unknown) {
-  return error instanceof ApiError && error.code === 'account_deactivated'
-}
-
-/** D11: 403 no meio da sessão reabre o gate com reativar. */
+/** 403 no meio da sessão volta para a entrada com reativar. */
 function onAccountDeactivated(queryClient: QueryClient, error: unknown): void {
-  if (!isDeactivated(error)) return
-  tokenStore.clear()
+  if (!(error instanceof ApiError) || error.code !== 'account_deactivated') return
   queryClient.setQueryData(sessionGateKey, 'deactivated')
   queryClient.setQueryData(sessionKey, null)
 }

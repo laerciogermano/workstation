@@ -54,6 +54,10 @@ export class MinioAdapter extends ObjectStorage implements OnModuleInit {
     }
   }
 
+  async probe(): Promise<void> {
+    await this.client.send(new HeadBucketCommand({ Bucket: this.bucket }))
+  }
+
   async put(key: string, body: Buffer, mimeType: string): Promise<void> {
     await this.client.send(new PutObjectCommand({ Bucket: this.bucket, Key: key, Body: body, ContentType: mimeType }))
   }

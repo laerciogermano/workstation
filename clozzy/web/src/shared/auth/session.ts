@@ -1,56 +1,58 @@
 import { request } from '@/shared/api/http'
 import type { SessionResponse } from '@/shared/api/types'
-import { clientUuidStore, signedOutStore, tokenStore } from './stores'
+import { signedOutStore } from './stores'
 
-let pending: Promise<SessionResponse | null> | null = null
-
-async function createSession(reactivate: boolean) {
-  const response = await request<SessionResponse>('/v1/sessions', {
-    method: 'POST',
-    body: JSON.stringify({ clientUuid: clientUuidStore.getOrCreate(), reactivate }),
-  })
-  if (signedOutStore.get()) return null
-  tokenStore.set(response.accessToken)
-  return response
+function withLock<T>(task: () => Promise<T>): Promise<T> {
+  if (!navigator.locks) return task()
+  return navigator.locks.request('clozzy.session', () => task()) as Promise<T>
 }
 
-/** Abre ou renova a sessão. Chamadas simultâneas dividem o mesmo request. `null` = saiu. */
+function postSession(reactivate: boolean) {
+  return request<SessionResponse>('/v1/sessions', {
+    method: 'POST',
+    body: JSON.stringify({ meta: {}, body: { reactivate } }),
+  })
+}
+
+/** Abre a sessão. `null` = a pessoa saiu deste aparelho. */
 export function ensureSession(): Promise<SessionResponse | null> {
   if (signedOutStore.get()) return Promise.resolve(null)
-  pending ??= createSession(false).finally(() => {
-    pending = null
+  return withLock(async () => {
+    if (signedOutStore.get()) return null
+    return postSession(false)
   })
-  return pending
 }
 
-/** F05: sair e desativar mantêm o UUID; excluir usa `forgetDevice`. */
-export function endLocalSession({ forgetDevice = false } = {}) {
+export function endLocalSession() {
   signedOutStore.set()
-  tokenStore.clear()
-  if (forgetDevice) clientUuidStore.clear()
 }
 
-/**
- * F01: botão "entrar" / reativar.
- * Com `reactivate` não reaproveita request pendente. Falhou: caller chama `endLocalSession`.
- */
+/** Entrar de novo. Com `reactivate` não reaproveita a chamada pendente. */
 export async function signIn({ reactivate = false } = {}): Promise<SessionResponse> {
   signedOutStore.clear()
-  if (reactivate) {
-    const response = await createSession(true)
+  try {
+    if (reactivate) return await postSession(true)
+    const response = await ensureSession()
     if (!response) throw new Error('signed_out')
     return response
+  } catch (error) {
+    if (reactivate) endLocalSession()
+    throw error
   }
-  const response = await ensureSession()
-  if (!response) throw new Error('signed_out')
-  return response
 }
 
-/** Avisa quando outra aba grava `signedOut` e descarta o JWT desta. Devolve o cancelamento. */
+export function signInWithBadge({ code, reactivate = false }: { code: string; reactivate?: boolean }) {
+  signedOutStore.clear()
+  return request<SessionResponse>('/v1/sessions/badge', {
+    method: 'POST',
+    body: JSON.stringify({ meta: {}, body: { code, reactivate } }),
+  })
+}
+
+/** Outra aba gravou a saída. */
 export function watchSignOut(onSignOut: () => void) {
   const listener = (event: StorageEvent) => {
     if (event.key !== signedOutStore.key || !signedOutStore.get()) return
-    tokenStore.clear()
     onSignOut()
   }
   window.addEventListener('storage', listener)

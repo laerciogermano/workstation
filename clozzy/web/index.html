@@ -4,6 +4,15 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#000000" />
+    <script>
+      try {
+        if (localStorage.getItem('clozzy.tema') === 'branco-preto') {
+          document.documentElement.setAttribute('data-tema', 'branco-preto')
+          var themeMeta = document.querySelector('meta[name="theme-color"]')
+          if (themeMeta) themeMeta.setAttribute('content', '#ffffff')
+        }
+      } catch (e) {}
+    </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>%MARCA%</title>
   </head>

@@ -1,109 +1,165 @@
-# Implementation plan — EP01 Conta simplificada (front + backend)
+# Plano de implementação — EP01 Conta simplificada (front + backend)
 
-**Por quê:** plano único e executável de F01–F08 (Configurações), da web à API.  
-**Telas:** [`hi-fi`](../docs/prototipo-hifi/index.html)`?ep=EP01` · [`wireframe`](../docs/wireframes/completo.html)#ep01  
-**Backend:** [`tecnologia`](../docs/backend/tecnologia.md) · [`modelagem`](../docs/backend/modelagem-conta-simplificada.md) · [`endpoints`](../docs/backend/endpoints-conta-simplificada.md) · [`componentes`](../docs/backend/componentes-arquiteturais.md) · [`sequências`](../docs/backend/diagramas-sequencia-conta-simplificada.md)  
-**Frontend:** [`tecnologia`](../docs/frontend/tecnologia.md) · [`componentes UI`](../docs/components.md) · [`scaffold`](../web/README.md)  
-**Gantt / tasks:** [`7.tasks.md`](../7.tasks.md) · [`tasks/`](../tasks/README.md)
+## Controle
 
-**Precedência:** telas, textos e visual = hi-fi filtrado no EP01 · comportamento = endpoints + [contratos novos](#contratos-novos) · onde este plano ajusta ([Decisões](#decisões)), vale o plano.
+- Data base: 2026-11-29.
+- Objetivo: entregar F01 a F08 (Configurações) na web e na API.
+- Telas: [hi-fi](../docs/prototipo-hifi/index.html)`?ep=EP01` · [wireframe](../docs/wireframes/completo.html)#ep01.
+- Requisitos: [requisitos](../docs/requisitos.md).
+- Tasks: [`7.tasks.md`](../7.tasks.md) · [`tasks/`](../tasks/README.md).
+- Documento único: [`clozzy-ep01.html`](../docs/ep01/clozzy-ep01.html).
 
-## Situação (2026-11-29)
+### Precedência
 
-| Parte | Hoje | Falta |
-|-------|------|-------|
-| `clozzy/api/` | TSK-002…009: sessão, `/me`, avatar, ciclo de vida | nome (017) · crachá (018) |
-| `clozzy/web/` | TSK-010…015 no desenho anterior ao hi-fi (MSW) | adequar ao hi-fi (019…023) |
-| Integração | só API simulada | e2e real + CI (016) |
+- Telas, textos e visual: siga o hi-fi filtrado no EP01.
+- Stack, contratos, dados e código: siga este plano.
+- Este plano prevalece sobre `docs/backend/`, `docs/frontend/`, `docs/components.md` e `tasks/`.
+- Esses documentos ainda descrevem o padrão antigo (JWT, `clientUuid`, MinIO, Nest 11).
+- Onde o hi-fi e uma [decisão](#decisões) divergem, siga a decisão.
 
-## O que o hi-fi mudou
+## Situação
 
-| F | Antes | Agora |
-|---|-------|-------|
-| F01 | tela com UUID e botão | entrada silenciosa, segue sozinha para o Random Call |
-| F02 | hub “Conta”, `@voce`, menu embaixo | **Configurações**: foto + nome editável; mobile com ← e sem menu |
-| F03 | textos antigos | textos e botões do hi-fi |
-| F04 | não existia | **Alterar nome** (API nova) |
-| F05 | não existia | **Tema** escuro ou claro |
-| F06 | crachá sem QR, com compartilhar | **Cartão de autenticação** com QR; só baixar |
-| F07 | fora do plano | **Entrar com crachá** (API nova) |
-| F08 | “sair” | mesmo ciclo, tela e textos novos |
+- API atual: TSK-002 a 009 prontas no padrão antigo. Faltam nome (017) e crachá (018).
+- Web atual: TSK-010 a 015 no desenho anterior ao hi-fi, com API simulada.
+- Design system React: pronto.
+- Integração e CI: faltam (016).
 
 ## Escopo
 
-| F | Tela · rota | API | TSK |
-|---|-------------|-----|-----|
-| F01 | `EntryScreen` · gate | `POST /v1/sessions` | 019 |
-| F02 | `SettingsScreen` · `/conta` | `GET /v1/me` · `PATCH /v1/me` | 020 |
-| F03 | `AvatarScreen` · `/conta/foto` | `POST` / `DELETE /v1/me/avatar` | 020 |
-| F04 | `NameScreen` · `/conta/nome` | `PATCH /v1/me` **novo** | 017 · 020 |
-| F05 | `ThemeScreen` · `/conta/tema` | — (aparelho) | 021 |
-| F06 | `BadgeScreen` · `/conta/cracha` | `GET /v1/me` · `GET /v1/me/badge` **novo** | 018 · 022 |
-| F07 | `BadgeSignInScreen` · `/entrar/cracha` | `POST /v1/sessions/badge` **novo** | 018 · 022 |
-| F08 | `AccountLifecycleScreen` · `/conta/sair` | `DELETE /v1/sessions/current` · `POST /v1/me/deactivate` · `DELETE /v1/me` | 023 |
+- **F01** · `EntryScreen` (gate) · `POST /v1/sessions` · TSK-019.
+- **F02** · `SettingsScreen` `/conta` · `GET` e `PATCH /v1/me` · TSK-020.
+- **F03** · `AvatarScreen` `/conta/foto` · `POST` e `DELETE /v1/me/avatar` · TSK-020.
+- **F04** · `NameScreen` `/conta/nome` · `PATCH /v1/me` · TSK-017 e 020.
+- **F05** · `ThemeScreen` `/conta/tema` · sem API · TSK-021.
+- **F06** · `BadgeScreen` `/conta/cracha` · `GET /v1/me` e `GET /v1/me/badge` · TSK-018 e 022.
+- **F07** · `BadgeSignInScreen` `/entrar/cracha` · `POST /v1/sessions/badge` · TSK-018 e 022.
+- **F08** · `AccountLifecycleScreen` `/conta/sair` · `DELETE /v1/sessions/current`, `POST /v1/me/deactivate`, `DELETE /v1/me` · TSK-023.
+- **Fora:** Random Call (EP02), notificações (EP05), compartilhar (EP15), stories (EP17), e-mail, senha, termos e `@handle` (EP21), cidade no cartão, troca do código do crachá, Redis, filas, app nativo, PWA e publicação em servidor.
 
-**Fora:** Random Call (EP02) · notificações (EP05) · compartilhar (EP15) · anel de stories (EP17) · e-mail, senha, termos e `@handle` (EP21) · cidade no card · trocar o código do crachá · Redis/fila · app nativo · PWA · publicação em servidor.
+## Stack
+
+### Web
+
+- Node.js 26 LTS e npm 12.
+- TypeScript 6.0. Não use 7.0: o `typescript-eslint` ainda não suporta.
+- React 19.3 e React Router 8 (modo dados).
+- TanStack Query 5.
+- Vite 8 e `@vitejs/plugin-react` 6.
+- CSS Modules com tokens.
+- Vitest 5, Testing Library 16, MSW 3 e Playwright 1.65.
+- ESLint 10, `typescript-eslint` 8 e `eslint-plugin-react-hooks` 7.
+- `qrcode-generator` 2 (gerar QR) e `barcode-detector` 3 (ler QR).
+
+### API
+
+- Node.js 26 LTS e TypeScript 6.0.
+- NestJS 12 em ESM, monólito modular, REST `/v1`.
+- `class-validator` e `class-transformer`.
+- TypeORM 1.1, `@nestjs/typeorm` 12 e `pg` 8.
+- AWS SDK 3 (S3), `sharp`, `helmet` 8, `@nestjs/throttler` 6.
+- `nestjs-pino` 5, `pino` 10 e `@nestjs/swagger` 12.
+- Vitest 5 e `supertest` 7.
+
+### Dados e infra
+
+- PostgreSQL 18, schema `clozzy`.
+- Armazenamento privado compatível com S3. Produto do lab: ver [D4](#decisões).
+- Docker Compose no lab.
+- GitHub Actions no CI.
+
+## Ajustes de padrão
+
+- Cada item mostra o que estava fora do padrão e o ajuste adotado.
+
+### Sessão e segurança
+
+- **A-01 Credencial no navegador.** Antes: UUID no `localStorage` e JWT no `sessionStorage`. Agora: dois cookies `HttpOnly` criados pela API. Motivo: a OWASP veta credencial em Web Storage. O Safari apaga esse armazenamento após 7 dias de uso sem interação com o site, e a conta se perde.
+- **A-02 Token de sessão.** Antes: JWT com consulta ao banco em cada chamada. Agora: token opaco aleatório, com hash no banco. Motivo: a consulta já existia, e o JWT só somava segredo e duas bibliotecas.
+- **A-03 Origem.** Antes: web e API em origens diferentes, com CORS. Agora: mesma origem, com proxy `/v1`. Motivo: cookie `SameSite=Strict` e menos superfície.
+- **A-04 CSRF.** Antes: sem regra. Agora: confira `Sec-Fetch-Site`, com `Origin` como reserva.
+- **A-05 Limite de chamadas.** Antes: só nas sessões. Agora: limite global e limites menores nas entradas.
+
+### Contratos
+
+- **A-06 Erros.** Antes: envelope próprio. Agora: RFC 9457 (`application/problem+json`) com `code`.
+- **A-07 GET com escrita.** Antes: `GET /v1/me/badge` gravava o hash. Agora: o hash nasce com a conta.
+- **A-08 Saúde.** Antes: `/health` fixo. Agora: `/health/live` e `/health/ready` (banco e armazenamento).
+
+### Versões e dependências
+
+- **A-09** Node 22 (manutenção) passa a Node 26 (LTS ativo).
+- **A-10** NestJS 11 passa a 12 (ESM). Jest passa a Vitest.
+- **A-11** TypeORM 0.3 (legado) passa a 1.1.
+- **A-12** PostgreSQL 16 passa a 18. `uuidv7()` nativo remove a biblioteca `uuid`.
+- **A-13** Vite 6 passa a 8. React Router 7 passa a 8. Vitest 4 passa a 5. MSW 2 passa a 3. ESLint 9 passa a 10.
+- **A-14** `jsqr` (sem versão desde 2021) passa a `barcode-detector`.
+- **A-15** MinIO: o repositório da edição comunitária foi arquivado em 2026. Substituto a escolher.
+- **A-16** npm 12: scripts de instalação bloqueados por padrão e idade mínima de versão.
+
+### Não adotado no EP01
+
+- React Compiler, Zod com Standard Schema, oxlint, OpenTelemetry, `@nestjs/terminus`, Testcontainers e PostgreSQL 19 (lançado em 2026-11-19).
+- Motivo: cada item soma uma tecnologia ou ainda é muito novo. Reavalie no próximo épico.
 
 ## Arquitetura
 
 ```mermaid
 flowchart LR
-  W["Web :5173<br/>React 19 · Vite · Router · Query"] -->|"REST /v1 · Bearer · CORS"| A["API :3000<br/>NestJS 11"]
-  A --> P[("PostgreSQL 16<br/>schema clozzy")]
-  A -->|"S3: put · delete · assina"| M[("MinIO :9000<br/>bucket privado")]
-  W -->|"GET assinado (1 h) · CORS"| M
+  B(["Navegador"]) -->|"mesma origem"| W["Web :5173<br/>React 19 · Vite 8"]
+  W -->|"proxy /v1 · cookies HttpOnly"| A["API :3000<br/>NestJS 12"]
+  A --> P[("PostgreSQL 18<br/>schema clozzy")]
+  A -->|"S3: put · delete · assina"| M[("Armazenamento S3 :9000<br/>bucket privado")]
+  B -->|"GET assinado (1 h) · CORS"| M
 ```
 
-Dependência entre módulos em **uma direção só**:
-
-```text
-Sessions ─→ Accounts ─→ Media ─→ Storage
-   └──────────→ Auth ←── Accounts        (Auth lê as entidades; não importa módulo de domínio)
-```
-
----
+- Dependência em uma só direção: Sessions → Accounts → Media → Storage.
+- Sessions e Accounts usam Auth. Auth lê as entidades e não importa módulo de domínio.
 
 ## Como utilizar
 
-### Rodar (lab)
+### Rodar no lab
 
 ```bash
 cd clozzy/api && cp .env.example .env
-echo "JWT_SECRET=$(openssl rand -base64 32)" >> .env
-echo "BADGE_SECRET=$(openssl rand -base64 32)" >> .env   # TSK-018
-docker compose up -d                              # postgres · minio
-npm install && npm run migration:run && npm run start:dev   # http://localhost:3000
+echo "BADGE_SECRET=$(openssl rand -base64 32)" >> .env
+docker compose up -d                                  # postgres · armazenamento S3
+npm ci && npm run migration:run && npm run start:dev  # http://localhost:3000
 
-cd clozzy/web && cp .env.example .env
-npm install && npm run dev                        # http://localhost:5173
+cd clozzy/web && npm ci && npm run dev                # http://localhost:5173 (proxy /v1)
 ```
+
+- No lab, use Chrome ou Firefox em `localhost`.
+- Confira na tarefa A2 se o navegador aceita os cookies com prefixo em `http://localhost`. Se não aceitar, use HTTPS local.
 
 ### API
 
 ```http
-### F01 — entrar (reactivate opcional)
-POST http://localhost:3000/v1/sessions
+### F01 — entrar (reactivate opcional). Responde com Set-Cookie.
+POST http://localhost:5173/v1/sessions
+Origin: http://localhost:5173
 Content-Type: application/json
 
-{ "clientUuid": "550e8400-e29b-41d4-a716-446655440000", "reactivate": false }
-# → 200 { accessToken, tokenType, expiresIn, account, session, created } · 403 account_deactivated
+{ "reactivate": false }
+# → 200 { account, session, created } · 403 account_deactivated
 
 ### F02 / F06
-GET http://localhost:3000/v1/me
-Authorization: Bearer <accessToken>
+GET http://localhost:5173/v1/me
+Cookie: __Host-cz_session=<token>
 # → 200 Account { id, handle, displayName, status, avatar, createdAt }
 
 ### F02 / F04 — nome
-PATCH http://localhost:3000/v1/me
-Authorization: Bearer <accessToken>
+PATCH http://localhost:5173/v1/me
+Origin: http://localhost:5173
+Cookie: __Host-cz_session=<token>
 Content-Type: application/json
 
 { "displayName": "Lara" }
 # → 200 Account · "" ou null volta a "Sem nome"
 
 ### F03
-POST http://localhost:3000/v1/me/avatar
-Authorization: Bearer <accessToken>
+POST http://localhost:5173/v1/me/avatar
+Origin: http://localhost:5173
+Cookie: __Host-cz_session=<token>
 Content-Type: multipart/form-data; boundary=cz
 
 --cz
@@ -114,33 +170,38 @@ Content-Type: image/jpeg
 --cz--
 # → 200 Account (avatar.url assinada)
 
-DELETE http://localhost:3000/v1/me/avatar
-Authorization: Bearer <accessToken>
+DELETE http://localhost:5173/v1/me/avatar
+Origin: http://localhost:5173
+Cookie: __Host-cz_session=<token>
 # → 200 Account (avatar: null)
 
 ### F06 — código do cartão
-GET http://localhost:3000/v1/me/badge
-Authorization: Bearer <accessToken>
+GET http://localhost:5173/v1/me/badge
+Cookie: __Host-cz_session=<token>
 # → 200 { "code": "7K3M-9QXT-2HFD-W8NB" } · Cache-Control: no-store
 
 ### F07 — entrar com crachá
-POST http://localhost:3000/v1/sessions/badge
+POST http://localhost:5173/v1/sessions/badge
+Origin: http://localhost:5173
 Content-Type: application/json
 
-{ "clientUuid": "9b2f1c3e-0d7a-4a51-9c1e-6f0a2b7d4e11", "code": "7K3M-9QXT-2HFD-W8NB" }
+{ "code": "7K3M-9QXT-2HFD-W8NB" }
 # → 200 igual ao POST /sessions · 400 invalid_badge_code · 403 account_deactivated
 
 ### F08
-DELETE http://localhost:3000/v1/sessions/current
-Authorization: Bearer <accessToken>
+DELETE http://localhost:5173/v1/sessions/current
+Origin: http://localhost:5173
+Cookie: __Host-cz_session=<token>
 # → 204
 
-POST http://localhost:3000/v1/me/deactivate
-Authorization: Bearer <accessToken>
+POST http://localhost:5173/v1/me/deactivate
+Origin: http://localhost:5173
+Cookie: __Host-cz_session=<token>
 # → 204
 
-DELETE http://localhost:3000/v1/me
-Authorization: Bearer <accessToken>
+DELETE http://localhost:5173/v1/me
+Origin: http://localhost:5173
+Cookie: __Host-cz_session=<token>
 # → 204
 ```
 
@@ -148,129 +209,176 @@ Authorization: Bearer <accessToken>
 
 ```ts
 import { ensureSession, signIn, signInWithBadge, endLocalSession } from '@/shared/auth/session'
-import { useMe, useUpdateName, useUploadAvatar, useRemoveAvatar, useBadge, useAccountActions } from '@/features/account/api'
+import { meQuery, badgeQuery } from '@/features/account/queries'
+import { useUpdateName, useUploadAvatar, useRemoveAvatar, useAccountActions } from '@/features/account/mutations'
 import { renderBadge } from '@/features/account/badge'
 import { useTheme } from '@/shared/theme/theme'
 
-await ensureSession()                                  // SessionResponse | null (saiu)
-await signIn({ reactivate: false })                    // "Entrar"
-await signInWithBadge({ code, reactivate: false })     // novo: grava o token e zera o cache
-endLocalSession({ forgetDevice: true })                // só excluir usa forgetDevice
+await ensureSession()                          // SessionResponse | null (saiu)
+await signIn({ reactivate: false })            // "Entrar"
+await signInWithBadge({ code })                // zera o cache
+endLocalSession()                              // marca "saiu"
 
-const me = useMe()                                     // query ['me']
-useUpdateName().mutate('Lara')                         // novo
+const me = useQuery(meQuery())                 // ['me']
+useUpdateName().mutate('Lara')
 useUploadAvatar().mutate(file)
 useRemoveAvatar().mutate()
-const badge = useBadge()                               // novo: { code }, gcTime 0
-await renderBadge(me.data, badge.data.code)            // PNG com QR
-const { theme, setTheme } = useTheme()                 // novo: 'preto' | 'branco-preto'
+const badge = useQuery(badgeQuery())           // ['badge'], gcTime 0
+await renderBadge(me.data, badge.data.code)    // PNG com QR
+const { theme, setTheme } = useTheme()         // 'preto' | 'branco-preto'
 ```
-
----
 
 ## Árvore de arquivos
 
-Só o que muda a partir de hoje. `+` criar · `~` alterar · `−` remover.
+- Mostra o que muda no código atual: `+` criar · `~` alterar · `−` remover.
+- A árvore completa está no [documento único](../docs/ep01/clozzy-ep01.html).
 
 ```text
-.github/workflows/clozzy.yml                      +  TSK-016
+.github/workflows/clozzy.yml                       +  TSK-016
 
 clozzy/api/
-├── .env.example · docker-compose.yml             ~  BADGE_SECRET
+├── .env.example · .npmrc · docker-compose.yml     ~  +
+├── package.json · tsconfig.json                   ~  ESM · versões
+├── vitest.config.ts                               +  − test/jest-e2e.json
 ├── src/
-│   ├── auth/badge-code.ts (+ spec)               +  deriva · normaliza · hash
-│   ├── sessions/                                 ~  controller · service · dto/badge-session.dto +
-│   ├── accounts/                                 ~  me.controller · accounts.service · entities/account · dto/update-me.dto +
-│   └── database/migrations/*-ep01-cracha.ts      +
-└── test/bdd/                                     +  f04-nome · f07-cracha (.e2e-spec.ts)
+│   ├── auth/secret-token.ts · session-cookie.ts · session.guard.ts   +
+│   ├── auth/badge-code.ts (+ spec)                +
+│   ├── auth/jwt* · token.service* · client-uuid.hash*                −
+│   ├── common/problem.filter.ts · csrf.guard.ts   +  − error.filter.ts
+│   ├── common/health.controller.ts                ~  live · ready
+│   ├── sessions/                                  ~  controller · service · dto/badge-session.dto +
+│   ├── accounts/                                  ~  me.controller · service · entities · dto/update-me.dto +
+│   └── database/migrations/*-ep01-sessao-cracha.ts  +
+└── test/bdd/                                      +  f04-nome · f07-cracha
 
 clozzy/web/
-├── index.html                                    ~  aplica o tema antes de pintar
+├── vite.config.ts · index.html · .env.example     ~  proxy /v1
 ├── playwright.config.ts · e2e/ep-01-conta.spec.ts +
 └── src/
-    ├── app/
-    │   ├── SessionBootstrap.tsx                  ~  gate usa EntryScreen; libera /entrar/cracha
-    │   ├── routes.tsx · AppShell.tsx             ~  `/`, nome, tema, crachá; menu só no desktop
-    │   └── HomePlaceholder.tsx                   +  lugar do Random Call até o EP02
-    ├── features/account/
-    │   ├── EntryScreen · NameScreen · ThemeScreen · BadgeSignInScreen (.tsx + testes)  +
-    │   ├── SettingsScreen.tsx                    ~  era AccountHub
-    │   ├── SessionScreen.tsx                     −
-    │   ├── api.ts · badge.ts · BadgeCard.tsx · BadgeScreen.tsx   ~
-    │   └── AvatarScreen · AccountLifecycleScreen ~
-    ├── shared/auth/session.ts                    ~  signInWithBadge
-    ├── shared/theme/theme.ts                     +
-    └── shared/ui/                                ~  tokens.css · ListRow (ícone) · TabBar → Rail · − UuidLabel se sem uso
+    ├── app/SessionBootstrap · AppShell · routes · queryClient      ~
+    ├── app/HomePlaceholder.tsx · RouteError.tsx   +
+    ├── features/account/queries.ts · mutations.ts +  − api.ts
+    ├── features/account/Entry · Settings · Name · Theme · BadgeSignIn (Screen)  +
+    ├── features/account/Avatar · Badge · AccountLifecycle (Screen)  ~
+    ├── features/account/AccountHub · SessionScreen · legacy/        −
+    ├── shared/auth/session.ts · stores.ts         ~  sem credencial no navegador
+    ├── shared/api/client.ts · http.ts · types.ts  ~  cookies · problem+json
+    └── shared/theme · shared/ui                   ~
 ```
-
----
 
 ## Decisões
 
-| # | Ponto | Decisão |
-|---|-------|---------|
-| D1 | Ciclos entre módulos | Direção única (diagrama). `AvatarController` em `accounts/`; desativar/excluir revogam sessões na transação do `AccountsService` |
-| D2 | `POST /sessions` devolve URL assinada; excluir apaga avatar | Storage antes de sessões e avatar |
-| D3 | CORS | `WEB_ORIGIN` · headers `Authorization`, `Content-Type` · sem credentials · métodos incluem `PATCH` |
-| D4 | MinIO sem imagem oficial nem CORS por bucket | `cgr.dev/chainguard/minio@sha256:37919418497f2f8ac6ef5c18760fcd01d1c8f2d17d36723fae0cb2fae67d8093` · `MINIO_API_CORS_ALLOW_ORIGIN=$WEB_ORIGIN` · API cria o bucket privado |
-| D5 | URL assinada no navegador | Assinar com `S3_PUBLIC_ENDPOINT` |
-| D6 | Rate limit | `SESSIONS_RATE_LIMIT` (10/min) · `BADGE_RATE_LIMIT` (5/min) · `TRUST_PROXY` |
-| D7 | PG 16 sem `uuidv7()` | `public_id` gerado na API |
-| D8 | Erros fora do contrato | Mesmo envelope (404, 500); web mostra mensagem genérica |
-| D9 | Consistência do avatar | Grava objeto → transação → apaga o antigo; falhou, apaga o novo |
-| D10 | Reativar | `signIn({ reactivate })` não reaproveita request pendente; falhou ou cancelou: `endLocalSession()` |
-| D11 | `403` no meio da sessão | `account_deactivated` → reset de `['session']` → entrada com reativar |
-| D12 | F08 na mesma aba | Após `204`: `endLocalSession()` → `['session'] = null` → remover as demais queries |
-| D13 | Progresso de upload | Só `loading` |
-| D14 | PNG do cartão | Gerado ao abrir F06, após `document.fonts.ready`; o toque só baixa |
-| D15 | URL do avatar vence em 1 h | `onError` → invalidar `['me']`, 1× por URL |
-| D16 | F01 sem botão | Mostra símbolo + “Você já está dentro.” enquanto abre a sessão; conta nova (`created`) fica 1,8 s (toque adianta), conta existente segue direto |
-| D17 | Random Call é do EP02 | F01 vai para `/`; no EP01 é `HomePlaceholder` com botão Configurações. EP02 troca só o conteúdo |
-| D18 | Estado “saiu” não está desenhado | Visual do F01 com **Entrar** e **Entrar com crachá** (única porta do F07) |
-| D19 | Menu | Mobile: sem menu; F02 tem ← para `/`. Desktop (≥ 768 px): lateral com Random Call e Configurações |
-| D20 | Nome | Campo no card do F02 salva ao sair do campo ou Enter; F04 salva no botão e volta. `trim`, ≤ 30, vazio = `null` = “Sem nome” |
-| D21 | Cidade no card (hi-fi: “Curitiba”) | Não entra: sem fonte de dado no EP01. `Account` não muda |
-| D22 | Cartão | Segue o hi-fi: `handle ?? '@voce'`, “conta ativa · `<8 últimos de Account.id>`”, QR, só **Baixar cartão** |
-| D23 | Código do crachá vale como senha | 16 caracteres Crockford base32 (80 bits) = HMAC(`BADGE_SECRET`, `Account.id` + versão). Banco guarda só o SHA-256. Nunca em URL, log ou `localStorage`; QR contém só o código |
-| D24 | Aparelho que entra por crachá | O `clientUuid` passa a apontar para a conta do código; a conta anterior do aparelho fica sem vínculo (não é apagada) |
-| D25 | Digitar código (sem desenho) | Campo + **Entrar**; aceita sem hífen e minúsculas (`O→0`, `I/L→1`) |
-| D26 | Leitura do QR | `getUserMedia` + `jsqr`; geração com `qrcode-generator`. Câmera negada ou ausente: abre o campo de código |
-| D27 | Tema | `localStorage['clozzy.tema']`; `data-tema` no `<html>` antes de pintar; `theme-color` acompanha |
-| D28 | “Branco preto” não é token da marca | Definir em `web/…/tokens.css`: superfície `#FFF` · superfície 2 `#F2F2F2` · chip `#E9E9E9` · linha `#E0E0E0` · apoio `#666` · título `#000` · texto `#1A1A1A` · botão `#000`/`#FFF`. Logos de fundo claro; F01 usa `simbolo-branco-arco-preto.svg` |
-| D29 | Textos do F08 prometem e-mail (EP21) e conta nova | Manter “Vai sair deste aparelho?” + “Ao tocar em entrar, você volta para esta mesma conta.”; sem aviso de e-mail. Sair age direto; desativar e excluir pedem `ConfirmSheet` |
+- **D1** Direção única entre módulos. `AvatarController` fica em `accounts/`. Desativar e excluir revogam sessões na transação do `AccountsService`.
+- **D2** Implemente Storage antes de sessões e avatar.
+- **D3** Web e API usam a mesma origem. No lab, o Vite faz proxy de `/v1`. A API não habilita CORS.
+- **D4** O armazenamento do lab é aberto. Candidatos: SeaweedFS, Garage e RustFS. Escolha na tarefa A2 com teste de URL assinada, CORS de `GET` e criação do bucket. Até escolher, mantenha a imagem MinIO fixada por digest: `cgr.dev/chainguard/minio@sha256:37919418497f2f8ac6ef5c18760fcd01d1c8f2d17d36723fae0cb2fae67d8093`.
+- **D5** Assine a URL com `S3_PUBLIC_ENDPOINT`.
+- **D6** Limites por minuto e por IP: 100 no geral, 10 em `POST /sessions`, 5 em `POST /sessions/badge`.
+- **D7** O banco gera `public_id` com `uuidv7()`.
+- **D8** Erros fora do contrato usam o mesmo formato (404, 500). A web mostra mensagem genérica.
+- **D9** Foto: grave o objeto, faça a transação e apague o antigo. Se a transação falhar, apague o novo.
+- **D10** Reativar: `signIn({ reactivate })` não reaproveita chamada pendente. Se falhar ou cancelar, `endLocalSession()`.
+- **D11** `403 account_deactivated` no meio da sessão: limpe `['session']` e volte à entrada com reativar.
+- **D12** F08 na mesma aba: após `204`, `endLocalSession()`, `['session'] = null` e remova as demais consultas.
+- **D13** O envio da foto mostra só o estado de carga.
+- **D14** Gere o PNG do cartão ao abrir F06, após `document.fonts.ready`. O toque só baixa.
+- **D15** A URL da foto vence em 1 h. Em `onError`, invalide `['me']` uma vez por URL.
+- **D16** F01 não tem botão. Mostre símbolo e “Você já está dentro.”. Conta nova fica 1,8 s (um toque adianta). Conta existente segue direto.
+- **D17** F01 vai para `/`. No EP01, `/` é `HomePlaceholder` com o botão Configurações.
+- **D18** O estado “saiu” usa o visual de F01, com **Entrar** e **Entrar com crachá**.
+- **D19** Celular: sem menu; F02 tem a seta para `/`. Desktop (≥ 768 px): menu lateral com Random Call e Configurações.
+- **D20** Nome: o campo do cartão em F02 salva ao sair ou com Enter. F04 salva no botão e volta. Apare espaços, máximo 30, vazio vira `null`.
+- **D21** A cidade do hi-fi não entra: não há fonte do dado.
+- **D22** Cartão: `handle ?? '@voce'`, “conta ativa · `<8 últimos de Account.id>`”, QR e só **Baixar cartão**.
+- **D23** Código do crachá: 16 caracteres Crockford base32 (80 bits), por HMAC de `BADGE_SECRET` com `Account.id` e versão. O banco guarda só o SHA-256, gravado na criação da conta. O QR contém só o código.
+- **D24** Entrar com crachá liga o aparelho à conta do código e troca o token do aparelho. A conta anterior não é apagada.
+- **D25** Código digitado: aceite sem hífen e em minúsculas (`O→0`, `I/L→1`).
+- **D26** Leitura do QR: `getUserMedia` e `barcode-detector`, com o `.wasm` servido pela própria web. Sem câmera ou permissão, abra o campo de código.
+- **D27** Tema: `localStorage['clozzy.tema']`; aplique `data-tema` antes de desenhar; atualize `theme-color`.
+- **D28** Tema claro em `tokens.css`: superfície `#FFF`, superfície 2 `#F2F2F2`, chip `#E9E9E9`, linha `#E0E0E0`, apoio `#666`, título `#000`, texto `#1A1A1A`, botão `#000`/`#FFF`.
+- **D29** F08: mostre “Vai sair deste aparelho?” e “Ao tocar em entrar, você volta para esta mesma conta.”. Sair age direto. Desativar e excluir pedem confirmação.
+- **D30** Cookie de sessão `__Host-cz_session`: `HttpOnly`, `Secure`, `SameSite=Strict`, `Path=/`, sem `Max-Age`. O servidor vence a sessão em 30 dias.
+- **D31** Cookie de aparelho `__Secure-cz_device`: `HttpOnly`, `Secure`, `SameSite=Strict`, `Path=/v1/sessions`, `Max-Age` de 400 dias, renovado a cada entrada.
+- **D32** Cada token tem 256 bits de gerador seguro. O banco guarda só o SHA-256.
+- **D33** Cada `POST /v1/sessions` troca o token de sessão.
+- **D34** A web abre sessão dentro de `navigator.locks`, para duas abas não criarem duas contas.
+- **D35** “Saiu” é um marcador sem segredo em `localStorage['clozzy.signedOut']`. Se o navegador apagar o marcador, a próxima entrada abre a mesma conta.
+- **D36** CSRF: em `POST`, `PATCH` e `DELETE`, exija `Sec-Fetch-Site: same-origin`. Sem esse cabeçalho, exija `Origin` igual a `WEB_ORIGIN`. Sem os dois, responda `403 csrf_rejected`.
 
 ### Ambiente
 
-| App | Variável | Lab |
-|-----|----------|-----|
-| api | `PORT` | `3000` |
-| api | `DATABASE_URL` | Postgres do compose |
-| api | `JWT_SECRET` · `BADGE_SECRET` **novo** | aleatórios ≥ 32 bytes, diferentes; não versionar |
-| api | `WEB_ORIGIN` | `http://localhost:5173` |
-| api | `S3_ENDPOINT` · `S3_PUBLIC_ENDPOINT` | `http://localhost:9000` |
-| api | `S3_BUCKET` · `S3_ACCESS_KEY` · `S3_SECRET_KEY` | também viram o root do MinIO no compose |
-| api | `MINIO_DATA_DIR` | `./data/minio` |
-| api | `SESSIONS_RATE_LIMIT` · `BADGE_RATE_LIMIT` · `TRUST_PROXY` | `10` · `5` · `false` |
-| web | `VITE_API_BASE_URL` | `http://localhost:3000` |
+- `PORT` (api): `3000`.
+- `DATABASE_URL` (api): PostgreSQL do compose.
+- `BADGE_SECRET` (api): aleatório com 32 bytes ou mais, fora do Git.
+- `WEB_ORIGIN` (api): `http://localhost:5173`. Vale para CSRF e CORS do armazenamento.
+- `S3_ENDPOINT` e `S3_PUBLIC_ENDPOINT` (api): `http://localhost:9000`.
+- `S3_BUCKET`, `S3_ACCESS_KEY` e `S3_SECRET_KEY` (api): credenciais do armazenamento.
+- `GLOBAL_RATE_LIMIT`, `SESSIONS_RATE_LIMIT`, `BADGE_RATE_LIMIT` (api): `100`, `10`, `5`.
+- `TRUST_PROXY` (api): `false` no lab; número de proxies na publicação.
+- `LOG_LEVEL` (api): `info`.
+- Removidas: `JWT_SECRET` e `VITE_API_BASE_URL`.
 
----
+## Contratos
 
-## Contratos novos
+- Base `/v1`, JSON, IDs públicos em UUID.
+- Sessão válida: token conhecido, não revogado, não vencido e conta `active`.
 
-Os demais seguem em [`endpoints`](../docs/backend/endpoints-conta-simplificada.md). TSK-017 e 018 levam estes para lá e para a modelagem.
+### Rotas
 
-| Método · path | Auth | Body | Resposta | Erros |
-|---------------|------|------|----------|-------|
-| `PATCH /v1/me` | Bearer | `{ displayName: string \| null }` | `200 Account` | `400 validation_error` (> 30, caractere de controle, outro campo) |
-| `GET /v1/me/badge` | Bearer | — | `200 { code }` · `no-store`; grava o hash se mudou | `401` |
-| `POST /v1/sessions/badge` | — | `{ clientUuid, code, reactivate? }` | `200` como `POST /sessions`, `created: false` | `400 invalid_badge_code` · `403 account_deactivated` · `429` |
+- `POST /v1/sessions` · sem sessão · `{ reactivate? }` · `200 SessionResponse` · `403 account_deactivated` · `429`.
+- `POST /v1/sessions/badge` · sem sessão · `{ code, reactivate? }` · `200 SessionResponse` com `created: false` · `400 invalid_badge_code` · `403` · `429`.
+- `DELETE /v1/sessions/current` · sessão · `204` · limpa o cookie de sessão.
+- `GET /v1/me` · sessão · `200 Account`.
+- `PATCH /v1/me` · sessão · `{ displayName: string | null }` · `200 Account` · `400 validation_error`.
+- `POST /v1/me/avatar` · sessão · multipart `file` · `200 Account` · `400`, `413`, `415`.
+- `DELETE /v1/me/avatar` · sessão · `200 Account` (idempotente).
+- `GET /v1/me/badge` · sessão · `200 { code }` · `Cache-Control: no-store`.
+- `POST /v1/me/deactivate` · sessão · `204`.
+- `DELETE /v1/me` · sessão · `204` · limpa os dois cookies.
+- `GET /health/live` e `GET /health/ready` · sem `/v1` · `200` ou `503`.
 
-| Ação | Efeito no crachá |
-|------|------------------|
-| Sair · desativar | código continua válido (desativada pede `reactivate`) |
-| Excluir | `badge_code_hash = null` → `invalid_badge_code` |
+### Regras
 
-`POST /v1/sessions/badge`, em uma transação: acha a conta pelo hash → trava → revoga a sessão ativa do `clientUuid` → cria sessão na conta do código.
+- `POST /sessions` sem cookie, com token desconhecido ou de conta excluída: crie conta, sessão e cookies (`created: true`).
+- Conta ativa: troque o token de sessão do aparelho ou crie outra sessão.
+- Conta desativada: exija `reactivate: true`.
+- Sair e desativar mantêm o código do crachá. Excluir zera o hash do crachá.
+- Entrar com crachá, em uma transação: ache a conta pelo hash, trave, revogue a sessão do aparelho e crie a nova.
+- `PATCH /me`: recuse mais de 30 caracteres, caractere de controle e campo desconhecido.
+
+### Formatos
+
+```json
+{
+  "Account": {
+    "id": "uuid", "handle": null, "displayName": null, "status": "active",
+    "avatar": { "id": "uuid", "url": "https://…" }, "createdAt": "2026-11-28T19:00:00.000Z"
+  },
+  "SessionResponse": {
+    "account": "Account",
+    "session": { "id": "uuid", "createdAt": "…", "lastSeenAt": "…", "expiresAt": "…" },
+    "created": true
+  }
+}
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+Content-Type: application/problem+json
+
+{ "type": "about:blank", "title": "Não autorizado", "status": 401, "code": "unauthorized" }
+```
+
+### Códigos de erro
+
+- `400 validation_error`: corpo ou arquivo inválido. Campos em `errors`.
+- `400 invalid_badge_code`: código inexistente ou de conta excluída.
+- `401 unauthorized`: sem sessão válida.
+- `403 account_deactivated`: entrada em conta desativada.
+- `403 csrf_rejected`: origem recusada.
+- `404 not_found` e `500 internal_error`: mensagem genérica na web.
+- `413 payload_too_large` e `415 unsupported_media_type`: foto.
+- `429 rate_limited`: limite excedido.
 
 ## Classes
 
@@ -278,14 +386,20 @@ Os demais seguem em [`endpoints`](../docs/backend/endpoints-conta-simplificada.m
 classDiagram
   direction LR
   class SessionsController {
-    +create(dto, req)
-    +createFromBadge(dto, req)
-    +revokeCurrent()
+    +create(dto, req, res)
+    +createFromBadge(dto, req, res)
+    +revokeCurrent(auth, res)
   }
   class SessionsService {
-    +openSession(clientUuid, reactivate, meta)
-    +openByBadge(clientUuid, code, reactivate, meta)
+    +openSession(deviceToken, reactivate, meta)
+    +openByBadge(deviceToken, code, reactivate, meta)
     +revoke(sessionId)
+  }
+  class SessionGuard {
+    +canActivate(context)
+  }
+  class CsrfGuard {
+    +canActivate(context)
   }
   class MeController {
     +getMe()
@@ -310,6 +424,10 @@ classDiagram
     +softDelete(id)
     +toDto(account)
   }
+  class SecretToken {
+    +generate()
+    +hash(token)
+  }
   class BadgeCodeService {
     +derive(publicId, version)
     +normalize(input)
@@ -320,20 +438,17 @@ classDiagram
     +discard(assetId)
     +signedUrl(asset)
   }
-  class TokenService {
-    +hashClientUuid(uuid)
-    +sign(sub, sid)
-  }
   class ObjectStorage {
     <<port>>
     +put(key, body, mime)
     +delete(key)
     +signedGetUrl(key, ttlSec)
   }
-  class MinioAdapter
+  class S3Adapter
 
   SessionsController --> SessionsService
-  SessionsService --> TokenService
+  SessionsService --> SecretToken
+  SessionGuard --> SecretToken
   SessionsService --> BadgeCodeService
   SessionsService --> AccountsService
   MeController --> AccountsService
@@ -341,33 +456,105 @@ classDiagram
   AccountsService --> BadgeCodeService
   AccountsService --> MediaService
   MediaService --> ObjectStorage
-  MinioAdapter ..|> ObjectStorage
+  S3Adapter ..|> ObjectStorage
 ```
 
-`BadgeCodeService` fica em `auth/`. Na web: tela → hooks de `features/account` → `apiFetch`; `shared/ui` não conhece API nem sessão.
+- `SecretToken`, `BadgeCodeService` e os guards ficam em `auth/` e `common/`.
+- Web: tela → consultas e mutações de `features/account` → `apiFetch`.
+- `shared/ui` não conhece API nem sessão.
 
 ## Modelos
 
-| Onde | Modelo | Papel |
-|------|--------|-------|
-| PG | `accounts` · `sessions` · `media_assets` | DDL em [`modelagem`](../docs/backend/modelagem-conta-simplificada.md) |
-| PG **novo** | `accounts.badge_version` · `accounts.badge_code_hash` | crachá |
-| Navegador (`localStorage`) | `clozzy.clientUuid` · `clozzy.signedOut` · `clozzy.tema` **novo** | credencial · saiu · tema |
-| Navegador (`sessionStorage`) | `clozzy.token` | JWT por aba |
-| Cache Query | `['session']` · `['me']` · `['badge']` | sessão · `Account` · código |
+- Tabelas: `accounts`, `sessions` e `media_assets`.
+- Crachá não tem tabela.
+- `localStorage`: `clozzy.signedOut` e `clozzy.tema`. Nenhuma credencial.
+- Cookies: `__Host-cz_session` e `__Secure-cz_device`.
+- Cache Query: `['session']`, `['me']` e `['badge']`.
+
+### Dicionário
+
+- **accounts**: conta criada na primeira entrada do aparelho.
+  - `id` bigint, chave interna. Não sai na API.
+  - `public_id` uuid, identificador público (`uuidv7()`).
+  - `handle` text nulo. A web mostra `@voce` quando nulo.
+  - `display_name` text nulo, até 30 caracteres.
+  - `avatar_asset_id` bigint nulo, foto atual.
+  - `status` text: `active`, `deactivated` ou `deleted`.
+  - `badge_version` int e `badge_code_hash` bytea: crachá.
+  - `created_at`, `updated_at` e `deleted_at`.
+- **sessions**: sessão de um aparelho.
+  - `public_id` uuid.
+  - `account_id` bigint, conta dona.
+  - `device_token_hash` bytea nulo. Nulo quando a conta é excluída.
+  - `session_token_hash` bytea, SHA-256 do token de sessão.
+  - `user_agent` e `ip`: auditoria, com prazo de retenção.
+  - `created_at`, `last_seen_at`, `expires_at` e `revoked_at`.
+- **media_assets**: metadados da foto. O binário fica no armazenamento S3.
+  - `public_id`, `account_id`, `kind` (`avatar`), `storage_key`, `mime_type`, `byte_size`, `created_at` e `deleted_at`.
+
+### DDL
 
 ```sql
-alter table accounts
-  add column badge_version int not null default 1,
-  add column badge_code_hash bytea;
+create table accounts (
+  id bigint generated always as identity primary key,
+  public_id uuid not null unique default uuidv7(),
+  handle text check (handle is null or handle ~ '^[a-z0-9_]{3,30}$'),
+  display_name text check (char_length(display_name) <= 30),
+  avatar_asset_id bigint,
+  status text not null default 'active' check (status in ('active', 'deactivated', 'deleted')),
+  badge_version int not null default 1,
+  badge_code_hash bytea,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  deleted_at timestamptz
+);
+create unique index accounts_handle_active_uidx on accounts (lower(handle)) where deleted_at is null and handle is not null;
 create unique index accounts_badge_code_uidx on accounts (badge_code_hash) where badge_code_hash is not null;
+
+create table sessions (
+  id bigint generated always as identity primary key,
+  public_id uuid not null unique default uuidv7(),
+  account_id bigint not null references accounts (id) on delete cascade,
+  device_token_hash bytea,
+  session_token_hash bytea not null unique,
+  user_agent text,
+  ip inet,
+  created_at timestamptz not null default now(),
+  last_seen_at timestamptz not null default now(),
+  expires_at timestamptz not null,
+  revoked_at timestamptz
+);
+create index sessions_account_id_idx on sessions (account_id);
+create unique index sessions_device_active_uidx on sessions (device_token_hash) where revoked_at is null;
+create index sessions_device_idx on sessions (device_token_hash, id desc);
+
+create table media_assets (
+  id bigint generated always as identity primary key,
+  public_id uuid not null unique default uuidv7(),
+  account_id bigint not null references accounts (id) on delete cascade,
+  kind text not null check (kind in ('avatar')),
+  storage_key text not null,
+  mime_type text not null,
+  byte_size bigint not null check (byte_size > 0),
+  created_at timestamptz not null default now(),
+  deleted_at timestamptz
+);
+create index media_assets_account_id_idx on media_assets (account_id);
+
+alter table accounts add constraint accounts_avatar_asset_id_fkey
+  foreign key (avatar_asset_id) references media_assets (id) on delete set null;
+create index accounts_avatar_asset_id_idx on accounts (avatar_asset_id);
 ```
 
----
+### Consultas críticas
+
+- Entrada pelo aparelho: `sessions_device_idx`.
+- Sessão de cada chamada: índice único de `session_token_hash`.
+- Entrada por crachá: `accounts_badge_code_uidx`.
+- Sessões da conta: `sessions_account_id_idx`.
+- Fotos da conta: `media_assets_account_id_idx`.
 
 ## Sequências
-
-Rotas já implementadas: [`diagramas`](../docs/backend/diagramas-sequencia-conta-simplificada.md).
 
 ### F01 — entrada
 
@@ -382,15 +569,15 @@ sequenceDiagram
     S-->>G: null → Entrar · Entrar com crachá
   else abre
     G-->>U: “Você já está dentro.”
-    S->>A: POST /v1/sessions
+    S->>A: POST /v1/sessions (dentro de navigator.locks)
     alt 200
-      A-->>S: accessToken + Account + created
+      A-->>S: Set-Cookie + Account + created
       G-->>U: / (conta nova: após 1,8 s ou toque)
     else 403 account_deactivated
       G-->>U: ConfirmSheet reativar
     end
   end
-  Note over S,A: em rota com Bearer, 401 → ensureSession() → repete 1×
+  Note over S,A: 401 em rota com sessão → ensureSession() → repete 1 vez
 ```
 
 ### F06 → F07 — cartão e entrada por crachá
@@ -404,66 +591,72 @@ sequenceDiagram
   participant DB as Postgres
   U->>W1: abre o cartão
   W1->>A: GET /v1/me/badge
-  A->>DB: grava hash do código
   A-->>W1: code → PNG com QR → baixa
   U->>W2: lê o QR ou digita
-  W2->>A: POST /v1/sessions/badge
-  A->>DB: conta pelo hash
+  W2->>A: POST /v1/sessions/badge { code }
+  A->>DB: conta pelo hash (trava)
   alt válido
-    A->>DB: revoga sessão do aparelho · cria na conta
-    A-->>W2: 200 → /
+    A->>DB: revoga a sessão do aparelho · cria na conta
+    A-->>W2: 200 + novos cookies → /
   else inválido
     A-->>W2: 400 invalid_badge_code
   end
 ```
 
----
+- As demais sequências estão no [documento único](../docs/ep01/clozzy-ep01.html).
 
 ## Ordem de execução
 
-Feito: [002–009](../tasks/TSK-001-conta-simplificada/README.md) (API) e 010–015 (web, desenho anterior).
-
-| TSK | Entrega | Após | Min | Aceite |
-|-----|---------|------|-----|--------|
-| [017](../tasks/TSK-001-conta-simplificada/TSK-017-api-nome-f04/README.md) | `PATCH /v1/me` | 009 | 15 | BDD F04 |
-| [018](../tasks/TSK-001-conta-simplificada/TSK-018-api-cracha-f06-f07/README.md) | código do crachá + sessão por crachá | 009 | 50 | BDD F07 |
-| [019](../tasks/TSK-001-conta-simplificada/TSK-019-web-entrada-f01/README.md) | base hi-fi · F01 · rotas e menu | 015 | 45 | entra sem toque |
-| [020](../tasks/TSK-001-conta-simplificada/TSK-020-web-configuracoes-f02-f04/README.md) | F02 · F03 · F04 | 019 | 40 | nome e foto |
-| [021](../tasks/TSK-001-conta-simplificada/TSK-021-web-tema-f05/README.md) | F05 tema | 019 | 20 | persiste sem piscar |
-| [022](../tasks/TSK-001-conta-simplificada/TSK-022-web-cracha-f06-f07/README.md) | F06 · F07 | 019 | 55 | baixar e entrar |
-| [023](../tasks/TSK-001-conta-simplificada/TSK-023-web-sair-f08/README.md) | F08 | 019 | 15 | D29 |
-| [016](../tasks/TSK-001-conta-simplificada/TSK-016-e2e-integracao-ci/README.md) | e2e web + API + CI | 017 · 018 · 020 · 021 · 022 · 023 | 50 | verde sem doubles |
-
-API (017, 018) roda **em paralelo** à web, com MSW. Restante: caminho crítico 150 min · esforço 290 min.
-
----
+- Faça na ordem. Cada item só começa depois dos itens em “após”.
+- **A1** · Atualizar a base: Node 26, npm 12, versões da stack, ESM e Vitest na API, lint e testes verdes · após: nada · 90 min.
+- **A2** · Dados e infra: PostgreSQL 18, migration nova, escolha do armazenamento (D4) · após A1 · 60 min.
+- **A3** · API: cookies, guards de sessão e CSRF, erros RFC 9457, saúde e limites (D30 a D36) · após A2 · 90 min.
+- [017](../tasks/TSK-001-conta-simplificada/TSK-017-api-nome-f04/README.md) · `PATCH /v1/me` · após A3 · 15 min · BDD F04.
+- [018](../tasks/TSK-001-conta-simplificada/TSK-018-api-cracha-f06-f07/README.md) · crachá e sessão por crachá · após A3 · 50 min · BDD F07.
+- [019](../tasks/TSK-001-conta-simplificada/TSK-019-web-entrada-f01/README.md) · base hi-fi, cliente com cookies, F01, rotas, erro de rota e menu · após A1 · 60 min · entra sem toque.
+- [020](../tasks/TSK-001-conta-simplificada/TSK-020-web-configuracoes-f02-f04/README.md) · F02, F03 e F04 · após 019 · 40 min · nome e foto.
+- [021](../tasks/TSK-001-conta-simplificada/TSK-021-web-tema-f05/README.md) · F05 · após 019 · 20 min · persiste sem piscar.
+- [022](../tasks/TSK-001-conta-simplificada/TSK-022-web-cracha-f06-f07/README.md) · F06 e F07 · após 019 · 55 min · baixar e entrar.
+- [023](../tasks/TSK-001-conta-simplificada/TSK-023-web-sair-f08/README.md) · F08 · após 019 · 15 min · D29.
+- [016](../tasks/TSK-001-conta-simplificada/TSK-016-e2e-integracao-ci/README.md) · e2e web e API reais, CI · após 017, 018, 020 a 023 · 60 min · verde sem simulação.
+- A API (A2 a 018) pode correr em paralelo com a web (019 a 023), com MSW.
+- Os READMEs das tasks citam o padrão antigo. Este plano prevalece.
 
 ## BDDs (aceite)
 
-Fonte até existir `docs/bdd.md`. Os cenários de API de F01–F03 e F08 já estão em `api/test/bdd/`.
-
-### API (TSK-017 · 018)
+### API
 
 ```gherkin
+Cenário: F01 primeira entrada cria cookies
+  Quando envio POST /v1/sessions sem cookie
+  Então 200 com created=true
+  E recebo os cookies de sessão e de aparelho com HttpOnly
+
+Cenário: chamada de outra origem
+  Dado uma sessão válida
+  Quando envio DELETE /v1/me com Sec-Fetch-Site "cross-site"
+  Então 403 csrf_rejected
+
 Cenário: F04 salvar e limpar o nome
-  Dado Bearer válido
+  Dado uma sessão válida
   Quando PATCH /v1/me com "  Lara  " e depois com ""
   Então displayName "Lara" e depois null
 
 Cenário: F04 nome recusado
-  Dado Bearer válido
+  Dado uma sessão válida
   Quando envio 31 caracteres ou o campo handle
   Então 400 validation_error
 
 Cenário: F06 código estável
-  Dado Bearer válido
+  Dado uma sessão válida
   Quando GET /v1/me/badge duas vezes
   Então o mesmo código e nenhum texto do código no banco
 
 Cenário: F07 outro aparelho entra
-  Dado o código da conta A e um clientUuid vinculado à conta B
+  Dado o código da conta A e um aparelho ligado à conta B
   Quando POST /v1/sessions/badge
-  Então 200 com a conta A e o mesmo clientUuid passa a abrir a conta A
+  Então 200 com a conta A
+  E o novo cookie de aparelho abre a conta A
 
 Cenário: F07 código inválido
   Quando envio um código inexistente ou de conta excluída
@@ -479,36 +672,40 @@ Cenário: F07 tentativas demais
   Então 429 rate_limited
 ```
 
-### Web + API (TSK-016)
+### Web com API
 
 ```gherkin
 Cenário: primeira abertura
   Dado um navegador sem dados
   Quando abro /
   Então vejo "Você já está dentro." e chego à tela inicial sem tocar
+  E o armazenamento do navegador não tem credencial
+
+Cenário: duas abas na primeira abertura
+  Quando abro duas abas ao mesmo tempo
+  Então as duas mostram a mesma conta
 
 Cenário: nome e foto
   Dado Configurações abertas
   Quando altero o nome e salvo uma foto
-  Então os dois aparecem no card e continuam após recarregar
+  Então os dois aparecem no cartão e continuam após recarregar
 
 Cenário: tema
   Quando escolho Claro e recarrego
   Então o app abre claro
 
 Cenário: cartão em outro aparelho
-  Dado o cartão baixado no aparelho A
-  E o aparelho B em "saiu"
+  Dado o cartão baixado no aparelho A e o aparelho B em "saiu"
   Quando B digita o código do cartão
   Então B vê o nome e a foto de A
 
 Cenário: sair e entrar
-  Quando confirmo "Sair deste aparelho" e toco em "Entrar"
+  Quando toco em "Sair deste aparelho" e depois em "Entrar"
   Então volto à mesma conta
 
 Cenário: desativar e reativar
   Quando desativo e toco em "Entrar"
-  Então sou perguntado se quero reativar
+  Então o app pergunta se quero reativar
   E cancelar me mantém fora
 
 Cenário: excluir
@@ -521,33 +718,319 @@ Cenário: saída em outra aba
   Então a outra mostra "Entrar"
 ```
 
----
+## Boas práticas
+
+- Siga estas regras em todo código do EP01.
+- Vale só para as tecnologias da [Stack](#stack).
+- Quebrar uma regra exige motivo escrito no commit.
+
+### Escrita de código
+
+- Escreva nomes de código em inglês. Escreva textos de tela em português.
+- Comente só o motivo. Não comente o que o código já diz.
+- Dê um assunto a cada arquivo.
+- Faça funções pequenas, com um nível de abstração.
+- Retorne cedo. Evite `else` depois de `return`.
+- Passe um objeto quando a função tiver mais de três parâmetros.
+- Troque número e texto repetido por constante com nome.
+- Apague código morto e código comentado.
+- Não crie abstração antes do terceiro uso.
+- Não capture erro sem tratar ou relançar.
+- Use `async`/`await`. Rode em paralelo o que é independente (`Promise.all`).
+- Não desligue regra de lint sem comentário com o motivo.
+
+### Nomes
+
+- Componente e classe: `PascalCase`.
+- Função e variável: `camelCase`. Função começa com verbo.
+- Booleano começa com `is`, `has` ou `can`.
+- Constante global: `UPPER_SNAKE_CASE`.
+- Hook: `useAlgo`.
+- Arquivo de componente: igual ao componente (`ProfileCard.tsx`).
+- Arquivo Nest: `assunto.tipo.ts` (`sessions.service.ts`).
+- Tabela e coluna: `snake_case`; tabela no plural.
+
+### TypeScript
+
+- Mantenha `strict` e `noUncheckedIndexedAccess`.
+- Ligue `verbatimModuleSyntax` e use `import type`.
+- Não use `any`. Use `unknown` e estreite o tipo.
+- Não use `!` nem `as` para calar o compilador.
+- Prefira união de literais a `enum`.
+- Modele estados exclusivos com união discriminada.
+- Derive tipos (`Pick`, `Omit`, `ReturnType`) em vez de copiar.
+- Use `satisfies` para conferir objeto de configuração.
+- Na API em ESM, escreva a extensão `.js` nos imports relativos.
+- Rode `tsc --noEmit` no CI: o Vite não confere tipos.
+
+### Componentes React
+
+- Escreva componentes como funções, com `type Props`. Não use `React.FC`.
+- Exporte um componente por arquivo, com export nomeado.
+- Separe tela e view: a tela liga dados; a view recebe tudo por props.
+- Mantenha `shared/ui` sem API, sessão e regra de negócio.
+- Prefira composição (`children`) a várias props booleanas.
+- Declare variações com uma prop de união (`variant`).
+- Nunca declare componente dentro de componente.
+- Use elemento nativo: `button` para ação, `Link` para navegação.
+- Estenda `ComponentProps<'button'>` e repasse os atributos.
+- Passe `ref` como prop (React 19).
+- Use `key` estável. Não use o índice em lista que muda.
+- Trate carregamento, vazio, erro e sucesso em cada tela.
+- Não use `useMemo`, `useCallback` ou `memo` sem medir o problema.
+- Crie um CSS Module e um teste para cada componente com comportamento.
+
+### Estado
+
+- Dado do servidor: TanStack Query.
+- Navegação: URL do React Router.
+- Campo de formulário: `FormData` ou estado local.
+- Estado de interface: `useState` no menor componente que precisa dele.
+- Estado raro e global (marca, tema): contexto.
+- Persistência no navegador: um módulo por chave. Nunca para credencial.
+- Não copie dado do servidor para `useState`.
+- Não guarde valor derivado. Calcule no render.
+- Troque vários booleanos por um estado com nome (`'idle' | 'saving' | 'error'`).
+- Atualize de forma imutável. Use a forma funcional quando depender do valor anterior.
+- Reinicie estado com `key`, não com efeito.
+- Use `useEffect` só para sincronizar com sistema externo, com limpeza.
+- Trate evento do usuário no manipulador, não em efeito.
+- Leia fonte externa com `useSyncExternalStore`.
+- Não adicione biblioteca de estado global no EP01.
+
+### TanStack Query
+
+- Declare cada consulta com `queryOptions` em `features/<área>/queries.ts`.
+- Não escreva chave solta no componente.
+- Mantenha a direção de import: `shared` → `features` → `app`.
+- Defina `staleTime` por consulta. `['me']`: menos que 1 h.
+- Repasse o `signal` da `queryFn` ao `fetch`.
+- Use `gcTime: 0` no código do crachá.
+- Não repita chamada com erro `4xx`.
+- Após mutação, grave a resposta com `setQueryData` ou invalide a chave.
+- Ponha efeito de cache no `useMutation` e efeito de tela no `mutate`.
+- Não faça atualização otimista em F08.
+- Trate erro comum no `QueryCache` e no `MutationCache`.
+
+### React Router
+
+- Use `createBrowserRouter` e um único arquivo de rotas.
+- Importe de `react-router`; `RouterProvider` de `react-router/dom`.
+- Se o Vitest duplicar o pacote, corrija na configuração, não no código.
+- Dê `ErrorBoundary` à rota raiz e crie rota para endereço desconhecido.
+- Carregue cada tela com `lazy`.
+- Use `Link` para navegar. Use `navigate` só após uma ação.
+- Mude o `<title>` em cada tela.
+
+### Estilo (CSS)
+
+- Use CSS Modules e variáveis de `tokens.css`.
+- Não escreva cor fora de `tokens.css`.
+- Escreva primeiro o celular. Desktop a partir de 768 px.
+- Mostre foco com `:focus-visible`.
+- Respeite `prefers-reduced-motion`.
+- Não use degradê. Não use `!important`.
+
+### Acessibilidade
+
+- Atenda WCAG 2.2 nível AA.
+- Use contraste mínimo de 4,5:1 em texto.
+- Faça alvo de toque com 44 px (mínimo da norma: 24 px).
+- Dê nome acessível a todo controle.
+- Ligue `label` a cada campo e o erro com `aria-describedby`.
+- Anuncie retorno com `role="status"` e erro com `role="alert"`.
+- Use `<dialog>` com `showModal()` para confirmação.
+- Leve o foco ao título quando a tela mudar.
+- Teste o fluxo só com teclado.
+
+### Desempenho web
+
+- Meta no percentil 75: LCP ≤ 2,5 s, INP ≤ 200 ms e CLS ≤ 0,1.
+- Carregue as bibliotecas de QR só em F06 e F07 (`import()`).
+- Importe ícones pelo nome.
+- Declare largura e altura de imagem.
+- Use fonte `woff2` com `font-display: swap`.
+- Libere URL criada com `createObjectURL`.
+
+### Segurança no navegador
+
+- Não guarde token, UUID ou código em armazenamento, URL ou log.
+- Não use `dangerouslySetInnerHTML`.
+- Não carregue script de terceiro. Sirva o `.wasm` pela própria web.
+- Prepare CSP sem script em linha, com origem do armazenamento em `img-src` e `connect-src`.
+- Restrinja a câmera com `Permissions-Policy: camera=(self)`.
+- Pare as trilhas da câmera ao sair da tela.
+- Trate variável `VITE_` como pública.
+
+### NestJS
+
+- Crie um módulo por assunto e exporte só o necessário.
+- Controller: receba, valide e delegue. Sem regra e sem SQL.
+- Service: regra e transação.
+- Injete dependência pelo construtor.
+- Fale com sistema externo por uma porta (`ObjectStorage`).
+- Leia ambiente só pelo `ConfigService`, validado na subida.
+- Não dependa da ordem dos hooks de ciclo de vida entre módulos.
+- Ligue os hooks de encerramento (`enableShutdownHooks`).
+- Aplique guards de limite e CSRF como globais.
+- Prefira exceção do Nest a resposta manual.
+
+### Contratos REST e validação
+
+- Mantenha `ValidationPipe` global com `whitelist`, `forbidNonWhitelisted` e `transform`.
+- Crie um DTO de entrada por rota, com tipo e limite em cada campo.
+- Responda com DTO. Nunca devolva entidade.
+- Não mude dado em `GET`.
+- Use o status correto: `200`, `201`, `204`, `4xx`, `5xx`.
+- Quebra de contrato exige nova versão (`/v2`).
+- Limite o tamanho do corpo e do arquivo.
+- Gere o OpenAPI com `@nestjs/swagger` e atualize os tipos da web na mesma entrega.
+
+### Erros e logs
+
+- Responda erro em RFC 9457 com `code` estável.
+- Não devolva pilha, SQL nem mensagem de biblioteca.
+- Registre `5xx` com pilha; não registre o corpo recebido.
+- Escreva log em JSON com `pino`, nível por ambiente.
+- Dê um identificador a cada chamada e devolva em `X-Request-Id`.
+- Oculte `cookie`, `set-cookie`, `authorization` e o código do crachá.
+- Não registre dado pessoal. Use o identificador público.
+
+### Segurança da API
+
+- Gere token e UUID com `node:crypto`.
+- Guarde só o hash de token e código.
+- Confira revogação, vencimento e conta ativa em cada chamada.
+- Troque o token na entrada e na entrada por crachá.
+- Mantenha `helmet` ligado.
+- Configure `TRUST_PROXY` com o número real de proxies.
+- Use segredo com 32 bytes ou mais, fora do Git.
+
+### Imagem e armazenamento
+
+- Confira o tipo pelo conteúdo, não pelo cabeçalho.
+- Limite bytes na entrada e pixels no `sharp`.
+- Corrija a orientação, remova metadados e salve WebP.
+- Monte a chave com identificadores públicos. Nunca use o nome do arquivo.
+- Mantenha o bucket privado e entregue por URL assinada curta.
+- Libere CORS só de `GET` para a origem web.
+- Apague o objeto antigo depois do commit e registre o órfão.
+
+### TypeORM
+
+- Mantenha `synchronize: false`.
+- Mude o banco só por migration, com `up` e `down`.
+- Não edite migration já publicada.
+- Use `dataSource.transaction` e só o `manager` dela dentro do bloco.
+- Trave a conta (`pessimistic_write`) antes de mudar o ciclo de vida.
+- Filtre nulo com `IsNull()`: a versão 1 recusa `null` e `undefined` no `where`.
+- Passe valor como parâmetro. Nunca concatene SQL.
+- Declare relação explícita; sem `eager` e sem `lazy`.
+- Em ESM, tipe relação com `Relation<T>`.
+- Selecione só as colunas necessárias.
+
+### PostgreSQL
+
+- Use chave interna `identity` e chave pública `uuidv7()`.
+- Use `timestamptz` para data e hora.
+- Ponha a regra no banco: `not null`, `check`, `unique` e chave estrangeira.
+- Indexe toda chave estrangeira.
+- Use índice parcial para regra que vale só em linhas ativas.
+- Confira consultas críticas com `explain analyze`.
+- Guarde o mínimo de dado pessoal e defina prazo de retenção.
+- Defina limite do pool e `statement_timeout`.
+- Na publicação: usuário da aplicação sem DDL, TLS, backup e teste de restauração.
+
+### Testes
+
+- Teste comportamento, não implementação.
+- Web: consulte por papel e nome (`getByRole`).
+- Web: simule a rede com MSW e falhe em chamada não prevista.
+- Web: crie um `QueryClient` por teste, sem repetição.
+- API: use PostgreSQL e armazenamento reais no e2e.
+- API: configure o Vitest para emitir metadados de decorator (confira o modelo ESM do `nest new`).
+- API: envie `Origin` nas chamadas que mudam dado.
+- E2E: use localizador por papel e asserção com espera automática.
+- E2E: não use espera fixa. Isole os dados de cada teste.
+- E2E: rode em Chromium, Firefox e WebKit; guarde o trace da falha.
+- Escreva um BDD para cada função F.
+
+### Docker Compose
+
+- Fixe a imagem por versão e digest. Nunca use `latest`.
+- Dê `healthcheck` a cada serviço.
+- Publique porta só em `127.0.0.1`.
+- Guarde dados em volume nomeado.
+- PostgreSQL 18: monte o volume em `/var/lib/postgresql`.
+- Leia segredo do `.env`, fora do Git.
+
+### CI (GitHub Actions)
+
+- Rode na ordem: instalar, tipos, lint, testes, build e e2e.
+- Declare `permissions` mínimas.
+- Fixe cada action pelo SHA do commit.
+- Use a versão de Node do projeto.
+- Instale com `npm ci`.
+- Rode `npm audit` e `npm audit signatures`.
+- Cancele execução antiga do mesmo ramo.
+- Não imprima segredo.
+
+### Dependências (npm)
+
+- Versione o `package-lock.json`.
+- Configure `min-release-age=7` no `.npmrc` (dias).
+- Libere script de instalação só por pacote (`npm approve-scripts`).
+- Nunca use `dangerously-allow-all-scripts`.
+- Atualize dependências uma vez por mês, com os testes verdes.
+- Remova dependência sem uso.
+
+### Git
+
+- Faça commit pequeno, com um assunto.
+- Escreva a mensagem em português.
+- Use um ramo por task.
+- Entregue código, teste e documento juntos.
+- Nunca versione `.env`, chave ou dado pessoal.
 
 ## Critério de pronto
 
-1. Do zero, os comandos de [Rodar](#rodar-lab) sobem PG, MinIO, API e web
-2. F01–F08 na web contra a API real, iguais ao hi-fi do EP01 em mobile e desktop, nos dois temas, salvo D18–D29
-3. Estados de loading, vazio e erro em todas as telas; erro decidido por `error.code`
-4. `typecheck` · `lint` · `test` · `build` verdes; BDD e2e e Playwright verdes no CI, sem doubles
-5. `clientUuid`, JWT e código do crachá fora de URL e log
-6. Docs de backend e [`components.md`](../docs/components.md) atualizados pelas tasks
+- Do zero, os comandos de [Rodar no lab](#rodar-no-lab) sobem banco, armazenamento, API e web.
+- F01 a F08 funcionam na web com a API real, iguais ao hi-fi do EP01, no celular e no desktop, nos dois temas, salvo as decisões.
+- Cada tela trata carregamento, vazio e erro. A UI decide o erro por `code`.
+- `typecheck`, `lint`, testes e build passam. BDD e Playwright passam no CI, sem simulação.
+- Nenhuma credencial aparece em armazenamento do navegador, URL ou log.
+- As [boas práticas](#boas-práticas) são seguidas.
 
 ## Viabilidade e riscos
 
-**Viável** com a stack atual: uma migration, três rotas e duas dependências na web.
+- Viável: a mudança de padrão soma as tarefas A1 a A3.
+- Cartão copiado dá acesso à conta e não há tela de troca. Avise para não compartilhar; `badge_version` permite invalidar; desenhe “gerar novo cartão” antes de abrir ao público.
+- `BADGE_SECRET` vazado ou trocado: mantenha fora do Git; a troca invalida todos os cartões.
+- Cookie de aparelho vence após 400 dias sem uso. Sem cartão baixado, a conta se perde até o EP21.
+- Safari e cookies do servidor: a regra de 7 dias descreve o armazenamento escrito por script. Teste no Safari real antes de abrir ao público.
+- XSS não lê os cookies, mas pode agir na sessão aberta. Mantenha CSP e nenhum script de terceiro.
+- Armazenamento S3 sem produto escolhido: a porta `ObjectStorage` isola a troca.
+- Versões novas (NestJS 12, TypeORM 1.1, Vite 8): a tarefa A1 valida o conjunto antes das funções.
+- Limite de chamadas em memória vale para uma instância. Use armazenamento compartilhado na publicação.
+- Retenção de IP e agente: confirme o prazo com o jurídico.
+- Câmera exige HTTPS ou `localhost`: o campo de código é a alternativa.
+- Publicação (fora do EP01): HTTPS, proxy de mesma origem, `index.html` como retorno, `S3_PUBLIC_ENDPOINT`, `TRUST_PROXY` e segredos fora do Git.
 
-| Risco | Tratamento |
-|-------|------------|
-| Quem copia o cartão entra na conta, e não há tela para trocar o código | Aviso no download (“não compartilhe”); `badge_version` permite invalidar; desenhar “gerar novo cartão” antes de abrir ao público |
-| `BADGE_SECRET` vazado ou trocado | Fora do repositório; trocar invalida todos os cartões |
-| XSS lê `clientUuid` ou o código | Sem script de terceiro; CSP na publicação |
-| Perda do `clientUuid` sem cartão baixado | Sem recuperação até o EP21 |
-| Câmera exige HTTPS ou localhost | Campo de código como alternativa |
-| Imagem MinIO de terceiro | Digest fixo; porta `ObjectStorage` |
-| Retenção de IP/UA | Confirmar prazo com jurídico |
+## Fontes
 
-**Publicação (fora do EP01):** HTTPS · fallback para `index.html` · `WEB_ORIGIN` · `S3_PUBLIC_ENDPOINT` · `TRUST_PROXY` · segredos fora do repositório.
+- [OWASP · Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html)
+- [OWASP · CSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
+- [WebKit · limite de 7 dias](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/)
+- [RFC 9457 · Problem Details](https://www.rfc-editor.org/rfc/rfc9457)
+- [Node.js · calendário de versões](https://github.com/nodejs/Release)
+- [NestJS · guia de migração 12](https://docs.nestjs.com/migration-guide)
+- [React Router · atualização para a v8](https://reactrouter.com/upgrading/v7)
+- [TypeORM · atualização para a 1.0](https://typeorm.io/docs/releases/1.0/upgrading-from-0.3/)
+- [npm 12 · configuração](https://docs.npmjs.com/cli/v12/using-npm/config)
+- [npm 12 · approve-scripts](https://docs.npmjs.com/cli/v12/commands/npm-approve-scripts)
+- [Imagem oficial do PostgreSQL](https://hub.docker.com/_/postgres)
+- [MinIO arquivado · alternativas](https://pinggy.io/blog/minio_archived_self_hosted_s3_alternatives/)
 
 ## Rollback
 
-`git revert` do commit desta revisão (volta ao plano anterior ao hi-fi e remove as tasks 017…023).
+- Use `git revert` no commit desta revisão para voltar ao plano anterior.

@@ -7,7 +7,8 @@
 - Fontes: [hi-fi](prototipo-hifi/README.md), [wireframe](wireframes/completo.html), [plano EP01](../implementation-plan/EP-01-conta-simplificada.md), [endpoints](backend/endpoints-conta-simplificada.md), [modelagem](backend/modelagem-conta-simplificada.md) e pedidos de ajuste.
 - Em conflito, o pedido mais recente vale.
 - Telas, textos e visual: siga o hi-fi, salvo os conflitos da seção 11.
-- Comportamento: siga os contratos da API. As decisões do plano prevalecem.
+- Comportamento: siga os contratos e as decisões do plano.
+- Stack, dados e código: siga o plano. Ele prevalece sobre `docs/backend/` e `docs/frontend/`.
 - **(plano)** marca um requisito do plano que o hi-fi não desenha ou mostra de outra forma.
 
 ## 2. Objetivo
@@ -132,16 +133,18 @@
 
 ### 6.1 Arquitetura
 
-- **RT-01** Web: SPA com React 19, Vite 6, TypeScript, React Router 7 e TanStack Query.
-- **RT-02** API: Node.js 22, NestJS 11, monólito modular e REST `/v1`.
-- **RT-03** Dados: PostgreSQL 16 (schema `clozzy`) e TypeORM com migrations.
-- **RT-04** Foto: armazenamento privado compatível com S3 (MinIO no lab) e URL assinada de 1 h.
+- **RT-01** Web: SPA com React 19, Vite 8, TypeScript 6, React Router 8 e TanStack Query 5.
+- **RT-02** API: Node.js 26, NestJS 12 em ESM, monólito modular e REST `/v1`.
+- **RT-03** Dados: PostgreSQL 18 (schema `clozzy`) e TypeORM 1 com migrations.
+- **RT-04** Foto: armazenamento privado compatível com S3 e URL assinada de 1 h. O produto do lab está aberto (D4).
 - **RT-05** Dependência em uma só direção: Sessions, Accounts, Media e Storage. Sessions e Accounts usam Auth.
+- **RT-06** Web e API usam a mesma origem.
 
 ### 6.2 Dados
 
 - **RT-10** Tabelas: `accounts`, `sessions` e `media_assets`.
 - **RT-11** `accounts` guarda a versão e o hash do código do crachá.
+- **RT-14** `sessions` guarda somente o hash dos tokens e o vencimento.
 - **RT-12** A API expõe somente identificadores UUID.
 - **RT-13** Situações da conta: `active`, `deactivated` e `deleted`.
 
@@ -156,26 +159,35 @@
 - `GET /v1/me/badge`: entrega o código do crachá, sem cache.
 - `POST /v1/me/deactivate`: desativa a conta.
 - `DELETE /v1/me`: exclui a conta.
-- A API informa o erro por `error.code`.
+- `GET /health/live` e `GET /health/ready`: saúde da API.
+- A API informa o erro em RFC 9457, com `code`.
+- Nenhum `GET` muda dados.
 
 ### 6.4 Segurança
 
-- **RT-20** Identifique o aparelho por UUID v4 aleatório. Guarde no servidor só o hash SHA-256.
-- **RT-21** Use JWT Bearer com validade de 30 dias. Sessão revogada não autentica.
-- **RT-22** Web: guarde o UUID no `localStorage` e o token no `sessionStorage`.
+- **RT-20** Identifique o aparelho por um token aleatório em cookie `HttpOnly`. Guarde no servidor só o hash SHA-256.
+- **RT-21** Use sessão por token opaco em cookie `HttpOnly`, `Secure` e `SameSite=Strict`, com validade de 30 dias no servidor.
+- **RT-22** Web: não guarde credencial no navegador. Guarde só o marcador de saída e o tema.
 - **RT-23** O código do crachá tem 80 bits e vale como senha. Guarde no banco só o hash.
-- **RT-24** Não coloque UUID, token ou código em URL ou log.
-- **RT-25** Limite por IP, por minuto: 10 aberturas de sessão e 5 entradas por crachá.
+- **RT-24** Não coloque token ou código em URL ou log.
+- **RT-25** Limite por IP, por minuto: 100 no geral, 10 aberturas de sessão e 5 entradas por crachá.
 - **RT-26** Foto: JPEG, PNG ou WebP, até 5 MiB. Remova EXIF e salve WebP 512×512.
-- **RT-27** Libere CORS somente para a origem web.
-- **RT-28** Use segredos diferentes para token e crachá, com 32 bytes ou mais, fora do Git.
+- **RT-27** Recuse chamada que muda dados e vem de outra origem.
+- **RT-28** O segredo do crachá tem 32 bytes ou mais e fica fora do Git.
+
+### 6.5 Qualidade
+
+- **RT-30** Atenda WCAG 2.2 nível AA.
+- **RT-31** Meta no percentil 75: LCP até 2,5 s, INP até 200 ms e CLS até 0,1.
+- **RT-32** Siga as [boas práticas](../implementation-plan/EP-01-conta-simplificada.md#boas-práticas) do plano.
 
 ## 7. Critério de pronto
 
 - F01–F08 funcionam na web com a API real, no celular e no desktop, nos dois temas.
 - As telas seguem o hi-fi do EP01, salvo os conflitos resolvidos e as decisões do plano.
 - `typecheck`, `lint`, testes, build, BDD e Playwright passam no CI, sem simulação da API.
-- A documentação de backend e de componentes está atualizada.
+- Nenhuma credencial aparece no armazenamento do navegador.
+- O plano do EP01 está atualizado.
 
 ## 8. Fora do EP01
 
@@ -189,7 +201,8 @@
 ## 9. Riscos antes de abrir ao público
 
 - Não há tela para gerar um novo crachá.
-- Sem crachá, a perda do UUID não tem recuperação até o EP21.
+- Sem crachá, a perda do cookie do aparelho não tem recuperação até o EP21.
+- O cookie do aparelho vence após 400 dias sem uso.
 - O prazo de retenção de IP e dados do aparelho precisa de aprovação do jurídico.
 - A publicação exige HTTPS. A câmera só funciona com HTTPS ou localhost.
 
@@ -211,12 +224,13 @@
 - **C-04** F06 usa “Cartão de autenticação”; F07 usa “crachá”. Defina um só nome.
 - **C-05** F07 mostra “uuid”, um termo técnico. A frase também não diz que o aparelho muda de conta.
 - **C-06** F01 anuncia o Random Call; no EP01 a tela de destino é provisória.
-- **C-07** Identificação: a visão cita fingerprint; o EP01 usa UUID.
+- **C-07** Identificação: a visão cita fingerprint; o EP01 usa um token aleatório em cookie.
+- **C-08** Armazenamento S3 do lab: escolha o substituto do MinIO.
 
 ## 12. Estado atual
 
 - Design system React: pronto.
-- API: sessão, conta, foto e ciclo de vida prontos.
-- Faltam na API: nome (TSK-017) e crachá (TSK-018).
+- API: sessão, conta, foto e ciclo de vida prontos no padrão antigo.
+- Faltam na API: migrar a base (A1 a A3), nome (TSK-017) e crachá (TSK-018).
 - Web: usa o desenho antigo com API simulada. Faltam TSK-019 a TSK-023.
 - Integração e CI: faltam (TSK-016).

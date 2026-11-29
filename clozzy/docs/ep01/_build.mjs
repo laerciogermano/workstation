@@ -94,7 +94,6 @@ const WF={on:()=>false};
 
 /* ---------- 3. plano (trechos das fontes em Markdown) ---------- */
 const plan = read(root, 'implementation-plan/EP-01-conta-simplificada.md')
-const model = read(root, 'docs/backend/modelagem-conta-simplificada.md')
 const requirements = read(root, 'docs/requisitos.md')
 
 /* texto abaixo de um título (## ou ###) até o próximo do mesmo nível */
@@ -115,7 +114,8 @@ function section(md, title) {
 /* links para arquivos do repositório viram texto: o documento é autônomo */
 const markdown = (md, shift) =>
   marked.parse(md)
-    .replace(/<a href="[^"]*">([\s\S]*?)<\/a>/g, '$1')
+    .replace(/<a href="(?!https:)[^"]*">([\s\S]*?)<\/a>/g, '$1')
+    .replace(/<a href=/g, '<a target="_blank" rel="noopener noreferrer" href=')
     .replace(/<(\/?)h([1-6])/g, (_, slash, n) => `<${slash}h${Math.min(6, Number(n) + shift)}`)
 const mermaidOf = (md, title) => {
   const m = section(md, title).match(/```mermaid\n([\s\S]*?)```/)
@@ -149,15 +149,17 @@ document.body.append(d)}})();
 const unescape = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
 
 /* ---------- árvore de arquivos: código de hoje + o que o plano ainda muda ---------- */
+const account = (...names) => names.map((n) => `src/features/account/${n}`)
 const CHANGES = {
   api: {
-    '+': ['src/accounts/dto/update-me.dto.ts', 'src/auth/badge-code.ts', 'src/auth/badge-code.spec.ts', 'src/database/migrations/<ts>-ep01-cracha.ts', 'src/sessions/dto/badge-session.dto.ts', 'test/bdd/f04-nome.e2e-spec.ts', 'test/bdd/f07-cracha.e2e-spec.ts'],
-    '~': ['.env.example', 'docker-compose.yml', 'src/accounts/accounts.service.ts', 'src/accounts/entities/account.entity.ts', 'src/accounts/me.controller.ts', 'src/sessions/sessions.controller.ts', 'src/sessions/sessions.service.ts'],
+    '+': ['.npmrc', 'vitest.config.ts', 'src/accounts/dto/update-me.dto.ts', 'src/auth/badge-code.ts', 'src/auth/badge-code.spec.ts', 'src/auth/secret-token.ts', 'src/auth/session-cookie.ts', 'src/auth/session.guard.ts', 'src/common/csrf.guard.ts', 'src/common/problem.filter.ts', 'src/database/migrations/<ts>-ep01-sessao-cracha.ts', 'src/sessions/dto/badge-session.dto.ts', 'test/bdd/f04-nome.e2e-spec.ts', 'test/bdd/f07-cracha.e2e-spec.ts'],
+    '~': ['.env.example', 'docker-compose.yml', 'package.json', 'tsconfig.json', 'src/accounts/accounts.service.ts', 'src/accounts/entities/account.entity.ts', 'src/accounts/entities/session.entity.ts', 'src/accounts/me.controller.ts', 'src/accounts/avatar.controller.ts', 'src/auth/auth.module.ts', 'src/auth/current-auth.decorator.ts', 'src/common/common.module.ts', 'src/common/configure-app.ts', 'src/common/env.ts', 'src/common/health.controller.ts', 'src/sessions/sessions.controller.ts', 'src/sessions/sessions.service.ts', 'src/sessions/dto/create-session.dto.ts', 'src/sessions/dto/session-response.dto.ts'],
+    '−': ['test/jest-e2e.json', 'src/database/migrations/1795824000000-ep01-conta.ts', 'src/common/error.filter.ts', ...['client-uuid.hash.ts', 'client-uuid.hash.spec.ts', 'jwt-auth.guard.ts', 'jwt.strategy.ts', 'jwt.strategy.spec.ts', 'token.service.ts', 'token.service.spec.ts'].map((f) => `src/auth/${f}`)],
   },
   web: {
-    '+': ['playwright.config.ts', 'e2e/ep-01-conta.spec.ts', 'src/app/HomePlaceholder.tsx', ...['EntryScreen', 'SettingsScreen', 'NameScreen', 'ThemeScreen', 'BadgeSignInScreen'].flatMap((n) => [`src/features/account/${n}.tsx`, `src/features/account/${n}.test.tsx`])],
-    '~': ['index.html', 'src/app/AppShell.tsx', 'src/app/routes.tsx', 'src/app/SessionBootstrap.tsx', ...['AccountLifecycleScreen.tsx', 'AvatarScreen.tsx', 'BadgeCard.tsx', 'BadgeScreen.tsx', 'api.ts', 'badge.ts'].map((f) => `src/features/account/${f}`), 'src/shared/auth/session.ts', 'src/shared/theme/theme.ts', 'src/shared/ui/ListRow.tsx', 'src/shared/ui/tokens.css'],
-    '−': [...['AccountHub.tsx', 'SessionScreen.tsx', 'legacy/TabBar.tsx', 'legacy/Text.tsx', 'legacy/UuidLabel.tsx'].map((f) => `src/features/account/${f}`)],
+    '+': ['.npmrc', 'playwright.config.ts', 'e2e/ep-01-conta.spec.ts', 'src/app/HomePlaceholder.tsx', 'src/app/RouteError.tsx', ...account('queries.ts', 'mutations.ts'), ...['EntryScreen', 'SettingsScreen', 'NameScreen', 'ThemeScreen', 'BadgeSignInScreen'].flatMap((n) => account(`${n}.tsx`, `${n}.test.tsx`))],
+    '~': ['.env.example', 'package.json', 'tsconfig.json', 'vite.config.ts', 'eslint.config.js', 'index.html', 'src/app/AppShell.tsx', 'src/app/routes.tsx', 'src/app/SessionBootstrap.tsx', 'src/app/queryClient.ts', ...account('AccountLifecycleScreen.tsx', 'AvatarScreen.tsx', 'BadgeCard.tsx', 'BadgeScreen.tsx', 'badge.ts'), 'src/shared/api/client.ts', 'src/shared/api/http.ts', 'src/shared/api/types.ts', 'src/shared/auth/session.ts', 'src/shared/auth/stores.ts', 'src/shared/theme/theme.ts', 'src/shared/ui/ListRow.tsx', 'src/shared/ui/tokens.css'],
+    '−': account('api.ts', 'AccountHub.tsx', 'SessionScreen.tsx', 'legacy/TabBar.tsx', 'legacy/Text.tsx', 'legacy/UuidLabel.tsx'),
   },
 }
 const TAG = { '+': 'ins', '~': 'mark', '−': 'del' }
@@ -207,7 +209,6 @@ const frame = (key) => {
 let body = read(here, 'conteudo.html')
   .replace(/\{\{mermaid-plano:([^}]+)\}\}/g, (_, t) => mermaidOf(plan, t))
   .replace(/\{\{plano:([^}]+)\}\}/g, (_, t) => markdown(section(plan, t), 1))
-  .replace(/\{\{modelo:([^}]+)\}\}/g, (_, t) => markdown(section(model, t), 1))
   .replace(/\{\{arvore:(\w+)\}\}/g, (_, app) => tree(app))
   .replace('{{requisitos}}', () => markdown(requirements.replace(/^# .*\n/, ''), 1))
 
@@ -221,7 +222,7 @@ const nav = [
   ['hifi', '1 · Design hi-fi'], ['design-system', '2 · Design system'], ['plano', '3 · Plano de implementação'],
   ['arquitetura', '3.1 · Arquitetura', 1], ['endpoints', '3.2 · Endpoints e contratos', 1], ['sequencias', '3.3 · Sequências', 1],
   ['modelagem', '3.4 · Modelagem de dados', 1], ['requisitos', '3.5 · Requisitos', 1],
-  ['arvore', '3.6 · Árvore de arquivos', 1], ['bdd', '3.7 · BDD do hi-fi', 1],
+  ['arvore', '3.6 · Árvore de arquivos', 1], ['bdd', '3.7 · BDD do hi-fi', 1], ['praticas', '3.8 · Boas práticas', 1],
 ].map(([id, t, sub]) => `<a href="#${id}"${sub ? ' class="sub"' : ''}>${t}</a>`).join('')
 
 const font = (name, file) => `@font-face{font-family:${name};src:url(${dataUri(join(hifi, 'fonts', file))});font-weight:300 900}`

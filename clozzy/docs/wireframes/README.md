@@ -39,7 +39,7 @@ Landing removida do wireframe.
 - **Entrada (EP01):** ao abrir o app, sessão UUID silenciosa e destino = **Random Call**. Hub Conta (UUID visível / foto / crachá / sair) só ao clicar em **Conta**. Antes: F01 parecia splash de conta ao entrar.
 - **Direct ≠ Random Call:** são coisas distintas, cada um com item próprio no menu; o Direct não tem aba random (F10 removida; numeração mantida).
 - **Lives (EP33):** item próprio no menu; presença contínua (ex-MMTV) — grade, assistir, perfil do host, iniciar, no ar, fim. Separado de **Random Call (EP02)** (tela = chamada; pular / stop / denunciar; vídeo+msgs; stream efêmero; sem “entrar”).
-- **Random Call:** no celular, tela inteira sem menu, com a barra de texto por último (sai por ← ou stop); na web, três colunas: menu · vídeos empilhados · chat.
+- **Random Call:** no celular, tela inteira sem menu, com a barra de texto por último (sai por ← ou stop); remoto em altura máxima; **você** = PiP lateral arrastável. Na web, três colunas: menu · stage (remoto full + PiP) · chat. Antes: vídeos empilhados 50/50.
 - **Notificações (F20–F31) na web:** menu lateral e notificações no centro.
 - **Limitar por região (EP34):** detectar país · bloqueio · feed filtrado · config do criador · close/oferta.
 - **Assistente IA (EP35):** F174–F180 — início, conversa, tirar dúvidas, assistente pessoal, legenda, histórico e privacidade. Sem item no menu ainda (web: menu lateral, nada aceso).

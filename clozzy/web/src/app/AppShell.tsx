@@ -1,5 +1,5 @@
 import { Outlet, useLocation } from 'react-router'
-import { Rail, accountNavItems } from '@/shared/ui/TabBar'
+import { Rail, accountNavItems } from '@/features/account/legacy/TabBar'
 import styles from './AppShell.module.css'
 
 export function AppShell() {

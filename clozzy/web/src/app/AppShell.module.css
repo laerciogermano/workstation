@@ -23,7 +23,7 @@
 @media (min-width: 900px) {
   .withRail {
     display: grid;
-    grid-template-columns: 232px minmax(0, 1fr);
+    grid-template-columns: 220px minmax(0, 1fr);
   }
   .withRail .main {
     margin: 0;

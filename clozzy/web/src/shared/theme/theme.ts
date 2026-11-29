@@ -1,20 +1,24 @@
 import { useEffect, useSyncExternalStore } from 'react'
+import { getBrand, type ThemeId } from '@/shared/brand/brand'
 
-/** `preto` = Escuro (padrão) · `claro` = Claro. */
-export type Theme = 'preto' | 'claro'
+/** `preto` = Escuro (padrão) · `branco-preto` = Claro. */
+export type Theme = ThemeId
 
 const KEY = 'clozzy.tema'
 const listeners = new Set<() => void>()
 
 export function getTheme(): Theme {
-  return localStorage.getItem(KEY) === 'claro' ? 'claro' : 'preto'
+  return localStorage.getItem(KEY) === 'branco-preto' ? 'branco-preto' : 'preto'
 }
 
 export function applyTheme(theme: Theme) {
   document.documentElement.dataset.tema = theme
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', theme === 'claro' ? '#ffffff' : '#000000')
+    ?.setAttribute(
+      'content',
+      getBrand().colors[theme].surface ?? (theme === 'branco-preto' ? '#ffffff' : '#000000'),
+    )
 }
 
 export function setTheme(theme: Theme) {

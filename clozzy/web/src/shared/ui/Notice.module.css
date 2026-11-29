@@ -16,8 +16,5 @@
   color: var(--color-title);
 }
 .body {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
   font: var(--type-support);
 }

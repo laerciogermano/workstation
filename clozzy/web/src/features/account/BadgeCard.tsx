@@ -1,5 +1,5 @@
 import { Avatar } from '@/shared/ui/Avatar'
-import { UuidLabel } from '@/shared/ui/UuidLabel'
+import { UuidLabel } from '@/features/account/legacy/UuidLabel'
 import type { Account } from '@/shared/api/types'
 import styles from './account.module.css'
 

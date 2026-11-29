@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import { Avatar } from './Avatar'
-import { BrandLogo } from './Brand'
+import { Avatar } from '@/shared/ui/Avatar'
+import { BrandLogo } from '@/shared/ui/Brand'
 import styles from './IdCard.module.css'
 
 type Props = {

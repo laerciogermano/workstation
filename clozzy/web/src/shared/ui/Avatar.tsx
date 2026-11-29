@@ -7,14 +7,12 @@ type Props = {
   src?: string | null
   size?: Size
   alt: string
-  /** anel pontilhado (Stories) */
-  ring?: boolean
   onPress?: () => void
   onError?: () => void
 }
 
-export function Avatar({ src, size = 'md', alt, ring, onPress, onError }: Props) {
-  const className = `${styles.avatar} ${styles[size]} ${ring ? styles.ring : ''}`
+export function Avatar({ src, size = 'md', alt, onPress, onError }: Props) {
+  const className = `${styles.avatar} ${styles[size]}`
   const media = src ? (
     <img className={styles.img} src={src} alt={alt} onError={onError} />
   ) : (

@@ -1,0 +1,13 @@
+.qr {
+  width: 132px;
+  height: 132px;
+  padding: 10px;
+  border-radius: var(--radius-lg);
+  background: var(--cz-branco);
+  fill: var(--cz-preto);
+}
+.qr svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

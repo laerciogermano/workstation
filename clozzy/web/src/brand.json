@@ -1,0 +1,9 @@
+{
+  "name": "Clozzy",
+  "logo": { "dark": "/brand/logo-escuro.svg", "light": "/brand/logo-claro.svg" },
+  "symbol": { "dark": "/brand/simbolo-escuro.svg", "light": "/brand/simbolo-claro.svg" },
+  "fonts": {},
+  "customFonts": [],
+  "colors": { "preto": {}, "branco-preto": {} },
+  "iconSet": "padrao"
+}

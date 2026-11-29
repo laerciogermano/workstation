@@ -1,4 +1,6 @@
 .row {
+  position: relative;
+  isolation: isolate;
   display: flex;
   align-items: center;
   gap: var(--space-3);
@@ -57,11 +59,15 @@
   color: var(--color-muted);
 }
 @media (hover: hover) {
-  a.row:hover,
-  button.row:enabled:hover,
-  label.row:hover {
+  /* o destaque tem a altura exata da linha; só avança nas laterais */
+  a.row:hover::before,
+  button.row:enabled:hover::before,
+  label.row:hover::before {
+    content: '';
+    position: absolute;
+    inset: 0 calc(-1 * var(--space-2));
+    z-index: -1;
     border-radius: var(--radius-sm);
     background: var(--color-surface-2);
-    box-shadow: 0 0 0 8px var(--color-surface-2);
   }
 }

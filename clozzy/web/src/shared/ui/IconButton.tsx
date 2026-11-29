@@ -6,25 +6,20 @@ type Props = {
   icon: IconName
   /** nome acessível (obrigatório: o botão não tem texto) */
   label: string
-  variant?: 'plain' | 'solid' | 'primary'
-  /** ponto de novidade */
-  dot?: boolean
   to?: string
   onPress?: () => void
-  disabled?: boolean
 }
 
-export function IconButton({ icon, label, variant = 'plain', dot, to, onPress, disabled }: Props) {
-  const className = `${styles.button} ${styles[variant]} ${dot ? styles.dot : ''}`
-  if (to && !disabled) {
+export function IconButton({ icon, label, to, onPress }: Props) {
+  if (to) {
     return (
-      <Link className={className} to={to} aria-label={label}>
+      <Link className={styles.button} to={to} aria-label={label}>
         <Icon name={icon} />
       </Link>
     )
   }
   return (
-    <button type="button" className={className} aria-label={label} disabled={disabled} onClick={onPress}>
+    <button type="button" className={styles.button} aria-label={label} onClick={onPress}>
       <Icon name={icon} />
     </button>
   )

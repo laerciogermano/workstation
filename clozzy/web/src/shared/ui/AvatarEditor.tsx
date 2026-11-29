@@ -15,6 +15,8 @@ type Props = {
   onInvalid: (code: 'unsupported_media_type' | 'payload_too_large') => void
   disabled?: boolean
   hint?: string
+  galleryLabel?: string
+  cameraLabel?: string
 }
 
 function validate(file: File): 'unsupported_media_type' | 'payload_too_large' | null {
@@ -30,6 +32,8 @@ export function AvatarEditor({
   onInvalid,
   disabled,
   hint = 'toque para escolher',
+  galleryLabel = 'galeria',
+  cameraLabel = 'câmera',
 }: Props) {
   const galleryId = useId()
   const cameraId = useId()
@@ -63,10 +67,10 @@ export function AvatarEditor({
       <Hint align="center">{hint}</Hint>
       <ButtonRow>
         <Button variant="sec" icon="image" disabled={disabled} onPress={() => galleryRef.current?.click()}>
-          galeria
+          {galleryLabel}
         </Button>
         <Button variant="sec" icon="camera" disabled={disabled} onPress={() => cameraRef.current?.click()}>
-          câmera
+          {cameraLabel}
         </Button>
       </ButtonRow>
       <input

@@ -1,4 +1,14 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
+import avatar from '../../../docs/prototipo-hifi/img/selfie-sueter.jpg'
+import { AccountConfirm, type ConfirmAction } from '@/features/account/ui/AccountConfirm'
+import { IdCard } from '@/features/account/ui/IdCard'
+import { LoadError } from '@/features/account/ui/LoadError'
+import { ProfileCard } from '@/features/account/ui/ProfileCard'
+import { QrCode } from '@/features/account/ui/QrCode'
+import { ScanArea } from '@/features/account/ui/ScanArea'
+import { SettingsMenu } from '@/features/account/ui/SettingsMenu'
+import { useBrand } from '@/shared/brand/brand'
+import { useTheme } from '@/shared/theme/theme'
 import { Avatar } from '@/shared/ui/Avatar'
 import { AvatarEditor } from '@/shared/ui/AvatarEditor'
 import { BrandLogo, BrandSymbol } from '@/shared/ui/Brand'
@@ -6,27 +16,23 @@ import { Button } from '@/shared/ui/Button'
 import { ButtonRow } from '@/shared/ui/ButtonRow'
 import { ConfirmSheet } from '@/shared/ui/ConfirmSheet'
 import { Hint } from '@/shared/ui/Hint'
-import { Icon, iconNames } from '@/shared/ui/Icon'
+import { Icon } from '@/shared/ui/Icon'
 import { IconButton } from '@/shared/ui/IconButton'
-import { IdCard } from '@/shared/ui/IdCard'
+import { ICON_SETS, iconNames } from '@/shared/ui/icons'
 import { Lede } from '@/shared/ui/Lede'
 import { ListRow } from '@/shared/ui/ListRow'
 import { LoadingStatus } from '@/shared/ui/LoadingStatus'
-import { LocationTag } from '@/shared/ui/LocationTag'
 import { Notice } from '@/shared/ui/Notice'
 import { OptionList } from '@/shared/ui/OptionList'
-import { ProfileCard } from '@/shared/ui/ProfileCard'
-import { QrCode } from '@/shared/ui/QrCode'
-import { ScanArea } from '@/shared/ui/ScanArea'
+import { Rail } from '@/shared/ui/Rail'
+import { Screen } from '@/shared/ui/Screen'
 import { Skeleton } from '@/shared/ui/Skeleton'
-import { TabBar } from '@/shared/ui/TabBar'
-import { Text } from '@/shared/ui/Text'
 import { TextField } from '@/shared/ui/TextField'
-import { useTheme } from '@/shared/ui/theme'
 import { Toast } from '@/shared/ui/Toast'
 import { TopBar } from '@/shared/ui/TopBar'
-import { UuidLabel } from '@/shared/ui/UuidLabel'
-import { avatar, ep01Nav, Ep01Screens } from './Ep01Screens'
+import { BrandEditor } from './BrandEditor'
+import { sampleQr } from './sampleQr'
+import { Screens } from './Screens'
 import styles from './catalog.module.css'
 
 const COLORS = [
@@ -51,7 +57,6 @@ const TYPES = [
   'row',
   'label',
   'support',
-  'tag',
 ]
 const SPACES = [1, 2, 3, 4, 5, 6]
 const RADII = ['sm', 'md', 'lg', 'xl', 'pill']
@@ -76,23 +81,35 @@ function Spec({ name, children }: { name: string; children: ReactNode }) {
 
 export function Catalog() {
   const [theme, setTheme] = useTheme()
+  const brand = useBrand()
+  const [editing, setEditing] = useState(false)
+  useEffect(() => {
+    document.title = `${brand.name} · Design system`
+  }, [brand.name])
   const [sheet, setSheet] = useState(false)
+  const [confirm, setConfirm] = useState<ConfirmAction | null>(null)
   const [file, setFile] = useState<File | null>(null)
   const [text, setText] = useState('')
+  const [name, setName] = useState('Rafa')
   const [option, setOption] = useState<'a' | 'b'>('a')
   const [toast, setToast] = useState(false)
 
   return (
-    <div className={styles.page}>
+    <div className={`${styles.page} ${editing ? styles.editing : ''}`}>
       <header className={styles.masthead}>
         <BrandLogo />
-        <h1>Design system · EP01 Conta simplificada</h1>
+        <h1>Design system · EP01 Conta simplificada · {brand.name}</h1>
+        <div>
+          <Button size="sm" onPress={() => setEditing(!editing)}>
+            Personalizar marca
+          </Button>
+        </div>
         <div className={styles.themes}>
           <ButtonRow>
             <Button size="sm" variant={theme === 'preto' ? 'primary' : 'sec'} onPress={() => setTheme('preto')}>
               Escuro
             </Button>
-            <Button size="sm" variant={theme === 'claro' ? 'primary' : 'sec'} onPress={() => setTheme('claro')}>
+            <Button size="sm" variant={theme === 'branco-preto' ? 'primary' : 'sec'} onPress={() => setTheme('branco-preto')}>
               Claro
             </Button>
           </ButtonRow>
@@ -137,6 +154,7 @@ export function Catalog() {
       </Section>
 
       <Section title="Ícones">
+        <p className={styles.origin}>Biblioteca em uso: {ICON_SETS[brand.iconSet].label}</p>
         <ul className={styles.icons}>
           {iconNames.map((name) => (
             <li key={name}>
@@ -147,7 +165,10 @@ export function Catalog() {
         </ul>
       </Section>
 
-      <Section title="Componentes">
+      <Section title="Design system">
+        <p className={styles.origin}>
+          <code>shared/ui</code> · sem API nem sessão
+        </p>
         <div className={styles.specs}>
           <Spec name="Brand">
             <BrandLogo />
@@ -155,86 +176,58 @@ export function Catalog() {
           </Spec>
           <Spec name="Button">
             <Button icon="download">primary</Button>
-            <Button variant="sec" icon="share">
-              sec
-            </Button>
+            <Button variant="sec">sec</Button>
             <Button variant="ghost">ghost</Button>
             <Button variant="text">text</Button>
             <Button size="sm" loading>
               sm · loading
             </Button>
           </Spec>
+          <Spec name="ButtonRow">
+            <ButtonRow>
+              <Button variant="sec" icon="image">
+                Galeria
+              </Button>
+              <Button variant="sec" icon="camera">
+                Câmera
+              </Button>
+            </ButtonRow>
+          </Spec>
           <Spec name="IconButton">
             <div className={styles.inline}>
               <IconButton icon="back" label="voltar" />
-              <IconButton icon="bell" label="notificações" dot />
-              <IconButton icon="plus" label="anexar" variant="solid" />
-              <IconButton icon="check" label="confirmar" variant="primary" />
             </div>
           </Spec>
           <Spec name="TopBar">
-            <TopBar title="Com voltar" onBack={() => {}} trailing={<IconButton icon="bell" label="avisos" dot />} />
-            <TopBar title="Tela raiz" />
+            <TopBar title="Com voltar" onBack={() => {}} />
+            <TopBar title="Sem voltar" />
+          </Spec>
+          <Spec name="Screen">
+            <div className={styles.mini}>
+              <Screen header={<TopBar title="Topo" />} dock={<Button size="sm">ações (dock)</Button>}>
+                <Hint>Corpo rolável.</Hint>
+              </Screen>
+            </div>
           </Spec>
           <Spec name="Avatar">
             <div className={styles.inline}>
               <Avatar src={avatar} size="sm" alt="sm" />
-              <Avatar src={avatar} size="md" alt="md" ring />
+              <Avatar src={avatar} size="md" alt="md" />
               <Avatar size="md" alt="sem foto" />
               <Avatar src={avatar} size="lg" alt="lg" />
             </div>
           </Spec>
-          <Spec name="ListRow">
-            <div>
-              <ListRow icon="user" title="Com ícone" onPress={() => {}} />
-              <ListRow icon="edit" title="Com apoio" meta="recupere a conta em outro aparelho" to="/conta" />
-              <ListRow icon="bell" title="Desabilitada" meta="em breve" disabled />
-            </div>
-          </Spec>
-          <Spec name="LocationTag · UuidLabel · Hint · Text">
-            <div className={styles.inline}>
-              <LocationTag city="Curitiba" />
-              <UuidLabel value="a1b2c3d4-0000-4000-8000-00000000abcd" />
-            </div>
-            <Hint>Texto de apoio abaixo de um bloco.</Hint>
-            <Text>Texto de corpo.</Text>
-            <Text tone="muted" weight="strong">
-              Texto forte e apagado.
-            </Text>
-          </Spec>
-          <Spec name="Notice">
-            <Notice icon="mail">Vincule um e-mail antes e não perca nada.</Notice>
-            <Notice tone="error" action={{ label: 'tentar de novo', onPress: () => {} }}>
-              Não deu para carregar.
-            </Notice>
-          </Spec>
-          <Spec name="Skeleton">
-            <Skeleton variant="avatar" />
-            <Skeleton variant="row" />
-            <Skeleton variant="block" />
-          </Spec>
           <Spec name="AvatarEditor">
             <AvatarEditor currentUrl={null} value={file} onValueChange={setFile} onInvalid={() => {}} />
           </Spec>
-          <Spec name="ConfirmSheet">
-            <Button variant="sec" onPress={() => setSheet(true)}>
-              abrir confirmação
-            </Button>
-            <ConfirmSheet
-              open={sheet}
-              onOpenChange={setSheet}
-              title="Excluir conta?"
-              body="Não tem volta. Foto, nome e usuário são apagados."
-              confirmLabel="excluir"
-              onConfirm={() => setSheet(false)}
-            />
-          </Spec>
-          <Spec name="Lede · LoadingStatus">
-            <Lede title="Você já está dentro.">Sua conta nasce neste aparelho, sem cadastro.</Lede>
-            <LoadingStatus label="Carregando…" />
+          <Spec name="ListRow">
+            <div>
+              <ListRow icon="user" title="Com ícone" to="/conta/nome" />
+              <ListRow icon="theme" title="Com apoio" meta="padrão" onPress={() => {}} />
+            </div>
           </Spec>
           <Spec name="TextField">
-            <TextField label="Apelido" value={text} onValueChange={setText} placeholder="Sem apelido" />
+            <TextField label="Nome" value={text} onValueChange={setText} placeholder="Sem nome" />
           </Spec>
           <Spec name="OptionList">
             <OptionList
@@ -243,20 +236,30 @@ export function Catalog() {
               onValueChange={setOption}
               options={[
                 { value: 'a', title: 'Primeira', meta: 'padrão', icon: 'theme' },
-                { value: 'b', title: 'Segunda' },
+                { value: 'b', title: 'Segunda', icon: 'theme' },
               ]}
             />
           </Spec>
-          <Spec name="ProfileCard">
-            <ProfileCard avatarUrl={avatar} name="Rafa" city="Curitiba" onPhotoPress={() => {}} />
+          <Spec name="Lede">
+            <Lede title="Você já está dentro.">Sua conta nasce neste aparelho, sem cadastro.</Lede>
           </Spec>
-          <Spec name="IdCard · QrCode">
-            <IdCard title="@voce" subtitle="conta ativa">
-              <QrCode seed={11} size="sm" />
-            </IdCard>
+          <Spec name="Hint">
+            <Hint>Texto de apoio abaixo de um bloco.</Hint>
+            <Hint align="center">Centralizado.</Hint>
           </Spec>
-          <Spec name="ScanArea">
-            <ScanArea label="aponte para o QR do crachá" />
+          <Spec name="LoadingStatus">
+            <LoadingStatus label="Abrindo o Random Call…" />
+          </Spec>
+          <Spec name="Skeleton">
+            <Skeleton variant="avatar" />
+            <Skeleton variant="row" />
+            <Skeleton variant="block" />
+          </Spec>
+          <Spec name="Notice">
+            <Notice>Sem acesso à câmera. Digite o código do cartão.</Notice>
+            <Notice tone="error" action={{ label: 'tentar de novo', onPress: () => {} }}>
+              Não deu para entrar.
+            </Notice>
           </Spec>
           <Spec name="Toast">
             <div className={styles.toastBox}>
@@ -266,16 +269,89 @@ export function Catalog() {
               mostrar aviso
             </Button>
           </Spec>
-          <Spec name="TabBar">
-            <TabBar items={ep01Nav} activeId="config" always />
-            <TabBar activeId="conta" always />
+          <Spec name="ConfirmSheet">
+            <Button variant="sec" onPress={() => setSheet(true)}>
+              abrir confirmação
+            </Button>
+            <ConfirmSheet
+              open={sheet}
+              onOpenChange={setSheet}
+              title="Título da ação"
+              body="A consequência em uma frase."
+              confirmLabel="confirmar"
+              onConfirm={() => setSheet(false)}
+            />
+          </Spec>
+          <Spec name="Rail">
+            <div className={styles.mini}>
+              <Rail
+                always
+                activeId="configuracoes"
+                items={[
+                  { id: 'random-call', label: 'Random Call', icon: 'shuffle', to: '/' },
+                  { id: 'configuracoes', label: 'Configurações', icon: 'user', to: '/conta' },
+                ]}
+              />
+            </div>
+          </Spec>
+        </div>
+      </Section>
+
+      <Section title="Componentes de aplicação">
+        <p className={styles.origin}>
+          <code>features/account/ui</code> · recebem dados por props
+        </p>
+        <div className={styles.specs}>
+          <Spec name="ProfileCard">
+            <ProfileCard
+              avatarUrl={avatar}
+              name={name}
+              onNameChange={setName}
+              onNameCommit={() => {}}
+              onPhotoPress={() => {}}
+            />
+          </Spec>
+          <Spec name="SettingsMenu">
+            <SettingsMenu />
+          </Spec>
+          <Spec name="IdCard">
+            <IdCard avatarUrl={avatar} title="@voce" subtitle="conta ativa · a1b2c3d4">
+              <QrCode {...sampleQr} />
+            </IdCard>
+          </Spec>
+          <Spec name="QrCode">
+            <QrCode {...sampleQr} />
+          </Spec>
+          <Spec name="ScanArea">
+            <ScanArea label="aponte para o QR do crachá" />
+          </Spec>
+          <Spec name="LoadError">
+            <LoadError code="payload_too_large" />
+            <LoadError code="network_error" onRetry={() => {}} />
+          </Spec>
+          <Spec name="AccountConfirm">
+            <Button variant="sec" onPress={() => setConfirm('deactivate')}>
+              desativar
+            </Button>
+            <Button variant="sec" onPress={() => setConfirm('remove')}>
+              excluir
+            </Button>
+            <Button variant="sec" onPress={() => setConfirm('reactivate')}>
+              reativar
+            </Button>
+            <AccountConfirm action={confirm} onCancel={() => setConfirm(null)} onConfirm={() => setConfirm(null)} />
+          </Spec>
+          <Spec name="AccountLayout">
+            <Hint>Menu lateral e coluna central: veja as telas em Web.</Hint>
           </Spec>
         </div>
       </Section>
 
       <Section title="Telas do EP01">
-        <Ep01Screens />
+        <Screens />
       </Section>
+
+      {editing ? <BrandEditor onClose={() => setEditing(false)} /> : null}
     </div>
   )
 }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { meKey } from '@/app/queryClient'
 import { ApiError } from '@/shared/api/http'
+import { brandSlug, useBrand } from '@/shared/brand/brand'
 import { Button } from '@/shared/ui/Button'
 import { Notice } from '@/shared/ui/Notice'
 import { Skeleton } from '@/shared/ui/Skeleton'
@@ -23,6 +24,8 @@ export function BadgeScreen() {
   const [shareOk, setShareOk] = useState(false)
   const [renderError, setRenderError] = useState(false)
   const retriedUrl = useRef<string | null>(null)
+  const { name: brandName } = useBrand()
+  const fileName = `cracha-${brandSlug(brandName)}.png`
 
   useEffect(() => {
     if (!me.data) return
@@ -32,7 +35,7 @@ export function BadgeScreen() {
       .then((blob) => {
         if (cancelled) return
         setPng(blob)
-        const file = new File([blob], 'cracha-clozzy.png', { type: 'image/png' })
+        const file = new File([blob], fileName, { type: 'image/png' })
         setShareOk(canShareFile(file))
       })
       .catch(() => {
@@ -41,7 +44,7 @@ export function BadgeScreen() {
     return () => {
       cancelled = true
     }
-  }, [me.data])
+  }, [me.data, fileName])
 
   if (me.isPending) {
     return (
@@ -69,15 +72,15 @@ export function BadgeScreen() {
     const url = URL.createObjectURL(png)
     const a = document.createElement('a')
     a.href = url
-    a.download = 'cracha-clozzy.png'
+    a.download = fileName
     a.click()
     URL.revokeObjectURL(url)
   }
 
   const share = async () => {
     if (!png) return
-    const file = new File([png], 'cracha-clozzy.png', { type: 'image/png' })
-    await navigator.share({ files: [file], title: 'Clozzy' })
+    const file = new File([png], fileName, { type: 'image/png' })
+    await navigator.share({ files: [file], title: brandName })
   }
 
   return (

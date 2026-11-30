@@ -260,7 +260,11 @@ function placeholderHome(){
 const wirePage = read(docs, 'wireframes/completo.html')
 const wireCss = wirePage.match(/<style>([\s\S]*?)<\/style>/)[1].replace(/^body\{/gm, ':host{')
 function wireframe(ep) {
-  const cards = [...wirePage.matchAll(new RegExp(`<article class="card[^"]*" id="${ep.toLowerCase()}f\\d\\d"[\\s\\S]*?</article>`, 'g'))].map((m) => m[0])
+  /* EP04 Detecção facial: ids ep04df## (Random Like permanece ep04f## nos arquivos) */
+  const re = ep === 'EP04'
+    ? /<article class="card[^"]*" id="ep04df\d\d"[\s\S]*?<\/article>/g
+    : new RegExp(`<article class="card[^"]*" id="${ep.toLowerCase()}f\\d\\d"[\\s\\S]*?</article>`, 'g')
+  const cards = [...wirePage.matchAll(re)].map((m) => m[0])
   if (!cards.length) throw new Error(`sem wireframe: ${ep}`)
   let html = cards.join('')
   if (ep === 'EP01') {
@@ -632,7 +636,7 @@ function ep03() {
   }
 }
 
-/* EP04: visão + plano (gate facial no cliente). Sem wireframe/hi-fi/DS/classes. */
+/* EP04: visão + plano + wireframe (gate facial). Sem hi-fi/DS/classes ainda. */
 function ep04() {
   return {
     title: 'Detecção facial',
@@ -644,6 +648,8 @@ function ep04() {
     funcionais: own('ep04-requisitos.html', 'funcionais'),
     'nao-funcionais': own('ep04-requisitos.html', 'nao-funcionais'),
     bdd: own('ep04-requisitos.html', 'bdd'),
+    prototipo: '',
+    wireframe: wireSection,
     frontend: '',
     'front-stack': own('ep04-front.html', 'stack'),
     'front-tecnicos': own('ep04-front.html', 'tecnicos') + h4('Decisão', markdown(section(plans.EP04, 'Decisão'))) + h4('Ordem de execução', markdown(section(plans.EP04, 'Ordem de execução'))) + h4('Como utilizar', markdown(section(plans.EP04, 'Como utilizar'))) + h4('Rollback', markdown(section(plans.EP04, 'Rollback'))),
@@ -721,7 +727,7 @@ const unescape = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&
 /* ---------- montagem ---------- */
 const frames = { hifi: prototype(), ds: await designSystem() }
 const epics = { EP01: ep01(), EP02: ep02(), EP03: ep03(), EP04: ep04(), EP05: ep05() }
-const wires = Object.fromEntries(Object.keys(epics).map((ep) => [ep, epics[ep].sectionsOnly ? '' : wireframe(ep)]))
+const wires = Object.fromEntries(Object.keys(epics).map((ep) => [ep, epics[ep].wireframe === undefined ? '' : wireframe(ep)]))
 
 const sources = []
 const templates = Object.entries(epics).map(([ep, data]) => {

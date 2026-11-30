@@ -2,6 +2,7 @@
 
 - Objetivo: na chamada, se o rosto some, a câmera enviada fica preta.
 - Base: EP02 Random Call (`useLocalMedia`, `SelfPip`, `createPeer`).
+- Telas: [`wireframe`](../docs/wireframes/completo.html)#ep04-deteccao — F01 rosto · F02 sem rosto (preto) · F03 câmera off · F04 detector falhou (`ep04df01`–`ep04df04`).
 - Fora: idade (EP32), moderação de conteúdo, blur de fundo, filtros pagos.
 - Lado: só web. A API do EP02 não muda.
 
@@ -143,3 +144,4 @@ clozzy/src/web/src/features/random-call/
 - Desligar o gate: `FACE_GATE_ENABLED=false` (flag na web) e voltar a passar o `stream` cru ao peer.
 - Remover o plano: apagar este arquivo e a linha no índice.
 - Remover o épico do documento: apagar `ep04-visao.html` e a entrada `EP04` em `_build.mjs`.
+- Remover o wireframe: apagar `#ep04-deteccao` / `ep04df*` em `docs/wireframes/completo.html` e tirar `wireframe` de `ep04()` no build.

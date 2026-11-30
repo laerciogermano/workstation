@@ -30,7 +30,7 @@ Landing removida do wireframe.
 
 ## Ordem
 
-`EP01` Conta → `EP02` Random Call → **`EP03` Pessoas próximas** → **`EP04` Detecção facial** → **`EP05` Curtir** → Direct (ex-EP03 nos arquivos) → e os seguintes. Conta sem encerrar a chamada é RN-11 do EP02, não épico. EP05 = reação Curtir no match; Random Like (roleta, ids `ep04f*`) é outro produto. Nos arquivos, os ids antigos (`ep03f*` = Direct, `ep04f*` = Random Like, …) ainda não foram renomeados.
+`EP01` Conta → `EP02` Random Call → **`EP04` Detecção facial** (`#ep04-deteccao`, ids `ep04df01`–`ep04df04`) → **`EP03` Pessoas próximas** → **`EP05` Curtir** → Direct (ex-EP03 nos arquivos) → e os seguintes. Conta sem encerrar a chamada é RN-11 do EP02, não épico. EP05 = reação Curtir no match; Random Like (roleta, ids `ep04f*`) é outro produto. Detecção facial usa `ep04df*` para não colidir com Random Like. Nos arquivos, os ids antigos (`ep03f*` = Direct, `ep04f*` = Random Like, …) ainda não foram renomeados.
 
 - **Publicar foto** (antes de Random Like): pubf01–f04. Os dois ficam antes de Perfil.
 - **Feed (EP16):** ver + interações + **Publicar vídeo** ep16f02–f05 (separado da foto).

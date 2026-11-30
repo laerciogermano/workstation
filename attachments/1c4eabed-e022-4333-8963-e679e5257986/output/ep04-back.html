@@ -1,0 +1,68 @@
+<section id="stack">
+<ul>
+  <li>Sem mudança de stack. A API do EP02 permanece.</li>
+  <li>Sem endpoint, socket event ou tabela nova.</li>
+</ul>
+</section>
+
+<section id="tecnicos">
+<ul>
+  <li>Não processe rosto no servidor.</li>
+  <li>Não armazene embedding nem metadado de face.</li>
+  <li>A mídia continua P2P. O gate preto ocorre só no cliente que captura.</li>
+</ul>
+</section>
+
+<section id="endpoints">
+<ul>
+  <li>Contratos Socket.IO e REST do EP02: sem alteração.</li>
+</ul>
+</section>
+
+<section id="modulos">
+<ul>
+  <li>Nenhum módulo Nest novo neste épico.</li>
+</ul>
+</section>
+
+<section id="sequencias">
+<pre class="mermaid">sequenceDiagram
+  participant Cam as getUserMedia
+  participant Gate as Face gate
+  participant Pip as SelfPip
+  participant Peer as RTCPeerConnection
+  Cam->>Gate: trilha de vídeo
+  alt rosto presente
+    Gate->>Pip: vídeo real
+    Gate->>Peer: replaceTrack real
+  else sem rosto ≥ 300 ms
+    Gate->>Pip: canvas preto
+    Gate->>Peer: replaceTrack preto
+  end
+</pre>
+</section>
+
+<section id="arvore">
+<ul>
+  <li>Sem arquivos novos em <code>api/</code>.</li>
+</ul>
+</section>
+
+<section id="praticas">
+<ul>
+  <li>Não adicione rota de moderação facial neste épico.</li>
+  <li>Rollback só na web: <code>FACE_GATE_ENABLED=false</code>.</li>
+</ul>
+</section>
+
+<section id="componentes">
+<pre class="mermaid">flowchart LR
+  Cam[getUserMedia] --> Det[Face gate]
+  Det -->|rosto| Real[trilha real]
+  Det -->|sem rosto| Black[canvas preto]
+  Real --> Pip[SelfPip]
+  Black --> Pip
+  Real --> Peer[RTCPeerConnection]
+  Black --> Peer
+</pre>
+</section>

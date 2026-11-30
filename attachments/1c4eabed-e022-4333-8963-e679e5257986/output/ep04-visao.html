@@ -1,0 +1,17 @@
+<section id="contexto">
+<ul>
+  <li>O Clozzy é uma rede social.</li>
+  <li>O Random Call (EP02) manda o vídeo local ao par por WebRTC.</li>
+  <li>Sem controle de rosto, o quadro mostra o ambiente quando a pessoa sai da frente da câmera.</li>
+  <li>Este épico detecta rosto no aparelho e apaga o vídeo quando o rosto não está presente.</li>
+</ul>
+</section>
+
+<section id="objetivo">
+<ul>
+  <li>Detectar presença de rosto no vídeo local durante a chamada.</li>
+  <li>Sem rosto: o PiP local e a trilha enviada ao par ficam pretos.</li>
+  <li>Com rosto de novo: o vídeo real volta sem reiniciar a chamada.</li>
+  <li>A detecção roda no navegador. Nenhum quadro vai para a API.</li>
+</ul>
+</section>

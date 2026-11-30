@@ -43,6 +43,7 @@ const swaps = (text, list) => list.reduce((t, [from, to]) => swap(t, from, to), 
 const plans = {
   EP01: read(root, 'implementation-plan/EP-01-conta-simplificada.md'),
   EP02: read(root, 'implementation-plan/EP-02-random-call.md'),
+  EP04: read(root, 'implementation-plan/EP-04-deteccao-facial.md'),
 }
 const pages = { EP01: read(docs, 'ep01/conteudo.html'), EP02: read(docs, 'ep02/conteudo.html') }
 const requirements = read(docs, 'requisitos.md')
@@ -599,7 +600,7 @@ function ep02() {
   }
 }
 
-/* EP03: só visão (contexto + objetivo). Direct (ex-EP03 nos wireframes) passa a EP04 na sequência. */
+/* EP03: só visão (contexto + objetivo). Direct (ex-EP03 nos wireframes) passa a EP05 na sequência. */
 function ep03() {
   return {
     title: 'Pessoas próximas',
@@ -607,6 +608,36 @@ function ep03() {
     visao: '',
     contexto: own('ep03-visao.html', 'contexto'),
     objetivo: own('ep03-visao.html', 'objetivo'),
+  }
+}
+
+/* EP04:/* EP04: visão + plano (gate facial no cliente). Sem wireframe/hi-fi/DS/classes. */
+function ep04() {
+  return {
+    title: 'Detecção facial',
+    sectionsOnly: true,
+    visao: '',
+    contexto: own('ep04-visao.html', 'contexto'),
+    objetivo: own('ep04-visao.html', 'objetivo'),
+    requisitos: '',
+    funcionais: own('ep04-requisitos.html', 'funcionais'),
+    'nao-funcionais': own('ep04-requisitos.html', 'nao-funcionais'),
+    bdd: own('ep04-requisitos.html', 'bdd'),
+    frontend: '',
+    'front-stack': own('ep04-front.html', 'stack'),
+    'front-tecnicos': own('ep04-front.html', 'tecnicos') + h4('Decisão', markdown(section(plans.EP04, 'Decisão'))) + h4('Ordem de execução', markdown(section(plans.EP04, 'Ordem de execução'))) + h4('Como utilizar', markdown(section(plans.EP04, 'Como utilizar'))) + h4('Rollback', markdown(section(plans.EP04, 'Rollback'))),
+    'front-modulos': own('ep04-front.html', 'modulos'),
+    'front-arvore': own('ep04-front.html', 'arvore'),
+    'front-praticas': own('ep04-front.html', 'praticas'),
+    backend: '',
+    'back-stack': own('ep04-back.html', 'stack'),
+    'back-componentes': own('ep04-back.html', 'componentes'),
+    'back-tecnicos': own('ep04-back.html', 'tecnicos'),
+    'back-endpoints': own('ep04-back.html', 'endpoints'),
+    'back-modulos': own('ep04-back.html', 'modulos'),
+    'back-sequencias': own('ep04-back.html', 'sequencias'),
+    'back-arvore': own('ep04-back.html', 'arvore'),
+    'back-praticas': own('ep04-back.html', 'praticas'),
   }
 }
 
@@ -638,7 +669,7 @@ const unescape = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&
 
 /* ---------- montagem ---------- */
 const frames = { hifi: prototype(), ds: await designSystem() }
-const epics = { EP01: ep01(), EP02: ep02(), EP03: ep03() }
+const epics = { EP01: ep01(), EP02: ep02(), EP03: ep03(), EP04: ep04() }
 const wires = Object.fromEntries(Object.keys(epics).map((ep) => [ep, epics[ep].sectionsOnly ? '' : wireframe(ep)]))
 
 const sources = []

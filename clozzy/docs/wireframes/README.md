@@ -30,7 +30,7 @@ Landing removida do wireframe.
 
 ## Ordem
 
-`EP01` Conta → `EP02` Random Call → **`EP03` Pessoas próximas** → `EP04` Direct (ex-EP03) → e os seguintes sobem um número. Nos arquivos, os ids antigos (`ep03f*` = Direct, `ep04f*` = Random Like, …) ainda não foram renomeados.
+`EP01` Conta → `EP02` Random Call → **`EP03` Pessoas próximas** → **`EP04` Detecção facial** → `EP05` Direct (ex-EP03) → e os seguintes sobem um número. Nos arquivos, os ids antigos (`ep03f*` = Direct, `ep04f*` = Random Like, …) ainda não foram renomeados.
 
 - **Publicar foto** (antes de Random Like): pubf01–f04. Os dois ficam antes de Perfil.
 - **Feed (EP16):** ver + interações + **Publicar vídeo** ep16f02–f05 (separado da foto).

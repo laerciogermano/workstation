@@ -1,0 +1,31 @@
+<section id="funcionais">
+<ul>
+  <li><b>RF-01</b> Com câmera ligada e rosto na imagem, mostre e envie o vídeo real.</li>
+  <li><b>RF-02</b> Sem rosto por ≥ 300 ms, mostre e envie quadro preto.</li>
+  <li><b>RF-03</b> Com rosto de novo por ≥ 150 ms, volte ao vídeo real sem novo <code>getUserMedia</code>.</li>
+  <li><b>RF-04</b> Com câmera desligada pelo usuário (<code>isCameraOff</code>), mantenha o preto do EP02. Não rode o detector.</li>
+  <li><b>RF-05</b> O áudio não muda com a detecção.</li>
+  <li><b>RF-06</b> Se o detector falhar ao iniciar, mantenha o vídeo real e registre aviso no console. Não derrube a chamada.</li>
+</ul>
+</section>
+
+<section id="nao-funcionais">
+<ul>
+  <li><b>RNF-01</b> A detecção não envia pixel, embedding nem metadado de rosto para a rede, além do vídeo WebRTC já previsto.</li>
+  <li><b>RNF-02</b> CPU do detector ≤ 15 % em aparelho médio (medir no lab).</li>
+  <li><b>RNF-03</b> Latência do gate (captura → decisão) ≤ 250 ms p95.</li>
+  <li><b>RNF-04</b> Carregue MediaPipe só se <code>FaceDetector</code> não existir (<code>import()</code> dinâmico).</li>
+  <li><b>RNF-05</b> Sirva WASM e modelos pelo próprio origin da web. Sem CDN de terceiro em produção.</li>
+  <li>Flag <code>FACE_GATE_ENABLED</code> desliga o gate sem afetar o Random Call.</li>
+</ul>
+</section>
+
+<section id="bdd">
+<ul>
+  <li>Câmera ligada e rosto no quadro → PiP e peer recebem o vídeo real.</li>
+  <li>Nenhum rosto por 300 ms → PiP e peer recebem quadro preto.</li>
+  <li>Rosto volta por 150 ms → vídeo real volta sem nova permissão de câmera.</li>
+  <li>Câmera desligada pelo controle → detector não roda; quadro segue o preto do EP02.</li>
+  <li>Detector indisponível → vídeo real segue; a chamada não encerra.</li>
+</ul>
+</section>

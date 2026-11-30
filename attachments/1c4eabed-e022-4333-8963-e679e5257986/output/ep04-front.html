@@ -1,0 +1,52 @@
+<section id="stack">
+<ul>
+  <li>Mesma stack do EP02: React 19 · Vite · TypeScript · WebRTC.</li>
+  <li>Detector: <code>FaceDetector</code> nativo; fallback MediaPipe Face Detector (WASM).</li>
+  <li>Gate: canvas · <code>captureStream</code> · <code>replaceTrack</code>.</li>
+</ul>
+</section>
+
+<section id="tecnicos">
+<ul>
+  <li>Detector nativo primeiro; MediaPipe só se <code>FaceDetector</code> faltar.</li>
+  <li>Cadência ≤ 8 Hz. Histerese: ausência ≥ 300 ms → preto; presença ≥ 150 ms → vídeo.</li>
+  <li>Preto: canvas preenchido com <code>#000000</code>.</li>
+  <li>PiP e <code>RTCPeerConnection</code> consomem só o stream com gate.</li>
+  <li>Com <code>isCameraOff</code>, não rode o detector.</li>
+  <li>Ordem: <code>facePresence</code> → <code>useFaceGatedStream</code> → ligar em <code>useRandomCall</code> / <code>SelfPip</code> → fallback MediaPipe → métrica de CPU.</li>
+  <li>Como utilizar: <code>useFaceGatedStream(stream, { enabled: !isCameraOff })</code>.</li>
+  <li>Riscos: detector ausente → MediaPipe; pisca → histerese; CPU alta → 8 Hz e resolução baixa na análise.</li>
+  <li>Rollback: <code>FACE_GATE_ENABLED=false</code> e passar o <code>stream</code> cru ao peer.</li>
+</ul>
+</section>
+
+<section id="modulos">
+<ul>
+  <li><code>facePresence</code> — decide se há rosto no frame.</li>
+  <li><code>useFaceGatedStream</code> — monta canvas, aplica histerese, faz <code>replaceTrack</code>.</li>
+  <li><code>SelfPip</code> / peer — consomem só <code>gatedStream</code>.</li>
+  <li>Sem módulo Nest novo.</li>
+</ul>
+</section>
+
+<section id="arvore">
+<ul>
+  <li><code>+ web/src/features/random-call/facePresence.ts</code></li>
+  <li><code>+ web/src/features/random-call/facePresence.test.ts</code></li>
+  <li><code>+ web/src/features/random-call/useFaceGatedStream.ts</code></li>
+  <li><code>+ web/src/features/random-call/useFaceGatedStream.test.ts</code></li>
+  <li><code>~ web/src/features/random-call/useRandomCall.ts</code></li>
+  <li><code>~ web/src/features/random-call/SelfPip.tsx</code></li>
+  <li><code>~ web/src/features/random-call/RandomCallScreen.tsx</code></li>
+  <li><code>+ web/e2e/ep-04-deteccao-facial.spec.ts</code></li>
+</ul>
+</section>
+
+<section id="praticas">
+<ul>
+  <li>Não envie frame de análise para a API.</li>
+  <li>Não carregue MediaPipe se o nativo existir.</li>
+  <li>Teste com fixtures de imagem (rosto / sem rosto); não dependa de câmera real no CI.</li>
+  <li>Meça CPU e latência no lab antes de liberar.</li>
+</ul>
+</section>

@@ -1,0 +1,82 @@
+<section id="stack">
+<ul>
+  <li>Mesma stack do EP02: NestJS · Socket.IO · WebRTC sinalizado · PostgreSQL só para denúncias.</li>
+  <li>Sem PostGIS neste épico: Haversine em memória.</li>
+</ul>
+</section>
+
+<section id="tecnicos">
+<ul>
+  <li>Estenda <code>Waiter</code> com <code>lat</code> e <code>lng</code> no modo nearby.</li>
+  <li>Raios: 5 km → 25 km → 100 km → sem limite (0 · 3 · 8 · 15 s).</li>
+  <li><code>SCAN_LIMIT</code> 50; sem <code>await</code> entre <code>pick</code> e <code>delete</code>.</li>
+  <li>Valide lat/lng no gateway antes do join.</li>
+  <li>Inclua <code>distanceM</code> em <code>match.found</code>.</li>
+  <li>Flag <code>NEARBY_CALL_ENABLED</code>.</li>
+</ul>
+</section>
+
+<section id="endpoints">
+<ul>
+  <li>Socket <code>queue.join</code> nearby: <code>{ mode: "nearby", lat, lng }</code>.</li>
+  <li>Ack de erro se lat/lng ausentes ou fora da faixa.</li>
+  <li><code>match.found</code>: campos do EP02 + <code>distanceM</code> (metros, inteiro).</li>
+  <li>REST de denúncia: igual ao EP02.</li>
+  <li>Modo <code>random</code>: contrato do EP02 sem alteração.</li>
+</ul>
+</section>
+
+<section id="modulos">
+<ul>
+  <li><code>geo.ts</code> — Haversine e tabela de raios.</li>
+  <li><code>MatchmakingService</code> — ramo nearby.</li>
+  <li><code>RandomCallGateway</code> — validação e payload.</li>
+  <li>Registry · ICE · Reports: reuso do EP02.</li>
+</ul>
+</section>
+
+<section id="sequencias">
+<pre class="mermaid">sequenceDiagram
+  participant A
+  participant S as API
+  participant B
+  A->>A: geolocation
+  B->>B: geolocation
+  A->>S: queue.join nearby lat lng
+  B->>S: queue.join nearby lat lng
+  S-->>A: match.found offer distanceM
+  S-->>B: match.found answer distanceM
+  A->>B: offer answer ICE via S
+  Note over A,B: vídeo e chat P2P iguais ao EP02
+</pre>
+</section>
+
+<section id="arvore">
+<ul>
+  <li><code>+ api/src/random-call/geo.ts</code></li>
+  <li><code>+ api/src/random-call/geo.spec.ts</code></li>
+  <li><code>~ api/src/random-call/matchmaking.service.ts</code></li>
+  <li><code>~ api/src/random-call/matchmaking.service.spec.ts</code></li>
+  <li><code>~ api/src/random-call/random-call.gateway.ts</code></li>
+  <li><code>+ api/test/bdd/ep-03.e2e-spec.ts</code></li>
+  <li><code>~ .env.example</code> — <code>NEARBY_CALL_ENABLED</code></li>
+</ul>
+</section>
+
+<section id="praticas">
+<ul>
+  <li>Não persista lat/lng.</li>
+  <li>Não logue coordenadas com precisão total.</li>
+  <li>Teste o algoritmo com relógio injetado e coords fixas.</li>
+  <li>Rollback: <code>NEARBY_CALL_ENABLED=false</code>.</li>
+</ul>
+</section>
+
+<section id="componentes">
+<pre class="mermaid">flowchart LR
+  A[Web A GPS] <-->|"Socket.IO · fila nearby"| API[API NestJS]
+  B[Web B GPS] <-->|Socket.IO| API
+  A ---|"vídeo · áudio · chat P2P"| B
+  API --> GEO[Haversine em memória]
+</pre>
+</section>

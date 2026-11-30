@@ -9,6 +9,7 @@
 |----|-------|-------|
 | EP01 | Conta simplificada (front + backend F01–F08) | [`EP-01-conta-simplificada.md`](EP-01-conta-simplificada.md) |
 | EP02 | Random Call (front + backend F01–F05) | [`EP-02-random-call.md`](EP-02-random-call.md) |
+| EP03 | Pessoas próximas (pareamento por localização) | [`EP-03-pessoas-proximas.md`](EP-03-pessoas-proximas.md) |
 | EP04 | Detecção facial (gate preto sem rosto no Random Call) | [`EP-04-deteccao-facial.md`](EP-04-deteccao-facial.md) |
 
 ## Rollback

@@ -1,0 +1,36 @@
+<section id="funcionais">
+<ul>
+  <li><b>RN-01</b> O pareamento usa localização do aparelho. Não usa lista de perfis nem busca por nome.</li>
+  <li><b>RN-02</b> A chamada reusa mídia, sinalização, chat, pular, stop e denúncia do EP02.</li>
+  <li><b>RN-03</b> Sem permissão de localização, a pessoa não entra na fila do modo Pessoas próximas.</li>
+  <li><b>RN-04</b> Quem está mais perto tem preferência. O raio amplia com o tempo de espera: 5 km · 25 km · 100 km · sem limite.</li>
+  <li><b>RN-05</b> Limiares de espera do raio: 0 s · 3 s · 8 s · 15 s.</li>
+  <li><b>RN-06</b> Exclusão por denúncia e anti-repetição de 10 min / 10 s do EP02 continuam válidas.</li>
+  <li><b>RN-07</b> O modo Random Call global (EP02) permanece disponível e não exige GPS.</li>
+  <li><b>RN-08</b> Lat/lng ficam só na memória da fila. Este épico não grava posição no banco.</li>
+  <li><b>F01</b> Entrada no modo Pessoas próximas pede localização se ainda não liberou.</li>
+  <li><b>F02</b> Na fila, o cliente atualiza lat/lng enquanto espera.</li>
+  <li><b>F03</b> No pareamento, o cabeçalho mostra distância aproximada do par.</li>
+</ul>
+</section>
+
+<section id="nao-funcionais">
+<ul>
+  <li>Match p95 menor que 500 ms com alguém elegível na fila.</li>
+  <li>Haversine em CPU local; sem serviço de mapas externo.</li>
+  <li>Mesma escala de sockets do EP02 (uma instância da API).</li>
+  <li>Flag <code>NEARBY_CALL_ENABLED</code> desliga o modo sem afetar o Random Call.</li>
+</ul>
+</section>
+
+<section id="bdd">
+<ul>
+  <li>Dois na fila a 800 m → pareiam; <code>distanceM</code> ≈ 800.</li>
+  <li>Dois a 40 km com espera menor que 3 s → não pareiam.</li>
+  <li>Após 8 s sem par perto → raio 100 km permite o match.</li>
+  <li>Sem permissão de localização → cliente não envia <code>queue.join</code>.</li>
+  <li><code>queue.join</code> nearby sem lat → ack de erro; não entra na fila.</li>
+  <li>Denúncia e anti-repetição do EP02 valem no modo nearby.</li>
+  <li>Modo <code>random</code> não exige lat/lng.</li>
+</ul>
+</section>

@@ -43,6 +43,7 @@ const swaps = (text, list) => list.reduce((t, [from, to]) => swap(t, from, to), 
 const plans = {
   EP01: read(root, 'implementation-plan/EP-01-conta-simplificada.md'),
   EP02: read(root, 'implementation-plan/EP-02-random-call.md'),
+  EP03: read(root, 'implementation-plan/EP-03-pessoas-proximas.md'),
   EP04: read(root, 'implementation-plan/EP-04-deteccao-facial.md'),
 }
 const pages = { EP01: read(docs, 'ep01/conteudo.html'), EP02: read(docs, 'ep02/conteudo.html') }
@@ -600,7 +601,7 @@ function ep02() {
   }
 }
 
-/* EP03: só visão (contexto + objetivo). Direct (ex-EP03 nos wireframes) passa a EP05 na sequência. */
+/* EP03: visão + plano (sem wireframe/hi-fi/DS/classes ainda). Direct (ex-EP03 nos wireframes) passa a EP05. */
 function ep03() {
   return {
     title: 'Pessoas próximas',
@@ -608,10 +609,29 @@ function ep03() {
     visao: '',
     contexto: own('ep03-visao.html', 'contexto'),
     objetivo: own('ep03-visao.html', 'objetivo'),
+    requisitos: '',
+    funcionais: own('ep03-requisitos.html', 'funcionais'),
+    'nao-funcionais': own('ep03-requisitos.html', 'nao-funcionais'),
+    bdd: own('ep03-requisitos.html', 'bdd'),
+    frontend: '',
+    'front-stack': own('ep03-front.html', 'stack'),
+    'front-tecnicos': own('ep03-front.html', 'tecnicos'),
+    'front-modulos': own('ep03-front.html', 'modulos'),
+    'front-arvore': own('ep03-front.html', 'arvore'),
+    'front-praticas': own('ep03-front.html', 'praticas'),
+    backend: '',
+    'back-stack': own('ep03-back.html', 'stack'),
+    'back-componentes': own('ep03-back.html', 'componentes'),
+    'back-tecnicos': own('ep03-back.html', 'tecnicos') + h4('Algoritmo', markdown(section(plans.EP03, 'Algoritmo'))) + h4('Decisão', markdown(section(plans.EP03, 'Decisão'))) + h4('Rollback', markdown(section(plans.EP03, 'Rollback'))),
+    'back-endpoints': own('ep03-back.html', 'endpoints') + h4('Contrato', markdown(section(plans.EP03, 'Contrato'))),
+    'back-modulos': own('ep03-back.html', 'modulos'),
+    'back-sequencias': own('ep03-back.html', 'sequencias'),
+    'back-arvore': own('ep03-back.html', 'arvore'),
+    'back-praticas': own('ep03-back.html', 'praticas'),
   }
 }
 
-/* EP04:/* EP04: visão + plano (gate facial no cliente). Sem wireframe/hi-fi/DS/classes. */
+/* EP04: visão + plano (gate facial no cliente). Sem wireframe/hi-fi/DS/classes. */
 function ep04() {
   return {
     title: 'Detecção facial',

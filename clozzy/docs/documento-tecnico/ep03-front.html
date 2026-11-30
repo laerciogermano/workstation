@@ -1,0 +1,42 @@
+<section id="stack">
+<ul>
+  <li>Mesma stack do EP02: React 19 · Vite · Socket.IO client · WebRTC.</li>
+  <li>API do navegador: <code>navigator.geolocation</code>.</li>
+</ul>
+</section>
+
+<section id="tecnicos">
+<ul>
+  <li>Peça GPS ao entrar no modo Pessoas próximas.</li>
+  <li>Sem permissão: mostre como liberar; não chame <code>queue.join</code>.</li>
+  <li>Atualize lat/lng a cada 60 s na fila.</li>
+  <li>Reuse <code>useRandomCall</code> com <code>mode: "nearby"</code>.</li>
+  <li>Mostre distância no cabeçalho; abaixo de 100 m use o texto “perto”.</li>
+  <li>Não desenhe mapa neste épico.</li>
+</ul>
+</section>
+
+<section id="modulos">
+<ul>
+  <li><code>useGeolocation</code> — permissão, coords, erro/negado.</li>
+  <li><code>useRandomCall</code> — ramo <code>nearby</code> no join e no header.</li>
+  <li><code>RandomCallScreen</code> — entrada do modo.</li>
+</ul>
+</section>
+
+<section id="arvore">
+<ul>
+  <li><code>+ web/src/features/random-call/useGeolocation.ts</code></li>
+  <li><code>~ web/src/features/random-call/useRandomCall.ts</code></li>
+  <li><code>~ web/src/features/random-call/RandomCallScreen.tsx</code></li>
+  <li><code>+ web/e2e/ep-03-pessoas-proximas.spec.ts</code></li>
+</ul>
+</section>
+
+<section id="praticas">
+<ul>
+  <li>Não logue lat/lng completos no cliente.</li>
+  <li>Trate timeout e negação de GPS com mensagem objetiva.</li>
+  <li>Teste e2e com coords mockadas; não dependa de GPS real no CI.</li>
+</ul>
+</section>

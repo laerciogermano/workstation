@@ -19,8 +19,8 @@
 - Protótipo hi-fi
 - Requisitos técnicos
 - Módulos
-- Árvore de arquivos
 - Diagrama de classes
+- Árvore de arquivos
 - Boas práticas
 
 ## 4. Arquitetura backend
@@ -28,13 +28,13 @@
 - Stack
   - Bullets objetivos
 - Diagrama de componentes
+- Requisitos técnicos
+- Módulos
 - Modelagem de dados
   - Diagrama de classes
   - Dicionário
-- Módulos de API
 - Diagrama de classes
 - Endpoints e contratos
 - Diagramas de sequência
-- Requisitos técnicos
 - Árvore de arquivos
 - Boas práticas

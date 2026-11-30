@@ -1,12 +1,14 @@
-# Clozzy — EP01 Conta simplificada
+# Clozzy — EP01 Conta simplificada · EP02 Random Call
 
-Conta sem cadastro: entrada pelo aparelho, nome, foto, tema, cartão com QR, entrada por crachá e saída.
-Especificação: [documento técnico](../docs/documento-tecnico/clozzy-documento-tecnico.html) (EP01).
+- **EP01:** conta sem cadastro: entrada pelo aparelho, nome, foto, tema, cartão com QR, entrada por crachá e saída.
+- **EP02:** duas pessoas ao acaso em vídeo (WebRTC P2P), com conversa só durante a chamada, pular, parar e denunciar.
+
+Especificação: [documento técnico](../docs/documento-tecnico/clozzy-documento-tecnico.html).
 
 | Pasta | O que é |
 |-------|---------|
-| [`api/`](api/README.md) | NestJS 12 · PostgreSQL 18 · armazenamento S3 |
-| [`web/`](web/README.md) | React 19 · React Router 8 · TanStack Query 5 · Vite 8 |
+| [`api/`](api/README.md) | NestJS 12 · PostgreSQL 18 · armazenamento S3 · Socket.IO |
+| [`web/`](web/README.md) | React 19 · React Router 8 · TanStack Query 5 · Vite 8 · WebRTC |
 
 ## Rodar no lab
 
@@ -21,9 +23,16 @@ npm ci && npm run migration:run && npm run start:dev   # http://localhost:3000
 
 # em outro terminal
 cd clozzy/src/web && npm ci && npm run dev             # http://localhost:5173
+# celular na mesma rede (câmera): gere .certs/ e use --host
+# openssl req -x509 -newkey rsa:2048 -nodes -keyout .certs/key.pem -out .certs/cert.pem -days 30 \
+#   -subj "/CN=clozzy-lab" -addext "subjectAltName=DNS:localhost,IP:127.0.0.1,IP:<SEU-IP>"
+# npm run dev -- --host   # https://<SEU-IP>:5173/ — aceite o aviso do certificado
 ```
 
-Use Chrome ou Firefox em `localhost`.
+Use Chrome ou Firefox em `localhost`. No celular, só HTTPS libera câmera e microfone.
+
+**Random Call:** o `.env.example` já traz `RANDOM_CALL_ENABLED=true`; num `.env` antigo, acrescente as variáveis (sem elas a função fica desligada).
+O par se forma com dois navegadores, ou com uma janela anônima. Sem `TURN_HOST`, a chamada só conecta na mesma rede.
 
 Porta ocupada: exporte `POSTGRES_PORT`, `S3_PORT` ou `S3_CONSOLE_PORT` antes do `docker compose` e ajuste `DATABASE_URL`, `S3_ENDPOINT` e `S3_PUBLIC_ENDPOINT` no `.env`. Na web, use `API_ORIGIN` e `STORAGE_ORIGIN`.
 

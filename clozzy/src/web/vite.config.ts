@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vitest/config'
@@ -6,8 +7,16 @@ import brand from './src/brand.json' with { type: 'json' }
 /** origem do armazenamento: a foto é lida direto dele (URL assinada) */
 const storage = process.env.STORAGE_ORIGIN ?? 'http://localhost:9000'
 const api = process.env.API_ORIGIN ?? 'http://localhost:3000'
+const root = fileURLToPath(new URL('.', import.meta.url))
+const certFile = `${root}.certs/cert.pem`
+const keyFile = `${root}.certs/key.pem`
+/** HTTPS no lab (celular): certificado em `.certs/`. Sem arquivos, fica em HTTP. */
+const https =
+  existsSync(certFile) && existsSync(keyFile)
+    ? { cert: readFileSync(certFile), key: readFileSync(keyFile) }
+    : undefined
 
-const permissions = { 'Permissions-Policy': 'camera=(self)' }
+const permissions = { 'Permissions-Policy': 'camera=(self), microphone=(self)' }
 
 /** Só no `preview`: o servidor de desenvolvimento injeta script em linha. */
 const contentSecurityPolicy = [
@@ -24,8 +33,8 @@ const contentSecurityPolicy = [
   "frame-ancestors 'none'",
 ].join('; ')
 
-// web e API na mesma origem (D3)
-const proxy = { '/v1': { target: api }, '/health': { target: api } }
+// web e API na mesma origem (D3), inclusive o socket do Random Call
+const proxy = { '/v1': { target: api }, '/health': { target: api }, '/socket.io': { target: api, ws: true } }
 
 export default defineConfig({
   plugins: [
@@ -35,8 +44,8 @@ export default defineConfig({
   ],
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
   // tokens vêm de clozzy/marca (fonte única da identidade)
-  server: { fs: { allow: ['../..'] }, headers: permissions, proxy },
-  preview: { headers: { ...permissions, 'Content-Security-Policy': contentSecurityPolicy }, proxy },
+  server: { fs: { allow: ['../..'] }, headers: permissions, proxy, https },
+  preview: { headers: { ...permissions, 'Content-Security-Policy': contentSecurityPolicy }, proxy, https },
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],

@@ -1,5 +1,7 @@
 # Estrutura do documento técnico
 
+Épico completo preenche todas as seções abaixo. Rascunho (`sectionsOnly` no build) pode começar só com **Contexto** e **Objetivo** (ex.: EP03 Pessoas próximas).
+
 ## 1. Visão do projeto
 
 - Contexto

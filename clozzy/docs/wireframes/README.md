@@ -30,7 +30,7 @@ Landing removida do wireframe.
 
 ## Ordem
 
-`EP01` Conta → `EP02` → `EP03` → `EP05` … `EP10` → `EP12` → `EP13` → **`EP11` Mensagem temporária** → `EP14` Bate-papo → **Publicar foto** → `EP04` Random Like → `EP15` Perfil → … → `EP34` Limitar por região → `EP35` Assistente IA → `EP36` Transferência (códigos mantidos). Contagens: **36 EP + Publicar foto · 188 F**.
+`EP01` Conta → `EP02` Random Call → **`EP03` Pessoas próximas** → `EP04` Direct (ex-EP03) → e os seguintes sobem um número. Nos arquivos, os ids antigos (`ep03f*` = Direct, `ep04f*` = Random Like, …) ainda não foram renomeados.
 
 - **Publicar foto** (antes de Random Like): pubf01–f04. Os dois ficam antes de Perfil.
 - **Feed (EP16):** ver + interações + **Publicar vídeo** ep16f02–f05 (separado da foto).

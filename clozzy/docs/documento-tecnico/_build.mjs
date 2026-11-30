@@ -1,5 +1,6 @@
 // Gera clozzy-documento-tecnico.html: documento único, offline, com filtro por épico.
-// A ordem das seções (STRUCTURE) é o padrão de todos os épicos: o build falha se um épico não preencher uma delas.
+// A ordem das seções (STRUCTURE) é o padrão dos épicos completos: o build falha se um épico completo não preencher uma delas.
+// Épico com `sectionsOnly: true` (rascunho) pode declarar só Visão (contexto/objetivo); as demais seções somem do miolo.
 // Uso: npm install && node _build.mjs
 // Precisa de Google Chrome e da web com `npm install` (padrão ../../web; outra pasta: WEB=/caminho/clozzy/web).
 // Sem a pasta no disco, na raiz do repositório (a web importa arquivos de ../marca e ../docs):
@@ -598,6 +599,17 @@ function ep02() {
   }
 }
 
+/* EP03: só visão (contexto + objetivo). Direct (ex-EP03 nos wireframes) passa a EP04 na sequência. */
+function ep03() {
+  return {
+    title: 'Pessoas próximas',
+    sectionsOnly: true,
+    visao: '',
+    contexto: own('ep03-visao.html', 'contexto'),
+    objetivo: own('ep03-visao.html', 'objetivo'),
+  }
+}
+
 /* ---------- diagramas ---------- */
 function renderDiagrams(sources) {
   const page = join(tmp, 'diagramas.html')
@@ -626,15 +638,18 @@ const unescape = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&
 
 /* ---------- montagem ---------- */
 const frames = { hifi: prototype(), ds: await designSystem() }
-const epics = { EP01: ep01(), EP02: ep02() }
-const wires = Object.fromEntries(Object.keys(epics).map((ep) => [ep, wireframe(ep)]))
+const epics = { EP01: ep01(), EP02: ep02(), EP03: ep03() }
+const wires = Object.fromEntries(Object.keys(epics).map((ep) => [ep, epics[ep].sectionsOnly ? '' : wireframe(ep)]))
 
 const sources = []
 const templates = Object.entries(epics).map(([ep, data]) => {
-  const body = OUTLINE.map(([id, title, number, level]) => {
-    if (data[id] === undefined) throw new Error(`${ep}: falta ${id}`)
+  const body = OUTLINE.flatMap(([id, title, number, level]) => {
+    if (data[id] === undefined) {
+      if (data.sectionsOnly) return []
+      throw new Error(`${ep}: falta ${id}`)
+    }
     const tag = ['h2', 'h3', 'h4'][level]
-    return `<${tag} id="${id}"${level ? ' class="sub"' : ''}><span>${number}</span>${title}</${tag}>${data[id]}`
+    return [`<${tag} id="${id}"${level ? ' class="sub"' : ''}><span>${number}</span>${title}</${tag}>${data[id]}`]
   }).join('\n')
   let html = `<h1>${ep} · ${data.title}</h1>\n${body}`
   html = html.replace(/<pre><code class="language-mermaid">([\s\S]*?)<\/code><\/pre>/g, (_, src) => `<pre class="mermaid">${src}</pre>`)
@@ -651,7 +666,7 @@ const templates = Object.entries(epics).map(([ep, data]) => {
 const svgs = renderDiagrams(sources)
 
 const logo = dataUri(join(hifi, 'brand/logo-horizontal-preto-transparente.svg'))
-const nav = OUTLINE.map(([id, title, number, level]) => `<a href="#${id}"${level ? ` class="sub${level > 1 ? ' sub2' : ''}"` : ''}>${number} · ${title}</a>`).join('')
+const nav = OUTLINE.map(([id, title, number, level]) => `<a href="#${id}" data-sec="${id}"${level ? ` class="sub${level > 1 ? ' sub2' : ''}"` : ''}>${number} · ${title}</a>`).join('')
 const options = Object.entries(epics).map(([ep, d]) => `<option value="${ep}">${ep} · ${d.title}</option>`).join('')
 
 const font = (name, file) => `@font-face{font-family:${name};src:url(${dataUri(join(hifi, 'fonts', file))});font-weight:300 900}`
@@ -699,6 +714,7 @@ const main=document.querySelector('main'),select=document.getElementById('ep');
 function show(ep){
   select.value=ep;
   main.replaceChildren(document.getElementById('tpl-'+ep).content.cloneNode(true));
+  document.querySelectorAll('aside a[data-sec]').forEach((a)=>{a.hidden=!main.querySelector('#'+a.dataset.sec)});
   main.querySelectorAll('[data-frame]').forEach((box)=>{
     const kind=box.dataset.frame,f=document.createElement('iframe');
     f.title=TITLES[kind]+' '+ep;f.loading='lazy';f.allow='fullscreen';

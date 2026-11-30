@@ -100,12 +100,12 @@ flowchart LR
   <table>
     <thead><tr><th>Módulo</th><th>Faz</th><th>Não faz</th></tr></thead>
     <tbody>
-      <tr><td>Sessions</td><td>Abre sessão por aparelho ou crachá; grava os cookies; revoga a sessão atual</td><td>Altera dados da conta</td></tr>
+      <tr><td>Sessions</td><td>Abre sessão por aparelho ou crachá; emite os JWT; revoga a sessão atual</td><td>Altera dados da conta</td></tr>
       <tr><td>Accounts</td><td><code>/me</code>, foto, nome, desativar, excluir; revoga sessões na própria transação</td><td>Processa imagem</td></tr>
       <tr><td>Media</td><td>Processa a imagem (sem EXIF, WebP 512×512); metadados; URL assinada</td><td>Expõe rota</td></tr>
       <tr><td>Storage</td><td>Porta <code>ObjectStorage</code> com adaptador S3</td><td>Conhece a conta</td></tr>
-      <tr><td>Auth</td><td>Tokens e hashes; cookies; guard de sessão; código do crachá</td><td>Importa módulo de domínio</td></tr>
-      <tr><td>Common</td><td>Erro RFC 9457, validação, CSRF, limite, ambiente, logs e saúde</td><td>Regra de negócio</td></tr>
+      <tr><td>Auth</td><td>Assina e verifica JWT; guard de sessão; código do crachá</td><td>Importa módulo de domínio</td></tr>
+      <tr><td>Common</td><td>Erro RFC 9457, validação, limite, ambiente, logs e saúde</td><td>Regra de negócio</td></tr>
     </tbody>
   </table>
 
@@ -123,7 +123,7 @@ flowchart LR
   F --> Api["shared/api<br/>apiFetch"]
   F --> Th["shared/theme · shared/brand"]
   Auth --> Api
-  Api -->|"proxy /v1 · cookies"| S["API"]
+  Api -->|"proxy /v1 · Bearer JWT"| S["API"]
 </pre>
   <ul>
     <li>Direção de import: <code>shared</code> → <code>features</code> → <code>app</code>.</li>
@@ -136,28 +136,29 @@ flowchart LR
   <h2><span>3.2</span>Endpoints e contratos</h2>
   <ul>
     <li>Base <code>/v1</code>. REST com JSON. IDs públicos são UUID.</li>
-    <li>Aparelho: cookie <code>__Secure-cz_device</code> (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Strict</code>, <code>Path=/v1/sessions</code>, 400 dias).</li>
-    <li>Sessão: cookie <code>__Host-cz_session</code> (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite=Strict</code>, <code>Path=/</code>). Vence em 30 dias no servidor.</li>
-    <li>Cada token tem 256 bits. O banco guarda só o SHA-256.</li>
-    <li>CSRF: <code>POST</code>, <code>PATCH</code> e <code>DELETE</code> exigem <code>Sec-Fetch-Site: same-origin</code> ou <code>Origin</code> da web.</li>
-    <li>Sessão válida: token conhecido, não revogado, não vencido e conta <code>active</code>.</li>
+    <li>Autenticação: <code>Authorization: Bearer &lt;accessToken&gt;</code>. A API não usa cookie.</li>
+    <li>Token de acesso: JWT (<code>sub</code>, <code>sid</code>, <code>typ</code>), 15 min, só em memória.</li>
+    <li>Token do aparelho: JWT (<code>sub</code>, <code>did</code>, <code>typ</code>), 400 dias, vai só no corpo das rotas de sessão.</li>
+    <li>HS256 com <code>JWT_SECRET</code>. A verificação confere assinatura, algoritmo, <code>exp</code> e <code>typ</code>.</li>
+    <li>Sessão válida: <code>sid</code> não revogado, não vencido (30 dias) e conta <code>active</code>.</li>
+    <li>Corpo e resposta são o payload da rota, sem envelope. Campo, rota, <code>code</code> e <code>title</code> ficam em inglês. <code>204</code> não tem corpo.</li>
   </ul>
 
   <h3>Mapa</h3>
   <table class="rotas">
     <thead><tr><th>Método e rota</th><th>F</th><th>Exige</th><th>Corpo</th><th>Sucesso</th><th>Erros</th><th>Estado</th></tr></thead>
     <tbody>
-      <tr><td><code>POST /v1/sessions</code></td><td>01 · 08</td><td>—</td><td><code>{reactivate?}</code></td><td>200 <code>SessionResponse</code> + cookies</td><td>400 · 403 · 429</td><td><em>migrar</em></td></tr>
+      <tr><td><code>POST /v1/sessions</code></td><td>01 · 08</td><td>—</td><td><code>{ deviceToken?, reactivate? }</code></td><td>200 <code>SessionResponse</code></td><td>400 · 403 · 429</td><td><em>migrar</em></td></tr>
       <tr><td><code>GET /v1/me</code></td><td>02 · 06</td><td>sessão</td><td>—</td><td>200 <code>Account</code></td><td>401</td><td><em>migrar</em></td></tr>
-      <tr><td><code>PATCH /v1/me</code></td><td>02 · 04</td><td>sessão</td><td><code>{displayName}</code></td><td>200 <code>Account</code></td><td>400 · 401 · 403</td><td><em>TSK-017</em></td></tr>
-      <tr><td><code>POST /v1/me/avatar</code></td><td>03</td><td>sessão</td><td>multipart <code>file</code></td><td>200 <code>Account</code></td><td>400 · 401 · 403 · 413 · 415</td><td><em>migrar</em></td></tr>
-      <tr><td><code>DELETE /v1/me/avatar</code></td><td>03</td><td>sessão</td><td>—</td><td>200 <code>Account</code></td><td>401 · 403</td><td><em>migrar</em></td></tr>
-      <tr><td><code>GET /v1/me/badge</code></td><td>06</td><td>sessão</td><td>—</td><td>200 <code>{code}</code></td><td>401</td><td><em>TSK-018</em></td></tr>
-      <tr><td><code>POST /v1/sessions/badge</code></td><td>07</td><td>—</td><td><code>{code, reactivate?}</code></td><td>200 <code>SessionResponse</code> + cookies</td><td>400 · 403 · 429</td><td><em>TSK-018</em></td></tr>
-      <tr><td><code>DELETE /v1/sessions/current</code></td><td>08</td><td>sessão</td><td>—</td><td>204</td><td>401 · 403</td><td><em>migrar</em></td></tr>
-      <tr><td><code>POST /v1/me/deactivate</code></td><td>08</td><td>sessão</td><td>—</td><td>204</td><td>401 · 403</td><td><em>migrar</em></td></tr>
-      <tr><td><code>DELETE /v1/me</code></td><td>08</td><td>sessão</td><td>—</td><td>204</td><td>401 · 403</td><td><em>migrar</em></td></tr>
-      <tr><td><code>GET /health/live</code> · <code>/health/ready</code></td><td>—</td><td>—</td><td>—</td><td>200</td><td>503</td><td><em>migrar</em></td></tr>
+      <tr><td><code>PATCH /v1/me</code></td><td>02 · 04</td><td>sessão</td><td><code>{ displayName }</code></td><td>200 <code>Account</code></td><td>400 · 401</td><td><em>TSK-017</em></td></tr>
+      <tr><td><code>POST /v1/me/avatar</code></td><td>03</td><td>sessão</td><td>multipart <code>file</code></td><td>200 <code>Account</code></td><td>400 · 401 · 413 · 415</td><td><em>migrar</em></td></tr>
+      <tr><td><code>DELETE /v1/me/avatar</code></td><td>03</td><td>sessão</td><td>—</td><td>200 <code>Account</code></td><td>401</td><td><em>migrar</em></td></tr>
+      <tr><td><code>GET /v1/me/badge</code></td><td>06</td><td>sessão</td><td>—</td><td>200 <code>{ code }</code></td><td>401</td><td><em>TSK-018</em></td></tr>
+      <tr><td><code>POST /v1/sessions/badge</code></td><td>07</td><td>—</td><td><code>{ code, deviceToken?, reactivate? }</code></td><td>200 <code>SessionResponse</code></td><td>400 · 403 · 429</td><td><em>TSK-018</em></td></tr>
+      <tr><td><code>DELETE /v1/sessions/current</code></td><td>08</td><td>sessão</td><td>—</td><td>204</td><td>401</td><td><em>migrar</em></td></tr>
+      <tr><td><code>POST /v1/me/deactivate</code></td><td>08</td><td>sessão</td><td>—</td><td>204</td><td>401</td><td><em>migrar</em></td></tr>
+      <tr><td><code>DELETE /v1/me</code></td><td>08</td><td>sessão</td><td>—</td><td>204</td><td>401</td><td><em>migrar</em></td></tr>
+      <tr><td><code>GET /health/live</code> · <code>/health/ready</code></td><td>—</td><td>—</td><td>—</td><td>200 <code>{ status }</code></td><td>503 <code>{ status }</code></td><td><em>migrar</em></td></tr>
     </tbody>
   </table>
   <ul><li><em>migrar</em>: a rota existe no código, no padrão antigo, e muda na tarefa A3.</li></ul>
@@ -168,11 +169,10 @@ flowchart LR
   <table>
     <thead><tr><th>HTTP</th><th><code>code</code></th><th>Quando</th></tr></thead>
     <tbody>
-      <tr><td>400</td><td><code>validation_error</code></td><td>Corpo ou arquivo inválido; campos em <code>errors</code></td></tr>
+      <tr><td>400</td><td><code>validation_error</code></td><td>Corpo ou arquivo inválido; campos em <code>errors</code>. <code>title</code> em inglês</td></tr>
       <tr><td>400</td><td><code>invalid_badge_code</code></td><td>Código inexistente ou de conta excluída</td></tr>
-      <tr><td>401</td><td><code>unauthorized</code></td><td>Sem sessão válida</td></tr>
+      <tr><td>401</td><td><code>unauthorized</code></td><td>Token ausente, inválido ou vencido, ou sem sessão válida</td></tr>
       <tr><td>403</td><td><code>account_deactivated</code></td><td>Entrada em conta desativada sem <code>reactivate</code></td></tr>
-      <tr><td>403</td><td><code>csrf_rejected</code></td><td>Origem recusada</td></tr>
       <tr><td>413</td><td><code>payload_too_large</code></td><td>Foto acima de 5 MiB</td></tr>
       <tr><td>415</td><td><code>unsupported_media_type</code></td><td>Foto fora de JPEG, PNG e WebP</td></tr>
       <tr><td>429</td><td><code>rate_limited</code></td><td>Por minuto e IP: 100 no geral, 10 sessões, 5 crachás</td></tr>
@@ -184,24 +184,25 @@ flowchart LR
   <table>
     <thead><tr><th>Rota</th><th>Regra</th></tr></thead>
     <tbody>
-      <tr><td><code>POST /sessions</code></td><td>Sem cookie, token desconhecido ou conta excluída: cria conta, sessão e cookies (<code>created: true</code>). Conta ativa: troca o token de sessão ou abre outra sessão. Conta desativada: exige <code>reactivate: true</code>. Corrida no mesmo aparelho: repete a transação uma vez.</td></tr>
+      <tr><td><code>POST /sessions</code></td><td>Sem <code>deviceToken</code>, token inválido ou desconhecido, ou conta excluída: cria conta e sessão (<code>created: true</code>). Conta ativa: renova a sessão do aparelho ou abre outra. Emite os dois tokens. Conta desativada: exige <code>reactivate: true</code>. Corrida no mesmo aparelho: repete a transação uma vez.</td></tr>
       <tr><td><code>GET /me</code></td><td><code>handle</code> nulo aparece como <code>@voce</code>. <code>avatar.url</code> é assinada e vale 1 h.</td></tr>
-      <tr><td><code>PATCH /me</code></td><td>Remove espaços nas pontas. Máximo de 30 caracteres. Vazio ou <code>null</code> vira “Sem nome”. Recusa caractere de controle e outro campo.</td></tr>
+      <tr><td><code>PATCH /me</code></td><td>Remove espaços nas pontas. Máximo de 30 caracteres. Vazio ou <code>null</code> grava <code>null</code>; a tela mostra “Sem nome”. Recusa caractere de controle e outro campo.</td></tr>
       <tr><td><code>POST /me/avatar</code></td><td>Confere o tipo pelo conteúdo. Corrige a orientação, remove EXIF, recorta 512×512 e salva WebP. Apaga a foto anterior.</td></tr>
       <tr><td><code>DELETE /me/avatar</code></td><td>Idempotente.</td></tr>
       <tr><td><code>GET /me/badge</code></td><td>Não muda dados. <code>Cache-Control: no-store</code>. Código de 80 bits (Crockford base32) derivado por HMAC. O hash nasce com a conta.</td></tr>
-      <tr><td><code>POST /sessions/badge</code></td><td>Aceita sem hífen e em minúsculas. O aparelho passa à conta do código, com token novo. A conta anterior não é apagada. Responde <code>created: false</code>.</td></tr>
-      <tr><td><code>DELETE /sessions/current</code></td><td>Revoga só a sessão atual e limpa o cookie de sessão. O cookie do aparelho fica.</td></tr>
+      <tr><td><code>POST /sessions/badge</code></td><td>Aceita sem hífen e em minúsculas. O aparelho passa à conta do código, com <code>did</code> novo. A conta anterior não é apagada. Responde <code>created: false</code>.</td></tr>
+      <tr><td><code>DELETE /sessions/current</code></td><td>Revoga só a sessão atual. A web descarta o token de acesso e mantém o token do aparelho.</td></tr>
       <tr><td><code>POST /me/deactivate</code></td><td>Marca <code>deactivated</code> e revoga todas as sessões.</td></tr>
-      <tr><td><code>DELETE /me</code></td><td>Sem volta. Apaga <code>handle</code>, nome, foto e crachá. Revoga as sessões, desvincula o aparelho e limpa os cookies. IP e datas ficam pelo prazo legal.</td></tr>
+      <tr><td><code>DELETE /me</code></td><td>Sem volta. Apaga <code>handle</code>, nome, foto e crachá. Revoga as sessões, desvincula o aparelho. A web apaga os dois tokens. IP e datas ficam pelo prazo legal.</td></tr>
     </tbody>
   </table>
 
   <h3>Regras do cliente</h3>
   <ul>
-    <li>Não leia nem guarde token. O navegador envia os cookies.</li>
+    <li>Guarde o token de acesso só em memória e o token do aparelho em <code>localStorage['clozzy.deviceToken']</code>.</li>
+    <li>Envie <code>Authorization: Bearer</code> em cada chamada com sessão.</li>
     <li>Abra a sessão dentro de <code>navigator.locks</code>.</li>
-    <li>Em <code>401</code>, abra nova sessão e repita a chamada uma vez, se a pessoa não saiu.</li>
+    <li>Em <code>401</code>, abra nova sessão com o token do aparelho e repita a chamada uma vez, se a pessoa não saiu.</li>
     <li>Sair, desativar ou excluir: grave o marcador <code>clozzy.signedOut</code> após o <code>204</code>.</li>
   </ul>
 </section>
@@ -221,10 +222,10 @@ sequenceDiagram
   participant S as Sessions
   participant Ac as Accounts
   participant DB as Postgres
-  C->>S: { reactivate? } + cookie de aparelho
-  Note over S: CSRF · limite 10/min por IP · SHA-256 do token
-  S->>DB: última sessão do aparelho (trava a conta)
-  alt sem cookie, token novo ou conta excluída
+  C->>S: { deviceToken?, reactivate? }
+  Note over S: limite 10/min por IP · verifica o JWT do aparelho
+  S->>DB: última sessão do did (trava a conta)
+  alt sem token, did desconhecido ou conta excluída
     S->>Ac: createImplicit
     Ac->>DB: insert account
     S->>DB: insert session
@@ -237,25 +238,25 @@ sequenceDiagram
   else ativa com sessão revogada
     S->>DB: insert session (mesma conta)
   else ativa com sessão ativa
-    S->>DB: troca o hash de sessão · expires_at
+    S->>DB: renova expires_at
   end
-  S-->>C: 200 account · session · created + Set-Cookie
+  S-->>C: 200 SessionResponse (accessToken · deviceToken)
 </pre>
 
-  <h3>Guards de CSRF e sessão</h3>
+  <h3>Guard de sessão</h3>
 <pre class="mermaid">
 sequenceDiagram
   actor C as Web
-  participant X as CsrfGuard
   participant G as SessionGuard
+  participant T as TokenService
   participant DB as Postgres
   participant H as Controller
-  C->>X: chamada com cookie
-  alt muda dados e origem recusada
-    X-->>C: 403 csrf_rejected
-  else origem aceita
-    X->>G: segue
-    G->>DB: hash conhecido · não revogada · não vencida · conta active
+  C->>G: Authorization Bearer accessToken
+  G->>T: verify(token, access)
+  alt assinatura, validade ou tipo recusados
+    G-->>C: 401 unauthorized
+  else token íntegro
+    G->>DB: sid não revogado · não vencido · conta active
     alt falhou
       G-->>C: 401 unauthorized
     else ok
@@ -347,9 +348,9 @@ sequenceDiagram
   participant S as Sessions
   participant DB as Postgres
   C->>S: DELETE /v1/sessions/current
-  S->>DB: revoked_at=now() (hash do aparelho fica)
-  S-->>C: 204 · limpa o cookie de sessão
-  Note over C: grava signedOut
+  S->>DB: revoked_at=now() (device_id fica)
+  S-->>C: 204
+  Note over C: descarta o accessToken · grava signedOut
 </pre>
 
   <h3>F08 · Desativar</h3>
@@ -361,8 +362,8 @@ sequenceDiagram
   C->>C: confirma
   C->>Ac: POST /v1/me/deactivate
   Ac->>DB: transação: status=deactivated · revoga todas as sessões
-  Ac-->>C: 204 · limpa o cookie de sessão
-  Note over C: grava signedOut
+  Ac-->>C: 204
+  Note over C: descarta o accessToken · grava signedOut
 </pre>
 
   <h3>F08 · Excluir</h3>
@@ -376,8 +377,8 @@ sequenceDiagram
   C->>Ac: DELETE /v1/me
   Ac->>DB: transação: status=deleted · limpa dados e hashes · revoga sessões · soft-delete foto
   Ac->>St: apaga o objeto, se houver
-  Ac-->>C: 204 · limpa os dois cookies
-  Note over C: grava signedOut
+  Ac-->>C: 204
+  Note over C: apaga os dois tokens · grava signedOut
 </pre>
 </section>
 
@@ -410,8 +411,7 @@ classDiagram
     +bigint id PK
     +uuid public_id UK
     +bigint account_id FK
-    +bytea device_token_hash
-    +bytea session_token_hash UK
+    +uuid device_id
     +text user_agent
     +inet ip
     +timestamptz created_at
@@ -454,15 +454,15 @@ classDiagram
       <tr><td>F05</td><td>Sem banco: <code>localStorage['clozzy.tema']</code>.</td></tr>
       <tr><td>F06</td><td>Somente leitura.</td></tr>
       <tr><td>F07</td><td>Acha a conta pelo hash, revoga a sessão ativa do aparelho e cria outra.</td></tr>
-      <tr><td>F08</td><td>Sair: <code>revoked_at</code>. Desativar: <code>status</code> e revoga todas. Excluir: <code>deleted</code>, limpa dados, <code>device_token_hash</code> e <code>badge_code_hash</code> nulos.</td></tr>
+      <tr><td>F08</td><td>Sair: <code>revoked_at</code>. Desativar: <code>status</code> e revoga todas. Excluir: <code>deleted</code>, limpa dados, <code>device_id</code> e <code>badge_code_hash</code> nulos.</td></tr>
     </tbody>
   </table>
   <h3>No navegador</h3>
   <table>
     <thead><tr><th>Onde</th><th>Chave</th></tr></thead>
     <tbody>
-      <tr><td>Cookie <code>HttpOnly</code></td><td><code>__Host-cz_session</code> · <code>__Secure-cz_device</code></td></tr>
-      <tr><td><code>localStorage</code></td><td><code>clozzy.signedOut</code> · <code>clozzy.tema</code> (sem credencial)</td></tr>
+      <tr><td>Memória</td><td>Token de acesso (JWT)</td></tr>
+      <tr><td><code>localStorage</code></td><td><code>clozzy.deviceToken</code> · <code>clozzy.signedOut</code> · <code>clozzy.tema</code></td></tr>
       <tr><td>Cache Query</td><td><code>['session']</code> · <code>['me']</code> · <code>['badge']</code></td></tr>
     </tbody>
   </table>

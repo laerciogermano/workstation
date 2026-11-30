@@ -9,12 +9,12 @@
 
 <h4>Segurança e privacidade</h4>
 <ul>
-  <li><b>RNF-10</b> Use a sessão do cookie <code>__Host-cz_session</code> no socket. Não coloque token na URL.</li>
+  <li><b>RNF-10</b> Autentique o socket com o JWT de acesso em <code>auth.token</code>. Não coloque token na URL.</li>
   <li><b>RNF-11</b> Limite <code>queue.join</code> a 30 por minuto por conta.</li>
   <li><b>RNF-12</b> Recuse <code>signal</code> acima de 16 KB e texto de chat acima de 500 caracteres.</li>
   <li><b>RNF-13</b> Gere a credencial TURN no servidor, com validade de 1 h.</li>
   <li><b>RNF-14</b> Não grave vídeo nem texto da chamada. A captura da denúncia é a única imagem guardada, sem EXIF.</li>
-  <li><b>RNF-15</b> Não escreva SDP, candidato ICE nem cookie no log.</li>
+  <li><b>RNF-15</b> Não escreva SDP, candidato ICE nem token no log.</li>
   <li><b>RNF-16</b> Decida entre <code>all</code> e <code>relay</code> antes de abrir ao público: em P2P uma pessoa pode ver o IP da outra.</li>
   <li><b>RNF-17</b> Não abra ao público sem aferição de idade e sem fila de análise das denúncias.</li>
 </ul>

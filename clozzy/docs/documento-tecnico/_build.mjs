@@ -101,10 +101,9 @@ const ONLY_EP01 = {
   'Estado': [['- Não adicione biblioteca de estado global no EP01.', '- Não adicione biblioteca de estado global.']],
   'TanStack Query': [['- Defina `staleTime` por consulta. `[\'me\']`: menos que 1 h.', '- Defina `staleTime` por consulta.'], ['- Use `gcTime: 0` no código do crachá.\n', null], ['- Não faça atualização otimista em F08.\n', null]],
   'Desempenho web': [['- Carregue as bibliotecas de QR só em F06 e F07 (`import()`).\n', null]],
-  'Segurança no navegador': [['- Não guarde token, UUID ou código em armazenamento, URL ou log.', '- Não guarde token em armazenamento, URL ou log.'], ['- Não carregue script de terceiro. Sirva o `.wasm` pela própria web.', '- Não carregue script de terceiro.'], ['- Restrinja a câmera com `Permissions-Policy: camera=(self)`.', '- Restrinja câmera e microfone com `Permissions-Policy`: `camera=(self)` e `microphone=(self)`.']],
-  'Contratos REST e validação': [['- Na entrada do EP01, aceite só `meta` vazio.\n', null]],
-  'Erros e logs': [['`authorization` e o código do crachá.', 'e `authorization`.']],
-  'Segurança da API': [['- Guarde só o hash de token e código.', '- Guarde só o hash de token.'], ['- Troque o token na entrada e na entrada por crachá.\n', null]],
+  'Segurança no navegador': [['- Não coloque token ou código em URL ou log.', '- Não coloque token em URL ou log.'], ['- Não carregue script de terceiro. Sirva o `.wasm` pela própria web.', '- Não carregue script de terceiro.'], ['- Restrinja a câmera com `Permissions-Policy: camera=(self)`.', '- Restrinja câmera e microfone com `Permissions-Policy`: `camera=(self)` e `microphone=(self)`.']],
+  'Erros e logs': [['`deviceToken`, `accessToken` e o código do crachá.', '`deviceToken` e `accessToken`.']],
+  'Segurança da API': [['- Guarde no banco só o hash do código do crachá. Não guarde JWT.', '- Não guarde JWT no banco.'], ['- Emita tokens novos na entrada e na entrada por crachá.\n', null]],
   'TypeORM': [['- Trave a conta (`pessimistic_write`) antes de mudar o ciclo de vida.\n', null]],
 }
 function practice(ep, title) {
@@ -249,15 +248,31 @@ function renderTree(entries) {
 }
 const columns = (trees) => `<div class="cols arvore">${trees.map(([name, html]) => `<div><h4>${name}</h4>${html}</div>`).join('')}</div>`
 
+/* diferença entre o código do commit e o plano atual (JWT, sem cookie e sem envelope) */
+const EP01_PENDING = {
+  api: {
+    '+': ['src/auth/token.service.ts', 'src/auth/token.service.spec.ts'],
+    '−': ['src/auth/secret-token.ts', 'src/auth/session-cookie.ts', 'src/common/csrf.guard.ts', 'src/common/envelope.interceptor.ts', 'src/common/empty-meta.dto.ts'],
+  },
+  web: { '+': [], '−': [] },
+}
 function treeEp01() {
   const trees = ['api', 'web'].map((app) => {
-    const files = execFileSync('git', ['ls-tree', '-r', '--name-only', CODE_REF, '.'], { cwd: root, encoding: 'utf8' })
-      .split('\n').filter((f) => f.startsWith(`${app}/`) && !hidden.test(f)).map((f) => [f.slice(app.length + 1), ''])
-    if (!files.length) throw new Error(`sem arquivos de ${app} em ${CODE_REF}`)
-    return [`clozzy/${app}`, renderTree(files)]
+    const files = new Map(execFileSync('git', ['ls-tree', '-r', '--name-only', CODE_REF, '.'], { cwd: root, encoding: 'utf8' })
+      .split('\n').filter((f) => f.startsWith(`${app}/`) && !hidden.test(f)).map((f) => [f.slice(app.length + 1), '']))
+    if (!files.size) throw new Error(`sem arquivos de ${app} em ${CODE_REF}`)
+    for (const [mark, list] of Object.entries(EP01_PENDING[app])) {
+      for (const f of list) {
+        if ((mark === '+') === files.has(f)) throw new Error(`árvore desatualizada: ${mark} ${app}/${f}`)
+        files.set(f, mark)
+      }
+    }
+    return [`clozzy/${app}`, renderTree([...files])]
   })
   return `<ul>
-<li>Código do EP01 no commit <code>${CODE_REF}</code>.</li>
+<li>Base: código do EP01 no commit <code>${CODE_REF}</code>.</li>
+<li>Esse código usa cookie e envelope. O plano atual troca: <ins>+ criar</ins> · <del>− remover</del>.</li>
+<li>Os demais arquivos de sessão e de contrato mudam por dentro (JWT, sem envelope).</li>
 <li>Ocultos: <code>*.module.css</code>, SVG e <code>package-lock.json</code>.</li>
 </ul>${columns(trees)}`
 }
@@ -330,7 +345,7 @@ ${h3('Front-end', group('EP01', 'Front-end'))}${h3('Back-end', group('EP01', 'Ba
     tecnicos: [
       h3('Arquitetura', req('6.1 Arquitetura')),
       h3('Dados', req('6.2 Dados')),
-      h3('Rodar no lab', swaps(markdown(section(plans.EP01, 'Rodar no lab')), [['Confira na tarefa A2 se', 'Confira se']])),
+      h3('Rodar no lab', markdown(section(plans.EP01, 'Rodar no lab'))),
       `<details><summary>Decisões e variáveis de ambiente</summary>${swaps(markdown(section(plans.EP01, 'Decisões')), [['Escolha na tarefa A2 com teste', 'Escolha com teste']])}</details>`,
     ].join(''),
     arvore: treeEp01(),
@@ -365,9 +380,9 @@ function dropRow(html, text) {
 function ep02() {
   const plano = part('EP02', 'plano')
   const scope = swaps(block(plano, 'Escopo'), [['<th>Entrega</th>', '']]).replace(/<td>[\d ·]+<\/td><\/tr>/g, '</tr>')
-  const endpoints = swaps(fill('EP02', part('EP02', 'endpoints')), [['Handshake: JWT em <code>auth.token</code> (nunca na URL), validado como no REST.', 'Handshake: cookie de sessão, validado como no REST.']])
+  const endpoints = fill('EP02', part('EP02', 'endpoints'))
   const tecnicos = [
-    '<ul><li>A sessão é o cookie <code>__Host-cz_session</code>.</li><li>A API é o mesmo monólito NestJS. PostgreSQL guarda só as denúncias.</li></ul>',
+    '<ul><li>A sessão é o JWT de acesso.</li><li>A API é o mesmo monólito NestJS. PostgreSQL guarda só as denúncias.</li></ul>',
     ...['Decisão', 'Escala (10 mil simultâneos)', 'Algoritmo', 'Rápido e com qualidade', 'Banda (TURN)', 'coturn'].map((t) => h3(t, markdown(section(plans.EP02, t)))),
     h3('Rodar no lab', fill('EP02', block(plano, 'Rodar no lab'))),
     h3('Proxy do socket', block(plano, 'Proxy do socket')),

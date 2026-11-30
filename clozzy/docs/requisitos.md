@@ -144,7 +144,7 @@
 
 - **RT-10** Tabelas: `accounts`, `sessions` e `media_assets`.
 - **RT-11** `accounts` guarda a versão e o hash do código do crachá.
-- **RT-14** `sessions` guarda somente o hash dos tokens e o vencimento.
+- **RT-14** `sessions` guarda o identificador do aparelho e o vencimento. O banco não guarda JWT.
 - **RT-12** A API expõe somente identificadores UUID.
 - **RT-13** Situações da conta: `active`, `deactivated` e `deleted`.
 
@@ -160,20 +160,21 @@
 - `POST /v1/me/deactivate`: desativa a conta.
 - `DELETE /v1/me`: exclui a conta.
 - `GET /health/live` e `GET /health/ready`: saúde da API.
-- A API informa o erro em RFC 9457, com `code`.
+- Entrada e saída JSON não têm envelope: o corpo é o payload da rota.
+- O erro usa a RFC 9457, com `code`. `title` em inglês.
 - Nenhum `GET` muda dados.
 
 ### 6.4 Segurança
 
-- **RT-20** Identifique o aparelho por um token aleatório em cookie `HttpOnly`. Guarde no servidor só o hash SHA-256.
-- **RT-21** Use sessão por token opaco em cookie `HttpOnly`, `Secure` e `SameSite=Strict`, com validade de 30 dias no servidor.
-- **RT-22** Web: não guarde credencial no navegador. Guarde só o marcador de saída e o tema.
+- **RT-20** Identifique o aparelho por um JWT de aparelho, com validade de 400 dias.
+- **RT-21** Use sessão por JWT de acesso, com validade de 15 min, no cabeçalho `Authorization: Bearer`. A sessão do servidor vale 30 dias e pode ser revogada.
+- **RT-22** Web: guarde o token de acesso só em memória. No armazenamento, guarde só o token do aparelho, o marcador de saída e o tema. Não use cookie.
 - **RT-23** O código do crachá tem 80 bits e vale como senha. Guarde no banco só o hash.
 - **RT-24** Não coloque token ou código em URL ou log.
 - **RT-25** Limite por IP, por minuto: 100 no geral, 10 aberturas de sessão e 5 entradas por crachá.
 - **RT-26** Foto: JPEG, PNG ou WebP, até 5 MiB. Remova EXIF e salve WebP 512×512.
-- **RT-27** Recuse chamada que muda dados e vem de outra origem.
-- **RT-28** O segredo do crachá tem 32 bytes ou mais e fica fora do Git.
+- **RT-27** Assine o JWT com HS256. Confira assinatura, algoritmo, vencimento e tipo.
+- **RT-28** O segredo do crachá e o segredo do JWT têm 32 bytes ou mais, são diferentes e ficam fora do Git.
 
 ### 6.5 Qualidade
 
@@ -186,7 +187,7 @@
 - F01–F08 funcionam na web com a API real, no celular e no desktop, nos dois temas.
 - As telas seguem o hi-fi do EP01, salvo os conflitos resolvidos e as decisões do plano.
 - `typecheck`, `lint`, testes, build, BDD e Playwright passam no CI, sem simulação da API.
-- Nenhuma credencial aparece no armazenamento do navegador.
+- No armazenamento do navegador, a única credencial é o token do aparelho.
 - O plano do EP01 está atualizado.
 
 ## 8. Fora do EP01
@@ -201,8 +202,10 @@
 ## 9. Riscos antes de abrir ao público
 
 - Não há tela para gerar um novo crachá.
-- Sem crachá, a perda do cookie do aparelho não tem recuperação até o EP21.
-- O cookie do aparelho vence após 400 dias sem uso.
+- Sem crachá, a perda do token do aparelho não tem recuperação até o EP21.
+- O token do aparelho vence após 400 dias sem uso.
+- Safari apaga o armazenamento gravado por script após 7 dias de uso sem interação com o site.
+- XSS pode ler o token do aparelho. Mantenha CSP e nenhum script de terceiro.
 - O prazo de retenção de IP e dados do aparelho precisa de aprovação do jurídico.
 - A publicação exige HTTPS. A câmera só funciona com HTTPS ou localhost.
 
@@ -224,7 +227,7 @@
 - **C-04** F06 usa “Cartão de autenticação”; F07 usa “crachá”. Defina um só nome.
 - **C-05** F07 mostra “uuid”, um termo técnico. A frase também não diz que o aparelho muda de conta.
 - **C-06** F01 anuncia o Random Call; no EP01 a tela de destino é provisória.
-- **C-07** Identificação: a visão cita fingerprint; o EP01 usa um token aleatório em cookie.
+- **C-07** Identificação: a visão cita fingerprint; o EP01 usa um JWT de aparelho.
 - **C-08** Armazenamento S3 do lab: escolha o substituto do MinIO.
 
 ## 12. Estado atual

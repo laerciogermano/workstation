@@ -1,0 +1,673 @@
+<header class="capa">
+  <img src="{{logo}}" alt="Clozzy">
+  <h1>EP02 · Random Call</h1>
+  <p>Design hi-fi, design system e plano de implementação. Data base: 2026-11-29.</p>
+</header>
+
+<table class="situacao">
+  <thead><tr><th>Parte</th><th>Pronto</th><th>Falta</th></tr></thead>
+  <tbody>
+    <tr><td>Design hi-fi</td><td>F01 a F05, no celular e no navegador</td><td>Ligar a chamada de verdade (câmera, par e chat)</td></tr>
+    <tr><td>Design system (React)</td><td>Peças do EP01: botão, avatar, lista, aviso</td><td>Telas do Random Call</td></tr>
+    <tr><td>API</td><td>Sessão e conta do EP01</td><td>Fila, sinalização, TURN e denúncia</td></tr>
+    <tr><td>Web</td><td>Rota <code>/</code> provisória (<code>HomePlaceholder</code>)</td><td><code>RandomCallScreen</code> no lugar da provisória</td></tr>
+    <tr><td>Integração</td><td>—</td><td>Dois navegadores, homologação e teste de carga</td></tr>
+  </tbody>
+</table>
+
+<section id="hifi">
+  <h2><span>1</span>Design hi-fi</h2>
+  <ul>
+    <li>Protótipo navegável do EP02, em celular e navegador, nos temas Preto e Branco preto.</li>
+    <li>Toque em uma tela para navegar. <kbd>←</kbd> <kbd>→</kbd> trocam a tela. <kbd>Esc</kbd> fecha.</li>
+    <li>No celular a chamada fica escura nos dois temas. No navegador a chamada segue o tema. A caixa de permissão segue o tema.</li>
+    <li>Foto no chat, emoji, áudio, seguir e a tela de denúncia são de épicos posteriores. No EP02 o toque avisa onde continua.</li>
+    <li>Onde o hi-fi e o plano divergem, vale o plano (denúncia nesta chamada, chat só de texto). A lista está na seção 3.5.</li>
+    <li>Pessoas e fotos são ilustrativas (Pexels). Uso interno. Ana Júlia e Curitiba representam o par.</li>
+  </ul>
+  {{frame:hifi}}
+</section>
+
+<section id="design-system">
+  <h2><span>2</span>Design system</h2>
+  <ul>
+    <li>Catálogo vivo do código <code>clozzy/web/src/shared/ui</code>. O Random Call ainda não tem tela neste catálogo.</li>
+    <li>A chamada reaproveita <code>Button</code>, <code>IconButton</code>, <code>Avatar</code>, <code>ListRow</code>, <code>Notice</code>, <code>Toast</code> e <code>Icon</code>.</li>
+    <li>Entram em <code>features/random-call</code>: <code>PermissionCard</code> (F01), <code>VideoStage</code>, <code>SelfPip</code>, <code>CallHeader</code>, <code>CallControls</code>, <code>SessionChat</code> e <code>PlusMenu</code> (F05, só celular).</li>
+    <li><code>shared/ui</code> continua sem API, sessão e WebRTC.</li>
+  </ul>
+  {{frame:ds}}
+</section>
+
+<section id="plano">
+  <h2><span>3</span>Plano de implementação</h2>
+  <ul>
+    <li>Precedência: telas, textos e visual seguem o hi-fi. Stack, contratos, dados e código seguem o plano do EP02, em cima da sessão do EP01.</li>
+    <li>A sessão é o JWT de acesso do EP01.</li>
+    <li>Fora do EP02: gravação, histórico de chat, foto no chat (EP06), seguir e Direct, filtros pagos, moderação completa (EP26) e aferição de idade (EP32).</li>
+    <li>Escala de projeto: 10 mil pessoas online ao mesmo tempo.</li>
+  </ul>
+
+  <h3>Decisão</h3>
+  {{plano:Decisão}}
+
+  <h3>Escala</h3>
+  {{plano:Escala (10 mil simultâneos)}}
+
+  <h3>Algoritmo</h3>
+  {{plano:Algoritmo}}
+
+  <h3>Rápido e com qualidade</h3>
+  {{plano:Rápido e com qualidade}}
+
+  <h3>Banda do TURN</h3>
+  {{plano:Banda (TURN)}}
+
+  <h3>coturn</h3>
+  {{plano:coturn}}
+
+  <h3>Escopo</h3>
+  <table>
+    <thead><tr><th>F</th><th>Tela</th><th>API</th><th>Entrega</th></tr></thead>
+    <tbody>
+      <tr><td>F01</td><td><code>PermissionCard</code> · <code>/</code></td><td>Socket aberto. Sem <code>queue.join</code> até liberar câmera e microfone</td><td>3</td></tr>
+      <tr><td>F02</td><td>Chamada · vídeo, PiP, pular, parar, denunciar</td><td><code>queue.join</code> · <code>match.found</code> · <code>signal</code> · <code>call.connected</code></td><td>2 · 3 · 4</td></tr>
+      <tr><td>F03</td><td>Par com mensagens na mesma tela</td><td><code>RTCDataChannel</code></td><td>4</td></tr>
+      <tr><td>F04</td><td>Enviar texto. A ligação continua</td><td>Texto puro, no máximo 500 caracteres</td><td>4</td></tr>
+      <tr><td>F05</td><td><code>PlusMenu</code> · só celular</td><td>Sem API. Foto continua no EP06</td><td>4</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Ordem de execução</h3>
+  {{plano:Ordem de execução}}
+
+  <h3>Rodar no lab</h3>
+  <ul>
+    <li>Suba o lab do EP01 (Postgres, armazenamento, API e web). O Random Call entra nessa API.</li>
+    <li>Câmera e microfone exigem <code>https</code> ou <code>localhost</code>. Use Chrome ou Firefox.</li>
+    <li>Dois navegadores, ou uma janela anônima, formam o par. O Playwright usa câmera falsa.</li>
+  </ul>
+  {{plano:Como utilizar}}
+
+  <h3>Proxy do socket</h3>
+  <ul>
+    <li><code>deploy/nginx-clozzy.conf</code> hoje serve arquivo estático. O proxy da API ganha <code>/socket.io/</code> com <code>Upgrade</code> e <code>Connection</code>.</li>
+    <li><code>proxy_read_timeout</code> fica maior que o ping do Socket.IO. <code>worker_connections</code> comporta as 10 mil conexões (cada socket usa duas).</li>
+  </ul>
+
+  <h3>Viabilidade e riscos</h3>
+  {{plano:Riscos}}
+
+  <h3>Rollback</h3>
+  {{plano:Rollback}}
+</section>
+
+<section id="arquitetura">
+  <h2><span>3.1</span>Arquitetura de componentes</h2>
+
+  <h3>Módulos da API</h3>
+<pre class="mermaid">
+flowchart LR
+  G["RandomCallGateway"] --> M["MatchmakingService"]
+  G --> R["MatchRegistry"]
+  G --> I["IceService"]
+  Rep["ReportsController"] --> Rs["ReportsService"]
+  Rs --> St["StorageModule"]
+  Rs --> DB["Postgres"]
+  G --> Au["AuthModule"]
+  M --> R
+</pre>
+  <table>
+    <thead><tr><th>Módulo</th><th>Faz</th><th>Não faz</th></tr></thead>
+    <tbody>
+      <tr><td><code>RandomCallGateway</code></td><td>Autentica o JWT, limita, recebe a fila e repassa o SDP/ICE</td><td>Guarda o texto do chat</td></tr>
+      <tr><td><code>MatchmakingService</code></td><td>Fila em memória e as regras de pareamento. Puro, sem I/O</td><td>Abre socket nem lê o banco no meio do <code>pick</code></td></tr>
+      <tr><td><code>MatchRegistry</code></td><td>Pares ativos, pares recentes e o tempo de 8 s</td><td>Persiste a chamada</td></tr>
+      <tr><td><code>IceService</code></td><td>STUN e credencial TURN de 1 h. Porta trocável</td><td>Encaminha mídia</td></tr>
+      <tr><td><code>ReportsController</code></td><td><code>POST /v1/random-call/reports</code></td><td>Mostra fila de moderação</td></tr>
+      <tr><td><code>ReportsService</code></td><td>Grava a denúncia, a captura e a lista de quem nunca mais se encontra</td><td>Analisa o vídeo ao vivo</td></tr>
+    </tbody>
+  </table>
+  {{plano:Componentes}}
+
+  <h3>Camadas da web</h3>
+<pre class="mermaid">
+flowchart LR
+  App["app<br/>rota / · AppShell"] --> F["features/random-call<br/>RandomCallScreen · hooks"]
+  F --> UI["shared/ui"]
+  F --> Sig["signaling.ts · peer.ts"]
+  F --> Auth["shared/auth<br/>JWT de acesso"]
+  Sig -->|"Socket.IO · /socket.io"| API["API"]
+  Sig -->|"vídeo · áudio · chat"| Peer["outro navegador"]
+</pre>
+  <ul>
+    <li>Direção de import: <code>shared</code> → <code>features</code> → <code>app</code>.</li>
+    <li><code>useRandomCall</code> é o único lugar que muda o estado da chamada.</li>
+    <li>Estados: <code>permission</code>, <code>denied</code>, <code>waiting</code>, <code>connecting</code>, <code>connected</code>, <code>stopped</code>.</li>
+  </ul>
+</section>
+
+<section id="endpoints">
+  <h2><span>3.2</span>Endpoints e contratos</h2>
+  <ul>
+    <li>A pessoa já tem sessão do EP01. A web envia o token de acesso em <code>auth.token</code> no handshake do Socket.IO. O REST usa <code>Authorization: Bearer</code>.</li>
+    <li>O token fica fora da URL. O token de acesso fica só em memória.</li>
+    <li>Na reconexão, a web envia um token de acesso válido.</li>
+    <li>Todo evento de chamada leva <code>matchId</code>. Evento de match antigo é ignorado.</li>
+    <li><code>RANDOM_CALL_ENABLED=false</code> recusa a fila. A web esconde a entrada.</li>
+  </ul>
+
+  <h3>Mapa</h3>
+  {{plano:Contrato}}
+
+  <h3>Corpo da denúncia</h3>
+  <ul>
+    <li><code>POST /v1/random-call/reports</code> com <code>{ matchId, reason, frame? }</code>.</li>
+    <li><code>matchId</code> é UUID do par em memória. <code>reason</code> é texto, até 280 caracteres.</li>
+    <li><code>frame</code> é opcional: um quadro do vídeo remoto, JPEG ou WebP, até 2 MiB. A API tira o EXIF e grava no armazenamento. A linha guarda <code>evidence_key</code>.</li>
+    <li>Sucesso: <code>201</code> com <code>{ id }</code>. A chamada encerra para os dois com <code>match.ended</code> e <code>reason: reported</code>.</li>
+  </ul>
+  <table>
+    <thead><tr><th>HTTP</th><th><code>code</code></th><th>Quando</th></tr></thead>
+    <tbody>
+      <tr><td>400</td><td><code>validation_error</code></td><td>Corpo inválido, <code>signal</code> acima de 16 KB ou texto de chat acima de 500</td></tr>
+      <tr><td>401</td><td><code>unauthorized</code></td><td>Socket ou REST sem sessão válida</td></tr>
+      <tr><td>403</td><td><code>forbidden</code></td><td>Denúncia de quem não estava no par, ou depois de 10 min</td></tr>
+      <tr><td>403</td><td><code>random_call_disabled</code></td><td><code>RANDOM_CALL_ENABLED=false</code></td></tr>
+      <tr><td>404</td><td><code>match_not_found</code></td><td><code>matchId</code> desconhecido</td></tr>
+      <tr><td>409</td><td><code>not_in_call</code></td><td><code>call.skip</code>, <code>call.stop</code> ou <code>signal</code> sem par ativo</td></tr>
+      <tr><td>413</td><td><code>payload_too_large</code></td><td>Quadro acima de 2 MiB</td></tr>
+      <tr><td>415</td><td><code>unsupported_media_type</code></td><td>Quadro fora de JPEG e WebP</td></tr>
+      <tr><td>429</td><td><code>rate_limited</code></td><td>Mais de 30 <code>queue.join</code> por minuto na conta</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Regras</h3>
+  <table>
+    <thead><tr><th>Evento</th><th>Regra</th></tr></thead>
+    <tbody>
+      <tr><td><code>queue.join</code></td><td>Ack com erro quando a conta está limitada ou a fila está desligada. A lista de exclusão já foi lida do Postgres. A segunda aba da mesma conta derruba a primeira.</td></tr>
+      <tr><td><code>match.found</code></td><td>O mais antigo cria a offer. Os dois recebem o mesmo <code>matchId</code>, o papel, o par (<code>name</code>, <code>city?</code>, <code>avatarUrl?</code>) e <code>iceServers</code>.</td></tr>
+      <tr><td><code>signal</code></td><td>Só encaminha para o outro participante daquele <code>matchId</code>. Descrição ou candidato, até 16 KB.</td></tr>
+      <tr><td><code>call.connected</code></td><td>Métrica. <code>relay: true</code> quando o par escolhido é TURN.</td></tr>
+      <tr><td><code>call.skip</code></td><td>Encerra para os dois. Cada cliente manda <code>queue.join</code> de novo.</td></tr>
+      <tr><td><code>call.stop</code></td><td>Quem parou sai da fila e fica em <code>stopped</code>. O outro recebe <code>match.ended</code> com <code>stopped</code> e volta à fila.</td></tr>
+      <tr><td><code>match.ended</code></td><td><code>skipped</code>, <code>stopped</code>, <code>reported</code>, <code>timeout</code> ou <code>disconnected</code>.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Regras do cliente</h3>
+  <ul>
+    <li>Abra o socket e peça a credencial ICE ao entrar na tela, antes do par.</li>
+    <li><code>getUserMedia</code> uma vez. O mesmo stream atravessa os pulos. Pare as trilhas ao sair da rota.</li>
+    <li><code>RTCPeerConnection</code> nova a cada par. Trickle ICE. Guarde o candidato que chega antes da descrição.</li>
+    <li>480p, 24 fps, <code>maxBitrate</code> de 600 kbps.</li>
+    <li>Sem conexão em 8 s: <code>timeout</code> e os dois voltam à fila. Em <code>disconnected</code>, <code>restartIce</code> após 3 s. Socket fora por 5 s encerra.</li>
+    <li>Aba oculta por 10 s manda <code>queue.leave</code>.</li>
+    <li>Reconexão com atraso aleatório de até 10 s.</li>
+    <li>O chat vai no <code>RTCDataChannel</code>. O servidor não vê o texto. A mensagem morre com a chamada.</li>
+  </ul>
+</section>
+
+<section id="sequencias">
+  <h2><span>3.3</span>Diagramas de sequência</h2>
+
+  <h3>F01 · Permissão</h3>
+<pre class="mermaid">
+sequenceDiagram
+  actor C as Web
+  participant S as Gateway
+  C->>S: handshake com auth.token (JWT)
+  alt sessão inválida
+    S-->>C: unauthorized
+  else sessão válida
+    S-->>C: conectado
+    Note over C: pede câmera e microfone
+    alt pessoa recusa
+      Note over C: denied · sem queue.join
+    else pessoa libera e toca em Continuar
+      C->>S: queue.join
+    end
+  end
+</pre>
+
+  <h3>F02 · Parear</h3>
+<pre class="mermaid">
+{{mermaid-plano:Chamada}}
+</pre>
+
+  <h3>Pular</h3>
+<pre class="mermaid">
+sequenceDiagram
+  actor A as Web A
+  participant S as Gateway
+  actor B as Web B
+  A->>S: call.skip (matchId)
+  S-->>A: match.ended (skipped)
+  S-->>B: match.ended (skipped)
+  A->>S: queue.join
+  B->>S: queue.join
+</pre>
+
+  <h3>Parar</h3>
+<pre class="mermaid">
+sequenceDiagram
+  actor A as Web A
+  participant S as Gateway
+  actor B as Web B
+  A->>S: call.stop (matchId)
+  Note over A: estado stopped · fora da fila
+  S-->>B: match.ended (stopped)
+  B->>S: queue.join
+  A->>S: queue.join
+  Note over A: o botão Voltar entra de novo
+</pre>
+
+  <h3>Tempo esgotado</h3>
+<pre class="mermaid">
+sequenceDiagram
+  participant R as MatchRegistry
+  actor A as Web A
+  actor B as Web B
+  Note over R: 8 s sem call.connected
+  R-->>A: match.ended (timeout)
+  R-->>B: match.ended (timeout)
+  A->>R: queue.join
+  B->>R: queue.join
+</pre>
+
+  <h3>Denúncia</h3>
+<pre class="mermaid">
+sequenceDiagram
+  actor A as Web A
+  participant Rep as Reports
+  participant St as Storage
+  participant DB as Postgres
+  participant S as Gateway
+  actor B as Web B
+  A->>Rep: POST /v1/random-call/reports
+  opt veio um quadro
+    Rep->>St: put sem EXIF
+  end
+  Rep->>DB: insert random_call_reports
+  Rep->>S: encerra o match
+  S-->>A: match.ended (reported)
+  S-->>B: match.ended (reported)
+  Note over DB: os dois entram na exclusão um do outro
+</pre>
+</section>
+
+<section id="modelagem">
+  <h2><span>3.4</span>Modelagem de dados</h2>
+  <ul>
+    <li>PostgreSQL, mesmo schema do EP01. A fila e a chamada não têm tabela.</li>
+    <li>O banco guarda denúncia. A captura fica no armazenamento de objetos. A linha guarda a chave.</li>
+    <li><code>match_id</code> é o UUID do par em memória. Não há chave estrangeira para uma chamada.</li>
+  </ul>
+
+  <h3>Diagrama</h3>
+<pre class="mermaid">
+classDiagram
+  direction TB
+  class accounts {
+    +bigint id PK
+    +uuid public_id UK
+  }
+  class random_call_reports {
+    +bigint id PK
+    +uuid public_id UK
+    +uuid match_id
+    +bigint reporter_id FK
+    +bigint reported_id FK
+    +text reason
+    +text evidence_key
+    +timestamptz created_at
+  }
+  class MatchQueue {
+    +Map accountId Waiter
+    +join()
+    +pick()
+    +leave()
+    +tick()
+  }
+  class MatchRegistry {
+    +matchId
+    +offerAccountId
+    +answerAccountId
+    +expiresAt
+  }
+  accounts "1" --> "0..*" random_call_reports : reporter_id
+  accounts "1" --> "0..*" random_call_reports : reported_id
+</pre>
+
+  <h3>Dicionário</h3>
+  <table>
+    <thead><tr><th>Coluna</th><th>Regra</th></tr></thead>
+    <tbody>
+      <tr><td><code>id</code></td><td><code>bigint</code> gerado. Uso interno.</td></tr>
+      <tr><td><code>public_id</code></td><td>UUID único. É o <code>id</code> da resposta <code>201</code>.</td></tr>
+      <tr><td><code>match_id</code></td><td>UUID do par. Índice para achar a denúncia daquela chamada.</td></tr>
+      <tr><td><code>reporter_id</code> · <code>reported_id</code></td><td>Contas do EP01. Os dois são obrigatórios e diferentes.</td></tr>
+      <tr><td><code>reason</code></td><td>Texto até 280 caracteres.</td></tr>
+      <tr><td><code>evidence_key</code></td><td>Nulo quando não houve quadro. A chave aponta para o objeto.</td></tr>
+      <tr><td><code>created_at</code></td><td>Hora do servidor. A denúncia vale até 10 min depois do par.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Memória do processo</h3>
+  <table>
+    <thead><tr><th>Estrutura</th><th>Vive</th><th>Some</th></tr></thead>
+    <tbody>
+      <tr><td><code>MatchQueue</code></td><td>Enquanto a pessoa espera</td><td><code>queue.leave</code>, par formado, stop, desconexão, reinício da API</td></tr>
+      <tr><td><code>MatchRegistry</code></td><td>Durante o par e por 10 min, para a denúncia</td><td>Depois da janela de denúncia</td></tr>
+      <tr><td>Pares recentes</td><td>10 min, para não repetir o encontro</td><td>O <code>tick</code> apaga o que passou de 10 min</td></tr>
+      <tr><td>Chat</td><td>No <code>RTCDataChannel</code>, nos dois navegadores</td><td>Com o par. Não há linha no banco</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Consulta da exclusão</h3>
+  <p>Carregar uma vez, na conexão, antes de qualquer <code>join</code>.</p>
+<pre><code>select reported_id as other_id
+  from clozzy.random_call_reports
+ where reporter_id = $1
+union
+select reporter_id
+  from clozzy.random_call_reports
+ where reported_id = $1</code></pre>
+  <ul>
+    <li>Índice em <code>reporter_id</code> e índice em <code>reported_id</code>.</li>
+    <li>Quem denunciou e quem foi denunciado ficam de fora um do outro.</li>
+  </ul>
+
+  <h3>No navegador</h3>
+  <table>
+    <thead><tr><th>Onde</th><th>O quê</th></tr></thead>
+    <tbody>
+      <tr><td>Memória da web</td><td>Token de acesso (JWT), já entregue pelo EP01</td></tr>
+      <tr><td>Memória do hook</td><td>Stream local, <code>RTCPeerConnection</code>, mensagens da chamada, posição do PiP</td></tr>
+      <tr><td>Fora do armazenamento</td><td>Token de acesso, SDP, credencial TURN e texto do chat</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="requisitos">
+  <h2><span>3.5</span>Requisitos negociais e técnicos</h2>
+
+  <h3>Objetivo</h3>
+  <ul>
+    <li>Duas pessoas se veem e se ouvem ao acaso, em vídeo, com pouco tempo de espera.</li>
+    <li>A conversa escrita fica na mesma tela e acaba com a chamada.</li>
+    <li>Qualquer uma pula, para ou denuncia.</li>
+  </ul>
+
+  <h3>Regras de negócio</h3>
+  <ul>
+    <li><b>RN-01</b> A chamada é 1 a 1. A mídia vai de navegador a navegador.</li>
+    <li><b>RN-02</b> A pessoa só entra na fila depois de liberar câmera e microfone.</li>
+    <li><b>RN-03</b> A própria conta nunca forma par consigo. Duas abas contam como uma conta: a conexão nova fica, a antiga cai.</li>
+    <li><b>RN-04</b> Quem denunciou ou foi denunciado não se encontra de novo.</li>
+    <li><b>RN-05</b> A mesma região (UF do IP) tem preferência. Depois de 2 s, qualquer região serve.</li>
+    <li><b>RN-06</b> Um par recém-visto espera 10 s para se repetir, e fica bloqueado por 10 min enquanto houver outra opção.</li>
+    <li><b>RN-07</b> Pular devolve as duas pessoas à fila. Parar tira quem parou da fila e devolve a outra.</li>
+    <li><b>RN-08</b> O texto da chamada não vira mensagem do Direct e o vídeo não fica gravado.</li>
+    <li><b>RN-09</b> A denúncia encerra a chamada na hora e guarda o caso para a moderação.</li>
+  </ul>
+
+  <h3>F01 — Entrada com permissão</h3>
+  <ul>
+    <li>A chamada já aparece montada, sem tela de boas-vindas.</li>
+    <li>Título da caixa: “libere câmera e microfone”.</li>
+    <li>Texto: “precisamos disso para abrir sua prévia e te conectar na chamada”.</li>
+    <li>Linhas <b>Câmera</b> e <b>Microfone</b>, cada uma com <b>Permitir</b>.</li>
+    <li><b>Agora não</b> avisa “Sem liberar, a chamada não começa” e não entra na fila.</li>
+    <li><b>Continuar</b> entra na chamada. Aviso fixo: “sem liberar, a chamada não começa”.</li>
+    <li>Até liberar, o quadro local fica preto e o relógio marca 00:00.</li>
+    <li>No celular, o perfil mostra “Aguardando” e “ninguém ainda”.</li>
+    <li>No navegador, o chat da direita fica apagado e sem toque. O aviso é “as mensagens aparecem aqui depois de liberar”.</li>
+  </ul>
+
+  <h3>F02 — Chamada</h3>
+  <ul>
+    <li>O vídeo remoto ocupa a altura máxima. O quadro “você” é um PiP lateral e arrastável.</li>
+    <li>No celular a tela é cheia, sem menu embaixo. No navegador: menu, palco e chat.</li>
+    <li>Cabeçalho do par: foto, nome e cidade. O relógio corre (no hi-fi, parado em 00:42).</li>
+    <li>Controles: <b>pular</b>, <b>desligar</b>, <b>câmera</b>, <b>mudo</b> e <b>denunciar</b>. <b>Configurações</b> abre a conta do EP01.</li>
+    <li>No navegador a barra é <b>Pular</b>, <b>Stop</b> e <b>Denunciar</b>.</li>
+    <li><b>Pular</b> avisa “Nova pessoa na chamada”.</li>
+    <li><b>Desligar</b> pausa e vira o botão verde <b>voltar</b>, que entra de novo na fila.</li>
+    <li>Câmera e mudo alternam na própria chamada.</li>
+    <li>Sem mensagens, o navegador mostra “As mensagens ficam só nesta chamada.”</li>
+  </ul>
+
+  <h3>F03 — Pareado</h3>
+  <ul>
+    <li>As mensagens aparecem sobre o vídeo no celular e na coluna de chat no navegador.</li>
+    <li>O hi-fi mostra “oi” da outra pessoa e “e aí” de quem usa.</li>
+    <li>Aviso no navegador: “O vídeo da ligação não fica salvo na conversa.”</li>
+  </ul>
+
+  <h3>F04 — Enviar mensagem</h3>
+  <ul>
+    <li>O campo aceita texto. No hi-fi o placeholder da resposta é “escrever…”.</li>
+    <li><b>Enviar</b> publica o balão e a ligação continua na mesma página.</li>
+    <li>Aviso: “A mensagem fica nesta chamada. A ligação continua.”</li>
+    <li>No EP02 a caixa é só texto. Áudio continua no EP08 e emoji no EP09.</li>
+  </ul>
+
+  <h3>F05 — Menu do +</h3>
+  <ul>
+    <li>Só no celular. O <b>+</b> abre a bola <b>Foto</b> e o botão vira fechar.</li>
+    <li>Foto segue para o EP06. No EP02 o toque avisa isso.</li>
+    <li>No navegador esta tela repete o par da F03.</li>
+  </ul>
+
+  <h3>Conflitos</h3>
+  <ul>
+    <li><b>C-01</b> O hi-fi manda <b>Denunciar</b> para uma tela de outro épico. A denúncia do EP02 é <code>POST /v1/random-call/reports</code>, na própria chamada.</li>
+    <li><b>C-02</b> O menu do hi-fi mostra épicos posteriores. A entrega liga Random Call e Configurações. O restante continua como aviso.</li>
+    <li><b>C-03</b> Nome, cidade e foto do hi-fi são ilustração. No produto vêm de <code>peer</code> em <code>match.found</code>.</li>
+    <li><b>C-04</b> No celular o hi-fi usa uma foto no lugar da câmera. No produto os dois quadros são a câmera.</li>
+  </ul>
+</section>
+
+<section id="arvore">
+  <h2><span>3.6</span>Árvore de arquivos</h2>
+  <ul>
+    <li>Código de hoje mais o que o EP02 cria: <ins>+ criar</ins> · <mark>~ alterar</mark>.</li>
+    <li>Sem marca: o arquivo fica como está.</li>
+    <li>Ocultos: <code>*.module.css</code>, SVG e <code>package-lock.json</code>.</li>
+  </ul>
+  <div class="cols arvore">
+    <div><h4>clozzy/api</h4>{{arvore:api}}</div>
+    <div><h4>clozzy/web</h4>{{arvore:web}}</div>
+  </div>
+  <ul>
+    <li>Fora das duas pastas: <ins>+ deploy/turnserver.conf</ins> (coturn) e <mark>~ deploy/nginx-clozzy.conf</mark> (proxy <code>/socket.io</code> com <code>Upgrade</code>).</li>
+    <li>Dependências novas: <code>@nestjs/websockets</code>, <code>@nestjs/platform-socket.io</code>, <code>socket.io</code>, <code>socket.io-client</code>.</li>
+  </ul>
+</section>
+
+<section id="bdd">
+  <h2><span>3.7</span>BDD · F01 a F05 do hi-fi</h2>
+  <ul>
+    <li>Um bloco por função do hi-fi. Telas, textos e botões do hi-fi no EP02.</li>
+    <li>Fila, tempos e erros que o hi-fi não desenha ficam no aceite da API, abaixo, e nos contratos (3.2).</li>
+  </ul>
+
+  <h3>F01 · Permissão</h3>
+<pre><code>Cenário: pedir câmera e microfone
+  Quando abro o Random Call
+  Então vejo "libere câmera e microfone"
+  E vejo "precisamos disso para abrir sua prévia e te conectar na chamada"
+  E vejo "Câmera", "Microfone", "Agora não" e "Continuar"
+  E vejo "sem liberar, a chamada não começa"
+
+Cenário: recusar a liberação
+  Quando toco em "Agora não"
+  Então vejo "Sem liberar, a chamada não começa"
+  E não entro na fila
+
+Cenário: continuar
+  Dado câmera e microfone liberados
+  Quando toco em "Continuar"
+  Então vejo a chamada
+  E o quadro "você" aparece
+
+Cenário: espera no celular
+  Dado a caixa de permissão no celular
+  Então vejo "Aguardando" e "ninguém ainda"
+  E o relógio marca "00:00"</code></pre>
+
+  <h3>F02 · Chamada</h3>
+<pre><code>Cenário: ver o par
+  Dado que estou na chamada
+  Então vejo o vídeo remoto em tela cheia
+  E vejo o quadro "você", que posso arrastar
+  E vejo o nome do par, a cidade e o tempo da chamada
+
+Cenário: pular
+  Quando toco em "pular"
+  Então vejo "Nova pessoa na chamada"
+  E os dois saem deste par e voltam à fila
+
+Cenário: desligar e voltar
+  Quando toco em "desligar"
+  Então o botão fica "voltar"
+  E eu saio da fila
+  Quando toco em "voltar"
+  Então entro na fila de novo
+
+Cenário: abrir as configurações
+  Quando toco em "configurações"
+  Então vejo as Configurações da conta
+
+Cenário: celular sem menu
+  Dado a chamada no celular
+  Então não vejo o menu embaixo
+
+Cenário: navegador com chat ao lado
+  Dado a chamada no navegador
+  Então vejo o menu, o vídeo e o chat
+  E vejo "As mensagens ficam só nesta chamada."</code></pre>
+
+  <h3>F03 · Mensagens do par</h3>
+<pre><code>Cenário: conversa na chamada
+  Dado um par com mensagens
+  Então vejo "oi" e "e aí" na mesma tela do vídeo
+  E vejo "O vídeo da ligação não fica salvo na conversa."</code></pre>
+
+  <h3>F04 · Enviar</h3>
+<pre><code>Cenário: enviar texto
+  Quando escrevo uma mensagem e toco em "Enviar"
+  Então a mensagem aparece na chamada
+  E a ligação continua
+  E vejo "A mensagem fica nesta chamada. A ligação continua."
+
+Cenário: caixa só de texto
+  Dado o Random Call no EP02
+  Então a caixa de mensagem não oferece áudio nem emoji</code></pre>
+
+  <h3>F05 · Menu do +</h3>
+<pre><code>Cenário: abrir o menu no celular
+  Quando toco em "+"
+  Então vejo "Foto"
+  E o "+" vira fechar
+
+Cenário: foto em outro épico
+  Quando toco em "Foto"
+  Então vejo que a foto continua no épico de fotos do Direct
+
+Cenário: navegador
+  Dado o menu do "+" no navegador
+  Então vejo a mesma chamada da tela de mensagens</code></pre>
+
+  <h3>Aceite da API</h3>
+  {{plano:BDDs}}
+</section>
+
+<section id="praticas">
+  <h2><span>3.8</span>Boas práticas</h2>
+  <ul>
+    <li>As regras de escrita, TypeScript, React, Nest, teste e Git do EP01 valem neste épico.</li>
+    <li>As regras abaixo são as do Random Call. Quebrar uma exige motivo no commit.</li>
+  </ul>
+
+  <h3>Mídia</h3>
+  <ul>
+    <li>A mídia não passa pela API. A API só pareia e encaminha SDP e ICE.</li>
+    <li>Peça câmera e microfone uma vez e reutilize o <code>MediaStream</code> entre pulos.</li>
+    <li>Crie uma <code>RTCPeerConnection</code> por par e feche a anterior antes de abrir a próxima.</li>
+    <li>Use trickle ICE. Enfileire o candidato que chegar antes de <code>setRemoteDescription</code>.</li>
+    <li>Trave 480p, 24 fps e 600 kbps. Ajuste fino só com medição em 4G.</li>
+    <li>Em <code>disconnected</code>, chame <code>restartIce</code> uma vez, após 3 s. Não recrie o par em loop.</li>
+    <li>Pare as trilhas no cleanup da rota, inclusive no botão voltar do navegador.</li>
+    <li>O quadro remoto e o PiP mostram a câmera. Foto ilustrativa fica no hi-fi.</li>
+  </ul>
+
+  <h3>Sinalização</h3>
+  <ul>
+    <li>Socket.IO só com websocket, na mesma origem, com o token de acesso em <code>auth.token</code>.</li>
+    <li>Coloque <code>matchId</code> em todo evento e descarte o que não for o par atual.</li>
+    <li><code>queue.join</code> usa ack. Trate o erro do ack na UI (<code>rate_limited</code>, <code>random_call_disabled</code>, <code>unauthorized</code>).</li>
+    <li>Recuse <code>signal</code> maior que 16 KB no gateway, antes de encaminhar.</li>
+    <li>Não escreva SDP, candidato nem token no log.</li>
+    <li>Espalhe a reconexão com atraso aleatório de até 10 s.</li>
+  </ul>
+
+  <h3>Fila</h3>
+  <ul>
+    <li><code>MatchmakingService</code> não faz I/O. A exclusão entra pronta no <code>join</code>.</li>
+    <li>Nenhum <code>await</code> entre <code>pick</code> e os <code>delete</code>. É o que impede o par duplicado.</li>
+    <li>A mesma conta ocupa um único lugar na fila. A conexão nova substitui a antiga.</li>
+    <li>O relógio do teste é injetado. Não chame <code>Date.now</code> espalhado pela regra.</li>
+    <li>Examine no máximo os 50 mais antigos. O <code>tick</code> roda a cada 500 ms.</li>
+    <li>Redis só entra com duas instâncias da API, atrás da mesma porta <code>MatchQueue</code>.</li>
+  </ul>
+
+  <h3>Chat</h3>
+  <ul>
+    <li>Texto puro no <code>RTCDataChannel</code>, no máximo 500 caracteres.</li>
+    <li>Mostre o texto como texto. Não interprete HTML.</li>
+    <li>Apague as mensagens quando o par acaba. Não grave no banco, no <code>localStorage</code> nem no Direct.</li>
+    <li>Foto, áudio e emoji ficam fora da caixa até os épicos deles.</li>
+  </ul>
+
+  <h3>Denúncia, idade e IP</h3>
+  <ul>
+    <li>Aceite denúncia só de quem está no <code>matchId</code>, até 10 min depois.</li>
+    <li>Grave o quadro sem EXIF. Guarde a chave, não o binário, na linha.</li>
+    <li>A denúncia encerra os dois na hora e os coloca na exclusão mútua.</li>
+    <li>Em P2P um lado consegue ver o IP do outro. <code>RANDOM_CALL_ICE_POLICY=relay</code> força o TURN quando essa decisão estiver tomada. Homologação começa com <code>all</code>.</li>
+    <li>Não abra o Random Call ao público sem a aferição de idade (EP32) e sem fila para ler as denúncias.</li>
+    <li>Credencial TURN dura 1 h, nasce no servidor e não vai para o repositório. <code>TURN_SECRET</code> fica só na API e no coturn.</li>
+  </ul>
+
+  <h3>Cliente</h3>
+  <ul>
+    <li>Modele a tela com a união <code>permission | denied | waiting | connecting | connected | stopped</code>.</li>
+    <li>Permissão negada explica como liberar de novo e não chama <code>queue.join</code>.</li>
+    <li>Aba oculta por 10 s sai da fila, para não parear com alguém que não está olhando.</li>
+    <li><code>RandomCallScreen</code> compõe. <code>VideoStage</code>, <code>SelfPip</code>, <code>SessionChat</code> e <code>CallControls</code> recebem dados por props.</li>
+    <li>O PiP guarda a posição só na memória da visita.</li>
+    <li>No celular a chamada permanece no tema escuro. A caixa de permissão segue o tema escolhido.</li>
+  </ul>
+
+  <h3>Testes</h3>
+  <ul>
+    <li>A fila tem teste de unidade com relógio injetado: região, repetição, exclusão e 15 mil entradas sem conta duplicada.</li>
+    <li>O e2e da API sobe dois clientes Socket.IO e confere <code>offer</code>, <code>answer</code> e o mesmo <code>matchId</code>.</li>
+    <li>O Playwright usa <code>--use-fake-device-for-media-stream</code>. O cenário de câmera negada cobre F01.</li>
+    <li>O teste de carga usa <code>socket.io-client</code>, sem câmera: 15 mil conexões e 500 <code>queue.join</code> por segundo, por 30 min.</li>
+    <li>Meça no homologação, em 4G e Wi-Fi: par em menos de 500 ms com alguém na fila, vídeo em menos de 3 s, falha de conexão abaixo de 3% (p95).</li>
+  </ul>
+
+  <h3>Fontes</h3>
+  <ul>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/API/WebRTC_API">MDN · WebRTC</a></li>
+    <li><a href="https://socket.io/docs/v4/">Socket.IO</a></li>
+    <li><a href="https://docs.nestjs.com/websockets/gateways">NestJS · gateways</a></li>
+    <li><a href="https://github.com/coturn/coturn">coturn</a></li>
+    <li><a href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html">OWASP · sessão</a></li>
+    <li>Plano: <code>implementation-plan/EP-02-random-call.md</code>. Base de sessão: documento do EP01.</li>
+  </ul>
+</section>

@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test'
-import { expect, heading, openFromSettings, test } from './support/app'
+import { expect, goToSettings, heading, openFromSettings, test } from './support/app'
 
 async function nameAndLeave(page: Page) {
   await openFromSettings(page, 'Alterar nome')
@@ -10,8 +10,7 @@ async function nameAndLeave(page: Page) {
 }
 
 async function expectName(page: Page, name: string) {
-  await expect(heading(page, 'Início')).toBeVisible()
-  await page.getByRole('button', { name: 'Configurações' }).click()
+  await goToSettings(page)
   await expect(page.getByRole('textbox', { name: 'seu nome' })).toHaveValue(name)
 }
 

@@ -1,0 +1,48 @@
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: flex;
+  overflow-y: auto;
+  padding: var(--space-3) 20px;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 360px;
+  margin: auto;
+  padding: 20px 18px;
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-2);
+  color: var(--color-ink);
+}
+:global([data-tema='branco-preto']) .card {
+  background: var(--color-surface);
+}
+.title {
+  margin: 0;
+  color: var(--color-title);
+  font: 900 22px/1.05 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.body {
+  margin: 0;
+  color: var(--color-muted);
+  font: var(--type-support);
+}
+.allow {
+  flex: none;
+  min-height: var(--cz-controle-p);
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font: 800 13px/1 var(--font-display);
+}
+.allow:disabled {
+  background: var(--color-chip);
+  color: var(--color-title);
+}

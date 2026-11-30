@@ -20,16 +20,29 @@ export { expect }
 
 export const heading = (page: Page, name: string) => page.getByRole('heading', { name, exact: true })
 
-/** Primeira entrada deste aparelho até a tela inicial. */
+/** Primeira entrada deste aparelho até a tela de entrada (Random Call). */
 export async function enter(page: Page) {
   await page.goto('/')
-  await expect(heading(page, 'Início')).toBeVisible()
+  await expect(heading(page, 'Random Call')).toBeVisible()
+}
+
+/** Do Random Call às Configurações: pelo menu no computador, pelos controles no celular. */
+export async function goToSettings(page: Page) {
+  const rail = page.getByRole('navigation', { name: 'principal' })
+  await expect(heading(page, 'Random Call')).toBeVisible()
+  if (await rail.isVisible()) {
+    await rail.getByRole('link', { name: 'Configurações' }).click()
+  } else {
+    // celular: os controles ficam atrás da caixa de permissão
+    await page.getByRole('button', { name: 'Agora não' }).click()
+    await page.getByRole('button', { name: 'configurações', exact: true }).click()
+  }
+  await expect(page.getByRole('textbox', { name: 'seu nome' })).toBeVisible()
 }
 
 export async function openSettings(page: Page) {
   await enter(page)
-  await page.getByRole('button', { name: 'Configurações' }).click()
-  await expect(page.getByRole('textbox', { name: 'seu nome' })).toBeVisible()
+  await goToSettings(page)
 }
 
 export async function openFromSettings(page: Page, row: string) {

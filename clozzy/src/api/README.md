@@ -1,4 +1,4 @@
-# Clozzy — API (EP01)
+# Clozzy — API (EP01 · EP02)
 
 REST `/v1` em NestJS 12 (ESM), TypeORM 1 e PostgreSQL 18. Como rodar: [`../README.md`](../README.md).
 
@@ -16,12 +16,36 @@ REST `/v1` em NestJS 12 (ESM), TypeORM 1 e PostgreSQL 18. Como rodar: [`../READM
 | `DELETE /v1/sessions/current` | 08 | sessão | 204 | 401 |
 | `POST /v1/me/deactivate` | 08 | sessão | 204 | 401 |
 | `DELETE /v1/me` | 08 | sessão | 204 | 401 |
+| `POST /v1/random-call/reports` | EP02 | sessão | 201 `{ id }` | 400 · 401 · 403 · 404 · 413 · 415 · 429 |
 | `GET /health/live` · `/health/ready` | — | — | 200 | 503 |
 
 - Sessão: `Authorization: Bearer <accessToken>` (15 min). Sem cookie e sem CORS.
 - Resposta sem envelope. Erro em RFC 9457 (`application/problem+json`), com `code`.
 - Token do aparelho (400 dias): só no corpo das rotas de sessão.
 - Entrar de novo no mesmo aparelho **renova** a sessão e mantém o `sid`.
+
+## Random Call (Socket.IO, só websocket)
+
+Handshake com o JWT de acesso em `auth.token`; recusa em `connect_error.data.code`.
+Todo evento de chamada leva `matchId`. Erro de evento volta no ack como `{ code }`.
+
+| Direção | Evento | Dados |
+|---------|--------|-------|
+| C → S | `queue.join` · `queue.leave` | — |
+| S → C | `match.found` | `matchId`, `role`, `peer { name, city?, avatarUrl? }`, `iceServers`, `iceTransportPolicy?` (só com `relay`) |
+| C ↔ S | `signal` | `matchId` + `description` ou `candidate` (≤ 16 KB) |
+| C → S | `call.connected` | `matchId`, `relay` |
+| C → S | `call.skip` · `call.stop` | `matchId` |
+| S → C | `match.ended` | `matchId`, `reason` |
+
+| Variável | Padrão | Uso |
+|----------|--------|-----|
+| `RANDOM_CALL_ENABLED` | `false` | recusa a fila e a denúncia |
+| `RANDOM_CALL_ICE_POLICY` | `all` | `relay` manda a web usar só o TURN |
+| `TURN_HOST` · `TURN_SECRET` | vazios | STUN e credencial TURN de 1 h ([`turnserver.conf`](../../deploy/turnserver.conf)) |
+
+A fila e os pares ficam na memória: uma instância só; o reinício esvazia a fila.
+Região e cidade vêm de `X-Geo-Region` e `X-Geo-City`, definidos pelo proxy e lidos só com `TRUST_PROXY`.
 
 ## Verificar
 
@@ -36,17 +60,18 @@ npm run openapi    # gera openapi.json (atualize web/src/shared/api/types.ts na 
 ```text
 src/
   common/    # ambiente · log · validação · RFC 9457 · limites · saúde
-  database/  # TypeORM · migration do EP01 (schema clozzy)
-  auth/      # TokenService (JWT HS256) · SessionGuard · código do crachá
+  database/  # TypeORM · migrations (schema clozzy)
+  auth/      # TokenService (JWT HS256) · SessionAuthenticator · SessionGuard · código do crachá
   sessions/  # entrar pelo aparelho ou pelo crachá · sair
   accounts/  # /me · foto · desativar · excluir
   media/     # imagem 512×512 WebP sem EXIF · media_assets
   storage/   # porta ObjectStorage → S3
-test/bdd/    # um arquivo por função · limites · migration
+  random-call/ # gateway · fila (matchmaking) · pares (registry) · ICE · denúncias
+test/bdd/    # um arquivo por função do EP01 · ep-02 · limites · migrations
 ```
 
 O compose usa o nome `clozzy-ep01`: não toca nos volumes de composes anteriores.
 
 ## Rollback
 
-`npm run migration:revert` desfaz o schema `clozzy`; `git revert` desfaz o código.
+`RANDOM_CALL_ENABLED=false` desliga o Random Call. `npm run migration:revert` desfaz a última migration (primeiro a do EP02, depois o schema `clozzy`); `git revert` desfaz o código.

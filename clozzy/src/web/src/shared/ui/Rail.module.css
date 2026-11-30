@@ -6,6 +6,7 @@
   width: 232px;
   padding: 20px var(--space-3);
   border-right: 1px solid var(--color-line);
+  overflow-y: auto;
 }
 .always {
   display: flex;
@@ -20,6 +21,7 @@
   margin: 0 0 var(--space-4) 6px;
 }
 .item {
+  flex: none;
   display: flex;
   align-items: center;
   gap: 14px;
@@ -30,6 +32,8 @@
   color: var(--color-muted);
   text-decoration: none;
   font: 800 16px/1.2 var(--font-display);
+  background: transparent;
+  cursor: pointer;
   white-space: nowrap;
   transition:
     border-color var(--cz-dur-rapido),
@@ -43,6 +47,12 @@
 .on svg {
   stroke-width: 2.4;
 }
+.action {
+  justify-content: center;
+  margin-top: var(--space-3);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
 /* no Claro os ícones são pretos e o rosa marca só o selecionado */
 :global([data-tema='branco-preto']) .item svg {
   color: var(--color-title);
@@ -50,10 +60,17 @@
 :global([data-tema='branco-preto']) .on svg {
   color: var(--color-detail);
 }
+:global([data-tema='branco-preto']) .action svg {
+  color: var(--color-accent-ink);
+}
 @media (hover: hover) {
   .item:hover {
     border-color: var(--color-surface-2);
     color: var(--color-title);
+  }
+  .action:hover {
+    color: var(--color-accent-ink);
+    filter: brightness(0.86);
   }
   .on:hover {
     border-color: var(--color-line);

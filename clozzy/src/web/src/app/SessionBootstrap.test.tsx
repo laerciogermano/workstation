@@ -4,7 +4,7 @@ import { expect, test } from 'vitest'
 import { renderApp } from '@/test/render'
 import { problem, server, sessionResponse } from '@/test/server'
 
-const home = () => screen.findByRole('heading', { name: 'Início' })
+const home = () => screen.findByRole('heading', { name: 'Random Call' })
 
 test('F01: conta nova vê a entrada, sem botão, e um toque adianta', async () => {
   server.use(http.post('*/v1/sessions', () => HttpResponse.json(sessionResponse({ created: true }))))
@@ -16,7 +16,7 @@ test('F01: conta nova vê a entrada, sem botão, e um toque adianta', async () =
   expect(screen.queryByRole('button')).toBeNull()
 
   await act(() => new Promise((resolve) => setTimeout(resolve, 50)))
-  expect(screen.queryByRole('heading', { name: 'Início' })).toBeNull()
+  expect(screen.queryByRole('heading', { name: 'Random Call' })).toBeNull()
   fireEvent.click(screen.getByText('Abrindo o Clozzy…'))
   expect(await home()).toBeTruthy()
 })
@@ -33,13 +33,13 @@ test('F01: conta nova segue sozinha depois de 1,8 s', async () => {
   server.use(http.post('*/v1/sessions', () => HttpResponse.json(sessionResponse({ created: true }))))
   const started = Date.now()
   renderApp()
-  expect(await screen.findByRole('heading', { name: 'Início' }, { timeout: 4000 })).toBeTruthy()
+  expect(await screen.findByRole('heading', { name: 'Random Call' }, { timeout: 4000 })).toBeTruthy()
   expect(Date.now() - started).toBeGreaterThanOrEqual(1700)
 })
 
 test('F01: conta existente segue direto', async () => {
   renderApp()
-  expect(await screen.findByRole('heading', { name: 'Início' }, { timeout: 1000 })).toBeTruthy()
+  expect(await screen.findByRole('heading', { name: 'Random Call' }, { timeout: 1000 })).toBeTruthy()
 })
 
 test('F01: falha de rede fica na entrada, com tentar de novo', async () => {

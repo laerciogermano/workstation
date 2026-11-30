@@ -1,5 +1,5 @@
 import { chromium } from '@playwright/test'
-import { createAccount, expect, heading, openSettings, signOut, test } from './support/app'
+import { createAccount, expect, goToSettings, heading, openSettings, signOut, test } from './support/app'
 import { writeQrVideo } from './support/qr'
 
 test('Cenário: entrar pelo código', async ({ page, request }) => {
@@ -16,8 +16,7 @@ test('Cenário: entrar pelo código', async ({ page, request }) => {
 
   await field.fill(code.replaceAll('-', '').toLowerCase())
   await page.getByRole('button', { name: 'Entrar', exact: true }).click()
-  await expect(heading(page, 'Início')).toBeVisible()
-  await page.getByRole('button', { name: 'Configurações' }).click()
+  await goToSettings(page)
   await expect(page.getByRole('textbox', { name: 'seu nome' })).toHaveValue('Dona do crachá')
 
   // o aparelho continua na conta do crachá
@@ -46,8 +45,8 @@ test('Cenário: entrar pelo QR', async ({ browserName, request, baseURL }, testI
     await page.getByRole('button', { name: 'Entrar com crachá' }).click()
     await page.getByRole('button', { name: 'Usar câmera' }).click()
 
-    await expect(heading(page, 'Início')).toBeVisible({ timeout: 15_000 })
-    await page.getByRole('button', { name: 'Configurações' }).click()
+    await expect(heading(page, 'Random Call')).toBeVisible({ timeout: 15_000 })
+    await goToSettings(page)
     await expect(page.getByRole('textbox', { name: 'seu nome' })).toHaveValue('Dona do QR')
     // o leitor (.wasm) é servido pela própria web
     expect(external).toEqual([])

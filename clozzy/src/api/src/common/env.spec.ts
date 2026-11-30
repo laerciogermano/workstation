@@ -24,6 +24,10 @@ describe('validateEnv', () => {
       GLOBAL_RATE_LIMIT: 100,
       SESSIONS_RATE_LIMIT: 10,
       BADGE_RATE_LIMIT: 5,
+      RANDOM_CALL_ENABLED: false,
+      RANDOM_CALL_ICE_POLICY: 'all',
+      TURN_HOST: '',
+      TURN_SECRET: '',
     })
   })
 
@@ -43,6 +47,13 @@ describe('validateEnv', () => {
     expect(() => validateEnv({ ...base, [name]: '' })).toThrow(name)
   })
 
+  it('liga o Random Call com TURN', () => {
+    const turn = { TURN_HOST: 'turn.test', TURN_SECRET: 's'.repeat(32) }
+    expect(validateEnv({ ...base, ...turn, RANDOM_CALL_ENABLED: 'true', RANDOM_CALL_ICE_POLICY: 'relay' })).toMatchObject(
+      { RANDOM_CALL_ENABLED: true, RANDOM_CALL_ICE_POLICY: 'relay', ...turn },
+    )
+  })
+
   it('recusa segredos iguais', () => {
     expect(() => validateEnv({ ...base, JWT_SECRET: base.BADGE_SECRET })).toThrow('diferente')
   })
@@ -60,6 +71,13 @@ describe('validateEnv', () => {
     { JWT_DEVICE_TTL: '0d' },
     { S3_ENDPOINT: 'localhost:9000' },
     { SESSIONS_RATE_LIMIT: '0' },
+    { RANDOM_CALL_ENABLED: 'sim' },
+    { RANDOM_CALL_ICE_POLICY: 'p2p' },
+    { RANDOM_CALL_ICE_POLICY: 'relay' },
+    { TURN_HOST: 'turn.test' },
+    { TURN_HOST: 'turn.test', TURN_SECRET: 'curto' },
+    { TURN_SECRET: 's'.repeat(32) },
+    { TURN_HOST: 'turn:3478', TURN_SECRET: 's'.repeat(32) },
   ])('recusa %o', (raw) => {
     expect(() => validateEnv({ ...base, ...raw })).toThrow()
   })

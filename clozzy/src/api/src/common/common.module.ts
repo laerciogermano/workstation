@@ -45,7 +45,11 @@ const REDACTED = ['req.headers.authorization', '*.deviceToken', '*.accessToken',
           sessions: config.get('SESSIONS_RATE_LIMIT', { infer: true }),
           badge: config.get('BADGE_RATE_LIMIT', { infer: true }),
         }
-        return { throttlers: [{ ttl: ONE_MINUTE_MS, limit: (context) => limits[rateLimitOf(context)] }] }
+        return {
+          throttlers: [{ ttl: ONE_MINUTE_MS, limit: (context) => limits[rateLimitOf(context)] }],
+          // o guard global também alcança o socket, que tem o próprio limite (queue.join)
+          skipIf: (context) => context.getType() !== 'http',
+        }
       },
     }),
   ],

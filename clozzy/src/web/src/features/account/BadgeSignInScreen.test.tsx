@@ -40,7 +40,7 @@ test('F07: o código abre a conta do crachá', async () => {
   await openSignedOut()
   await typeCode('7k3m9qxt2hfdw8nb')
 
-  expect(await screen.findByRole('heading', { name: 'Início' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { name: 'Random Call' })).toBeTruthy()
   expect(sent).toEqual({ code: '7k3m9qxt2hfdw8nb', reactivate: false, deviceToken: 'anterior' })
   expect(localStorage.getItem('clozzy.deviceToken')).toBe('device-do-cracha')
   expect(localStorage.getItem('clozzy.signedOut')).toBeNull()
@@ -66,7 +66,7 @@ test('F07: conta desativada pergunta se reativa', async () => {
   await openSignedOut()
   await typeCode('ABCD')
   fireEvent.click(await screen.findByRole('button', { name: 'reativar' }))
-  expect(await screen.findByRole('heading', { name: 'Início' })).toBeTruthy()
+  expect(await screen.findByRole('heading', { name: 'Random Call' })).toBeTruthy()
   expect(seen).toEqual([false, true])
 })
 

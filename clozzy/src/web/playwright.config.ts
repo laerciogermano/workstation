@@ -5,6 +5,29 @@ const api = process.env.API_ORIGIN ?? 'http://localhost:3000'
 const reuseExistingServer = !process.env.CI
 // os limites têm teste próprio na API: aqui cada cenário abre contas novas
 const limits = { GLOBAL_RATE_LIMIT: '10000', SESSIONS_RATE_LIMIT: '10000', BADGE_RATE_LIMIT: '10000' }
+// os dois navegadores do cenário estão na mesma máquina: sem STUN nem TURN
+const randomCall = { RANDOM_CALL_ENABLED: 'true', RANDOM_CALL_ICE_POLICY: 'all', TURN_HOST: '', TURN_SECRET: '' }
+const RANDOM_CALL = /ep-02-random-call/
+
+/** Chrome e Firefox com câmera e microfone falsos. */
+const fakeCamera = {
+  chromium: {
+    ...devices['Desktop Chrome'],
+    permissions: ['camera', 'microphone'],
+    launchOptions: { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] },
+  },
+  firefox: {
+    ...devices['Desktop Firefox'],
+    launchOptions: {
+      firefoxUserPrefs: {
+        'media.navigator.streams.fake': true,
+        'media.navigator.permission.disabled': true,
+        'media.peerconnection.ice.loopback': true,
+        'media.peerconnection.ice.obfuscate_host_addresses': false,
+      },
+    },
+  },
+}
 
 /** Exige o compose de `../api` no ar e o `.env` da API (ou as variáveis equivalentes). */
 export default defineConfig({
@@ -13,16 +36,24 @@ export default defineConfig({
   reporter: process.env.CI ? 'github' : 'list',
   use: { baseURL: web, trace: 'retain-on-failure', locale: 'pt-BR' },
   projects: [
-    { name: 'chromium', use: devices['Desktop Chrome'] },
-    { name: 'firefox', use: devices['Desktop Firefox'] },
-    { name: 'webkit', use: devices['Desktop Safari'] },
+    { name: 'chromium', testIgnore: RANDOM_CALL, use: devices['Desktop Chrome'] },
+    { name: 'firefox', testIgnore: RANDOM_CALL, use: devices['Desktop Firefox'] },
+    { name: 'webkit', testIgnore: RANDOM_CALL, use: devices['Desktop Safari'] },
+    // a fila é uma só: um navegador de cada vez, senão os cenários se pareiam entre si
+    { name: 'random-call-chromium', testMatch: RANDOM_CALL, use: fakeCamera.chromium },
+    {
+      name: 'random-call-firefox',
+      testMatch: RANDOM_CALL,
+      dependencies: ['random-call-chromium'],
+      use: fakeCamera.firefox,
+    },
   ],
   webServer: [
     {
       command: 'npm run migration:run && npm start',
       cwd: '../api',
       url: `${api}/health/ready`,
-      env: { ...limits, LOG_LEVEL: 'warn' },
+      env: { ...limits, ...randomCall, LOG_LEVEL: 'warn' },
       reuseExistingServer,
     },
     {

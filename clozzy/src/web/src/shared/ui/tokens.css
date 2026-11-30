@@ -41,6 +41,18 @@
   --size-avatar-lg: 104px;
   --size-avatar-xl: 184px;
   --color-detail: var(--arco);
+  /* chamada: o palco é escuro nos dois temas (Random Call) */
+  --color-call-surface: var(--cz-preto);
+  --color-call-chip: var(--cz-cinza-2);
+  --color-call-chip-dim: var(--cz-cinza-1);
+  --color-call-line: #333333;
+  --color-call-ink: var(--cz-branco);
+  --color-call-muted: #bbbbbb;
+  --color-call-end: #e0161b;
+  --color-call-report: #ff7a00;
+  --color-call-resume: var(--cz-verde-close);
+  /* sobre laranja e verde o texto é preto: com branco o contraste não chega a 4,5:1 */
+  --color-call-on-bright: var(--cz-preto);
   --radius-sm: var(--cz-raio-sm);
   --radius-lg: var(--cz-raio-lg);
   --radius-xl: var(--cz-raio-xl);

@@ -66,7 +66,7 @@ test('F08: excluir apaga o token do aparelho; entrar cria outra conta', async ()
   expect(localStorage.getItem('clozzy.deviceToken')).toBeNull()
 
   fireEvent.click(screen.getByRole('button', { name: 'Entrar' }))
-  await screen.findByRole('heading', { name: 'Início' })
+  await screen.findByRole('heading', { name: 'Random Call' })
   expect(bodies.at(-1)).toEqual({ reactivate: false })
 })
 

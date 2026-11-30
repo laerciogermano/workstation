@@ -7,7 +7,11 @@ export type RailItem = {
   id: string
   label: string
   icon: IconName
-  to: string
+  /** sem rota, a linha é um botão (`onPress`) */
+  to?: string
+  onPress?: () => void
+  /** botão cheio, só com o ícone (criar) */
+  isAction?: boolean
 }
 
 type Props = {
@@ -17,7 +21,7 @@ type Props = {
   always?: boolean
 }
 
-/** Menu lateral do desktop. No celular o EP01 não tem menu. */
+/** Menu lateral do desktop. No celular não há menu. */
 export function Rail({ items, activeId, always }: Props) {
   return (
     <nav className={`${styles.rail} ${always ? styles.always : ''}`} aria-label="principal">
@@ -26,15 +30,29 @@ export function Rail({ items, activeId, always }: Props) {
       </span>
       {items.map((item) => {
         const active = item.id === activeId
-        return (
-          <Link
-            key={item.id}
-            className={`${styles.item} ${active ? styles.on : ''}`}
-            to={item.to}
-            aria-current={active ? 'page' : undefined}
-          >
+        const className = `${styles.item} ${active ? styles.on : ''} ${item.isAction ? styles.action : ''}`
+        const content = (
+          <>
             <Icon name={item.icon} />
-            {item.label}
+            {item.isAction ? null : item.label}
+          </>
+        )
+        if (!item.to) {
+          return (
+            <button
+              key={item.id}
+              type="button"
+              className={className}
+              aria-label={item.isAction ? item.label : undefined}
+              onClick={item.onPress}
+            >
+              {content}
+            </button>
+          )
+        }
+        return (
+          <Link key={item.id} className={className} to={item.to} aria-current={active ? 'page' : undefined}>
+            {content}
           </Link>
         )
       })}

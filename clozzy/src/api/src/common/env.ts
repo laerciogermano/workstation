@@ -19,7 +19,14 @@ export type Env = {
   GLOBAL_RATE_LIMIT: number
   SESSIONS_RATE_LIMIT: number
   BADGE_RATE_LIMIT: number
+  RANDOM_CALL_ENABLED: boolean
+  RANDOM_CALL_ICE_POLICY: IcePolicy
+  /** vazio = sem STUN/TURN (só no lab, na mesma rede) */
+  TURN_HOST: string
+  TURN_SECRET: string
 }
+
+export type IcePolicy = 'all' | 'relay'
 
 const LOG_LEVELS = ['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent']
 const MIN_SECRET_BYTES = 32
@@ -82,6 +89,19 @@ export function validateEnv(raw: Record<string, unknown>): Record<string, unknow
 
   const endpoint = httpUrl('S3_ENDPOINT', read('S3_ENDPOINT', 'http://localhost:9000'))
 
+  // desligado por padrão: abrir ao público exige aferição de idade e análise das denúncias
+  const randomCall = read('RANDOM_CALL_ENABLED', 'false')
+  if (randomCall !== 'true' && randomCall !== 'false') throw new Error('RANDOM_CALL_ENABLED deve ser true ou false')
+
+  const icePolicy = read('RANDOM_CALL_ICE_POLICY', 'all')
+  if (icePolicy !== 'all' && icePolicy !== 'relay') throw new Error('RANDOM_CALL_ICE_POLICY deve ser all ou relay')
+
+  const turnHost = read('TURN_HOST')
+  if (turnHost && !/^[a-z0-9.-]+$/i.test(turnHost)) throw new Error('TURN_HOST deve ser só o nome ou o IP')
+  const turnSecret = turnHost || read('TURN_SECRET') ? secret('TURN_SECRET') : ''
+  if (turnSecret && !turnHost) throw new Error('TURN_HOST é obrigatória com TURN_SECRET')
+  if (icePolicy === 'relay' && !turnHost) throw new Error('RANDOM_CALL_ICE_POLICY=relay exige TURN_HOST')
+
   return {
     ...raw,
     PORT: port,
@@ -102,5 +122,9 @@ export function validateEnv(raw: Record<string, unknown>): Record<string, unknow
     GLOBAL_RATE_LIMIT: positiveInteger('GLOBAL_RATE_LIMIT', 100),
     SESSIONS_RATE_LIMIT: positiveInteger('SESSIONS_RATE_LIMIT', 10),
     BADGE_RATE_LIMIT: positiveInteger('BADGE_RATE_LIMIT', 5),
+    RANDOM_CALL_ENABLED: randomCall === 'true',
+    RANDOM_CALL_ICE_POLICY: icePolicy,
+    TURN_HOST: turnHost,
+    TURN_SECRET: turnSecret,
   }
 }

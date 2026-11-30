@@ -41,7 +41,7 @@ Fundamentos em [`tokens.css`](tokens.css) (`--color-*`, `--type-*`, `--space-*`,
 | Tela | Componente | Peças |
 |------|------------|-------|
 | F01 | `EntryView` (abrindo · saiu · erro · reativar) | `AccountConfirm` |
-| Início | `HomeView` | — |
+| Início (Random Call desligado) | `HomeView` | — |
 | F02 | `SettingsView` | `ProfileCard` · `SettingsMenu` |
 | F03 · F04 · F05 | `AvatarView` · `NameView` · `ThemeView` | — |
 | F06 | `BadgeView` | `IdCard` · `QrCode` |

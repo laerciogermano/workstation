@@ -1,0 +1,66 @@
+.screen {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+.stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-call-surface);
+}
+.hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* celular: a pessoa e o tempo em cima, ao lado do seu quadro */
+.top {
+  position: absolute;
+  z-index: 3;
+  top: var(--space-3);
+  left: var(--space-3);
+  right: calc(90px + var(--space-5));
+  display: flex;
+  gap: var(--space-2);
+}
+.top > :last-child {
+  margin: 0 auto;
+}
+/* conversa à esquerda, controles à direita, caixa embaixo */
+.sheet {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'messages controls'
+    'composer composer';
+  align-items: end;
+  gap: var(--space-3);
+  padding: 0 var(--space-3) var(--space-5);
+}
+.sheet > [role='group'] {
+  grid-area: controls;
+}
+.name {
+  position: absolute;
+  z-index: 3;
+  left: var(--space-4);
+  bottom: 96px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-call-surface);
+  color: var(--color-call-ink);
+  font: var(--type-label);
+}

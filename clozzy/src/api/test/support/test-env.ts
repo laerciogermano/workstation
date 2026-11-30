@@ -39,4 +39,8 @@ export const testEnv = {
   GLOBAL_RATE_LIMIT: '10000',
   SESSIONS_RATE_LIMIT: '10000',
   BADGE_RATE_LIMIT: '10000',
+  RANDOM_CALL_ENABLED: 'true',
+  RANDOM_CALL_ICE_POLICY: 'all',
+  TURN_HOST: 'turn.test',
+  TURN_SECRET: 'segredo-do-turn-so-para-testes-0123456789',
 }

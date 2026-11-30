@@ -1,0 +1,64 @@
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.copy {
+  display: grid;
+  min-width: 0;
+  justify-items: start;
+}
+.name,
+.city {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.city {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+/* sobre o vídeo: escuro nos dois temas */
+.tag {
+  height: 44px;
+  padding: 0 var(--space-4) 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--color-call-surface);
+  color: var(--color-call-ink);
+}
+.tag > :first-child {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  background: var(--color-call-chip);
+  color: var(--color-call-ink);
+}
+.tag .name {
+  font: 800 13px/1.2 var(--font-display);
+}
+.tag .city {
+  color: var(--color-call-muted);
+  font: 400 11px/1.2 var(--font-ui);
+}
+.card {
+  gap: var(--space-3);
+  padding: 10px var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-2);
+}
+.card .name {
+  color: var(--color-title);
+  font: var(--type-name);
+}
+.card .city {
+  margin-top: 3px;
+  padding: 3px 9px 3px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--color-chip);
+  color: var(--color-title);
+  font: 700 11px/1.2 var(--font-display);
+}

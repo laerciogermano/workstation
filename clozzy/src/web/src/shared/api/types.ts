@@ -27,3 +27,6 @@ export type SessionResponse = {
 export type Session = Omit<SessionResponse, 'accessToken' | 'deviceToken'>
 
 export type Badge = { code: string }
+
+/** `POST /v1/random-call/reports` */
+export type Report = { id: string }

@@ -18,7 +18,7 @@ export const routes: RouteObject[] = [
       {
         element: <AppShell />,
         children: [
-          { path: '/', lazy: async () => ({ Component: (await import('./HomePlaceholder')).HomePlaceholder }) },
+          { path: '/', lazy: async () => ({ Component: (await import('./Home')).Home }) },
           {
             path: '/conta',
             lazy: async () => ({ Component: (await import('@/features/account/SettingsScreen')).SettingsScreen }),

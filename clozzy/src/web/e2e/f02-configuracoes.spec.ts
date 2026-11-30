@@ -33,13 +33,13 @@ test('Cenário: voltar no celular, sem menu', async ({ page }) => {
   await openSettings(page)
   await expect(page.getByRole('navigation', { name: menu })).toBeHidden()
   await page.getByRole('link', { name: 'voltar' }).click()
-  await expect(heading(page, 'Início')).toBeVisible()
+  await expect(heading(page, 'Random Call')).toBeVisible()
 })
 
-test('Cenário: menu no computador, só nas Configurações', async ({ page }) => {
+test('Cenário: menu no computador, no Random Call e nas Configurações', async ({ page }) => {
   await openSettings(page)
   const rail = page.getByRole('navigation', { name: menu })
-  await expect(rail.getByRole('link')).toHaveText(['Início', 'Configurações'])
+  await expect(rail.getByRole('link')).toHaveText(['Random Call', 'Configurações'])
   await expect(page.getByRole('link', { name: 'voltar' })).toHaveCount(0)
   await page.getByRole('main').getByRole('link', { name: 'Tema' }).click()
   await expect(rail).toHaveCount(0)

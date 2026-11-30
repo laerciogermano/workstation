@@ -33,6 +33,14 @@ export class MediaService {
     return stored
   }
 
+  /** Captura da denúncia: só a chave vai para a linha. */
+  async storeEvidence(matchId: string, input: Buffer): Promise<string> {
+    const body = await this.images.toEvidence(input)
+    const storageKey = `reports/${matchId}/${randomUUID()}.webp`
+    await this.storage.put(storageKey, body, 'image/webp')
+    return storageKey
+  }
+
   async createAsset(db: EntityManager, accountId: string, stored: StoredObject): Promise<string> {
     const asset = await db.save(
       db.create(MediaAsset, { ...stored, accountId, kind: 'avatar', byteSize: String(stored.byteSize) }),

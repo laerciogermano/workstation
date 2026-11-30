@@ -6,7 +6,7 @@ import { MediaService } from './media.service.js'
 
 describe('MediaService', () => {
   const storage = { probe: vi.fn(), put: vi.fn(), delete: vi.fn(), signedGetUrl: vi.fn() }
-  const images = { toAvatar: vi.fn() }
+  const images = { toAvatar: vi.fn(), toEvidence: vi.fn() }
   const service = new MediaService(storage, images)
 
   beforeEach(() => vi.resetAllMocks())
@@ -17,6 +17,13 @@ describe('MediaService', () => {
     expect(stored).toMatchObject({ mimeType: 'image/webp', byteSize: 4 })
     expect(stored.storageKey).toBe(`avatars/conta/${stored.publicId}.webp`)
     expect(storage.put).toHaveBeenCalledWith(stored.storageKey, Buffer.from('webp'), 'image/webp')
+  })
+
+  it('guarda a captura da denúncia numa chave do par', async () => {
+    images.toEvidence.mockResolvedValue(Buffer.from('webp'))
+    const key = await service.storeEvidence('par', Buffer.from('jpeg'))
+    expect(key).toMatch(/^reports\/par\/[0-9a-f-]{36}\.webp$/)
+    expect(storage.put).toHaveBeenCalledWith(key, Buffer.from('webp'), 'image/webp')
   })
 
   it('não grava imagem recusada', async () => {

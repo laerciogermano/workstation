@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import avatar from '../../../../docs/prototipo-hifi/img/selfie-sueter.jpg'
+import { MainMenu, type MenuId } from '@/app/MainMenu'
 import { AccountLayout } from '@/features/account/ui/AccountLayout'
 import type { ConfirmAction, ConfirmState } from '@/features/account/ui/AccountConfirm'
 import { AvatarView } from '@/features/account/ui/AvatarView'
@@ -37,7 +38,7 @@ type ScreenSpec = {
   /** o primeiro é o estado inicial */
   states: string[]
   /** menu lateral na web */
-  nav?: 'inicio' | 'configuracoes'
+  nav?: MenuId
   narrow?: boolean
   render: (context: Context) => ReactNode
 }
@@ -265,7 +266,7 @@ function Frame({ spec, device, label = `${spec.code} ${spec.title}`, name, setNa
       ) : null}
       <div className={device === 'web' ? styles.browser : styles.phone}>
         {device === 'web' ? (
-          <AccountLayout active={spec.nav} narrow={spec.narrow} alwaysRail>
+          <AccountLayout menu={spec.nav ? <MainMenu activeId={spec.nav} always /> : null} narrow={spec.narrow}>
             {content}
           </AccountLayout>
         ) : (

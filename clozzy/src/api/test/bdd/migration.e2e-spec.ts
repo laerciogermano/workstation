@@ -4,7 +4,7 @@ import { typeormOptions } from '../../src/database/typeorm.options.js'
 import { recreateDatabase } from '../support/database.js'
 import { databaseUrl } from '../support/test-env.js'
 
-describe('migration EP01', () => {
+describe('migrations', () => {
   let db: DataSource
   const connect = async () => (db = await new DataSource(typeormOptions(databaseUrl('clozzy_migration_test'))).initialize())
   /** Cada comando do CLI é uma conexão nova (e o `search_path` passa a achar o schema `clozzy`). */
@@ -25,7 +25,12 @@ describe('migration EP01', () => {
 
   it('aplica, reverte e reaplica', async () => {
     await db.runMigrations()
-    await expect(tables()).resolves.toEqual(['accounts', 'media_assets', 'sessions'])
+    await expect(tables()).resolves.toEqual([
+      'accounts',
+      'media_assets',
+      'random_call_reports',
+      'sessions',
+    ])
     await expect(names(`select indexname as name from pg_indexes where schemaname = 'clozzy'`)).resolves.toEqual(
       expect.arrayContaining([
         'accounts_handle_active_uidx',
@@ -35,6 +40,9 @@ describe('migration EP01', () => {
         'sessions_device_active_uidx',
         'sessions_device_idx',
         'media_assets_account_id_idx',
+        'random_call_reports_match_id_idx',
+        'random_call_reports_reporter_id_idx',
+        'random_call_reports_reported_id_idx',
       ]),
     )
     // as entidades batem com o DDL: o TypeORM não proporia mudar colunas
@@ -43,11 +51,15 @@ describe('migration EP01', () => {
 
     await reconnect()
     await expect(db.runMigrations()).resolves.toEqual([])
+    // a de EP02 sai sozinha; a de EP01 leva o schema
+    await db.undoLastMigration()
+    await expect(tables()).resolves.toEqual(['accounts', 'media_assets', 'sessions'])
+    await reconnect()
     await db.undoLastMigration()
     await expect(names(`select nspname as name from pg_namespace where nspname = 'clozzy'`)).resolves.toEqual([])
 
     await reconnect()
-    await expect(db.runMigrations()).resolves.toHaveLength(1)
-    await expect(tables()).resolves.toHaveLength(3)
+    await expect(db.runMigrations()).resolves.toHaveLength(2)
+    await expect(tables()).resolves.toHaveLength(4)
   })
 })

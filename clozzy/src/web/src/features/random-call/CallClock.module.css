@@ -1,0 +1,31 @@
+.clock {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-call-surface);
+  color: var(--color-call-ink);
+  font: 700 12px/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-call-end);
+}
+@media (min-width: 768px) {
+  .clock {
+    position: absolute;
+    z-index: 3;
+    top: var(--space-3);
+    left: var(--space-3);
+    min-height: 28px;
+    padding: 0 var(--space-3);
+    background: var(--color-call-chip);
+  }
+}

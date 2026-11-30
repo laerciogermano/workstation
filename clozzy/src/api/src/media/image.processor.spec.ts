@@ -50,4 +50,21 @@ describe('ImageProcessor', () => {
     const huge = await image(8000, 7000).png({ compressionLevel: 9 }).toBuffer()
     await expect(processor.toAvatar(huge)).rejects.toThrow(BadRequestException)
   })
+
+  it('a captura da denúncia mantém a proporção, limita o tamanho e remove o EXIF', async () => {
+    const input = await image(2000, 1000).jpeg().withExif({ IFD0: { Copyright: 'segredo' } }).toBuffer()
+    const meta = await sharp(await processor.toEvidence(input)).metadata()
+    expect(meta).toMatchObject({ format: 'webp', width: 1280, height: 640 })
+    expect(meta.exif).toBeUndefined()
+  })
+
+  it('a captura não amplia um quadro pequeno', async () => {
+    const out = await processor.toEvidence(await image(320, 240).webp().toBuffer())
+    await expect(sharp(out).metadata()).resolves.toMatchObject({ width: 320, height: 240 })
+  })
+
+  it('415 para captura fora de JPEG e WebP', async () => {
+    const png = await image(10, 10).png().toBuffer()
+    await expect(processor.toEvidence(png)).rejects.toThrow(UnsupportedMediaTypeException)
+  })
 })

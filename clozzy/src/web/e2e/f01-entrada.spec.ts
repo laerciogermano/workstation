@@ -5,7 +5,7 @@ test('Cenário: entrar sem cadastro', async ({ page }) => {
   await expect(heading(page, 'Você já está dentro.')).toBeVisible()
   await expect(page.getByText('Sua conta nasce neste aparelho, sem cadastro.')).toBeVisible()
   await expect(page.getByText('Abrindo o Clozzy…')).toBeVisible()
-  await expect(heading(page, 'Início')).toBeVisible()
+  await expect(heading(page, 'Random Call')).toBeVisible()
 })
 
 test('Cenário: adiantar a entrada', async ({ page }) => {
@@ -15,7 +15,7 @@ test('Cenário: adiantar a entrada', async ({ page }) => {
   await page.goto('/')
   await opened
   await page.getByText('Abrindo o Clozzy…').click()
-  await expect(heading(page, 'Início')).toBeVisible()
+  await expect(heading(page, 'Random Call')).toBeVisible()
 })
 
 test('o aparelho volta à mesma conta e guarda só o token do aparelho', async ({ page, context }) => {

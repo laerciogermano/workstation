@@ -12,6 +12,13 @@
 <pre class="mermaid">
 classDiagram
   direction TB
+  class CallHost {
+    +match ativo sob Conta
+    +não fecha no unmount Conta
+  }
+  class CallMiniBadge {
+    +volta para /
+  }
   class RandomCallScreen
   class useRandomCall {
     +state
@@ -45,6 +52,9 @@ classDiagram
     SessionChat
     PlusMenu
   }
+  CallHost --> RandomCallScreen
+  CallHost --> CallMiniBadge
+  CallHost --> useRandomCall
   RandomCallScreen --> useRandomCall
   RandomCallScreen --> Views
   useRandomCall --> useLocalMedia

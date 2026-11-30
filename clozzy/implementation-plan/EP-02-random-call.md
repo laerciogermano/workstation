@@ -217,6 +217,8 @@ Tabela `random_call_reports`: `public_id`, `match_id`, `reporter_id`, `reported_
 
 | Componente | Faz |
 |------------|-----|
+| `CallHost` | segura machine / mídia acima de `/conta*` (RN-11) |
+| `CallMiniBadge` | atalho “em chamada” → `/` com Conta aberta |
 | `useRandomCall` | estados: `permission → idle → waiting → connecting → connected` |
 | `useLocalMedia` | permissão, stream, erro/negado |
 | `signaling.ts` · `peer.ts` | socket · `RTCPeerConnection` + DataChannel |
@@ -232,7 +234,7 @@ Tabela `random_call_reports`: `public_id`, `match_id`, `reporter_id`, `reported_
                             reports.controller · reports.service · report.entity · dto/
 + api/src/database/migrations/  random_call_reports
 + api/test/bdd/             ep-02.e2e-spec.ts
-+ web/src/features/random-call/  (componentes acima + testes)
++ web/src/features/random-call/  CallHost · CallMiniBadge · (componentes acima + testes)
 + web/e2e/                  ep-02-random-call.spec.ts
 + deploy/turnserver.conf    coturn
 ~ app.module · routes · AppShell · deploy/nginx-clozzy.conf (proxy /socket.io com Upgrade)

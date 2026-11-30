@@ -133,7 +133,9 @@ flowchart LR
   <h3>Camadas da web</h3>
 <pre class="mermaid">
 flowchart LR
-  App["app<br/>rota / · AppShell"] --> F["features/random-call<br/>RandomCallScreen · hooks"]
+  App["app<br/>AppShell"] --> Host["CallHost<br/>acima de /conta*"]
+  Host --> F["RandomCallScreen · hooks"]
+  Host --> Overlay["Conta overlay · CallMiniBadge"]
   F --> UI["shared/ui"]
   F --> Sig["signaling.ts · peer.ts"]
   F --> Auth["shared/auth<br/>JWT de acesso"]
@@ -142,6 +144,7 @@ flowchart LR
 </pre>
   <ul>
     <li>Direção de import: <code>shared</code> → <code>features</code> → <code>app</code>.</li>
+    <li><code>CallHost</code> fica acima das rotas <code>/conta*</code>. Conta abre como overlay; socket, peer e chat não desmontam (RN-11).</li>
     <li><code>useRandomCall</code> é o único lugar que muda o estado da chamada.</li>
     <li>Estados: <code>permission</code>, <code>denied</code>, <code>waiting</code>, <code>connecting</code>, <code>connected</code>, <code>stopped</code>.</li>
   </ul>
@@ -671,6 +674,8 @@ Cenário: navegador
     <li>Ao abrir, consulte se câmera e microfone já estão liberados. Se sim, entre na fila sem a caixa. Se não, mostre a caixa.</li>
     <li>Permissão negada explica como liberar de novo e não chama <code>queue.join</code>.</li>
     <li>Aba oculta por 10 s sai da fila, para não parear com alguém que não está olhando.</li>
+    <li><code>CallHost</code> permanece montado ao abrir Conta. Conta é overlay; <code>CallMiniBadge</code> volta à <code>/</code>.</li>
+    <li>Logout / desativar / excluir desmonta o host e encerra a chamada.</li>
     <li><code>RandomCallScreen</code> compõe. <code>VideoStage</code>, <code>SelfPip</code>, <code>SessionChat</code> e <code>CallControls</code> recebem dados por props.</li>
     <li>O PiP guarda a posição e o tamanho ampliado só na memória da visita.</li>
     <li>Mantenha o fundo da chamada preto nos dois temas, no celular e no navegador. A caixa de permissão segue o tema escolhido.</li>

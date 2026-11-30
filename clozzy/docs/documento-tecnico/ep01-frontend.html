@@ -1,0 +1,64 @@
+<section id="modulos">
+<table>
+  <thead><tr><th>Módulo</th><th>Faz</th><th>Não faz</th></tr></thead>
+  <tbody>
+    <tr><td><code>app</code></td><td><code>SessionBootstrap</code>, <code>AppShell</code>, rotas, erro de rota e <code>queryClient</code></td><td>Regra da conta</td></tr>
+    <tr><td><code>features/account</code></td><td>Telas, views, consultas, mutações e cartão</td><td>Guarda credencial</td></tr>
+    <tr><td><code>shared/ui</code></td><td>Design system</td><td>Conhece API, sessão ou regra de negócio</td></tr>
+    <tr><td><code>shared/auth</code></td><td>Abre e encerra a sessão; guarda os tokens</td><td>Desenha tela</td></tr>
+    <tr><td><code>shared/api</code></td><td><code>apiFetch</code> com <code>Authorization: Bearer</code></td><td>Decide texto de tela</td></tr>
+    <tr><td><code>shared/theme</code> · <code>shared/brand</code></td><td>Tema do aparelho e marca</td><td>Chama a API</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section id="classes">
+<pre class="mermaid">
+classDiagram
+  direction TB
+  class SessionBootstrap
+  class Screens["Telas da conta"] {
+    SettingsScreen
+    AvatarScreen
+    NameScreen
+    ThemeScreen
+    BadgeScreen
+    BadgeSignInScreen
+    AccountLifecycleScreen
+  }
+  class session["session.ts"] {
+    +ensureSession()
+    +signIn(reactivate)
+    +signInWithBadge(code)
+    +endLocalSession()
+  }
+  class queries["queries.ts"] {
+    +meQuery()
+    +badgeQuery()
+  }
+  class mutations["mutations.ts"] {
+    +useUpdateName()
+    +useUploadAvatar()
+    +useRemoveAvatar()
+    +useAccountActions()
+  }
+  class badge["badge.ts"] {
+    +renderBadge(account, code)
+  }
+  class theme["theme.ts"] {
+    +useTheme()
+  }
+  class client["client.ts"] {
+    +apiFetch()
+  }
+  SessionBootstrap --> session
+  Screens --> queries
+  Screens --> mutations
+  Screens --> badge
+  Screens --> theme
+  Screens --> session
+  queries --> client
+  mutations --> client
+  session --> client
+</pre>
+</section>

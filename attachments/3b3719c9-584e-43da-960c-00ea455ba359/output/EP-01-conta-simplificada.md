@@ -34,39 +34,46 @@
 - **F06** · `BadgeScreen` `/conta/cracha` · `GET /v1/me` e `GET /v1/me/badge` · TSK-018 e 022.
 - **F07** · `BadgeSignInScreen` `/entrar/cracha` · `POST /v1/sessions/badge` · TSK-018 e 022.
 - **F08** · `AccountLifecycleScreen` `/conta/sair` · `DELETE /v1/sessions/current`, `POST /v1/me/deactivate`, `DELETE /v1/me` · TSK-023.
-- **Fora:** Random Call (EP02), notificações (EP05), compartilhar (EP15), stories (EP17), e-mail, senha, termos e `@handle` (EP21), cidade no cartão, troca do código do crachá, Redis, filas, app nativo, PWA e publicação em servidor.
+- **Fora:** notificações (EP05), compartilhar (EP15), stories (EP17), e-mail, senha, termos e `@handle` (EP21), cidade no cartão, troca do código do crachá, Redis, filas, app nativo, PWA e publicação em servidor.
 
 ## Stack
 
 ### Web
 
-- Node.js 26 LTS e npm 12.
-- TypeScript 6.0. Não use 7.0: o `typescript-eslint` ainda não suporta.
-- React 19.3 e React Router 8 (modo dados).
-- TanStack Query 5.
-- Vite 8 e `@vitejs/plugin-react` 6.
-- CSS Modules com tokens.
-- Vitest 5, Testing Library 16, MSW 3 e Playwright 1.65.
-- ESLint 10, `typescript-eslint` 8 e `eslint-plugin-react-hooks` 7.
-- `qrcode-generator` 2 (gerar QR) e `barcode-detector` 3 (ler QR).
+- Runtime: Node.js 26 LTS e npm 12.
+- Linguagem: TypeScript 6.0. Não use 7.0: o `typescript-eslint` ainda não suporta.
+- Interface: React 19.3.
+- Rotas: React Router 8 (modo dados).
+- Dados do servidor: TanStack Query 5.
+- Build: Vite 8 e `@vitejs/plugin-react` 6.
+- Estilo: CSS Modules com tokens.
+- Testes: Vitest 5, Testing Library 16 e MSW 3.
+- E2E: Playwright 1.65.
+- Lint: ESLint 10, `typescript-eslint` 8 e `eslint-plugin-react-hooks` 7.
+- QR: `qrcode-generator` 2 (gerar) e `barcode-detector` 3 (ler).
 
 ### API
 
-- Node.js 26 LTS e TypeScript 6.0.
-- NestJS 12 em ESM, monólito modular, REST `/v1`.
-- `class-validator` e `class-transformer`.
-- `@nestjs/jwt`, sem Passport.
-- TypeORM 1.1, `@nestjs/typeorm` 12 e `pg` 8.
-- AWS SDK 3 (S3), `sharp`, `helmet` 8, `@nestjs/throttler` 6.
-- `nestjs-pino` 5, `pino` 10 e `@nestjs/swagger` 12.
-- Vitest 5 e `supertest` 7.
+- Runtime: Node.js 26 LTS.
+- Linguagem: TypeScript 6.0.
+- Framework: NestJS 12 em ESM.
+- Estilo: monólito modular, REST `/v1`.
+- Validação: `class-validator` e `class-transformer`.
+- Autenticação: `@nestjs/jwt`, sem Passport.
+- ORM: TypeORM 1.1, `@nestjs/typeorm` 12 e `pg` 8.
+- Arquivos: AWS SDK 3 (S3).
+- Imagem: `sharp`.
+- Proteção: `helmet` 8 e `@nestjs/throttler` 6.
+- Logs: `nestjs-pino` 5 e `pino` 10.
+- Contrato: `@nestjs/swagger` 12.
+- Testes: Vitest 5 e `supertest` 7.
 
 ### Dados e infra
 
-- PostgreSQL 18, schema `clozzy`.
-- Armazenamento privado compatível com S3. Produto do lab: ver [D4](#decisões).
-- Docker Compose no lab.
-- GitHub Actions no CI.
+- Banco: PostgreSQL 18, schema `clozzy`.
+- Armazenamento: privado, compatível com S3. Produto do lab: ver [D4](#decisões).
+- Lab: Docker Compose.
+- CI: GitHub Actions.
 
 ## Ajustes de padrão
 
@@ -282,7 +289,7 @@ clozzy/web/
 - **D16** F01 não tem botão. Mostre símbolo e “Você já está dentro.”. Conta nova fica 1,8 s (um toque adianta). Conta existente segue direto.
 - **D17** F01 vai para `/`. No EP01, `/` é `HomePlaceholder` com o botão Configurações.
 - **D18** O estado “saiu” usa o visual de F01, com **Entrar** e **Entrar com crachá**.
-- **D19** Celular: sem menu; F02 tem a seta para `/`. Desktop (≥ 768 px): menu lateral com Random Call e Configurações.
+- **D19** Celular: sem menu; F02 tem a seta para `/`. Desktop (≥ 768 px): menu lateral com Início e Configurações.
 - **D20** Nome: o campo do cartão em F02 salva ao sair ou com Enter. F04 salva no botão e volta. Apare espaços, máximo 30, vazio vira `null`.
 - **D21** A cidade do hi-fi não entra: não há fonte do dado.
 - **D22** Cartão: `handle ?? '@voce'`, “conta ativa · `<8 últimos de Account.id>`”, QR e só **Baixar cartão**.

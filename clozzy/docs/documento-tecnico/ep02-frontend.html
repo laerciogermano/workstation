@@ -1,0 +1,54 @@
+<section id="stack">
+<ul>
+  <li>Base: a stack web do EP01.</li>
+  <li>Sinalização: <code>socket.io-client</code>.</li>
+  <li>Mídia: <code>getUserMedia</code> e <code>RTCPeerConnection</code>.</li>
+  <li>Chat: <code>RTCDataChannel</code>.</li>
+  <li>E2E: Playwright com câmera falsa.</li>
+</ul>
+</section>
+
+<section id="classes">
+<pre class="mermaid">
+classDiagram
+  direction TB
+  class RandomCallScreen
+  class useRandomCall {
+    +state
+    +peer
+    +remoteStream
+    +messages
+    +start()
+    +skip()
+    +stop()
+    +send()
+    +report()
+  }
+  class useLocalMedia {
+    +permissão
+    +stream
+    +erro
+  }
+  class signaling["signaling.ts"] {
+    Socket.IO
+  }
+  class peer["peer.ts"] {
+    RTCPeerConnection
+    DataChannel
+  }
+  class Views["Componentes da chamada"] {
+    PermissionCard
+    VideoStage
+    SelfPip
+    CallHeader
+    CallControls
+    SessionChat
+    PlusMenu
+  }
+  RandomCallScreen --> useRandomCall
+  RandomCallScreen --> Views
+  useRandomCall --> useLocalMedia
+  useRandomCall --> signaling
+  useRandomCall --> peer
+</pre>
+</section>

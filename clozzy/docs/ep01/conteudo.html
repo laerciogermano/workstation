@@ -19,7 +19,7 @@
   <ul>
     <li>Protótipo navegável do EP01, em celular e navegador, nos temas Preto e Branco preto.</li>
     <li>Toque em uma tela para navegar. <kbd>←</kbd> <kbd>→</kbd> trocam a tela. <kbd>Esc</kbd> fecha.</li>
-    <li>O Random Call é do EP02. No EP01, a web usa uma tela provisória.</li>
+    <li>O destino da entrada é uma tela provisória.</li>
     <li>Onde o hi-fi e o plano divergem, vale o plano (D18 a D29 e seção 3.5, conflitos).</li>
     <li>Pessoas e fotos são ilustrativas (Pexels). Uso interno.</li>
   </ul>
@@ -42,7 +42,7 @@
   <ul>
     <li>Precedência: telas, textos e visual seguem o hi-fi. Stack, contratos, dados e código seguem o plano.</li>
     <li>O plano prevalece sobre os documentos antigos de backend e frontend.</li>
-    <li>Fora do EP01: Random Call (EP02), notificações, compartilhar, stories, e-mail, senha, termos, <code>@handle</code>, Redis, filas, app nativo, PWA e publicação em servidor.</li>
+    <li>Fora do EP01: notificações, compartilhar, stories, e-mail, senha, termos, <code>@handle</code>, Redis, filas, app nativo, PWA e publicação em servidor.</li>
   </ul>
 
   <h3>Stack</h3>
@@ -498,13 +498,13 @@ classDiagram
 <pre><code>Cenário: entrar sem cadastro
   Quando abro o Clozzy
   Então vejo "Você já está dentro." e "Sua conta nasce neste aparelho, sem cadastro."
-  E vejo "Abrindo o Random Call…"
-  E chego ao Random Call sem tocar
+  E vejo "Abrindo o Clozzy…"
+  E chego à tela inicial sem tocar
 
 Cenário: adiantar a entrada
   Dado a tela de entrada
   Quando toco na tela
-  Então chego ao Random Call</code></pre>
+  Então chego à tela inicial</code></pre>
 
   <h3>F02 · Configurações</h3>
 <pre><code>Cenário: abrir as Configurações
@@ -529,11 +529,11 @@ Cenário: trocar a foto pelo cartão
 Cenário: voltar no celular
   Dado as Configurações no celular, sem menu embaixo
   Quando toco em voltar
-  Então vejo o Random Call
+  Então vejo a tela inicial
 
 Cenário: menu no computador
   Dado as Configurações no computador
-  Então vejo o menu lateral com "Random Call" e "Configurações"</code></pre>
+  Então vejo o menu lateral com "Início" e "Configurações"</code></pre>
 
   <h3>F03 · Foto de perfil</h3>
 <pre><code>Cenário: salvar a foto
@@ -568,12 +568,7 @@ Cenário: escolher o tema claro
   Quando toco em "Claro"
   Então o app fica claro na hora
   E vejo "Tema aplicado"
-  E o app continua claro quando abro de novo
-
-Cenário: chamada no tema claro
-  Dado o tema claro
-  Quando entro em uma chamada
-  Então a chamada fica escura</code></pre>
+  E o app continua claro quando abro de novo</code></pre>
 
   <h3>F06 · Cartão de autenticação</h3>
 <pre><code>Cenário: ver o cartão

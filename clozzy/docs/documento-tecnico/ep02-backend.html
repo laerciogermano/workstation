@@ -1,0 +1,50 @@
+<section id="stack">
+<ul>
+  <li>Base: a stack da API do EP01.</li>
+  <li>Sinalização: Socket.IO só com websocket (<code>@nestjs/websockets</code>, <code>@nestjs/platform-socket.io</code> e <code>socket.io</code>).</li>
+  <li>Mídia: WebRTC P2P. A mídia não passa pela API.</li>
+  <li>Relay: coturn (STUN e TURN) no mesmo VPS.</li>
+  <li>Fila: em memória no processo da API.</li>
+  <li>Banco: PostgreSQL, só denúncias.</li>
+  <li>Arquivos: <code>ObjectStorage</code> para a captura da denúncia.</li>
+  <li>Autenticação: JWT de acesso.</li>
+</ul>
+</section>
+
+<section id="classes">
+<pre class="mermaid">
+classDiagram
+  direction TB
+  class RandomCallGateway
+  class MatchmakingService {
+    +join(waiter)
+    +pick(waiter, now)
+    +leave(id)
+    +tick()
+  }
+  class MatchQueue {
+    Map accountId Waiter
+  }
+  class MatchRegistry {
+    +matchId
+    +offerAccountId
+    +answerAccountId
+    +expiresAt
+  }
+  class IceService
+  class ReportsController {
+    POST /v1/random-call/reports
+  }
+  class ReportsService
+  class ObjectStorage {
+    <<port>>
+  }
+  RandomCallGateway --> MatchmakingService
+  RandomCallGateway --> MatchRegistry
+  RandomCallGateway --> IceService
+  MatchmakingService --> MatchQueue
+  MatchmakingService --> MatchRegistry
+  ReportsController --> ReportsService
+  ReportsService --> ObjectStorage
+</pre>
+</section>

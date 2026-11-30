@@ -30,10 +30,10 @@
 
 ### 4.1 Navegação
 
-- **RF-01** Depois da entrada, abra o Random Call. No EP01, use uma tela provisória **(plano)**.
-- **RF-02** O menu tem somente Random Call e Configurações.
+- **RF-01** Depois da entrada, abra a tela inicial. Use uma tela provisória **(plano)**.
+- **RF-02** O menu tem somente Início e Configurações.
 - **RF-03** Desktop: mostre o menu lateral, com o logo, somente em F02.
-- **RF-04** Celular: não mostre menu. F02 tem a seta de voltar ao Random Call.
+- **RF-04** Celular: não mostre menu. F02 tem a seta de voltar à tela inicial.
 - **RF-05** F03 a F08 têm título e seta de voltar.
 - **RF-06** Não mostre itens de outros épicos: Notificações, Completar cadastro, Compartilhar e anel de stories.
 
@@ -41,7 +41,7 @@
 
 - Mostre o símbolo e o título “Você já está dentro.”.
 - Texto: “Sua conta nasce neste aparelho, sem cadastro.”.
-- Mostre o indicador de carga com “Abrindo o Random Call…”.
+- Mostre o indicador de carga com “Abrindo o Clozzy…”.
 - Siga sem toque. Um toque na tela adianta.
 - Conta nova: siga após 1,8 s. Conta existente: siga direto **(plano)**.
 - Depois de sair: mostre **Entrar** e **Entrar com crachá** **(plano)**.
@@ -80,7 +80,7 @@
 
 - Título: “Tema”.
 - Opções: **Escuro** (“padrão”) e **Claro** (“fundo branco”). Marque a opção em uso.
-- Texto: “Vale neste aparelho. A chamada fica sempre escura.”.
+- Texto: “Vale neste aparelho.”.
 - Aplique na hora, mostre “Tema aplicado” e salve no aparelho.
 - Aplique o tema antes de desenhar a tela **(plano)**.
 
@@ -192,7 +192,6 @@
 
 ## 8. Fora do EP01
 
-- Random Call (EP02).
 - Notificações (EP05), compartilhar (EP15) e stories (EP17).
 - E-mail, senha, termos e `@handle` (EP21).
 - Troca do código do crachá.
@@ -226,9 +225,8 @@
 - **C-03** F02 não mostra `@`; o cartão em F06 mostra `@voce`, e o `@handle` é do EP21.
 - **C-04** F06 usa “Cartão de autenticação”; F07 usa “crachá”. Defina um só nome.
 - **C-05** F07 mostra “uuid”, um termo técnico. A frase também não diz que o aparelho muda de conta.
-- **C-06** F01 anuncia o Random Call; no EP01 a tela de destino é provisória.
-- **C-07** Identificação: a visão cita fingerprint; o EP01 usa um JWT de aparelho.
-- **C-08** Armazenamento S3 do lab: escolha o substituto do MinIO.
+- **C-06** Identificação: a visão cita fingerprint; o EP01 usa um JWT de aparelho.
+- **C-07** Armazenamento S3 do lab: escolha o substituto do MinIO.
 
 ## 12. Estado atual
 

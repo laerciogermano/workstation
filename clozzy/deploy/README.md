@@ -1,14 +1,36 @@
 # Deploy — Clozzy
 
-**URL:** https://clozzy.chat/ · https://www.clozzy.chat/ · https://clozzy.laerciogermano.com/  
-**Host:** Contabo `185.250.37.82` · root `/opt/clozzy` · nginx site `clozzy-proto`  
-**DNS Hostinger**
-- zona `clozzy.chat`: A `@` → `185.250.37.82` (TTL 300); CNAME `www` → `clozzy.chat`
-- zona `laerciogermano.com`: A `clozzy` → `185.250.37.82`
+| URL | O quê |
+|---|---|
+| **https://clozzy.chat/** | App (SPA + API + Random Call) |
+| https://www.clozzy.chat/ | redireciona para o apex |
+| https://clozzy.laerciogermano.com/ | Site estático (home · wireframes · hi-fi · marca) |
+
+**Host:** Contabo `185.250.37.82`  
+**DNS Hostinger:** zona `clozzy.chat` A `@` → `185.250.37.82` (TTL 300); CNAME `www` → `clozzy.chat` · zona `laerciogermano.com` A `clozzy` → `185.250.37.82`  
 **Cert LE:** `clozzy.laerciogermano.com` (SAN: apex + www)  
 **Nota:** hPanel só DNS. CDP Germano `:9230` para editar zona.
 
-**Antes → depois (apex 2026-11-30):** parking A `@` `2.57.91.91` → Contabo `185.250.37.82`; nginx/`certbot --expand` com `clozzy.chat` + `www`. Rollback: A `@` → `2.57.91.91`; tirar os hostnames do `server_name`/cert; `nginx -t && systemctl reload nginx`.
+**Antes → depois (app em clozzy.chat, 2026-11-30):** apex servia o site estático → SPA em `/opt/clozzy/app` + API `:3010` + MinIO `:9002`. Rollback: tirar `clozzy-app` do nginx, apontar de novo o apex no `clozzy-proto`, `systemctl stop clozzy-api`.
+
+## App (`clozzy.chat`)
+
+| Peça | Onde |
+|---|---|
+| SPA | `/opt/clozzy/app` |
+| API | `/opt/clozzy-api` · systemd `clozzy-api` · `127.0.0.1:3010` |
+| Postgres | Docker `clozzy-app` · `127.0.0.1:5433` |
+| MinIO | Docker · `127.0.0.1:9002` · público via `/s3/` |
+| Segredos | `/srv/clozzy/.env` |
+| nginx | [`nginx-clozzy-app.conf`](nginx-clozzy-app.conf) |
+
+```bash
+SSHPASS='…' bash deploy/publicar-app.sh
+```
+
+`RANDOM_CALL_ENABLED=true` no `.env` do servidor. Sem coturn (`TURN_HOST` vazio), a chamada só conecta na mesma rede. `/socket.io/` sem API no ar responde 502.
+
+## Site estático (`clozzy.laerciogermano.com`)
 
 | Path | Origem |
 |---|---|
@@ -16,21 +38,8 @@
 | `/apresentacao/` | [`../docs/apresentacao/`](../docs/apresentacao/README.md) |
 | `/wireframes/` | [`../docs/wireframes/`](../docs/wireframes/README.md) |
 | `/prototipo-hifi/` | [`../docs/prototipo-hifi/`](../docs/prototipo-hifi/README.md) |
-| `/prototipo-hifi/web/` | redireciona para `/prototipo-hifi/?ver=web` |
 | `/prototipo/` | [`../docs/prototipo-v2/`](../docs/prototipo-v2/README.md) |
 | `/marca/` | [`../marca/identidade-verde-letras-redondas/`](../marca/identidade-verde-letras-redondas/README.md) |
-
-## Random Call (EP02)
-
-| Arquivo | Vai para |
-|---|---|
-| [`nginx-clozzy.conf`](nginx-clozzy.conf) | proxy `/socket.io/` → API em `127.0.0.1:3000` (publicado pelo script) |
-| [`turnserver.conf`](turnserver.conf) | coturn, instalação manual (o script não o publica) |
-
-Este site ainda não publica a API nem a web do app: sem a API no VPS, `/socket.io/` responde 502.
-Antes de abrir ao público: aferição de idade, fila de análise das denúncias e a decisão `all`/`relay`.
-
-## Republicar
 
 ```bash
 SSHPASS='…' bash deploy/publicar.sh
@@ -38,5 +47,6 @@ SSHPASS='…' bash deploy/publicar.sh
 
 ## Rollback
 
-1. Restaurar `publicar.sh` / nginx anteriores e republicar  
-2. Ou: hPanel → DNS `clozzy.chat` → A `@` de volta a `2.57.91.91` (ou excluir); DNS `laerciogermano.com` → excluir A `clozzy`; Contabo `rm /etc/nginx/sites-enabled/clozzy-proto /etc/nginx/sites-available/clozzy-proto; rm -rf /opt/clozzy; nginx -t && systemctl reload nginx`; `certbot delete --cert-name clozzy.laerciogermano.com`
+1. App: `systemctl stop clozzy-api`; `rm` site `clozzy-app`; opcional `docker compose -f /opt/clozzy-stack/docker-compose.yml down`  
+2. DNS: hPanel → A `@` de `clozzy.chat` → `2.57.91.91`  
+3. Site: restaurar nginx antigo e republicar; ou apagar `clozzy-proto` + `/opt/clozzy`

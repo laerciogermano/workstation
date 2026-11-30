@@ -1,0 +1,68 @@
+<section id="stack">
+<ul>
+  <li>Sem mudança de stack. A API do EP02 permanece.</li>
+  <li>Sem endpoint, socket event ou tabela nova.</li>
+</ul>
+</section>
+
+<section id="tecnicos">
+<ul>
+  <li>Não trate navegação Conta como <code>call.stop</code> no servidor.</li>
+  <li>O peer e a fila só mudam com stop, skip, disconnect real ou fim de match.</li>
+  <li>A mídia continua P2P. A persistência é só de montagem no cliente.</li>
+</ul>
+</section>
+
+<section id="endpoints">
+<ul>
+  <li>Contratos Socket.IO e REST do EP02: sem alteração.</li>
+</ul>
+</section>
+
+<section id="modulos">
+<ul>
+  <li>Nenhum módulo Nest novo neste épico.</li>
+</ul>
+</section>
+
+<section id="sequencias">
+<pre class="mermaid">sequenceDiagram
+  participant User as Usuario
+  participant Shell as AppShell
+  participant Host as CallHost
+  participant Sig as Socket.IO
+  participant Peer as RTCPeerConnection
+  User->>Shell: abre Conta
+  Shell->>Host: mantem montado
+  Note over Host,Peer: overlay Conta e midia segue
+  Host-->>Sig: nao fecha
+  Host-->>Peer: nao fecha
+  User->>Shell: volta para home
+  Shell->>Host: UI full
+  Note over Host: sem queue.join novo
+</pre>
+</section>
+
+<section id="arvore">
+<ul>
+  <li>Sem arquivos novos em <code>api/</code>.</li>
+</ul>
+</section>
+
+<section id="praticas">
+<ul>
+  <li>Não adicione rota “pause call” neste épico.</li>
+  <li>Rollback só na web: <code>CALL_PERSIST_UNDER_ACCOUNT=false</code>.</li>
+</ul>
+</section>
+
+<section id="componentes">
+<pre class="mermaid">flowchart LR
+  Shell[AppShell] --> Host[CallHost]
+  Host --> CallUI[RandomCall UI]
+  Host --> Acct[Conta overlay]
+  Host --> Sig[Socket.IO]
+  Host --> Peer[RTCPeerConnection]
+  Host --> Chat[DataChannel chat]
+</pre>
+</section>

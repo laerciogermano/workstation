@@ -358,6 +358,7 @@ const STRUCTURE = [
     ['bdd', 'BDD'],
   ]],
   ['frontend', 'Arquitetura Frontend', [
+    ['front-stack', 'Stack'],
     ['front-wireframe', 'Wireframe'],
     ['front-hifi', 'Protótipo hi-fi'],
     ['front-tecnicos', 'Requisitos técnicos'],
@@ -370,13 +371,13 @@ const STRUCTURE = [
     ['back-stack', 'Stack'],
     ['back-componentes', 'Diagrama de componentes'],
     ['back-tecnicos', 'Requisitos técnicos'],
+    ['back-endpoints', 'Endpoints e contratos'],
     ['back-modulos', 'Módulos'],
     ['back-modelagem', 'Modelagem de dados', [
       ['back-dados-classes', 'Diagrama de classes'],
       ['back-dados-dicionario', 'Dicionário'],
     ]],
     ['back-classes', 'Diagrama de classes'],
-    ['back-endpoints', 'Endpoints e contratos'],
     ['back-sequencias', 'Diagramas de sequência'],
     ['back-arvore', 'Árvore de arquivos'],
     ['back-praticas', 'Boas práticas'],
@@ -459,12 +460,12 @@ function ep01() {
     bdd: demote(swaps(part('EP01', 'bdd'), [['nos contratos (3.2) e nos requisitos (3.5)', `nas seções ${ref('negociais')} e ${ref('back-endpoints')}`]])),
 
     frontend: '',
+    'front-stack': markdown(section(stack, 'Web'), 2),
     'front-wireframe': wireSection,
     'front-hifi': hifiSection(swaps(part('EP01', 'hifi'), [
       ['(D18 a D29 e seção 3.5, conflitos)', `(decisões D18 a D29 na seção ${ref('front-tecnicos')} e conflitos na seção ${ref('negociais')})`],
     ]), part('EP01', 'design-system')),
     'front-tecnicos': [
-      h4('Stack', markdown(section(stack, 'Web'))),
       h4('Arquitetura', markdown(pickRules(architecture, ['RT-01', 'RT-06']))),
       h4('Regras do cliente', endpoints.slice(clientRules).replace('<h3>Regras do cliente</h3>', '')),
       h4('Armazenamento no navegador', block(model, 'No navegador')),
@@ -543,13 +544,13 @@ function ep02() {
     bdd: demote(swaps(fill('EP02', part('EP02', 'bdd')), [['nos contratos (3.2)', `na seção ${ref('back-endpoints')}`]])),
 
     frontend: '',
+    'front-stack': own('ep02-frontend.html', 'stack'),
     'front-wireframe': wireSection,
     'front-hifi': hifiSection(
       swaps(part('EP02', 'hifi'), [['A lista está na seção 3.5.', `A lista está na seção ${ref('negociais')}.`]]),
       swaps(part('EP02', 'design-system'), [['<li>Catálogo vivo do código <code>clozzy/web/src/shared/ui</code>. O Random Call ainda não tem tela neste catálogo.</li>', '<li>Catálogo das peças de <code>clozzy/web/src/shared/ui</code> que o épico usa. O Random Call ainda não tem tela neste catálogo.</li>']]),
     ),
     'front-tecnicos': [
-      h4('Stack', own('ep02-frontend.html', 'stack')),
       h4('Regras do cliente', endpoints.slice(clientRules).replace('<h3>Regras do cliente</h3>', '')),
       h4('Rápido e com qualidade', plain('Rápido e com qualidade')),
       h4('Armazenamento no navegador', block(model, 'No navegador')),

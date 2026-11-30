@@ -288,6 +288,10 @@ function createCall(publish: (call: Call) => void) {
       append('me', message)
       return true
     },
+    /** envia a trilha nova ao par atual; sem par, só a prévia muda */
+    replaceVideo(track: MediaStreamTrack) {
+      void match?.link.replaceVideoTrack(track)
+    },
   }
 }
 
@@ -347,6 +351,11 @@ export function useRandomCall() {
     stop: machine.stop,
     resume: machine.resume,
     send: machine.send,
+    switchCamera: async () => {
+      const track = await media.switchCamera()
+      if (track) machine.replaceVideo(track)
+      return track !== null
+    },
     report,
   }
 }

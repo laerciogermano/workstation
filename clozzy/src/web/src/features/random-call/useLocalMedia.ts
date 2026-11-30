@@ -2,16 +2,17 @@ import { useEffect, useRef, useState } from 'react'
 
 export type MediaKind = 'camera' | 'microphone'
 export type MediaProblem = 'denied' | 'unavailable'
+export type FacingMode = 'user' | 'environment'
 
-const VIDEO: MediaTrackConstraints = {
+const VIDEO_BASE: MediaTrackConstraints = {
   width: { ideal: 640 },
   height: { ideal: 480 },
   frameRate: { ideal: 24, max: 24 },
-  facingMode: 'user',
 }
 const TRACK_KIND = { camera: 'video', microphone: 'audio' } as const
 const NONE: Record<MediaKind, boolean> = { camera: false, microphone: false }
 const BOTH: MediaKind[] = ['camera', 'microphone']
+const OTHER: Record<FacingMode, FacingMode> = { user: 'environment', environment: 'user' }
 
 function problemOf(error: unknown): MediaProblem {
   // DOMException nem sempre é `instanceof Error`
@@ -20,6 +21,10 @@ function problemOf(error: unknown): MediaProblem {
 }
 
 const stopAll = (stream: MediaStream | null) => stream?.getTracks().forEach((track) => track.stop())
+
+function videoConstraints(facingMode: FacingMode): MediaTrackConstraints {
+  return { ...VIDEO_BASE, facingMode: { ideal: facingMode } }
+}
 
 async function permissionState(name: MediaKind): Promise<PermissionState | 'unknown'> {
   try {
@@ -39,7 +44,7 @@ export async function mediaAlreadyAllowed(): Promise<boolean> {
 
 /**
  * Câmera e microfone: cada um é pedido uma vez, e o mesmo `MediaStream` atravessa os pulos.
- * As trilhas param ao sair da tela.
+ * As trilhas param ao sair da tela. `switchCamera` troca frente/traseira e devolve a trilha nova.
  */
 export function useLocalMedia() {
   const [stream, setStream] = useState<MediaStream | null>(null)
@@ -47,8 +52,12 @@ export function useLocalMedia() {
   const [problem, setProblem] = useState<MediaProblem | null>(null)
   const [isCameraOff, setCameraOff] = useState(false)
   const [isMuted, setMuted] = useState(false)
+  const [facingMode, setFacingMode] = useState<FacingMode>('user')
   const streamRef = useRef<MediaStream | null>(null)
+  const facingRef = useRef<FacingMode>('user')
+  const cameraOffRef = useRef(false)
   const pending = useRef(new Map<MediaKind, Promise<void>>())
+  const switching = useRef<Promise<MediaStreamTrack | null> | null>(null)
   const isMounted = useRef(true)
 
   useEffect(() => {
@@ -65,7 +74,7 @@ export function useLocalMedia() {
 
   async function open(kinds: MediaKind[]) {
     const next = await navigator.mediaDevices.getUserMedia({
-      video: kinds.includes('camera') ? VIDEO : false,
+      video: kinds.includes('camera') ? videoConstraints(facingRef.current) : false,
       audio: kinds.includes('microphone'),
     })
     // a pessoa saiu da tela enquanto o navegador perguntava
@@ -100,15 +109,62 @@ export function useLocalMedia() {
       .forEach((track) => (track.enabled = isOff))
   }
 
+  /** Troca frente ↔ traseira. Mantém o `MediaStream`. Devolve a trilha nova ou `null`. */
+  async function switchCamera(): Promise<MediaStreamTrack | null> {
+    if (!streamRef.current || !has('camera') || switching.current) return switching.current
+    const nextFacing = OTHER[facingRef.current]
+    const work = (async () => {
+      try {
+        const next = await navigator.mediaDevices.getUserMedia({
+          video: videoConstraints(nextFacing),
+          audio: false,
+        })
+        if (!isMounted.current) {
+          stopAll(next)
+          return null
+        }
+        const video = next.getVideoTracks()[0]
+        if (!video) {
+          stopAll(next)
+          return null
+        }
+        video.enabled = !cameraOffRef.current
+        const current = streamRef.current
+        if (!current) {
+          stopAll(next)
+          return null
+        }
+        current.getVideoTracks().forEach((track) => {
+          current.removeTrack(track)
+          track.stop()
+        })
+        current.addTrack(video)
+        facingRef.current = nextFacing
+        setFacingMode(nextFacing)
+        setStream(current)
+        return video
+      } catch {
+        return null
+      } finally {
+        switching.current = null
+      }
+    })()
+    switching.current = work
+    return work
+  }
+
   return {
     stream,
     granted,
     problem,
     isCameraOff,
     isMuted,
+    facingMode,
     request,
+    switchCamera,
     toggleCamera: () => {
       toggle('camera', isCameraOff)
+      cameraOffRef.current = !isCameraOff
       setCameraOff(!isCameraOff)
     },
     toggleMute: () => {

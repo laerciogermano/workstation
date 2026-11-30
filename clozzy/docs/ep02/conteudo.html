@@ -433,11 +433,13 @@ select reporter_id
     <li>O vídeo remoto ocupa a altura máxima. O quadro “você” é um PiP lateral e arrastável.</li>
     <li>No celular a tela é cheia, sem menu embaixo. No navegador: menu, palco e chat.</li>
     <li>Cabeçalho do par: foto, nome e cidade. O relógio corre (no hi-fi, parado em 00:42).</li>
-    <li>Controles: <b>pular</b>, <b>desligar</b>, <b>câmera</b>, <b>mudo</b> e <b>denunciar</b>. <b>Configurações</b> abre a conta do EP01.</li>
+    <li>Controles: <b>pular</b>, <b>desligar</b>, <b>câmera</b>, <b>inverter</b>, <b>mudo</b> e <b>denunciar</b>. <b>Configurações</b> abre a conta do EP01.</li>
     <li>No navegador a barra é <b>Pular</b>, <b>Stop</b> e <b>Denunciar</b>.</li>
     <li><b>Pular</b> avisa “Nova pessoa na chamada”.</li>
     <li><b>Desligar</b> pausa e vira o botão verde <b>voltar</b>, que entra de novo na fila.</li>
     <li>Câmera e mudo alternam na própria chamada.</li>
+    <li><b>Inverter</b> troca frente ↔ traseira (`facingMode`). A trilha nova entra no WebRTC com `replaceTrack`. Sem câmera alternativa, o toast avisa e a trilha atual fica.</li>
+    <li>Prévia local: espelho só na frente (`scaleX(-1)`). Na traseira, sem espelho.</li>
     <li>Sem mensagens, o navegador mostra “As mensagens ficam só nesta chamada.”</li>
   </ul>
 
@@ -604,6 +606,8 @@ Cenário: navegador
   <ul>
     <li>A mídia não passa pela API. A API só pareia e encaminha SDP e ICE.</li>
     <li>Peça câmera e microfone uma vez e reutilize o <code>MediaStream</code> entre pulos.</li>
+    <li>Para inverter a câmera, abra a face nova, troque a trilha no mesmo <code>MediaStream</code> e chame <code>RTCRtpSender.replaceTrack</code>. Não renegocie o SDP.</li>
+    <li>Espelhe a prévia só com <code>facingMode: user</code>. Na traseira, não espelhe.</li>
     <li>Crie uma <code>RTCPeerConnection</code> por par e feche a anterior antes de abrir a próxima.</li>
     <li>Use trickle ICE. Enfileire o candidato que chegar antes de <code>setRemoteDescription</code>.</li>
     <li>Trave 480p, 24 fps e 600 kbps. Ajuste fino só com medição em 4G.</li>

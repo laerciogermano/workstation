@@ -184,7 +184,7 @@ test('celular: tela cheia, controles na coluna, menu do + e configurações', as
   const { page } = ana
 
   await expect(page.getByRole('navigation')).toBeHidden()
-  for (const name of ['configurações', 'desligar', 'pular', 'câmera', 'mudo', 'denunciar']) {
+  for (const name of ['configurações', 'desligar', 'pular', 'câmera', 'inverter', 'mudo', 'denunciar']) {
     await expect(control(page, name)).toBeVisible()
   }
   await expect(control(page, 'Enviar')).toBeVisible()

@@ -207,6 +207,33 @@ describe('F02 · chamada', () => {
     expect(enabled()).toEqual([['video', false], ['audio', true]])
   })
 
+  test('inverter troca a face e manda a trilha nova ao par', async () => {
+    const { getUserMedia, tracks } = await enterCall()
+    const firstVideo = tracks.find((track) => track.kind === 'video')
+    press('inverter')
+    await waitFor(() => expect(getUserMedia).toHaveBeenCalledTimes(2))
+    expect(getUserMedia.mock.calls[1]?.[0]).toMatchObject({
+      video: { facingMode: { ideal: 'environment' } },
+      audio: false,
+    })
+    await waitFor(() => expect(peer().replaceVideoTrack).toHaveBeenCalledTimes(1))
+    expect(firstVideo?.stop).toHaveBeenCalled()
+    press('inverter')
+    await waitFor(() => expect(getUserMedia).toHaveBeenCalledTimes(3))
+    expect(getUserMedia.mock.calls[2]?.[0]).toMatchObject({
+      video: { facingMode: { ideal: 'user' } },
+    })
+  })
+
+  test('inverter sem câmera alternativa avisa e mantém a trilha', async () => {
+    const { getUserMedia, tracks } = await enterCall()
+    getUserMedia.mockRejectedValueOnce(new DOMException('sem traseira', 'OverconstrainedError'))
+    press('inverter')
+    await screen.findByText('Não deu para inverter a câmera')
+    expect(peer().replaceVideoTrack).not.toHaveBeenCalled()
+    expect(tracks.find((track) => track.kind === 'video')?.stop).not.toHaveBeenCalled()
+  })
+
   test('configurações sai da tela, fecha o socket e para as trilhas', async () => {
     const { router, tracks } = await enterCall()
     press('configurações')

@@ -37,6 +37,7 @@ export function createFakePeer(events: PeerEvents, options: object) {
   const link = {
     receive: vi.fn(),
     send: vi.fn(() => true),
+    replaceVideoTrack: vi.fn(() => Promise.resolve()),
     restartIce: vi.fn(),
     isRelayed: vi.fn(() => Promise.resolve(false)),
     close: vi.fn(),
@@ -82,6 +83,19 @@ export const endMatch = (matchId = 'match-1') =>
 
 type FakeTrack = { kind: string; enabled: boolean; stop: () => void }
 
+function fakeStream(tracks: FakeTrack[]) {
+  const own: FakeTrack[] = [...tracks]
+  return {
+    getTracks: () => own,
+    getVideoTracks: () => own.filter((track) => track.kind === 'video'),
+    addTrack: (track: FakeTrack) => own.push(track),
+    removeTrack: (track: FakeTrack) => {
+      const index = own.indexOf(track)
+      if (index >= 0) own.splice(index, 1)
+    },
+  }
+}
+
 /** `getUserMedia` que entrega trilhas falsas; `refuse` simula a pessoa negando. */
 export function fakeMedia({
   refuse,
@@ -94,8 +108,7 @@ export function fakeMedia({
       .filter((kind) => kind !== null)
       .map((kind) => ({ kind, enabled: true, stop: vi.fn() }))
     tracks.push(...added)
-    const own: FakeTrack[] = [...added]
-    return Promise.resolve({ getTracks: () => own, addTrack: (track: FakeTrack) => own.push(track) })
+    return Promise.resolve(fakeStream(added))
   })
   Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia } })
   Object.defineProperty(navigator, 'permissions', {

@@ -12,7 +12,7 @@ const ARROWS: Record<string, [number, number]> = {
 
 type Position = { left: number; top: number }
 
-type Props = { stream: MediaStream | null; isCameraOff?: boolean }
+type Props = { stream: MediaStream | null; isCameraOff?: boolean; mirrored?: boolean }
 
 const clamp = (value: number, max: number) => Math.min(Math.max(value, 0), Math.max(max, 0))
 
@@ -27,7 +27,7 @@ function within(element: HTMLElement, { left, top }: Position): Position {
 }
 
 /** Seu quadro: arrasta com o dedo, o mouse ou as setas. A posição vale só nesta visita. */
-export function SelfPip({ stream, isCameraOff }: Props) {
+export function SelfPip({ stream, isCameraOff, mirrored = true }: Props) {
   const video = useRef<HTMLVideoElement>(null)
   const grip = useRef<Position | null>(null)
   const [position, setPosition] = useState<Position | null>(null)
@@ -66,7 +66,15 @@ export function SelfPip({ stream, isCameraOff }: Props) {
       onPointerCancel={release}
       onKeyDown={onKeyDown}
     >
-      <video ref={video} className={styles.video} data-off={isCameraOff || undefined} autoPlay playsInline muted />
+      <video
+        ref={video}
+        className={styles.video}
+        data-off={isCameraOff || undefined}
+        data-mirrored={mirrored || undefined}
+        autoPlay
+        playsInline
+        muted
+      />
       <span className={styles.label}>você</span>
     </button>
   )

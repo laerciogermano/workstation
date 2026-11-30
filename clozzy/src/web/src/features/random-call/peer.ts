@@ -22,6 +22,8 @@ export type PeerLink = {
   receive: (signal: Signal) => void
   /** `false` = o canal ainda não abriu */
   send: (text: string) => boolean
+  /** troca a trilha de vídeo enviada, sem renegociar o SDP */
+  replaceVideoTrack: (track: MediaStreamTrack) => Promise<void>
   restartIce: () => void
   isRelayed: () => Promise<boolean>
   close: () => void
@@ -109,6 +111,11 @@ export function createPeer({ role, iceServers, iceTransportPolicy = 'all', strea
       if (channel?.readyState !== 'open') return false
       channel.send(text)
       return true
+    },
+    replaceVideoTrack: async (track) => {
+      if (isClosed) return
+      const sender = connection.getSenders().find((entry) => entry.track?.kind === 'video')
+      if (sender) await sender.replaceTrack(track)
     },
     // só quem criou a offer renegocia: os dois ao mesmo tempo colidiriam
     restartIce: () => {

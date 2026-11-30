@@ -19,6 +19,7 @@ type Props = {
   onSettings: () => void
   onToggleCamera: () => void
   onToggleMute: () => void
+  onSwitchCamera: () => void
 }
 
 type ControlProps = {
@@ -87,6 +88,12 @@ export function CallControls({ variant, isStopped, onResume, onStop, ...props }:
             isPressed: props.isCameraOff,
             disabled: !props.hasMedia,
             onPress: props.onToggleCamera,
+          })}
+          {control({
+            icon: 'shuffle',
+            label: 'inverter',
+            disabled: !props.hasMedia,
+            onPress: props.onSwitchCamera,
           })}
           {control({
             icon: props.isMuted ? 'micoff' : 'mic',

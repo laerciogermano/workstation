@@ -127,6 +127,7 @@ Handshake: JWT em `auth.token` (nunca na URL), validado como no REST. Todo event
 |---------|--------|
 | Abrir socket e gerar credencial ICE ao entrar na tela | Nada disso atrasa o match |
 | `getUserMedia` uma vez; manter o stream entre pulos | Pulo sem reabrir a câmera |
+| `switchCamera` + `RTCRtpSender.replaceTrack` | Frente ↔ traseira sem renegociar SDP |
 | `RTCPeerConnection` nova por match + trickle ICE (guardar candidatos que chegam antes da descrição) | Conecta cedo e sem estado sujo |
 | 480p · 24 fps · `maxBitrate` 600 kbps | Estável no 4G e custo previsível |
 | Aba oculta por 10 s sai da fila | Sem par "fantasma" |

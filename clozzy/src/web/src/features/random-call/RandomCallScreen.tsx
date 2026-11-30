@@ -82,6 +82,10 @@ export function RandomCallScreen() {
     return wasSent
   }
 
+  async function switchCamera() {
+    if (!(await call.switchCamera())) showToast('Não deu para inverter a câmera')
+  }
+
   /** o quadro é do momento do toque: o par pode sair com a confirmação aberta */
   async function askReport() {
     if (!matchId) return
@@ -122,6 +126,7 @@ export function RandomCallScreen() {
       onSettings={() => void navigate('/conta')}
       onToggleCamera={media.toggleCamera}
       onToggleMute={media.toggleMute}
+      onSwitchCamera={() => void switchCamera()}
     />
   )
   const chat = (
@@ -147,7 +152,9 @@ export function RandomCallScreen() {
         <h1 className={styles.hidden}>Random Call</h1>
         <VideoStage ref={remoteVideo} stream={call.remoteStream} status={showsCard ? undefined : statusOf(state, call.problem)} />
         {/* no computador, a entrada mostra só a caixa sobre o palco preto */}
-        {isPhone || !showsCard ? <SelfPip stream={media.stream} isCameraOff={media.isCameraOff} /> : null}
+        {isPhone || !showsCard ? (
+          <SelfPip stream={media.stream} isCameraOff={media.isCameraOff} mirrored={media.facingMode === 'user'} />
+        ) : null}
         {isPhone ? (
           <>
             <div className={styles.top} inert={showsCard}>

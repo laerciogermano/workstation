@@ -352,9 +352,9 @@ const STRUCTURE = [
     ['contexto', 'Contexto'],
     ['objetivo', 'Objetivo'],
   ]],
-  ['requisitos', 'Requisitos negociais e não negociais', [
-    ['negociais', 'Requisitos negociais'],
-    ['nao-negociais', 'Requisitos não negociais'],
+  ['requisitos', 'Requisitos funcionais e não funcionais', [
+    ['funcionais', 'Requisitos funcionais'],
+    ['nao-funcionais', 'Requisitos não funcionais'],
     ['bdd', 'BDD'],
   ]],
   ['frontend', 'Arquitetura Frontend', [
@@ -446,24 +446,24 @@ function ep01() {
     contexto: own('ep01-visao.html', 'contexto'),
     objetivo: req('2. Objetivo'),
     requisitos: '',
-    negociais: [
+    funcionais: [
+      req('4. Requisitos funcionais').replace(/<(\/?)h5\b/g, '<$1h4'),
       h4('Regras de negócio', req('3. Regras de negócio')),
-      h4('Requisitos funcionais', req('4. Requisitos funcionais')),
       h4('Falta desenhar no hi-fi', req('10. Falta desenhar no hi-fi')),
       h4('Conflitos e decisões abertas', req('11. Conflitos e decisões abertas')),
     ].join(''),
-    'nao-negociais': [
+    'nao-funcionais': [
       h4('Interface e marca', req('5. Interface e marca')),
       h4('Segurança', req('6.4 Segurança')),
       h4('Qualidade', swap(req('6.5 Qualidade'), 'do plano', `das seções ${ref('front-praticas')} e ${ref('back-praticas')}`)),
     ].join(''),
-    bdd: demote(swaps(part('EP01', 'bdd'), [['nos contratos (3.2) e nos requisitos (3.5)', `nas seções ${ref('negociais')} e ${ref('back-endpoints')}`]])),
+    bdd: demote(swaps(part('EP01', 'bdd'), [['nos contratos (3.2) e nos requisitos (3.5)', `nas seções ${ref('funcionais')} e ${ref('back-endpoints')}`]])),
 
     frontend: '',
     'front-stack': markdown(section(stack, 'Web'), 2),
     'front-wireframe': wireSection,
     'front-hifi': hifiSection(swaps(part('EP01', 'hifi'), [
-      ['(D18 a D29 e seção 3.5, conflitos)', `(decisões D18 a D29 na seção ${ref('front-tecnicos')} e conflitos na seção ${ref('negociais')})`],
+      ['(D18 a D29 e seção 3.5, conflitos)', `(decisões D18 a D29 na seção ${ref('front-tecnicos')} e conflitos na seção ${ref('funcionais')})`],
     ]), part('EP01', 'design-system')),
     'front-tecnicos': [
       h4('Arquitetura', markdown(pickRules(architecture, ['RT-01', 'RT-06']))),
@@ -498,6 +498,14 @@ function ep01() {
     'back-arvore': treeEp01('api'),
     'back-praticas': practices('EP01', 'back') + h4('Fontes', keep(sources, (li) => !/WebKit|React Router|npm 12/.test(li))),
   }
+}
+
+/* nas páginas do épico: os blocos "F0n" sobem; regras de negócio e conflitos vêm depois */
+function functionsFirst(html) {
+  const blocks = html.split(/(?=<h3>)/).filter((b) => b.trim())
+  const isFunction = (b) => /^<h3>F\d\d/.test(b)
+  if (!blocks.some(isFunction)) throw new Error('sem requisitos funcionais')
+  return [...blocks.filter(isFunction), ...blocks.filter((b) => !isFunction(b))].join('')
 }
 
 function ep02() {
@@ -539,15 +547,15 @@ function ep02() {
     contexto: own('ep02-visao.html', 'contexto'),
     objetivo: swap(requisitos.slice(0, rules), '<h3>Objetivo</h3>', ''),
     requisitos: '',
-    negociais: demote(requisitos.slice(rules)),
-    'nao-negociais': read(here, 'ep02-nao-negociais.html'),
+    funcionais: demote(functionsFirst(requisitos.slice(rules))),
+    'nao-funcionais': read(here, 'ep02-nao-negociais.html'),
     bdd: demote(swaps(fill('EP02', part('EP02', 'bdd')), [['nos contratos (3.2)', `na seção ${ref('back-endpoints')}`]])),
 
     frontend: '',
     'front-stack': own('ep02-frontend.html', 'stack'),
     'front-wireframe': wireSection,
     'front-hifi': hifiSection(
-      swaps(part('EP02', 'hifi'), [['A lista está na seção 3.5.', `A lista está na seção ${ref('negociais')}.`]]),
+      swaps(part('EP02', 'hifi'), [['A lista está na seção 3.5.', `A lista está na seção ${ref('funcionais')}.`]]),
       swaps(part('EP02', 'design-system'), [['<li>Catálogo vivo do código <code>clozzy/web/src/shared/ui</code>. O Random Call ainda não tem tela neste catálogo.</li>', '<li>Catálogo das peças de <code>clozzy/web/src/shared/ui</code> que o épico usa. O Random Call ainda não tem tela neste catálogo.</li>']]),
     ),
     'front-tecnicos': [

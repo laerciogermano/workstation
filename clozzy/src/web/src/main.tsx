@@ -6,10 +6,12 @@ import { createQueryClient } from '@/app/queryClient'
 import { routes } from '@/app/routes'
 import { applyBrand } from '@/shared/brand/brand'
 import { applyTheme, getTheme } from '@/shared/theme/theme'
+import { installAppGestures } from '@/shared/ui/app-gestures'
 import '@/shared/ui/tokens.css'
 
 applyBrand()
 applyTheme(getTheme())
+installAppGestures()
 
 const root = document.getElementById('root')
 if (!root) throw new Error('#root ausente')

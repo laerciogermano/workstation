@@ -22,6 +22,7 @@ SPA em React 19, React Router 8, TanStack Query 5 e Vite 8. Como rodar: [`../REA
 
 Web e API usam a mesma origem: o Vite faz proxy de `/v1`, `/health` e `/socket.io` (`API_ORIGIN`, padrão `http://localhost:3000`).
 Câmera e microfone exigem `https` ou `localhost`. No celular use HTTPS na rede: com `.certs/cert.pem` e `.certs/key.pem`, o `npm run dev -- --host` sobe em `https://<IP-da-máquina>:5173/` (aceite o aviso do certificado de lab). Sem os arquivos, volta a HTTP.
+Shell mobile (como RoleGo / notinhas): viewport `user-scalable=no`, metas `apple-mobile-web-app-*`, CSS `touch-action: manipulation` + `overscroll-behavior: none`, e `installAppGestures` (anti pinch / double-tap / Ctrl+zoom). Antes → depois: só `width=device-width, initial-scale=1`. Reverter: `index.html`, `tokens.css`, `app-gestures.ts` e a chamada em `main.tsx`.
 `npm run preview` serve o build com CSP e `Permissions-Policy`; a origem do armazenamento vem de `STORAGE_ORIGIN`.
 Na publicação, o servidor precisa repetir esses cabeçalhos e devolver `index.html` para qualquer rota.
 

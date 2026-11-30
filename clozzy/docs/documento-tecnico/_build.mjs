@@ -357,10 +357,13 @@ const STRUCTURE = [
     ['nao-funcionais', 'Requisitos não funcionais'],
     ['bdd', 'BDD'],
   ]],
+  ['prototipo', 'Protótipo', [
+    ['wireframe', 'Wireframe'],
+    ['hifi', 'Protótipo de alta fidelidade'],
+    ['design-system', 'Design system'],
+  ]],
   ['frontend', 'Arquitetura Frontend', [
     ['front-stack', 'Stack'],
-    ['front-wireframe', 'Wireframe'],
-    ['front-hifi', 'Protótipo hi-fi'],
     ['front-tecnicos', 'Requisitos técnicos'],
     ['front-modulos', 'Módulos'],
     ['front-classes', 'Diagrama de classes'],
@@ -400,7 +403,6 @@ const ref = (id) => {
 const req = (title) => markdown(section(requirements, title).replaceAll(' **(plano)**', '').replace(/^(#+) \d+\.\d+ /gm, '$1 '), 2)
 const wireSection = '<ul><li>Um cartão por função: celular e navegador.</li><li>A navegação fica no hi-fi.</li></ul><div data-wire></div>'
 const frame = (kind) => `<figure class="quadro" data-frame="${kind}"><button type="button" data-full>Tela cheia</button></figure>`
-const hifiSection = (hifiText, dsText) => `${hifiText}${frame('hifi')}${h4('Design system', dsText)}${frame('ds')}`
 
 /* regras com identificador (RT-01, D1): só as do lado pedido */
 function pickRules(md, ids) {
@@ -459,12 +461,15 @@ function ep01() {
     ].join(''),
     bdd: demote(swaps(part('EP01', 'bdd'), [['nos contratos (3.2) e nos requisitos (3.5)', `nas seções ${ref('funcionais')} e ${ref('back-endpoints')}`]])),
 
+    prototipo: '',
+    wireframe: wireSection,
+    hifi: swaps(part('EP01', 'hifi'), [
+      ['(D18 a D29 e seção 3.5, conflitos)', `(decisões D18 a D29 na seção ${ref('front-tecnicos')} e conflitos na seção ${ref('funcionais')})`],
+    ]) + frame('hifi'),
+    'design-system': part('EP01', 'design-system') + frame('ds'),
+
     frontend: '',
     'front-stack': markdown(section(stack, 'Web'), 2),
-    'front-wireframe': wireSection,
-    'front-hifi': hifiSection(swaps(part('EP01', 'hifi'), [
-      ['(D18 a D29 e seção 3.5, conflitos)', `(decisões D18 a D29 na seção ${ref('front-tecnicos')} e conflitos na seção ${ref('funcionais')})`],
-    ]), part('EP01', 'design-system')),
     'front-tecnicos': [
       h4('Arquitetura', markdown(pickRules(architecture, ['RT-01', 'RT-06']))),
       h4('Regras do cliente', endpoints.slice(clientRules).replace('<h3>Regras do cliente</h3>', '')),
@@ -551,13 +556,13 @@ function ep02() {
     'nao-funcionais': read(here, 'ep02-nao-negociais.html'),
     bdd: demote(swaps(fill('EP02', part('EP02', 'bdd')), [['nos contratos (3.2)', `na seção ${ref('back-endpoints')}`]])),
 
+    prototipo: '',
+    wireframe: wireSection,
+    hifi: swaps(part('EP02', 'hifi'), [['A lista está na seção 3.5.', `A lista está na seção ${ref('funcionais')}.`]]) + frame('hifi'),
+    'design-system': swaps(part('EP02', 'design-system'), [['<li>Catálogo vivo do código <code>clozzy/web/src/shared/ui</code>. O Random Call ainda não tem tela neste catálogo.</li>', '<li>Catálogo das peças de <code>clozzy/web/src/shared/ui</code> que o épico usa. O Random Call ainda não tem tela neste catálogo.</li>']]) + frame('ds'),
+
     frontend: '',
     'front-stack': own('ep02-frontend.html', 'stack'),
-    'front-wireframe': wireSection,
-    'front-hifi': hifiSection(
-      swaps(part('EP02', 'hifi'), [['A lista está na seção 3.5.', `A lista está na seção ${ref('funcionais')}.`]]),
-      swaps(part('EP02', 'design-system'), [['<li>Catálogo vivo do código <code>clozzy/web/src/shared/ui</code>. O Random Call ainda não tem tela neste catálogo.</li>', '<li>Catálogo das peças de <code>clozzy/web/src/shared/ui</code> que o épico usa. O Random Call ainda não tem tela neste catálogo.</li>']]),
-    ),
     'front-tecnicos': [
       h4('Regras do cliente', endpoints.slice(clientRules).replace('<h3>Regras do cliente</h3>', '')),
       h4('Rápido e com qualidade', plain('Rápido e com qualidade')),

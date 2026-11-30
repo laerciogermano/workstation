@@ -1,6 +1,6 @@
 # Estrutura do documento técnico
 
-Épico completo preenche todas as seções abaixo. Rascunho (`sectionsOnly` no build) declara só as seções prontas (ex.: EP03 Pessoas próximas, EP04 Detecção facial e EP05 Conta durante a chamada: visão + requisitos + front/back do plano, sem wireframe/hi-fi/DS/classes).
+Épico completo preenche todas as seções abaixo. Rascunho (`sectionsOnly` no build) declara só as seções prontas (ex.: EP03 Pessoas próximas e EP04 Detecção facial: visão + requisitos + front/back do plano, sem wireframe/hi-fi/DS/classes). Conta sem encerrar a chamada fica no EP02 (RN-11), não como épico.
 
 ## 1. Visão do projeto
 

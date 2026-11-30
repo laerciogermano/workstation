@@ -10,6 +10,16 @@
 ## Requisitos negociais
 
 - **Permissão só se ainda não liberou.** A caixa “libere câmera e microfone” só aparece se a pessoa ainda não permitiu câmera e microfone. Se já tiver liberado neste navegador, a caixa não aparece de novo. Ela só volta quando a permissão falta ou foi recusada.
+- **Conta sem encerrar a chamada (RN-11).** Abrir Conta / Configurações com chamada ativa não fecha socket, peer, tracks nem chat. Conta fica overlay sobre o host da chamada. Encerrar só com stop, skip, denúncia, fim do par ou logout / desativar / excluir. Voltar à `/` restaura a UI full sem novo `queue.join` se o match ainda existe. Sem chamada ativa, Conta segue o EP01.
+
+### Conta durante a chamada — decisão
+
+- Host: `CallHost` (ou equivalente) acima das rotas `/conta*` no `AppShell`.
+- Motivo: o cleanup de `mount()` não pode rodar só porque a UI de Conta montou.
+- Com Conta aberta e match: badge ou mini PiP com volta à `/`.
+- API: sem endpoint nem evento Socket novos.
+- Aceite: navegar para Conta não chama `signaling.close`; áudio não corta.
+- Rollback web: `CALL_PERSIST_UNDER_ACCOUNT=false` e árvore que desmonta a chamada ao abrir Conta.
 
 ## Decisão
 
@@ -259,6 +269,7 @@ sequenceDiagram
 | 5 | Denúncia | grava e nunca mais pareia os dois |
 | 6 | Deploy em homologação (HTTPS, WSS, coturn) + métricas no log | metas p95 medidas em 4G e Wi-Fi |
 | 7 | Teste de carga (script com `socket.io-client`) | 15 mil conexões e 500 joins/s por 30 min, metas mantidas |
+| 8 | Conta sem encerrar (RN-11): `CallHost` + overlay | Conta aberta não chama `signaling.close`; UI full volta sem rejoin |
 
 ## BDDs
 
@@ -270,6 +281,7 @@ sequenceDiagram
 6. Conexão não completa em 8 s → ambos voltam à fila.
 7. `signal` de quem não está no match → ignorado.
 8. Permissão só se ainda não liberou: câmera e microfone já liberados ao abrir o Random Call → a caixa não aparece.
+9. Match ativo → Conta → socket/peer seguem; voltar à `/` sem novo `queue.join`.
 
 ## Como utilizar
 

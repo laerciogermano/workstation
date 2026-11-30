@@ -68,17 +68,15 @@ sshpass -e ssh -o StrictHostKeyChecking=no "root@$HOST" bash -s <<'REMOTE'
 set -euo pipefail
 install -m 644 /tmp/nginx-clozzy.conf /etc/nginx/sites-available/clozzy-proto
 ln -sfn /etc/nginx/sites-available/clozzy-proto /etc/nginx/sites-enabled/clozzy-proto
-if [[ -f /etc/letsencrypt/live/clozzy.laerciogermano.com/fullchain.pem ]]; then
-  if ! grep -q 'listen 443' /etc/nginx/sites-available/clozzy-proto; then
-    certbot --nginx -d clozzy.laerciogermano.com --non-interactive --agree-tos -m laerciogermanoo@gmail.com --redirect || true
-  fi
-fi
 nginx -t
 systemctl reload nginx
 
-if dig +short clozzy.laerciogermano.com A | grep -q 185.250.37.82; then
-  certbot --nginx -d clozzy.laerciogermano.com --non-interactive --agree-tos -m laerciogermanoo@gmail.com --redirect || true
+# SAN: sub + apex + www (quando o DNS já aponta para este VPS)
+DOMAINS=(-d clozzy.laerciogermano.com)
+if dig +short clozzy.chat A | grep -q 185.250.37.82; then
+  DOMAINS+=(-d clozzy.chat -d www.clozzy.chat)
 fi
+certbot --nginx "${DOMAINS[@]}" --expand --non-interactive --agree-tos -m laerciogermanoo@gmail.com --redirect || true
 REMOTE
 
 curl -sS -o /dev/null -w "home %{http_code}\n" "https://clozzy.laerciogermano.com/" || true
@@ -87,3 +85,5 @@ curl -sS -o /dev/null -w "hifi %{http_code}\n" "https://clozzy.laerciogermano.co
 curl -sS -o /dev/null -w "wire %{http_code}\n" "https://clozzy.laerciogermano.com/wireframes/completo.html" || true
 curl -sS -o /dev/null -w "apres %{http_code}\n" "https://clozzy.laerciogermano.com/apresentacao/" || true
 curl -sS -o /dev/null -w "marca %{http_code}\n" "https://clozzy.laerciogermano.com/marca/" || true
+curl -sS -o /dev/null -w "chat %{http_code}\n" "https://clozzy.chat/" || true
+curl -sS --resolve clozzy.chat:443:185.250.37.82 -o /dev/null -w "chat-ip %{http_code}\n" "https://clozzy.chat/" || true

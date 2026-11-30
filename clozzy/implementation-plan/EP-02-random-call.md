@@ -11,6 +11,7 @@
 
 - **Permissão só se ainda não liberou.** A caixa “libere câmera e microfone” só aparece se a pessoa ainda não permitiu câmera e microfone. Se já tiver liberado neste navegador, a caixa não aparece de novo. Ela só volta quando a permissão falta ou foi recusada.
 - **Conta sem encerrar a chamada (RN-11).** Abrir Conta / Configurações com chamada ativa não fecha socket, peer, tracks nem chat. Conta fica overlay sobre o host da chamada. Encerrar só com stop, skip, denúncia, fim do par ou logout / desativar / excluir. Voltar à `/` restaura a UI full sem novo `queue.join` se o match ainda existe. Sem chamada ativa, Conta segue o EP01.
+- **Aumentar a própria câmera (RN-12).** Toque no PiP “você” aumenta o quadro local. Novo toque devolve o tamanho normal. O vídeo enviado ao par não muda. Posição e tamanho ampliado ficam só na memória da visita.
 
 ### Conta durante a chamada — decisão
 

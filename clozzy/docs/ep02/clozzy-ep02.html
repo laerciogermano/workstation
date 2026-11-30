@@ -4084,6 +4084,9 @@ select reporter_id
     <li><b>RN-07</b> Pular devolve as duas pessoas à fila. Parar tira quem parou da fila e devolve a outra.</li>
     <li><b>RN-08</b> O texto da chamada não vira mensagem do Direct e o vídeo não fica gravado.</li>
     <li><b>RN-09</b> A denúncia encerra a chamada na hora e guarda o caso para a moderação.</li>
+    <li><b>RN-10</b> A caixa de permissão só aparece se a pessoa ainda não liberou câmera e microfone. Com ambos já liberados neste navegador, a caixa não aparece de novo. Ela só volta se a permissão faltar ou tiver sido recusada.</li>
+    <li><b>RN-11</b> Abrir Conta / Configurações durante a chamada não encerra vídeo, áudio, socket nem chat. A UI de Conta fica sobre a chamada. Encerrar só com stop, skip, denúncia, fim do par ou logout / desativar / excluir.</li>
+    <li><b>RN-12</b> A pessoa pode aumentar o quadro da própria câmera (PiP “você”) durante a chamada. O aumento altera só o tamanho local do PiP. O vídeo enviado ao par não muda. Um novo toque devolve o tamanho normal. O estado do tamanho fica só na memória da visita.</li>
   </ul>
 
   <h3>F01 — Entrada com permissão</h3>
@@ -4102,6 +4105,7 @@ select reporter_id
   <h3>F02 — Chamada</h3>
   <ul>
     <li>O vídeo remoto ocupa a altura máxima. O quadro “você” é um PiP lateral e arrastável.</li>
+    <li>Toque no PiP “você” aumenta o quadro. Novo toque volta ao tamanho normal. O aumento é só local; o par não vê mudança de enquadramento.</li>
     <li>No celular a tela é cheia, sem menu embaixo. No navegador: menu, palco e chat.</li>
     <li>Cabeçalho do par: foto, nome e cidade. O relógio corre (no hi-fi, parado em 00:42).</li>
     <li>Controles: <b>pular</b>, <b>desligar</b>, <b>câmera</b>, <b>mudo</b> e <b>denunciar</b>. <b>Configurações</b> abre a conta do EP01.</li>
@@ -4565,7 +4569,7 @@ Cenário: navegador
     <li>Permissão negada explica como liberar de novo e não chama <code>queue.join</code>.</li>
     <li>Aba oculta por 10 s sai da fila, para não parear com alguém que não está olhando.</li>
     <li><code>RandomCallScreen</code> compõe. <code>VideoStage</code>, <code>SelfPip</code>, <code>SessionChat</code> e <code>CallControls</code> recebem dados por props.</li>
-    <li>O PiP guarda a posição só na memória da visita.</li>
+    <li>O PiP guarda a posição e o tamanho ampliado só na memória da visita.</li>
     <li>Mantenha o fundo da chamada preto nos dois temas, no celular e no navegador. A caixa de permissão segue o tema escolhido.</li>
   </ul>
 

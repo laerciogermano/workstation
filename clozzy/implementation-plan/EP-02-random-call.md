@@ -9,7 +9,7 @@
 
 ## Requisitos negociais
 
-- **Permissão já concedida.** Se câmera e microfone já estiverem liberados neste navegador, a caixa “libere câmera e microfone” não aparece de novo. Ela só volta quando a permissão falta ou foi recusada.
+- **Permissão só se ainda não liberou.** A caixa “libere câmera e microfone” só aparece se a pessoa ainda não permitiu câmera e microfone. Se já tiver liberado neste navegador, a caixa não aparece de novo. Ela só volta quando a permissão falta ou foi recusada.
 
 ## Decisão
 
@@ -268,7 +268,7 @@ sequenceDiagram
 5. A denuncia B → chamada encerra; nunca mais são pareados.
 6. Conexão não completa em 8 s → ambos voltam à fila.
 7. `signal` de quem não está no match → ignorado.
-8. Câmera e microfone já liberados ao abrir o Random Call → a caixa não aparece.
+8. Permissão só se ainda não liberou: câmera e microfone já liberados ao abrir o Random Call → a caixa não aparece.
 
 ## Como utilizar
 

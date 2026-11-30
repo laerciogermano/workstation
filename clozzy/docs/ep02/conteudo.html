@@ -411,13 +411,13 @@ select reporter_id
     <li><b>RN-07</b> Pular devolve as duas pessoas à fila. Parar tira quem parou da fila e devolve a outra.</li>
     <li><b>RN-08</b> O texto da chamada não vira mensagem do Direct e o vídeo não fica gravado.</li>
     <li><b>RN-09</b> A denúncia encerra a chamada na hora e guarda o caso para a moderação.</li>
-    <li><b>RN-10</b> Com câmera e microfone já liberados neste navegador, a caixa de permissão não aparece de novo. Ela só volta se a permissão faltar ou tiver sido recusada.</li>
+    <li><b>RN-10</b> A caixa de permissão só aparece se a pessoa ainda não liberou câmera e microfone. Com ambos já liberados neste navegador, a caixa não aparece de novo. Ela só volta se a permissão faltar ou tiver sido recusada.</li>
   </ul>
 
   <h3>F01 — Entrada com permissão</h3>
   <ul>
     <li>A chamada já aparece montada, sem tela de boas-vindas.</li>
-    <li>Se câmera e microfone já estiverem liberados, a caixa não aparece.</li>
+    <li>A caixa de permissão só aparece se a pessoa ainda não liberou câmera e microfone neste navegador. Se já tiver permitido, a caixa não aparece de novo.</li>
     <li>Título da caixa: “libere câmera e microfone”.</li>
     <li>Texto: “precisamos disso para abrir sua prévia e te conectar na chamada”.</li>
     <li>Linhas <b>Câmera</b> e <b>Microfone</b>, cada uma com <b>Permitir</b>.</li>
@@ -498,6 +498,7 @@ select reporter_id
 
   <h3>F01 · Permissão</h3>
 <pre><code>Cenário: pedir câmera e microfone
+  Dado câmera ou microfone ainda sem permissão neste navegador
   Quando abro o Random Call
   Então vejo "libere câmera e microfone"
   E vejo "precisamos disso para abrir sua prévia e te conectar na chamada"

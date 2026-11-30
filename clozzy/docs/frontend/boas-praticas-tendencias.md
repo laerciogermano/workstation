@@ -1,6 +1,6 @@
 # Boas práticas / tendências — frontend (React · SPA/PWA · auth Bearer)
 
-**Escopo:** subsidiar definição da tecnologia frontend · EP01 Conta (F01–F05).  
+**Escopo:** subsidiar definição da tecnologia frontend · EP01 Conta (F01–F03, F06, F08).  
 **Alvo:** wireframe [`../wireframes/completo.html`](../wireframes/completo.html)#ep01 · API [`../backend/endpoints-conta-simplificada.md`](../backend/endpoints-conta-simplificada.md) · stack BE [`../backend/tecnologia.md`](../backend/tecnologia.md) · pacote [`core/definir-projeto-moderno`](../../../core/definir-projeto-moderno/README.md).
 
 ## Veredito vs Clozzy hoje
@@ -11,13 +11,13 @@
 | App shell mobile-first + desktop rail (mesmo produto) | wireframes phone + browser | 1 codebase responsiva (tab bar / rail) |
 | Cliente consome API REST versionada (`/v1`) | Nest + JWT Bearer já definidos | Front **só** HTTP; sem Server Actions no MVP Conta |
 | Server state ≠ UI state (TanStack Query / equivalente) | — | Query p/ `/me`, sessions, avatar; Zustand/Context só sessão local |
-| Auth: Bearer + storage seguro; renovar em `401` | contrato F01/F05 | `clientUuid` + JWT; `signedOut`; nunca UUID na URL |
+| Auth: Bearer + storage seguro; renovar em `401` | contrato F01/F08 | `clientUuid` + JWT; `signedOut`; nunca UUID na URL |
 | Upload avatar: multipart + preview local + progresso | contrato F03 (5 MiB, sniff server) | `FormData` + estados loading/erro; strip EXIF no BE |
 | PWA / Add to Home Screen (rede social) | site estático hoje | Manifest + SW depois do shell; MVP Conta pode ser SPA pura |
 | Next App Router / RSC = padrão mercado “full-stack” | API Nest **separada** | Preferir **Vite SPA** no EP01 (paridade lab); Next só se SEO de perfil público virar requisito |
 | a11y: `getByRole`, hit ≥44px mobile, input ≥16px | marca + protótipo | Obrigatório na impl |
 | Motion explica estado (não decora) | DS Editorial Bold + marca Clozzy | CSS → `motion/react` só em sheet/modal; `prefers-reduced-motion` |
-| Testes: RTL + Vitest; e2e Playwright depois | — | Unit por feature Conta; e2e F01–F05 quando API up |
+| Testes: RTL + Vitest; e2e Playwright depois | — | Unit por feature Conta; e2e F01–F03, F06, F08 quando API up |
 
 ## Tendências úteis (2025–2026)
 

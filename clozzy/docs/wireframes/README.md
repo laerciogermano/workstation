@@ -23,7 +23,7 @@ git checkout -- clozzy/docs/wireframes clozzy/docs/README.md
 ## Numeração
 
 - **EP** = prefixo no título da seção (`EP01 · …`)
-- **F** = prefixo no título da tela (`F01` no badge + nome)
+- **F** = número da tela dentro do épico, recomeça em F01 (`F01` no badge + nome); id único `ep01f01`
 - Sem índice/TOC com links no topo do documento
 
 Landing removida do wireframe.
@@ -32,18 +32,18 @@ Landing removida do wireframe.
 
 `EP01` Conta → `EP02` → `EP03` → `EP05` … `EP10` → `EP12` → `EP13` → **`EP11` Mensagem temporária** → `EP14` Bate-papo → **Publicar foto** → `EP04` Random Like → `EP15` Perfil → … → `EP34` Limitar por região → `EP35` Assistente IA → `EP36` Transferência (códigos mantidos). Contagens: **36 EP + Publicar foto · 188 F**.
 
-- **Publicar foto** (antes de Random Like): F63–F66. Os dois ficam antes de Perfil.
-- **Feed (EP16):** ver + interações + **Publicar vídeo** F170–F173 (separado da foto).
+- **Publicar foto** (antes de Random Like): pubf01–f04. Os dois ficam antes de Perfil.
+- **Feed (EP16):** ver + interações + **Publicar vídeo** ep16f02–f05 (separado da foto).
 
 - **Menu:** Random Call · Random Like · Shorts · Lives · Explorar · + · Direct · Conta — Random Call e Random Like em primeiro; Shorts e Lives separados.
-- **Entrada (EP01):** ao abrir o app, sessão UUID silenciosa e destino = **Random Call**. Hub Conta (UUID visível / foto / crachá / sair) só ao clicar em **Conta**. Antes: F01 parecia splash de conta ao entrar.
-- **Entrar com crachá (F189):** login por QR do crachá ou código manual; vincula a sessão ao uuid.
+- **Entrada (EP01):** ao abrir o app, sessão UUID silenciosa e destino = **Random Call**. Hub Conta (UUID visível / foto / crachá / sair) só ao clicar em **Conta**. Antes: ep01f01 parecia splash de conta ao entrar.
+- **Entrar com crachá (ep01f07):** login por QR do crachá ou código manual; vincula a sessão ao uuid.
 - **Direct ≠ Random Call:** são coisas distintas, cada um com item próprio no menu; o Direct não tem aba random (F10 removida; numeração mantida).
 - **Lives (EP33):** item próprio no menu; presença contínua (ex-MMTV) — grade, assistir, perfil do host, iniciar, no ar, fim. Separado de **Random Call (EP02)** (boas-vindas → permissão de câmera/microfone → chamada; pular / stop / denunciar; vídeo+msgs; stream efêmero).
-- **Random Call:** ao entrar, a chamada já aparece montada (vídeo preto atrás do parceiro) com a caixa de câmera e microfone dentro do vídeo preto do parceiro (não é modal); **sem PiP da minha câmera** até liberar; **Continuar** entra na chamada (aí sim o PiP “você”). Sem tela de boas-vindas (F188). Na web, o chat fica desabilitado (apagado, sem envio) enquanto a permissão não é liberada. No celular, o vídeo do parceiro cobre a tela inteira de ponta a ponta, sem menu; **header único** com ← + avatar + nome/`@handle` + seguir; barra (pular / stop / denunciar) e chat ficam por cima do vídeo, na parte de baixo (sai por ← ou stop); **você** = PiP lateral arrastável (só depois de liberar). Na web, três colunas: menu · stage (remoto full + PiP) · chat (perfil no header da coluna). Card da pessoa só com nome + `@handle` (sem cidade). Antes: perfil ficava no sheet inferior (mobile) / abaixo do título do chat (web), separado do ←; F188 com PiP preto/vazio; antes disso boas-vindas e permissão em telas separadas (F04–F05, códigos repetidos do EP01).
-- **Notificações (F20–F31) na web:** menu lateral e notificações no centro.
+- **Random Call:** ao entrar, a chamada já aparece montada (vídeo preto atrás do parceiro) com a caixa de câmera e microfone dentro do vídeo preto do parceiro (não é modal); **sem PiP da minha câmera** até liberar; **Continuar** entra na chamada (aí sim o PiP “você”). Sem tela de boas-vindas (ep02f01). Na web, o chat fica desabilitado (apagado, sem envio) enquanto a permissão não é liberada. No celular, o vídeo do parceiro cobre a tela inteira de ponta a ponta, sem menu; **header único** com ← + avatar + nome/`@handle` + seguir; barra (pular / stop / denunciar) e chat ficam por cima do vídeo, na parte de baixo (sai por ← ou stop); **você** = PiP lateral arrastável (só depois de liberar). Na web, três colunas: menu · stage (remoto full + PiP) · chat (perfil no header da coluna). Card da pessoa só com nome + `@handle` (sem cidade). Antes: perfil ficava no sheet inferior (mobile) / abaixo do título do chat (web), separado do ←; ep02f01 com PiP preto/vazio; antes disso boas-vindas e permissão em telas separadas (ep01f06, ep01f08, códigos repetidos do EP01).
+- **Notificações (ep05f01–f12) na web:** menu lateral e notificações no centro.
 - **Limitar por região (EP34):** detectar país · bloqueio · feed filtrado · config do criador · close/oferta.
-- **Assistente IA (EP35):** F174–F180 — início, conversa, tirar dúvidas, assistente pessoal, legenda, histórico e privacidade. Sem item no menu ainda (web: menu lateral, nada aceso).
-- **Transferência (EP36):** F181–F187 — entrada (perfil/Direct), valor, confirmar, pagar Pix, enviada, receber, extrato. Envia valor entre contas; **não** é presente/mimo. Sem item no menu (web: menu lateral, nada aceso).
+- **Assistente IA (EP35):** ep35f01–f07 — início, conversa, tirar dúvidas, assistente pessoal, legenda, histórico e privacidade. Sem item no menu ainda (web: menu lateral, nada aceso).
+- **Transferência (EP36):** ep36f01–f07 — entrada (perfil/Direct), valor, confirmar, pagar Pix, enviada, receber, extrato. Envia valor entre contas; **não** é presente/mimo. Sem item no menu (web: menu lateral, nada aceso).
 - **Clozzy Link:** página de links (Linktree) — cadastrar, ordenar, compartilhar.
 

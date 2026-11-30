@@ -1,4 +1,4 @@
-# Modelagem — Conta simplificada (EP01 · F01–F05)
+# Modelagem — Conta simplificada (EP01 · F01–F03, F06, F08)
 
 **Escopo:** sessão por UUID do aparelho, hub Conta, foto, crachá (derivado), sair/desativar/excluir.  
 **Fora:** e-mail, senha, termos, completar cadastro (EP21).  
@@ -14,8 +14,8 @@ crachá = projeção (account + avatar) — sem tabela
 
 | Entidade | Papel |
 |----------|--------|
-| `accounts` | Conta criada no 1º UUID (F01); hub (F02); status (F05) |
-| `sessions` | Sessões e vínculo UUID do aparelho → conta (F01, F05) |
+| `accounts` | Conta criada no 1º UUID (F01); hub (F02); status (F08) |
+| `sessions` | Sessões e vínculo UUID do aparelho → conta (F01, F08) |
 | `media_assets` | Foto de perfil (F03) |
 
 ## Tabelas
@@ -143,17 +143,17 @@ alter table accounts
 | 4 | Handle disponível | `accounts_handle_active_uidx` |
 | 5 | Assets do account | `media_assets_account_id_idx` |
 
-## Comportamento (F01–F05)
+## Comportamento (F01–F03, F06, F08)
 
 | F | Regra de dados |
 |---|----------------|
 | F01 | Hash conhecido → mesma conta (reusa sessão ativa ou insere outra); desconhecido → cria `accounts` + `sessions`; desativada só volta com `reactivate` (`status = active`) |
 | F02 | Lê account (+ avatar); handle null → UI `@voce` |
 | F03 | Insert `media_assets` (avatar); aponta `avatar_asset_id`; remover → `deleted_at` + SET NULL |
-| F04 | Sem persistência — monta de `public_id`, handle, avatar |
-| F05 sair | `sessions.revoked_at = now()`; hash mantido |
-| F05 desativar | `status = deactivated`; revoga sessões; hash mantido |
-| F05 excluir | `status = deleted`, `deleted_at = now()`; `handle`, `display_name`, `avatar_asset_id` = null; avatar soft-delete + apaga objeto; sessões revogadas com `client_uuid_hash = null` |
+| F06 | Sem persistência — monta de `public_id`, handle, avatar |
+| F08 sair | `sessions.revoked_at = now()`; hash mantido |
+| F08 desativar | `status = deactivated`; revoga sessões; hash mantido |
+| F08 excluir | `status = deleted`, `deleted_at = now()`; `handle`, `display_name`, `avatar_asset_id` = null; avatar soft-delete + apaga objeto; sessões revogadas com `client_uuid_hash = null` |
 
 ## Fora deste EP (ganchos)
 

@@ -1,0 +1,29 @@
+.skeleton {
+  display: block;
+  background: var(--color-chip);
+  animation: pulse 1.2s ease-in-out infinite alternate;
+  border-radius: var(--radius-md);
+}
+.avatar {
+  width: var(--size-avatar-md);
+  height: var(--size-avatar-md);
+  border-radius: var(--radius-pill);
+}
+.row {
+  height: var(--cz-controle-m);
+  width: 100%;
+}
+.block {
+  height: 72px;
+  width: 100%;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

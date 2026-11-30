@@ -10,7 +10,7 @@
 | Runtime | Node.js 22 LTS + TypeScript `strict` | Padrão do workspace + [`core/definir-projeto-moderno`](../../../core/definir-projeto-moderno/README.md) |
 | API | NestJS 11 (modular monolith) | Mesmo padrão de `conectmax/vendas/api` e `board` |
 | Contrato | REST JSON + ValidationPipe / class-validator | Contratos: [`endpoints-conta-simplificada.md`](endpoints-conta-simplificada.md); OpenAPI na implementação Nest |
-| Auth / sessão | JWT Bearer + UUID de aparelho (conta implícita) | F01–F05: já entra cadastrado; sair / desativar / excluir; transporte sem cookie |
+| Auth / sessão | JWT Bearer + UUID de aparelho (conta implícita) | F01–F03, F06, F08: já entra cadastrado; sair / desativar / excluir; transporte sem cookie |
 | Banco | PostgreSQL 16 | Fonte da verdade; schema `clozzy` |
 | ORM | TypeORM | Alinhado a `conectmax/vendas/api` |
 | Mídia (foto) | **MinIO** (data dir no disco local) + URL assinada; API S3 — prod pode apontar R2/S3 sem mudar código | F03 foto de perfil; lab sem cloud |
@@ -24,8 +24,8 @@
 | F01 Sessão UUID / conta implícita | Sim — device UUID → conta + JWT |
 | F02 Hub conta | Sim — REST `/me` |
 | F03 Foto perfil | Sim — upload → object storage |
-| F04 Crachá | Sim — dados da conta (PDF/imagem no front) |
-| F05 Sair / desativar / excluir | Sim — invalidate JWT + flags na conta |
+| F06 Crachá | Sim — dados da conta (PDF/imagem no front) |
+| F08 Sair / desativar / excluir | Sim — invalidate JWT + flags na conta |
 
 ## Fora deste corte
 

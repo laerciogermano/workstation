@@ -8,15 +8,7 @@ const PERSONAS = { viewer: 'Viewer / Stalker', assinante: 'Assinante', flertador
 /* cores e papéis de marca/identidade-final/tokens.css */
 const THEMES = [
   { id: 'preto', nome: 'Preto', sw: ['#000', '#fff', '#E0005A', '#7C48C4'], desc: 'Padrão. O app nasce no preto: botão branco, rosa só em detalhe e roxo no lado da criadora.' },
-  { id: 'meia-rosa', nome: 'Meia-rosa', sw: ['#000', '#fff', '#E0005A', '#69C353'], desc: 'O mesmo preto com o arco rosa em tudo, inclusive no Studio. Sem roxo.' },
-  { id: 'branco', nome: 'Branco', sw: ['#fff', '#000', '#E0005A', '#7C48C4'], desc: 'Branco com texto preto e Pink Deep no botão. Studio troca o rosa pelo roxo.' },
   { id: 'branco-preto', nome: 'Branco preto', sw: ['#fff', '#000', '#E0005A', '#7C48C4'], desc: 'O Branco com botão preto; ícones do menu pretos, rosa só no selecionado; no Studio o detalhe é roxo.' },
-  { id: 'branco-preto-rosa', nome: 'Branco preto rosa', sw: ['#E0005A', '#000', '#fff', '#7C48C4'], desc: 'O Branco preto com ícones do menu em Pink Deep, Criar cinza e texto dos botões pretos em branco; no Studio, roxo.' },
-  { id: 'branco-rosa-borda', nome: 'Branco rosa borda', sw: ['#fff', '#E0E0E0', '#E0005A', '#000'], desc: 'Como o Branco preto rosa, mas botão branco com borda cinza e texto preto. Ícones do menu em Pink Deep; no Studio, roxo.' },
-  { id: 'branco-cinza', nome: 'Branco cinza', sw: ['#fff', '#D4D4D4', '#E0005A', '#7C48C4'], desc: 'Botão cinza; selecionado e hover em preto com texto branco. Card do Random Call preto com botão branco. Pink Deep só em detalhe; no Studio, roxo.' },
-  { id: 'invertido', nome: 'Invertido', sw: ['#fff', '#000', '#E0005A', '#7C48C4'], desc: 'Espelho do Preto: preto vira branco e branco vira preto. Rosa, roxo e verde ficam iguais.' },
-  { id: 'rosa', nome: 'Pink', sw: ['#E0005A', '#fff'], desc: 'Pink Deep em tudo e tudo branco em cima. Sem preto e sem verde.' },
-  { id: 'roxo', nome: 'Roxo', sw: ['#7C48C4', '#fff'], desc: 'Roxo inteiro com tudo branco. Pensado para a criadora, vale para o app todo.' },
 ];
 /* a versão web (web/) troca moldura e medidas por window.CFG */
 const CFG = window.CFG || {};
@@ -24,8 +16,17 @@ const CFG = window.CFG || {};
 const META = {};
 EPS.forEach((e) => e.s.forEach(([id, name, p, funcs]) => { META[id] = { id, name, p, funcs, ep: e }; }));
 const ORDER = Object.keys(META);
+/* o id é único (ep01f01); na tela aparece só o número dentro do épico (F01) */
+const short = (id) => id.slice(-3).toUpperCase();
 let active = new Set(Object.keys(PERSONAS));
-const visible = () => ORDER.filter((id) => META[id].p.some((p) => active.has(p)));
+/* épicos marcados no topo; nenhum marcado = todos */
+function savedEps() {
+  let s = new URLSearchParams(location.search).get('ep');
+  if (s === null) { try { s = localStorage.getItem('cz-hifi-ep'); } catch (e) { s = null; } }
+  return new Set((s || '').toUpperCase().split(',').filter((id) => EPS.some((e) => e.id === id)));
+}
+const picked = savedEps();
+const visible = () => ORDER.filter((id) => (!picked.size || picked.has(META[id].ep.id)) && META[id].p.some((p) => active.has(p)));
 
 function savedTheme() {
   let s = new URLSearchParams(location.search).get('tema');
@@ -43,18 +44,23 @@ function brandFor(html, cls, t) {
   if (photo) return html; /* o logo sobre foto fica na pílula preta */
   const logos = /(logo-estrela|simbolo)-(criadora-no-preto|preto)-transparente/g;
   if (flat) return html.replace(logos, '$1-uma-cor-branca-transparente');
+  /* ep01f01 no claro: círculo preto */
+  if (t.startsWith('branco') && html.includes('center boot')) html = html.replace('simbolo-preto-transparente', 'simbolo-branco-arco-preto');
   if (t.startsWith('branco') || t === 'invertido') return html.replace(logos, (m, peca, v) => `${peca}-${v === 'preto' ? 'branco' : 'uma-cor-preta'}-transparente`);
   if (t === 'meia-rosa') return html.replace(/(logo-estrela|simbolo)-criadora-no-preto/g, '$1-preto');
   return html;
 }
 
 const STATUS = '<div class="status-bar"><span>9:41</span><i class="island"></i><span class="sys-ic"><svg viewBox="0 0 18 12"><path d="M0 8h3v4H0zM5 5.5h3V12H5zM10 3h3v9h-3zM15 0h3v12h-3z"/></svg><svg viewBox="0 0 26 12"><rect x="1" y="1" width="21" height="10" rx="3" fill="none" stroke="currentColor" opacity=".5"/><path d="M3 3h15v6H3zM23.5 4H25v4h-1.5z"/></svg></span></div>';
+/* chamada no celular (câmera e chat): sempre como no tema preto */
+const DARK_CALL = ['ep02f02', 'ep02f03', 'ep02f04', 'ep02f05'];
 const mobilePhone = (id, t = theme) => {
+  if (DARK_CALL.includes(id)) t = 'preto';
   const s = (CFG.mobile || SCREENS)[id];
-  const inner = s ? brandFor(s.html, s.cls, t) : `<div class="body center"><p>${id} sem tela</p></div>`;
+  const inner = s ? brandFor(s.html, s.cls, t) : `<div class="body center"><p>${short(id)} sem tela</p></div>`;
   return `<div class="phone" data-t="${t}"><div class="screen ${s ? s.cls : ''}" data-screen="${id}">${STATUS}${inner}<i class="homebar"></i></div></div>`;
 };
-const phone = (id, t = theme) => (CFG.frame ? CFG.frame(id, t) : mobilePhone(id, t));
+const phone = (id, t = theme, level = 0) => WF.on() ? WF.frame(id) : scopeEpic(CFG.frame ? CFG.frame(id, t) : mobilePhone(id, t), id, level); /* js/epic.js */
 
 /* a seção "Publicar foto" não tem número de épico */
 const epNum = (e) => (e.id === 'PUB' ? '+' : e.id.slice(2));
@@ -65,9 +71,9 @@ const painted = new Set();
 function paintThumb(t) { t.innerHTML = phone(t.parentElement.dataset.id); t.firstElementChild.inert = true; painted.add(t); }
 
 function build() {
-  $('#nav').innerHTML = EPS.map((e) => `<a href="#${e.id.toLowerCase()}"><b>${epNum(e)}</b>${e.t}</a>`).join('') + '<a href="#decisoes">Decisões</a><a href="#rastreio">Rastreio</a>';
+  $('#nav').innerHTML = '<button type="button" data-sel="">Todos</button>' + EPS.map((e) => `<button type="button" data-sel="${e.id}"><b>${epNum(e)}</b>${e.t}</button>`).join('') + '<a href="#decisoes">Decisões</a><a href="#rastreio">Rastreio</a>';
   $('#personas').innerHTML = Object.entries(PERSONAS).map(([k, v]) => `<label><input type="checkbox" value="${k}" checked>${v}</label>`).join('');
-  $('#gallery').innerHTML = EPS.map((e) => `<section class="wrap ep" id="${e.id.toLowerCase()}"><header><span class="num">${epNum(e)}</span><div><h2>${e.t}</h2><p>${e.d}</p></div><button type="button" class="sbtn sm" data-ep="${e.id}">Navegar →</button></header><div class="strip">${e.s.map(([id, name]) => `<article class="shot" data-id="${id}"><div class="thumbph" tabindex="0" role="button" aria-label="Abrir ${id} ${name}"></div><footer><code>${id}</code><b>${name}</b></footer></article>`).join('')}</div></section>`).join('');
+  $('#gallery').innerHTML = EPS.map((e) => `<section class="wrap ep" id="${e.id.toLowerCase()}"><header><span class="num">${epNum(e)}</span><div><h2>${e.t}</h2><p>${e.d}</p></div><button type="button" class="sbtn sm" data-ep="${e.id}">Navegar →</button></header><div class="strip">${e.s.map(([id, name]) => `<article class="shot" data-id="${id}"><div class="thumbph" tabindex="0" role="button" aria-label="Abrir ${short(id)} ${name}"></div><footer><code>${short(id)}</code><b>${name}</b></footer></article>`).join('')}</div></section>`).join('');
   const io = new IntersectionObserver((es) => es.forEach((x) => {
     if (!x.isIntersecting) return;
     io.unobserve(x.target); paintThumb(x.target);
@@ -76,9 +82,9 @@ function build() {
 
   $$('[data-themes]').forEach((box) => box.insertAdjacentHTML('beforeend', THEMES.map((t) => `<button type="button" class="tdot" data-theme-id="${t.id}" title="${t.nome}" aria-label="Tema ${t.nome}"><i style="--a:${t.sw[0]};--b:${t.sw[t.id === 'meia-rosa' || t.id === 'branco' ? 2 : 1]}"></i><span>${t.nome}</span></button>`).join('')));
 
-  $('#plist').innerHTML = `<img class="wm" src="${A}brand/logo-horizontal-preto-transparente.svg" alt="Clozzy">` + EPS.map((e) => `<div data-g="${e.id}"><h4>${epCode(e)}${e.t}</h4>${e.s.map(([id, n]) => `<button type="button" data-open="${id}"><code>${id}</code>${n}</button>`).join('')}</div>`).join('');
-  $('#jump').innerHTML = EPS.map((e) => `<optgroup label="${epCode(e)}${e.t}">${e.s.map(([id, n]) => `<option value="${id}">${id} · ${n}</option>`).join('')}</optgroup>`).join('');
-  $('#trace').innerHTML = ORDER.map((id) => { const m = META[id]; return `<tr data-open="${id}" tabindex="0"><td>${id}</td><td>${m.name}</td><td>${epCode(m.ep)}${m.ep.t}</td><td>${m.p.map((p) => PERSONAS[p]).join(', ')}</td></tr>`; }).join('');
+  $('#plist').innerHTML = `<img class="wm" src="${A}brand/logo-horizontal-preto-transparente.svg" alt="Clozzy">` + EPS.map((e) => `<div data-g="${e.id}"><h4>${epCode(e)}${e.t}</h4>${e.s.map(([id, n]) => `<button type="button" data-open="${id}"><code>${short(id)}</code>${n}</button>`).join('')}</div>`).join('');
+  $('#jump').innerHTML = EPS.map((e) => `<optgroup label="${epCode(e)}${e.t}">${e.s.map(([id, n]) => `<option value="${id}">${short(id)} · ${n}</option>`).join('')}</optgroup>`).join('');
+  $('#trace').innerHTML = ORDER.map((id) => { const m = META[id]; return `<tr data-open="${id}" tabindex="0"><td>${short(id)}</td><td>${m.name}</td><td>${epCode(m.ep)}${m.ep.t}</td><td>${m.p.map((p) => PERSONAS[p]).join(', ')}</td></tr>`; }).join('');
   $('#st-screens').textContent = ORDER.length;
   $('#st-eps').textContent = EPS.filter((e) => e.id !== 'PUB').length;
   $('#st-p').textContent = Object.keys(PERSONAS).length;
@@ -92,9 +98,28 @@ function filter() {
   $$('.shot').forEach((s) => { s.hidden = !ok.has(s.dataset.id); });
   $$('.ep').forEach((e) => { e.hidden = !$$('.shot', e).some((s) => !s.hidden); });
   $$('#plist [data-open], #trace [data-open]').forEach((b) => { b.hidden = !ok.has(b.dataset.open); });
+  $$('#jump option').forEach((o) => { o.hidden = o.disabled = !ok.has(o.value); });
+  $$('#jump optgroup').forEach((g) => { g.hidden = !$$('option', g).some((o) => !o.hidden); });
+  $$('#nav [data-sel]').forEach((b) => { const on = b.dataset.sel ? picked.has(b.dataset.sel) : !picked.size; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
   $$('#plist [data-g]').forEach((g) => { g.hidden = !$$('[data-open]', g).some((b) => !b.hidden); });
   $('#none').hidden = ok.size > 0;
-  $('#count').textContent = `${ok.size} de ${ORDER.length} telas`;
+  const n = picked.size;
+  $('#count').textContent = `${n ? `${n} ${n > 1 ? 'épicos' : 'épico'} · ` : ''}${ok.size} de ${ORDER.length} telas`;
+}
+
+/* clicar marca ou desmarca o épico; "Todos" limpa a seleção */
+function pickEp(id) {
+  if (!id) picked.clear();
+  else if (!picked.delete(id)) picked.add(id);
+  const s = [...picked].join(',');
+  try { localStorage.setItem('cz-hifi-ep', s); } catch (e) { /* sem armazenamento */ }
+  const u = new URL(location.href);
+  if (s) u.searchParams.set('ep', s); else u.searchParams.delete('ep');
+  history.replaceState(null, '', u);
+  filter();
+  $$('.strip').forEach((x) => { x.scrollLeft = 0; });
+  const g = $('#gallery'), bar = $('.bar-top').offsetHeight;
+  if (g.getBoundingClientRect().top < bar) window.scrollTo({ top: g.offsetTop - bar });
 }
 
 /* ---------- temas ---------- */
@@ -105,13 +130,19 @@ function applyTheme(id) {
   if (!THEMES.some((t) => t.id === id)) return;
   theme = id;
   try { localStorage.setItem('cz-hifi-tema', id); } catch (e) { /* sem armazenamento */ }
-  painted.forEach(paintThumb);
-  if (cur) $('#live').innerHTML = phone(cur);
+  repaint();
   markTheme();
+}
+/* redesenha o que já está na tela (troca de tema ou de visual) */
+function repaint() {
+  painted.forEach(paintThumb);
+  if (cur) { $('#live').innerHTML = phone(cur, theme, level); placePip(); }
 }
 
 /* ---------- modo navegável ---------- */
-let cur = null, hist = [], toastT;
+let cur = null, hist = [], toastT, autoT;
+/* épico alcançado na navegação: tocar não encolhe o menu; lista, setas e galeria recomeçam no épico da tela */
+let level = 0;
 const player = $('#player');
 const isOpen = () => player.classList.contains('open');
 const url = (hash) => location.pathname + location.search + (hash ? '#' + hash : '');
@@ -121,8 +152,9 @@ function show(id, push = true) {
   if (push && cur && cur !== id) hist.push(cur);
   cur = id;
   const m = META[id];
-  $('#live').innerHTML = phone(id);
-  $('#info').innerHTML = `<div class="code-xl">${m.id}</div><h2>${m.name}</h2><small>${epCode(m.ep)}${m.ep.t}</small><div class="tags">${m.p.map((p) => `<span>${PERSONAS[p]}</span>`).join('')}</div><ul>${m.funcs.map((f) => `<li>${f}</li>`).join('')}</ul>`;
+  level = Math.max(level, epicRank(id));
+  $('#live').innerHTML = phone(id, theme, level);
+  $('#info').innerHTML = `<div class="code-xl">${short(m.id)}</div><h2>${m.name}</h2><small>${epCode(m.ep)}${m.ep.t}</small><div class="tags">${m.p.map((p) => `<span>${PERSONAS[p]}</span>`).join('')}</div><ul>${m.funcs.map((f) => `<li>${f}</li>`).join('')}</ul>`;
   $('#jump').value = id;
   history.replaceState(null, '', url(id));
   $$('#plist [data-open]').forEach((b) => b.classList.toggle('on', b.dataset.open === id));
@@ -131,10 +163,11 @@ function show(id, push = true) {
     requestAnimationFrame(() => requestAnimationFrame(fit)); setTimeout(fit, 80);
   }
   fit();
+  placePip();
   const on = $('#plist [data-open].on');
   if (on) on.scrollIntoView({ block: 'nearest' });
 }
-const start = (id) => { hist = []; show(id, false); };
+const start = (id) => { hist = []; level = 0; show(id, false); };
 function close() {
   player.classList.remove('open', 'notes-open', 'hints'); cur = null; hist = [];
   document.body.classList.remove('locked');
@@ -163,10 +196,44 @@ function notify(t) {
   clearTimeout(toastT); toastT = setTimeout(clear, 2200);
 }
 
+/* tela que segue sozinha (data-auto); só quando se chega nela tocando, para dar para ver na lista */
+function autoNext() {
+  clearTimeout(autoT);
+  const a = $('#live [data-auto]'), from = cur;
+  if (a) autoT = setTimeout(() => { if (cur === from) show(a.dataset.auto, false); }, 1800);
+}
+
+/* você na chamada: PiP arrastável; a posição vale para as outras telas da chamada */
+const pipAt = {}; /* por moldura: fração do espaço livre */
+function pipBox(me) {
+  /* a câmera pode ir a toda a tela: por cima do cabeçalho, do chat e dos controles */
+  const rv = me.parentElement, gap = 8;
+  return { rv, gap, top: 0, w: Math.max(0, rv.clientWidth - me.offsetWidth - gap * 2), h: Math.max(0, rv.clientHeight - me.offsetHeight - gap * 2), key: me.closest('.win') ? 'web' : 'mobile' };
+}
+function movePip(me, fx, fy) {
+  const b = pipBox(me), clamp = (v) => Math.max(0, Math.min(1, v));
+  pipAt[b.key] = [clamp(fx), clamp(fy)];
+  Object.assign(me.style, { left: `${b.gap + pipAt[b.key][0] * b.w}px`, top: `${b.top + b.gap + pipAt[b.key][1] * b.h}px`, right: 'auto' });
+}
+function placePip() {
+  $$('#live [data-pip]').forEach((me) => { const p = pipAt[pipBox(me).key]; if (p) movePip(me, ...p); });
+}
+function dragPip(e) {
+  const me = e.target.closest('[data-pip]'); if (!me) return;
+  e.preventDefault();
+  const b = pipBox(me), k = b.rv.getBoundingClientRect().width / b.rv.offsetWidth || 1; /* o aparelho pode estar reduzido */
+  const x = me.offsetLeft, y = me.offsetTop, sx = e.clientX, sy = e.clientY;
+  const move = (m) => movePip(me, (x + (m.clientX - sx) / k - b.gap) / (b.w || 1), (y + (m.clientY - sy) / k - b.top - b.gap) / (b.h || 1));
+  const up = () => { me.classList.remove('drag'); ['pointermove', 'pointerup', 'pointercancel'].forEach((n, i) => me.removeEventListener(n, i ? up : move)); };
+  me.setPointerCapture(e.pointerId); me.classList.add('drag');
+  me.addEventListener('pointermove', move); me.addEventListener('pointerup', up); me.addEventListener('pointercancel', up);
+}
+
 /* interações genéricas dentro do aparelho */
 function onPhone(e) {
-  const t = e.target.closest('[data-go],[data-back],[data-toast],[data-pick],[data-toggle],[data-radio],[data-multi],[data-like],[data-play],[data-up],[data-step],[data-call-stop]');
+  const t = e.target.closest('[data-go],[data-back],[data-toast],[data-pick],[data-toggle],[data-radio],[data-multi],[data-like],[data-play],[data-up],[data-step],[data-call-stop],[data-allow],[data-settheme]');
   if (!t) return;
+  if (t.dataset.settheme) { applyTheme(t.dataset.settheme); notify('Tema aplicado'); return; }
   const scr = t.closest('.screen');
   if (t.matches('[data-pick]')) {
     $$('[data-pick]', t.parentElement).forEach((c) => c.classList.toggle('on', c === t));
@@ -180,13 +247,15 @@ function onPhone(e) {
   if (t.matches('[data-multi]')) t.classList.toggle('sel');
   if (t.matches('[data-like="1"]') && !t.dataset.go) t.classList.toggle('on');
   if (t.matches('[data-play]')) t.classList.toggle('playing');
+  if (t.matches('[data-allow]')) { t.classList.remove('primary'); t.textContent = 'Permitido'; t.disabled = true; }
   if (t.matches('[data-call-stop]')) {
     const paused = t.classList.toggle('paused');
     const label = $('span', t);
     const icon = $('.i', t);
-    if (label) label.textContent = paused ? 'Play' : 'Stop';
-    if (icon) icon.outerHTML = ico(paused ? 'play' : 'x');
-    notify(paused ? 'Vídeo pausado' : 'Vídeo retomado');
+    if (label) label.textContent = paused ? t.dataset.playLabel || 'Voltar' : t.dataset.stopLabel || 'Stop';
+    if (icon) icon.outerHTML = ico(paused ? 'phone' : t.dataset.stopIcon || 'x');
+    t.setAttribute('aria-label', label.textContent);
+    notify(paused ? 'Chamada desligada' : 'Chamada retomada');
   }
   if (t.matches('[data-up]')) { const r = t.closest('.row'); if (r.previousElementSibling) r.parentElement.insertBefore(r, r.previousElementSibling); }
   if (t.matches('[data-step]')) {
@@ -194,7 +263,7 @@ function onPhone(e) {
     p.dataset.price = v.toFixed(2); p.textContent = 'R$ ' + v.toFixed(2).replace('.', ',');
   }
   const text = t.dataset.toast, to = t.dataset.go;
-  if (to && to !== cur) show(to);
+  if (to && to !== cur) { show(to); autoNext(); }
   else if (t.matches('[data-back]')) goBack();
   if (text) notify(text);
 }
@@ -205,8 +274,10 @@ $('#personas').addEventListener('change', () => { active = new Set($$('#personas
 $('#all').onclick = () => { $$('#personas input').forEach((i) => { i.checked = true; }); active = new Set(Object.keys(PERSONAS)); filter(); };
 $('#nobody').onclick = () => { $$('#personas input').forEach((i) => { i.checked = false; }); active = new Set(); filter(); };
 $('#live').addEventListener('click', onPhone);
+$('#live').addEventListener('pointerdown', dragPip);
 document.addEventListener('click', (e) => {
   if (e.target.closest('#live')) return;
+  const sel = e.target.closest('[data-sel]'); if (sel) { pickEp(sel.dataset.sel); return; }
   const th = e.target.closest('[data-theme-id]'); if (th) { applyTheme(th.dataset.themeId); return; }
   const st = e.target.closest('[data-start]'); if (st) { start(st.dataset.start); return; }
   const ep = e.target.closest('[data-ep]'); if (ep) { start($(`#${ep.dataset.ep.toLowerCase()} .shot:not([hidden])`).dataset.id); return; }

@@ -1,0 +1,6 @@
+.editor {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  width: 100%;
+}

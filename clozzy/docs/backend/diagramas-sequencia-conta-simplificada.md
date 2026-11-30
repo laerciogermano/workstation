@@ -1,4 +1,4 @@
-# Diagramas de sequência — Conta simplificada (EP01 · F01–F05)
+# Diagramas de sequência — Conta simplificada (EP01 · F01–F03, F06, F08)
 
 **Entradas:** [`endpoints-conta-simplificada.md`](endpoints-conta-simplificada.md) · [`componentes-arquiteturais.md`](componentes-arquiteturais.md) · [`modelagem-conta-simplificada.md`](modelagem-conta-simplificada.md)  
 **Atores:** Cliente · Sessions · Accounts · Media · Auth · Storage · Postgres
@@ -8,12 +8,12 @@
 | F | Fluxo | Endpoint |
 |---|-------|----------|
 | F01 | Abrir / entrar | `POST /v1/sessions` |
-| F02 · F04 | Hub Conta / crachá | `GET /v1/me` |
+| F02 · F06 | Hub Conta / crachá | `GET /v1/me` |
 | F03 | Salvar foto | `POST /v1/me/avatar` |
 | F03 | Remover foto | `DELETE /v1/me/avatar` |
-| F05 | Sair deste aparelho | `DELETE /v1/sessions/current` |
-| F05 | Desativar conta | `POST /v1/me/deactivate` |
-| F05 | Excluir conta | `DELETE /v1/me` |
+| F08 | Sair deste aparelho | `DELETE /v1/sessions/current` |
+| F08 | Desativar conta | `POST /v1/me/deactivate` |
+| F08 | Excluir conta | `DELETE /v1/me` |
 | — | Guard JWT (rotas autenticadas) | `Authorization: Bearer` |
 
 ---
@@ -88,7 +88,7 @@ sequenceDiagram
 
 ---
 
-## F02 · F04 — Hub Conta / crachá (`GET /v1/me`)
+## F02 · F06 — Hub Conta / crachá (`GET /v1/me`)
 
 ```mermaid
 sequenceDiagram
@@ -156,7 +156,7 @@ sequenceDiagram
 
 ---
 
-## F05 — Sair deste aparelho (`DELETE /v1/sessions/current`)
+## F08 — Sair deste aparelho (`DELETE /v1/sessions/current`)
 
 ```mermaid
 sequenceDiagram
@@ -173,7 +173,7 @@ sequenceDiagram
 
 ---
 
-## F05 — Desativar conta (`POST /v1/me/deactivate`)
+## F08 — Desativar conta (`POST /v1/me/deactivate`)
 
 ```mermaid
 sequenceDiagram
@@ -193,7 +193,7 @@ sequenceDiagram
 
 ---
 
-## F05 — Excluir conta (`DELETE /v1/me`)
+## F08 — Excluir conta (`DELETE /v1/me`)
 
 ```mermaid
 sequenceDiagram
@@ -223,7 +223,7 @@ sequenceDiagram
 
 - Controllers não falam com PG/S3 direto — só Service → TypeORM / StoragePort.
 - Upload avatar síncrono (≤ 5 MiB); sem fila neste EP.
-- F04 não tem endpoint próprio — só `GET /me` + render no cliente.
+- F06 não tem endpoint próprio — só `GET /me` + render no cliente.
 - Reativação = mesmo `POST /sessions` com `reactivate: true` (ramo em F01).
 
 ## Rollback

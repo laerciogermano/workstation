@@ -1,0 +1,85 @@
+name: clozzy
+
+on:
+  push:
+    paths: &paths
+      - 'clozzy/src/**'
+      # a web importa os tokens da marca e uma foto do protótipo
+      - 'clozzy/marca/identidade-final/tokens.css'
+      - 'clozzy/docs/prototipo-hifi/img/**'
+      - '.github/workflows/clozzy.yml'
+  pull_request:
+    paths: *paths
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clozzy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ep01:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: clozzy/src
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: clozzy/src/.nvmrc
+          cache: npm
+          cache-dependency-path: |
+            clozzy/src/api/package-lock.json
+            clozzy/src/web/package-lock.json
+      - run: npm install --global npm@12
+
+      - name: Instalar
+        run: |
+          (cd api && npm ci)
+          (cd web && npm ci)
+      - name: Auditar dependências
+        run: |
+          (cd api && npm audit && npm audit signatures)
+          (cd web && npm audit && npm audit signatures)
+      - name: Tipos
+        run: |
+          (cd api && npm run typecheck)
+          (cd web && npm run typecheck)
+      - name: Lint
+        run: |
+          (cd api && npm run lint)
+          (cd web && npm run lint)
+
+      - name: Subir banco e armazenamento
+        working-directory: clozzy/src/api
+        run: |
+          cp .env.example .env
+          echo "BADGE_SECRET=$(openssl rand -base64 32)" >> .env
+          echo "JWT_SECRET=$(openssl rand -base64 32)" >> .env
+          docker compose up -d --wait
+
+      - name: Testes
+        run: |
+          (cd api && npm test && npm run test:e2e)
+          (cd web && npm test)
+      - name: Build
+        run: |
+          (cd api && npm run build)
+          (cd web && npm run build)
+      - name: E2E
+        working-directory: clozzy/src/web
+        run: |
+          npx playwright install --with-deps chromium firefox webkit
+          npm run e2e
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure()
+        with:
+          name: playwright-traces
+          path: clozzy/src/web/test-results
+          retention-days: 7

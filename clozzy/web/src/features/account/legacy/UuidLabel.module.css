@@ -1,7 +1,0 @@
-.label {
-  display: inline-block;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 13px;
-  color: var(--color-muted);
-  word-break: break-all;
-}

@@ -42,13 +42,13 @@
 | **Compound** | `ConfirmSheet` | Sair / desativar / excluir (título · corpo · ações) | Chamar API |
 | | `AvatarEditor` | Pick → crop/preview → confirm/cancel | Persistir bytes |
 | | `TabBar` / `Rail` | Nav Conta ativa (mobile/web) | Auth |
-| **Feature** | `AccountHub` | Monta F02–F05; liga sessão + `/me` + avatar | Primitivos genéricos |
+| **Feature** | `AccountHub` | Monta F02–F03, F06, F08; liga sessão + `/me` + avatar | Primitivos genéricos |
 | | `SessionBootstrap` | Garante UUID local + `POST /sessions` uma vez | UI de Conta |
 
 ## Recomendações p/ *Definir componentes*
 
-- ~~Publicar `components.md`~~ → [`../components.md`](../components.md) (props + estados F01–F05).
-- Mapear cada F01–F05 do wireframe → 1 tela feature + primitivos reusados (feito no inventário).
+- ~~Publicar `components.md`~~ → [`../components.md`](../components.md) (props + estados F01–F03, F06, F08).
+- Mapear cada F01–F03, F06, F08 do wireframe → 1 tela feature + primitivos reusados (feito no inventário).
 - Contratos alinhados ao envelope API: UI ramifica em `error.code`, não em string livre.
 - Adiar design system completo (Storybook, todos os atoms); EP01 = kit mínimo acima.
 - Stack FE: escolher kit copy-in compatível (web: Radix/shadcn-like; RN: primitives + NativeWind/Unistyles) **depois** da decisão de tecnologia — não antes.

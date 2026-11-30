@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clozzy · protótipo de alta fidelidade</title>
 <link rel="icon" href="brand/favicon.svg">
-<link rel="stylesheet" href="styles.css?v=20261128-no-presence">
-<link rel="stylesheet" href="web/web.css?v=20261128-no-presence">
-<link rel="stylesheet" href="views.css?v=20261128-no-presence">
+<link rel="stylesheet" href="styles.css?v=20261129-ordem">
+<link rel="stylesheet" href="web/web.css?v=20261129-ordem">
+<link rel="stylesheet" href="views.css?v=20261129-ordem">
 </head>
 <body>
 
@@ -16,16 +16,7 @@
     <img class="wm" src="brand/logo-horizontal-preto-transparente.svg" alt="Clozzy">
     <h1>Protótipo <span>hi-fi</span></h1>
     <p class="lede-xl"><b>Chega mais perto.</b> Wireframe no celular e no navegador, identidade final.</p>
-    <div class="actions">
-      <button type="button" class="sbtn p" data-start="F158">Começar do início</button>
-      <button type="button" class="sbtn" data-start="F83">Navegar nos Shorts</button>
-      <button type="button" class="sbtn" data-start="F54">Perfil e close</button>
-      <button type="button" class="sbtn" data-start="F128">Abrir o Studio</button>
-      <button type="button" class="sbtn" data-start="F159">Lives</button>
-      <button type="button" class="sbtn" data-start="F06">Random Call</button>
-      <a class="sbtn" href="../../marca/identidade-final/identidade-clozzy-final.pdf">Manual da marca</a>
-    </div>
-    <div class="themebar" data-themes><span>Tema</span></div>
+    <div class="actions"><a class="sbtn" href="../../marca/identidade-final/identidade-clozzy-final.pdf">Manual da marca</a></div>
   </div>
   <div class="kpis">
     <div><b id="st-screens">–</b><span>telas navegáveis</span></div>
@@ -35,17 +26,29 @@
   </div>
 </header>
 
-<div class="bar-top">
-  <div class="wrap filters">
-    <div class="viewbar" data-views><span>Ver</span></div>
+<div class="wrap panel">
+  <section class="frow" aria-label="Jornada"><h2>Jornada</h2><div class="fbody">
+    <button type="button" class="sbtn sm p" data-start="ep32f01">Começar do início</button>
+    <button type="button" class="sbtn sm" data-start="ep02f01">Random Call</button>
+    <button type="button" class="sbtn sm" data-start="ep19f01">Navegar nos Shorts</button>
+    <button type="button" class="sbtn sm" data-start="ep15f01">Perfil e close</button>
+    <button type="button" class="sbtn sm" data-start="ep27f01">Abrir o Studio</button>
+    <button type="button" class="sbtn sm" data-start="ep33f01">Lives</button>
+  </div></section>
+  <section class="frow" aria-label="Visual"><h2>Visual</h2><div class="fbody viewbar" data-visuals></div></section>
+  <section class="frow" aria-label="Tema"><h2>Tema</h2><div class="fbody themebar" data-themes></div></section>
+  <section class="frow" aria-label="Dispositivo"><h2>Dispositivo</h2><div class="fbody viewbar" data-views></div></section>
+  <section class="frow" aria-label="Personas"><h2>Personas</h2><div class="fbody filters">
     <div id="personas"></div>
-    <button type="button" class="sbtn sm" id="all">todas</button><button type="button" class="sbtn sm" id="nobody">nenhuma</button>
-    <span id="count"></span>
-  </div>
-  <nav id="nav" class="wrap" aria-label="épicos"></nav>
+    <span class="fsep"><button type="button" class="sbtn sm" id="all">todas</button><button type="button" class="sbtn sm" id="nobody">nenhuma</button></span>
+  </div></section>
 </div>
 
-<p id="none" hidden>Nenhuma tela: marque ao menos uma persona.</p>
+<div class="bar-top">
+  <section class="wrap frow" aria-label="Features"><h2>Features<small id="count"></small></h2><nav id="nav" class="fbody" aria-label="épicos"></nav></section>
+</div>
+
+<p id="none" hidden>Nenhuma tela: marque uma persona que apareça nos épicos escolhidos, ou clique em Todos.</p>
 <main id="gallery"></main>
 
 <section class="wrap doc" id="decisoes">
@@ -88,35 +91,38 @@
   <div class="tablewrap"><table><thead><tr><th>Tela</th><th>Nome</th><th>Épico</th><th>Personas</th></tr></thead><tbody id="trace"></tbody></table></div>
 </section>
 
-<footer class="wrap site">Clozzy · protótipo de alta fidelidade · 2026-11-28 · base: <code>docs/wireframes/completo.html</code> e <code>marca/identidade-final</code> · pessoas e fotos ilustrativas (Pexels, só uso interno)</footer>
+<footer class="wrap site">Clozzy · protótipo de alta fidelidade · 2026-11-29 · base: <code>docs/wireframes/completo.html</code> e <code>marca/identidade-final</code> · pessoas e fotos ilustrativas (Pexels, só uso interno)</footer>
 
 <div id="player" role="dialog" aria-modal="true" aria-label="Protótipo navegável">
   <nav id="plist" aria-label="Telas"></nav>
   <div id="stage">
-    <div class="stagebar"><button type="button" class="sbtn sm" id="close">← Galeria</button><div class="viewbar" data-views></div><button type="button" class="sbtn sm" id="fs">Tela cheia (F)</button><button type="button" class="sbtn sm" id="pn-toggle">Notas</button></div>
+    <div class="stagebar"><button type="button" class="sbtn sm" id="close">← Galeria</button><div class="viewbar" data-visuals></div><div class="viewbar" data-views></div><button type="button" class="sbtn sm" id="fs">Tela cheia (F)</button><button type="button" class="sbtn sm" id="pn-toggle">Notas</button></div>
     <div class="stage-themes" data-themes aria-label="Tema"></div>
     <div id="live"></div>
   </div>
   <aside id="pnotes">
     <div id="info"></div>
     <div class="ctl"><button type="button" class="sbtn sm" id="prev" aria-label="tela anterior">←</button><select id="jump" aria-label="ir para a tela"></select><button type="button" class="sbtn sm" id="next" aria-label="próxima tela">→</button></div>
-    <div><h4>Tema</h4><div class="themebar" data-themes></div></div>
-    <p class="keys"><kbd>←</kbd> <kbd>→</kbd> telas · <kbd>⌫</kbd> voltar · <kbd>H</kbd> áreas clicáveis · <kbd>T</kbd> próximo tema · <kbd>F</kbd> tela cheia (web) · <kbd>Esc</kbd> fechar<br>Link direto: <code>#F62</code> · <code>?tema=invertido</code> · <code>?ver=web</code></p>
+    <div class="pn-theme"><h4>Tema</h4><div class="themebar" data-themes></div></div>
+    <p class="keys"><kbd>←</kbd> <kbd>→</kbd> telas · <kbd>⌫</kbd> voltar · <kbd>H</kbd> áreas clicáveis · <kbd>T</kbd> próximo tema · <kbd>F</kbd> tela cheia (web) · <kbd>Esc</kbd> fechar<br>Link direto: <code>#ep16f01</code> · <code>?tema=branco-preto</code> · <code>?ver=web</code> · <code>?visual=wireframe</code></p>
   </aside>
 </div>
 
-<script src="js/meta.js?v=20261128-batepapo"></script>
-<script src="js/ui.js?v=20261128-no-presence"></script>
-<script src="js/screens-a.js?v=20261128-no-presence"></script>
-<script src="js/screens-b.js?v=20261128-no-presence"></script>
-<script src="js/screens-c.js"></script>
-<script src="js/sets.js"></script>
+<script src="js/meta.js?v=20261129-ordem"></script>
+<script src="js/ui.js?v=20261129-ordem"></script>
+<script src="js/screens-a.js?v=20261129-ordem"></script>
+<script src="js/screens-b.js?v=20261129-ordem"></script>
+<script src="js/screens-c.js?v=20261129-ordem"></script>
+<script src="js/sets.js?v=20261129-ordem"></script>
 <script>const BASE = copyScreens();</script>
-<script src="js/screens-d.js"></script>
+<script src="js/screens-d.js?v=20261129-ordem"></script>
 <script>const MOBILE = copyScreens(); resetScreens(BASE);</script>
-<script src="web/js/screens.js"></script>
-<script src="web/js/frame.js?v=20261128-batepapo"></script>
-<script src="js/views.js"></script>
-<script src="js/app.js?v=20261128-no-presence"></script>
+<script src="web/js/screens.js?v=20261129-ordem"></script>
+<script src="web/js/frame.js?v=20261129-ordem"></script>
+<script src="js/views.js?v=20261129-ordem"></script>
+<script src="js/epic.js?v=20261129-ordem"></script>
+<script src="js/wireframe.js?v=20261129-ordem"></script>
+<script src="js/wf-mode.js?v=20261129-ordem"></script>
+<script src="js/app.js?v=20261129-ordem"></script>
 </body>
 </html>

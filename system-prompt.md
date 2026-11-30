@@ -7,4 +7,5 @@ Antes de executar qualquer coisa, seguir restritamente o system prompt!
 - ao finalizar o card, define a data de entrega
 - todo output gerado deve ser anexado no card
 - a entrega deve ser mais objetiva possivel contendo apenas o essencial
+- todos os documentos .md devem ser feitos apenas com descricoes por meio de bullets utilizando linguagem tecnica de piloto  Simplified Technical English (ASD-STE100) mas em portugiues
 - ao finalizar, comite em portugues e e faca o push

@@ -42,7 +42,7 @@ a{color:#000}
 .chip.on{background:#000;color:#fff}
 .top{display:flex;align-items:center;gap:6px;min-height:24px}
 .top .t{font:800 11px system-ui;flex:1}
-.tab{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;border-top:1px solid #000;padding:5px 4px;flex:none;background:#fff}
+.tab{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;border-top:1px solid #000;padding:5px 4px;flex:none;background:#fff}
 .tab span{text-align:center;font:700 8px system-ui;padding:4px 0;border:1px solid transparent}
 .tab span.on{border-color:#000;background:#000;color:#fff}
 .list-row{display:flex;align-items:center;gap:6px;border:1px solid #000;padding:5px;background:#fff}
@@ -63,7 +63,7 @@ footer{padding:16px 0 40px;border-top:2px solid #000;font-size:12px;color:#444}
 <footer class="wrap">Fonte: visão · screens.md · filhos da seção</footer>
 
 <script>
-const tab = (i=0) => `<div class="tab">${['Reels','Explorar','+','Chat','Conta'].map((t,n)=>`<span class="${n===i?'on':''}">${t}</span>`).join('')}</div>`;
+const tab = (i=0) => `<div class="tab">${['Reels','Feed','Explorar','+','Chat','Conta'].map((t,n)=>`<span class="${n===i?'on':''}">${t}</span>`).join('')}</div>`;
 const phone = (html) => `<div class="phone"><div class="scr"><div class="sb"><span>9:41</span><span>▌▌▌</span></div>${html}</div></div>`;
 
 const S = [

@@ -34,3 +34,9 @@ body[data-ver=web] #player.full .versoes{width:100%;height:100%}
   body:not([data-ver=mobile]) .thumbph .phone{zoom:.26}
   body[data-ver=ambos] .shot,body[data-ver=ambos] .thumbph{width:442px}
 }
+
+/* visual wireframe: mesma área das molduras hi-fi, com o desenho de wireframes/completo.html dentro */
+.phone.wf,.phone.win.wf{display:flex;align-items:center;justify-content:center;background:none;border:0;border-radius:0;padding:0;box-shadow:none;overflow:hidden}
+.phone.wf>wf-screen{zoom:1.55}
+.phone.win.wf>wf-screen{zoom:1.67}
+body[data-visual=wireframe] :is(.frow[aria-label=Tema],.stage-themes,.pn-theme){display:none}

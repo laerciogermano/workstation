@@ -45,10 +45,10 @@
 
 /* larguras por tela */
 .win [data-screen] .page{--col:560px}
-.win :is([data-screen=F04],[data-screen=F17],[data-screen=F137]) .page{--col:440px}
-.win :is([data-screen=F54],[data-screen=F55],[data-screen=F57],[data-screen=F103],[data-screen=F109]) .page{--col:760px}
-.win :is([data-screen=F162],[data-screen=F144],[data-screen=F155]) .page{--col:760px}
-.win :is([data-screen=F51],[data-screen=F63],[data-screen=F74],[data-screen=F87],[data-screen=F91],[data-screen=F93],[data-screen=F128],[data-screen=F159],[data-screen=F167],[data-screen=F170]) .page{--col:920px}
+.win :is([data-screen=ep01f06],[data-screen=ep04f01],[data-screen=ep28f01]) .page{--col:440px}
+.win :is([data-screen=ep15f01],[data-screen=ep15f02],[data-screen=ep15f04],[data-screen=ep22f02],[data-screen=ep22f08]) .page{--col:760px}
+.win :is([data-screen=ep33f04],[data-screen=ep28f08],[data-screen=ep31f03]) .page{--col:760px}
+.win :is([data-screen=ep14f01],[data-screen=pubf01],[data-screen=ep17f05],[data-screen=ep19f05],[data-screen=ep20f01],[data-screen=ep20f03],[data-screen=ep27f01],[data-screen=ep33f01],[data-screen=ep34f03],[data-screen=ep16f02]) .page{--col:920px}
 
 /* Direct em três colunas: menu · últimas conversas · mensagem */
 .win .has-inbox .rail{width:204px}
@@ -68,9 +68,9 @@
 /* grades largas */
 .win .pgrid{grid-template-columns:repeat(3,1fr);gap:12px}
 .win .pcard{height:260px}
-.win [data-screen=F93] .pgrid,.win .pgrid.lives{grid-template-columns:repeat(4,1fr)}
-.win [data-screen=F93] .pcard{height:300px}
-.win [data-screen=F91] .search{max-width:420px;align-self:center;width:100%}
+.win [data-screen=ep20f03] .pgrid,.win .pgrid.lives{grid-template-columns:repeat(4,1fr)}
+.win [data-screen=ep20f03] .pcard{height:300px}
+.win [data-screen=ep20f01] .search{max-width:420px;align-self:center;width:100%}
 .win .pgrid.lives .pcard{height:360px}
 .win .grid.g4{grid-template-columns:repeat(4,1fr);gap:8px}
 .win .grid.g4 .tile{aspect-ratio:4/5}
@@ -79,11 +79,14 @@
 .win .publish .sources{max-width:560px;width:100%;align-self:center}
 .win .publish .chips.kind{width:280px;align-self:center}
 .win .publish:has(.grid) .tile{aspect-ratio:1}
-.win [data-screen=F51] .list{display:grid;grid-template-columns:1fr 1fr;column-gap:32px}
-.win [data-screen=F128] .body{display:grid;grid-template-columns:1fr 1fr;align-content:start;column-gap:24px}
-.win [data-screen=F128] .balance{grid-column:1;grid-row:1}
-.win [data-screen=F128] .stats{grid-column:1;grid-row:2;align-self:start}
-.win [data-screen=F128] .list{grid-column:2;grid-row:1/span 3}
+.win .rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.win .rcard.feat{grid-column:span 2}
+.win .rpic,.win .rcard.feat .rpic{height:150px}
+.win .rcard:hover{border-color:var(--fg)}
+.win [data-screen=ep27f01] .body{display:grid;grid-template-columns:1fr 1fr;align-content:start;column-gap:24px}
+.win [data-screen=ep27f01] .balance{grid-column:1;grid-row:1}
+.win [data-screen=ep27f01] .stats{grid-column:1;grid-row:2;align-self:start}
+.win [data-screen=ep27f01] .list{grid-column:2;grid-row:1/span 3}
 
 /* perfil */
 .win .cover{height:200px;border-radius:0 0 24px 24px;overflow:hidden}
@@ -94,13 +97,13 @@
 .win .two.pad,.win .nopad>.pad{width:420px;max-width:100%;align-self:flex-start}
 .win .body.nopad:has(>.cover)>.grid .tile{aspect-ratio:4/3}
 .win .hls{justify-content:flex-start;padding:0 16px}
-.win [data-screen=F78] .hls{justify-content:center}
+.win [data-screen=ep18f01] .hls{justify-content:center}
 .phone.win[data-t] .screen .page>.body>.cover.tall{--bg:#000;--fg:#fff;--line:#2A2A2A}
 
 /* feed */
 .win .stories{justify-content:center}
 .win .post .media{height:520px;border-radius:18px;overflow:hidden}
-.win [data-screen=F67] .post .media,.win [data-screen=F69] .post .media{height:440px}
+.win [data-screen=ep16f06] .post .media,.win [data-screen=ep16f08] .post .media{height:440px}
 .win .post header,.win .post>p{padding-inline:4px}
 .win .post .acts{padding-inline:0}
 
@@ -116,19 +119,29 @@
 .win .page:has(>.publish>.preview)>.dock{--pad:max(24px,calc((100% - 560px)/2))}
 .win .preview{height:380px}
 
-/* Random Call: menu · vídeos (um em cima do outro) · chat */
-.win :is([data-screen=F06],[data-screen=F07],[data-screen=F08]) .page{flex-direction:row}
-.win .rvcall{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px;padding:16px;border-right:1px solid var(--line)}
-.win .duo .ph{position:absolute;inset:0}
-.win .rvcall .callbar{flex:none;align-self:center;width:100%;max-width:480px}
+/* Random Call: menu · stage (remoto cheio, você em PiP, controles sobre o vídeo) · chat */
+.win :is([data-screen=ep02f02],[data-screen=ep02f03],[data-screen=ep02f04],[data-screen=ep02f01],[data-screen=ep02f05]) .page{flex-direction:row}
+.win .rvcall{position:relative;flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.win .rvcall>.rv{border-radius:0}
+.win .rvcall .callbar{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);width:calc(100% - 56px);max-width:480px;padding:6px;border-radius:999px;background:var(--bg)}
+/* controles sobre o vídeo: cinza escuro em qualquer tema, como o + da chamada no celular */
+.phone.win[data-t] .screen .rvcall .callbar{background:#000}
+.phone.win[data-t] .screen .rvcall .callbar>.btn{border:0;background:#222;color:#fff}
+.phone.win[data-t] .screen .rvcall .callbar>.btn.report{background:#FF7A00;color:#fff}
+.phone.win[data-t] .screen .rvcall .callbar>.btn.report .i{color:#fff}
+.phone.win[data-t] .screen .rvcall .callbar>.btn.paused{background:var(--verde);color:#fff}
+.phone.win[data-t] .screen .rvcall .callbar>.btn.paused .i{color:#fff}
+.win .rv>.rv-a>.nm{bottom:88px}
+.win .rv>.rv-me{top:14px;right:14px;width:156px;height:208px;border-radius:18px}
+.win .rv>.rv-me span{left:10px;bottom:10px;padding:4px 12px;font-size:12px}
 .win .rvchat{--pad:16px;flex:0 0 400px;min-width:0;min-height:0;display:flex;flex-direction:column}
 .win .rvchat .body{flex:1}
+.win .rvchat>.peer{margin:var(--pad) var(--pad) 8px}
+.win .rvchat .thread{margin-top:0}
+.win .rvchat .body>.hint{margin-top:auto}
+.win .rvchat.dim{opacity:.4;pointer-events:none}   /* entrada: chat apagado até liberar câmera e microfone */
 
 /* conversa */
-.win .duo{flex:1;min-height:0;display:grid;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:8px}
-.win .duo>div{position:relative;min-height:0;border-radius:24px;overflow:hidden;background:var(--s2)}
-.win .duo span{position:absolute;left:12px;bottom:12px;background:#000;color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:700}
-.win .duo .live{top:12px;bottom:auto;background:#E0005A}
 .win .msg{max-width:70%}
 .win .msg.media{width:220px;height:260px}
 
@@ -162,26 +175,29 @@
 .win .lmsg{background:#000;color:#fff;border-radius:14px;padding:6px 12px;font-size:13px;max-width:320px}
 .win .live-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:360px;align-self:center}
 .win .live-acts .btn{background:#000;color:#fff}
-.win [data-screen=F163] .lchat~.live-acts{margin-top:4px}
+.win [data-screen=ep33f05] .lchat~.live-acts{margin-top:4px}
 .win .cam{position:relative;flex:none;height:320px;border-radius:24px;overflow:hidden}
 .win .cam .plate{position:absolute;left:12px;top:12px}
-.phone.win[data-t] .screen :is(.onair,.lmsg,.live-acts,.duo span){--fg:#fff;--bg:#000}
+.phone.win[data-t] .screen :is(.onair,.lmsg,.live-acts){--fg:#fff;--bg:#000}
 
 /* folhas viram diálogo; comentários viram painel */
 .win .sheeted{justify-content:center;align-items:center}
 .win .sheet{width:480px;max-width:calc(100% - 48px);max-height:calc(100% - 48px);border-radius:24px;padding:24px}
 .win .sheet .grab{display:none}
 .win .sheeted>.short-top{display:none}
-.win [data-screen=F85] .sheeted{flex-direction:row;align-items:stretch;justify-content:flex-end}
-.win [data-screen=F85] .sheeted>.bg{width:430px;height:calc(100% - 32px);left:calc(50% - 405px);top:16px;filter:none;border-radius:24px;transform:none}
-.win [data-screen=F85] .shade{background:none}
-.win [data-screen=F85] .sheet{width:440px;max-height:none;border-radius:0;border-left:1px solid var(--line)}
-.win [data-screen=F85] .sheet .composer{margin-top:auto}
+.win [data-screen=ep19f03] .sheeted{flex-direction:row;align-items:stretch;justify-content:flex-end}
+.win [data-screen=ep19f03] .sheeted>.bg{width:430px;height:calc(100% - 32px);left:calc(50% - 405px);top:16px;filter:none;border-radius:24px;transform:none}
+.win [data-screen=ep19f03] .shade{background:none}
+.win [data-screen=ep19f03] .sheet{width:440px;max-height:none;border-radius:0;border-left:1px solid var(--line)}
+.win [data-screen=ep19f03] .sheet .composer{margin-top:auto}
 
 /* avisos */
 .win .toast,.win .toastfix{left:0;right:0;margin-inline:auto;width:max-content;max-width:calc(100% - 48px)}
 .win .toast{top:auto;bottom:24px}
 .win .page>.body>.toastfix,.win .page>.toastfix{bottom:24px}
+
+/* EP02 · entrada web: caixa de permissão dentro do vídeo do parceiro, com largura máxima */
+.win [data-screen=ep02f01] .perm-card{max-width:360px}
 
 /* permissão do navegador */
 .win .desk{flex:1;position:relative;display:flex;align-items:center;justify-content:center;background:var(--bg)}
@@ -190,7 +206,10 @@
 
 /* ponteiro */
 .win :is(.btn,.mini,.chip,.ib,.round,.lk-btn):not([disabled]):hover{filter:brightness(.86)}
-.win :is(.row[data-go],.row[data-toggle],.row[data-radio],.req[data-go],.room):hover{background:var(--s2);box-shadow:0 0 0 8px var(--s2);border-radius:10px}
+.win :is(.row[data-go],.row[data-toggle],.row[data-radio],.req[data-go]):hover{background:var(--s2);box-shadow:0 0 0 8px var(--s2);border-radius:10px}
 .win .rail button:not(.mk):hover{background:var(--s2);color:var(--fg)}
 .win :is(.tile,.pcard,.rail .mk):hover{filter:brightness(.88)}
 .win input[disabled],.win button[disabled]{cursor:default}
+
+/* no navegador as áreas internas mostram a rolagem (no celular ela segue escondida) */
+.win :is(.body,.inbox,.sheet){scrollbar-width:thin}

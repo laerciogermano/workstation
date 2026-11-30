@@ -15,6 +15,7 @@ id: fe55cecb-5a3c-4b7e-aeeb-7373a34c59af
 title: Epicos
 parent: 9d30562d-4bfa-4897-9e1d-88c8adf87ef0
 assignee: null
+status: doing
 createdAt: 2026-11-28T21:19:25.965Z
 order: 1795819947150.5
 ---

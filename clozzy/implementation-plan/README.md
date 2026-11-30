@@ -8,6 +8,7 @@
 | ID | Épico | Plano |
 |----|-------|-------|
 | EP01 | Conta simplificada (front + backend F01–F08) | [`EP-01-conta-simplificada.md`](EP-01-conta-simplificada.md) |
+| EP02 | Random Call (front + backend F01–F05) | [`EP-02-random-call.md`](EP-02-random-call.md) |
 
 ## Rollback
 

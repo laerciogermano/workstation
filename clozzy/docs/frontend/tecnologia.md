@@ -14,7 +14,7 @@
 | Server state | TanStack Query v5 | `/me`, sessions, avatar; dedupe/retry/optimistic |
 | Client state | Context ou Zustand enxuto | Só `signedOut`, tema, shell — não espelhar API |
 | HTTP | `fetch` tipado (cliente único) + Bearer | Envelope `{ error: { code } }`; retry `401` → `POST /v1/sessions` |
-| Auth local | `clientUuid` persistente + JWT em storage de sessão | Alinha ao contrato F01/F05; nunca UUID/JWT na URL/logs |
+| Auth local | `clientUuid` persistente + JWT em storage de sessão | Alinha ao contrato F01/F08; nunca UUID/JWT na URL/logs |
 | Estilo | CSS modules + tokens da marca Clozzy | Identidade verde; sem shadcn/Inter default |
 | Testes | Vitest + Testing Library (+ MSW) | Unit por feature Conta; Playwright e2e depois |
 | Env | `VITE_API_BASE_URL` | Sem secrets no bundle |
@@ -26,8 +26,8 @@
 | F01 Sessão UUID / conta implícita | Sim — `clientUuid` + `POST /v1/sessions` + gate no shell |
 | F02 Hub conta | Sim — Query `GET /v1/me` + rotas Conta |
 | F03 Foto perfil | Sim — `FormData` multipart + preview + progresso |
-| F04 Crachá | Sim — dados de `/me` (PDF/imagem no cliente) |
-| F05 Sair / desativar / excluir | Sim — apaga JWT / flags `signedOut`; excluir regenera UUID |
+| F06 Crachá | Sim — dados de `/me` (PDF/imagem no cliente) |
+| F08 Sair / desativar / excluir | Sim — apaga JWT / flags `signedOut`; excluir regenera UUID |
 
 ## Fora deste corte
 

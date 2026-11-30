@@ -10,7 +10,7 @@
     mobile: MOBILE,
     frame: (id, t) => `<div class="versoes">${mobilePhone(id, t)}${web.frame(id, t)}</div>`,
     get size() { return pick([387, 800], web.size, [387 + web.size[0], web.size[1]]); },
-    get pad() { return pick(80, web.pad, web.pad); },
+    get pad() { return pick(120, web.pad, web.pad); },
     get side() { return pick(24, web.side, web.side + 24); },
     get min() { return pick(.35, web.min, web.min); },
     fluid: () => ver() === 'web', /* tela cheia em tamanho real */

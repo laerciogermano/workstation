@@ -26,7 +26,7 @@
 2. **Server state ≠ UI state** — Query p/ dados da API; store local só p/ flags (`signedOut`) e UI efêmera.
 3. **Token storage** — nativo: Keychain/Keystore; web sem BFF: memória > sessionStorage ≫ localStorage (XSS); contrato Clozzy já exige Bearer (sem cookie httpOnly no MVP).
 4. **Feature-sliced leve** — `features/<domínio>` + `shared/{api,ui,lib}`; ESLint boundaries se o time crescer.
-5. **CI desde o dia 0** — format/lint/typecheck/unit; preview deploy depois; E2E (Playwright) só nos fluxos F01–F05.
+5. **CI desde o dia 0** — format/lint/typecheck/unit; preview deploy depois; E2E (Playwright) só nos fluxos F01–F03, F06, F08.
 6. **React 19** — evitar `useEffect` p/ dados derivados; Compiler se a stack adotar; `'use client'` só se houver RSC.
 
 ## Recomendações p/ setup (EP01)
@@ -39,7 +39,7 @@
 ```text
 src/
   app/                 # providers, router, bootstrap sessão
-  features/account/    # F01–F05 (hub, avatar, crachá, sair)
+  features/account/    # F01–F03, F06, F08 (hub, avatar, crachá, sair)
   shared/api/          # fetch + Bearer + envelope de erro
   shared/auth/         # ClientUuidStore · TokenStore · signedOut
   shared/ui/           # primitivos (avatar, button, list-row)
@@ -56,7 +56,7 @@ src/
 | `clientUuid` | storage persistente | nunca logar; body só no `POST /sessions` |
 | JWT | SecureStore (app) / storage de sessão (web) | header Bearer; apagar em sair/excluir |
 | `signedOut` | storage | bloqueia auto-`POST /sessions` até “entrar” |
-| `Account.id` | memória/cache Query | exibir no F01/F04; **não** confundir com `clientUuid` |
+| `Account.id` | memória/cache Query | exibir no F01/F06; **não** confundir com `clientUuid` |
 
 ### Escolha de toolchain (insumo p/ “Definir Tecnologia”)
 

@@ -16,20 +16,20 @@ Marca / benchmarking: [`../marca/README.md`](../marca/README.md) · [concorrente
 | Boas práticas setup frontend | [`frontend/boas-praticas-setup.md`](frontend/boas-praticas-setup.md) | Mercado vs scaffold (React · auth cliente · features) — EP01 Conta | Pronto |
 | Boas práticas frontend | [`frontend/boas-praticas-tendencias.md`](frontend/boas-praticas-tendencias.md) | Tendências 2025–26 + implicações p/ stack Conta | Pronto |
 | Componentes arquiteturais (backend) | [`backend/componentes-arquiteturais.md`](backend/componentes-arquiteturais.md) | C4 L1–L3 + módulos Nest — EP01 Conta | Pronto |
-| Diagramas de sequência (backend) | [`backend/diagramas-sequencia-conta-simplificada.md`](backend/diagramas-sequencia-conta-simplificada.md) | Sequências Mermaid F01–F05 + Guard JWT | Pronto |
+| Diagramas de sequência (backend) | [`backend/diagramas-sequencia-conta-simplificada.md`](backend/diagramas-sequencia-conta-simplificada.md) | Sequências Mermaid F01–F03, F06, F08 + Guard JWT | Pronto |
 | Funcionalidades | [`functionalities.md`](functionalities.md) | Capacidades de cada seção e página em bullets | Pronto (v1) |
 | Épicos | [`epics.md`](epics.md) | Blocos de valor em bullets (visão atual: rede primeiro) | Proposto (alinhado à visão; functionalities a alinhar) |
 | Histórias de usuário | `user-stories.md` | O *quê* desejado pelo usuário (Como… quero… para…) | A produzir |
 | Cenários BDD | `bdd.md` | Critérios de aceite por história (Dado / Quando / Então) | A produzir |
 | Telas | [`screens.md`](screens.md) | Tela → funcionalidades (objetivo) | Pronto (v1; `functionalities.md` ainda legado) |
-| Modelagem Conta (EP01) | [`backend/modelagem-conta-simplificada.md`](backend/modelagem-conta-simplificada.md) | Schema PG: accounts / sessions / media_assets (F01–F05) | Pronto |
-| Endpoints Conta (EP01) | [`backend/endpoints-conta-simplificada.md`](backend/endpoints-conta-simplificada.md) | REST `/v1` + contratos F01–F05 | Pronto |
+| Modelagem Conta (EP01) | [`backend/modelagem-conta-simplificada.md`](backend/modelagem-conta-simplificada.md) | Schema PG: accounts / sessions / media_assets (F01–F03, F06, F08) | Pronto |
+| Endpoints Conta (EP01) | [`backend/endpoints-conta-simplificada.md`](backend/endpoints-conta-simplificada.md) | REST `/v1` + contratos F01–F03, F06, F08 | Pronto |
 | Plano de implementação EP01 | [`../implementation-plan/EP-01-conta-simplificada.md`](../implementation-plan/EP-01-conta-simplificada.md) | Front + backend · TSK-002…016 · Como utilizar · árvore · BDDs | Pronto |
 | Gantt tasks EP01 | [`../7.tasks.md`](../7.tasks.md) · [`../tasks/`](../tasks/README.md) | Ordem de execução EP01 | Pronto |
 | Boas práticas componentes (FE) | [`frontend/boas-praticas-componentes.md`](frontend/boas-praticas-componentes.md) | Mercado vs inventário UI — EP01 Conta | Pronto |
 | Wireframes | [`wireframes/`](wireframes/README.md) · [`completo.html`](wireframes/completo.html) · [`web/`](wireframes/web/README.md) | Mobile + web na mesma página · foto antes de Random Like · vídeo no Feed · EP33 Lives · EP34 região · EP35 Assistente IA · EP36 Transferência | Pronto (v9 · 36 EP + Publicar foto · 186 F) |
 | Screens BDD | `screens-bdd.md` | Mesmos critérios, agrupados por tela | A produzir |
-| Componentes UI (EP01 Conta) | [`components.md`](components.md) | Inventário primitives → features F01–F05 | Pronto |
+| Componentes UI (EP01 Conta) | [`components.md`](components.md) | Inventário primitives → features F01–F03, F06, F08 | Pronto |
 | Protótipo | [`prototype.html`](prototype.html) | Validação visual/interativa do que foi especificado | Pronto (v1, a partir de `functionalities.md` + [manual de uso da marca](../marca/uso-da-marca/README.md)) |
 | Site público | [`site/`](site/README.md) · https://clozzy.laerciogermano.com/ · [`deploy/`](../deploy/README.md) | Home (logo + links) · protótipo · manual da marca | Pronto |
 | Protótipo hi-fi | [`prototipo-hifi/`](prototipo-hifi/README.md) | Mobile + web na mesma página (seletor Ambos · Mobile · Web), identidade final 1.0, galeria + navegável | Pronto (172 telas, 5 temas) |

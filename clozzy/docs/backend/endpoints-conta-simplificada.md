@@ -1,4 +1,4 @@
-# Endpoints e contratos — Conta simplificada (EP01 · F01–F05)
+# Endpoints e contratos — Conta simplificada (EP01 · F01–F03, F06, F08)
 
 **Stack:** [`tecnologia.md`](tecnologia.md) · **Modelagem:** [`modelagem-conta-simplificada.md`](modelagem-conta-simplificada.md) · **Wireframe:** [`../wireframes/completo.html`](../wireframes/completo.html)#ep01
 
@@ -20,9 +20,9 @@
 |---------|-------|
 | Abrir o app | Sem flag `signedOut` → `POST /v1/sessions` → guarda o JWT |
 | Requests autenticadas | `Authorization: Bearer <token>` |
-| Sair / desativar (F05) | Apaga o JWT; **mantém** o `clientUuid`, grava `signedOut`; só volta quando o usuário tocar em **entrar** (F01) |
-| Excluir (F05) | Apaga JWT + `clientUuid`, grava `signedOut`; **entrar** gera UUID novo |
-| Tela F01 / F04 | O “uuid” exibido é `Account.id`, **nunca** o `clientUuid` |
+| Sair / desativar (F08) | Apaga o JWT; **mantém** o `clientUuid`, grava `signedOut`; só volta quando o usuário tocar em **entrar** (F01) |
+| Excluir (F08) | Apaga JWT + `clientUuid`, grava `signedOut`; **entrar** gera UUID novo |
+| Tela F01 / F06 | O “uuid” exibido é `Account.id`, **nunca** o `clientUuid` |
 
 ## Envelope de erro
 
@@ -54,7 +54,7 @@
 }
 ```
 
-- `handle` null → UI `@voce` (F02/F04)
+- `handle` null → UI `@voce` (F02/F06)
 - `avatar` null → sem foto; `url` = GET assinada, TTL 1 h
 - `status`: sempre `active` nas respostas (os demais não autenticam)
 
@@ -76,11 +76,11 @@
 | F02 | Hub Conta | `GET /v1/me` |
 | F03 | Foto — salvar | `POST /v1/me/avatar` |
 | F03 | Foto — remover | `DELETE /v1/me/avatar` |
-| F04 | Crachá | sem endpoint — monta no front com `GET /v1/me` (ver descritivo abaixo) |
-| F05 | Reativar (volta pelo **entrar**) | `POST /v1/sessions` com `reactivate: true` |
-| F05 | Sair deste aparelho | `DELETE /v1/sessions/current` |
-| F05 | Desativar conta | `POST /v1/me/deactivate` |
-| F05 | Excluir conta | `DELETE /v1/me` |
+| F06 | Crachá | sem endpoint — monta no front com `GET /v1/me` (ver descritivo abaixo) |
+| F08 | Reativar (volta pelo **entrar**) | `POST /v1/sessions` com `reactivate: true` |
+| F08 | Sair deste aparelho | `DELETE /v1/sessions/current` |
+| F08 | Desativar conta | `POST /v1/me/deactivate` |
+| F08 | Excluir conta | `DELETE /v1/me` |
 
 ## Endpoints
 
@@ -124,13 +124,13 @@ Cliente guarda `accessToken` e envia nas próximas requests.
 
 Dois requests simultâneos com o mesmo UUID: violação do unique → repetir a transação uma vez.
 
-### `GET /v1/me` — F02 · F04
+### `GET /v1/me` — F02 · F06
 
 | | |
 |--|--|
 | **O quê** | Devolve a conta da sessão (id, handle, nome, status, avatar com URL assinada). Crachá é só projeção desses campos — sem tabela/endpoint próprio. |
 | **Por quê** | Hub Conta e crachá precisam dos mesmos dados públicos da conta; um GET evita duplicar contrato. |
-| **Onde** | Tela F02 · Conta (hub: `@voce`, avatar, links); tela F04 · Crachá / cartão (avatar + handle + `id`); refresh ao voltar dessas telas. **Baixar / compartilhar** = imagem gerada no front (bucket libera CORS `GET` para a origem web). |
+| **Onde** | Tela F02 · Conta (hub: `@voce`, avatar, links); tela F06 · Crachá / cartão (avatar + handle + `id`); refresh ao voltar dessas telas. **Baixar / compartilhar** = imagem gerada no front (bucket libera CORS `GET` para a origem web). |
 
 **Auth:** Bearer  
 **Resposta `200`:** `Account`
@@ -161,35 +161,35 @@ Dois requests simultâneos com o mesmo UUID: violação do unique → repetir a 
 **Resposta `200`:** `Account` (`avatar: null`)  
 Sem avatar → `200` idempotente.
 
-### `DELETE /v1/sessions/current` — F05 sair
+### `DELETE /v1/sessions/current` — F08 sair
 
 | | |
 |--|--|
 | **O quê** | Revoga só a sessão do JWT atual (`revoked_at = now()`). Cliente apaga o token e mantém o `clientUuid`. |
 | **Por quê** | “Sair deste aparelho” sem perder a conta — o UUID local gera nova sessão nela. |
-| **Onde** | Hub F02 link **sair** → tela F05 · Sair / desativar — botão **sair deste aparelho**. |
+| **Onde** | Hub F02 link **sair** → tela F08 · Sair / desativar — botão **sair deste aparelho**. |
 
 **Auth:** Bearer  
 **Resposta `204`:** sem body — cliente descarta o `accessToken`
 
-### `POST /v1/me/deactivate` — F05 desativar
+### `POST /v1/me/deactivate` — F08 desativar
 
 | | |
 |--|--|
 | **O quê** | Marca `accounts.status = deactivated` e revoga **todas** as sessões da conta. |
 | **Por quê** | Pausa a conta sem excluir; dados e handle ficam guardados até reativar pelo **entrar**. |
-| **Onde** | Tela F05 · Sair / desativar — botão **desativar conta**. |
+| **Onde** | Tela F08 · Sair / desativar — botão **desativar conta**. |
 
 **Auth:** Bearer  
 **Resposta `204`:** sem body — cliente descarta o `accessToken`
 
-### `DELETE /v1/me` — F05 excluir
+### `DELETE /v1/me` — F08 excluir
 
 | | |
 |--|--|
 | **O quê** | Exclusão sem volta: `status = deleted`, apaga handle, nome e foto (objeto incluso), revoga as sessões e desvincula o UUID. |
 | **Por quê** | Excluir de fato (LGPD), diferente de desativar. IP e datas das sessões ficam pelo prazo legal. |
-| **Onde** | Tela F05 · Sair / desativar — botão **excluir conta**. |
+| **Onde** | Tela F08 · Sair / desativar — botão **excluir conta**. |
 
 **Auth:** Bearer  
 **Resposta `204`:** sem body — cliente descarta o `accessToken`

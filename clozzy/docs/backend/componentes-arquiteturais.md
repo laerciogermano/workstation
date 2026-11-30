@@ -1,6 +1,6 @@
 # Componentes arquiteturais — Backend Conta simplificada (EP01)
 
-**Escopo:** C4 L1–L3 + módulos Nest da API EP01 (F01–F05).  
+**Escopo:** C4 L1–L3 + módulos Nest da API EP01 (F01–F03, F06, F08).  
 **Entradas:** [`tecnologia.md`](tecnologia.md) · [`modelagem-conta-simplificada.md`](modelagem-conta-simplificada.md) · [`endpoints-conta-simplificada.md`](endpoints-conta-simplificada.md)  
 **Wireframe:** [`../wireframes/completo.html`](../wireframes/completo.html)#ep01
 
@@ -26,7 +26,7 @@ C4Context
 
 | Contêiner | Tech | Responsabilidade |
 |-----------|------|------------------|
-| **api** | NestJS 11 | Auth JWT, regras F01–F05, validação, orquestra PG + storage |
+| **api** | NestJS 11 | Auth JWT, regras F01–F03, F06, F08, validação, orquestra PG + storage |
 | **Postgres** | PG 16 · schema `clozzy` | Fonte da verdade |
 | **MinIO** | S3-compatible · **data dir no disco local** | Bytes do avatar; metadados no PG |
 
@@ -81,11 +81,11 @@ api/src/
 ```
 
 Entidades TypeORM espelham [`modelagem-conta-simplificada.md`](modelagem-conta-simplificada.md): `Account`, `Session`, `MediaAsset`.  
-Crachá (F04) = projeção no front a partir de `GET /me` — sem módulo.
+Crachá (F06) = projeção no front a partir de `GET /me` — sem módulo.
 
 ## 5. Fluxos críticos
 
-Sequências completas (todos os ramos F01–F05 + Guard): [`diagramas-sequencia-conta-simplificada.md`](diagramas-sequencia-conta-simplificada.md).
+Sequências completas (todos os ramos F01–F03, F06, F08 + Guard): [`diagramas-sequencia-conta-simplificada.md`](diagramas-sequencia-conta-simplificada.md).
 
 ### F01 — Abrir / entrar (`POST /v1/sessions`)
 
@@ -137,7 +137,7 @@ sequenceDiagram
     M-->>U: Account
 ```
 
-### F05 — Sair / desativar / excluir
+### F08 — Sair / desativar / excluir
 
 | Ação | Componentes | Efeito |
 |------|-------------|--------|

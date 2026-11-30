@@ -1,4 +1,4 @@
-# Componentes UI — Conta simplificada (EP01 · F01–F05)
+# Componentes UI — Conta simplificada (EP01 · F01–F03, F06, F08)
 
 **Escopo:** inventário mínimo para implementar o EP01 na web (React 19 · Vite · Router · Query).  
 **Entradas:** [`screens.md`](screens.md) TELA-22 · wireframe [`wireframes/completo.html`](wireframes/completo.html)#ep01 · [`prototipo-hifi/`](prototipo-hifi/README.md) · API [`backend/endpoints-conta-simplificada.md`](backend/endpoints-conta-simplificada.md) · stack [`frontend/tecnologia.md`](frontend/tecnologia.md) · boas práticas [`frontend/boas-praticas-componentes.md`](frontend/boas-praticas-componentes.md)  
@@ -41,7 +41,7 @@ A marca **não tem cor de perigo** e não usa rosa em botão no preto: ação de
 | **Text** | `as` · `tone: ink \| muted` · `weight` | — |
 | **Skeleton** | `variant: avatar \| row \| block` | — |
 | **UuidLabel** | `value` (sempre `Account.id`) | exibe truncado; **nunca** `clientUuid` |
-| **TopBar** | `title` · `backTo?` · `trailing?` | F02 sem voltar; F03–F05 com voltar |
+| **TopBar** | `title` · `backTo?` · `trailing?` | F02 sem voltar; F03, F06, F08 com voltar |
 | **Notice** | `tone: info \| error` · `children` · `action?: { label, onPress }` | `role="status"` / `role="alert"`; ação = tentar de novo |
 
 a11y: nome acessível em `Avatar`/`Button`/`ListRow`; hit ≥ 44px; `prefers-reduced-motion` no press.
@@ -85,14 +85,14 @@ Itens: Random Call · Shorts · Lives · Explorar · + · Direct · **Conta** (s
 | **F01** | `SessionScreen` · `/conta/sessao` | **ativa:** `Text` + `UuidLabel` + `Button` ver minha conta · **saiu:** `Text` + `Button` entrar (sem UUID: não há sessão) + `ConfirmSheet` reativar | `POST /v1/sessions` (`reactivate`) |
 | **F02** | `AccountHub` · `/conta` | `TopBar` + `Avatar` + handle + `ListRow`s (foto, completar cadastro*, crachá, notificações*, sair) + `TabBar`/`Rail` | `GET /v1/me` |
 | **F03** | `AvatarScreen` · `/conta/foto` | `TopBar` + `AvatarEditor` + salvar (`primary`, só com arquivo) + remover (`text`, só com foto) | `POST` / `DELETE /v1/me/avatar` |
-| **F04** | `BadgeScreen` · `/conta/cracha` | `TopBar` + `BadgeCard` (`Avatar` + handle + `UuidLabel`) + baixar (`primary`) + compartilhar (`sec`) | `GET /v1/me` |
-| **F05** | `AccountLifecycleScreen` · `/conta/sair` | `TopBar` + sair (`primary`) · desativar (`ghost`) · excluir (`text`) + 1 `ConfirmSheet` por ação | `DELETE /v1/sessions/current` · `POST /v1/me/deactivate` · `DELETE /v1/me` |
+| **F06** | `BadgeScreen` · `/conta/cracha` | `TopBar` + `BadgeCard` (`Avatar` + handle + `UuidLabel`) + baixar (`primary`) + compartilhar (`sec`) | `GET /v1/me` |
+| **F08** | `AccountLifecycleScreen` · `/conta/sair` | `TopBar` + sair (`primary`) · desativar (`ghost`) · excluir (`text`) + 1 `ConfirmSheet` por ação | `DELETE /v1/sessions/current` · `POST /v1/me/deactivate` · `DELETE /v1/me` |
 
 \*Destino em outro EP (EP21 / EP05): linha desabilitada com meta “em breve”.
 
 `BadgeCard` é da feature. Imagem gerada em canvas: carregar o avatar com `crossOrigin="anonymous"`. Compartilhar usa `navigator.share` com arquivo; se `canShare` for falso, esconder o botão.
 
-### Textos de confirmação (F01 · F05)
+### Textos de confirmação (F01 · F08)
 
 | Ação | Corpo |
 |------|-------|
@@ -110,8 +110,8 @@ SessionBootstrap
      ├─ F01 /conta/sessao
      ├─ F02 /conta        (+ TabBar | Rail)
      ├─ F03 /conta/foto
-     ├─ F04 /conta/cracha
-     └─ F05 /conta/sair
+     ├─ F06 /conta/cracha
+     └─ F08 /conta/sair
 ```
 
 | Peça | Responsabilidade |
@@ -119,10 +119,10 @@ SessionBootstrap
 | `SessionBootstrap` | Garante `clientUuid`; sem `signedOut`, `POST /sessions` (um por vez); em `401` renova e repete 1×; `403 account_deactivated` → F01 com reativar; reage a `signedOut`, inclusive de outra aba |
 | `AppShell` | Layout e navegação; não faz auth |
 | Entrar (F01) | Limpa `signedOut` só quando o usuário toca; reativar envia `reactivate: true`; cancelar mantém fora |
-| Sair / desativar (F05) | **Só após `204`:** apaga JWT, grava `signedOut`, mantém `clientUuid`, limpa cache do Query |
-| Excluir (F05) | Igual, e apaga também o `clientUuid` |
+| Sair / desativar (F08) | **Só após `204`:** apaga JWT, grava `signedOut`, mantém `clientUuid`, limpa cache do Query |
+| Excluir (F08) | Igual, e apaga também o `clientUuid` |
 
-Sem atualização otimista em F05: se falhar, nada muda no aparelho.
+Sem atualização otimista em F08: se falhar, nada muda no aparelho.
 
 ## Estados de tela
 
@@ -131,8 +131,8 @@ Sem atualização otimista em F05: se falhar, nada muda no aparelho.
 | F01 | entrar `loading` | — | `rate_limited` · `validation_error` · `account_deactivated` → reativar |
 | F02 | `Skeleton` | handle `null` → `@voce`; avatar `null` → placeholder | `Notice` + tentar de novo |
 | F03 | botões `loading`; editor `disabled` | placeholder, sem remover | `validation_error` · `payload_too_large` · `unsupported_media_type`; mantém o arquivo escolhido |
-| F04 | `Skeleton` | defaults do F02 | `Notice` + tentar de novo |
-| F05 | `busy` na sheet | — | `errorCode` na sheet |
+| F06 | `Skeleton` | defaults do F02 | `Notice` + tentar de novo |
+| F08 | `busy` na sheet | — | `errorCode` na sheet |
 
 Em todas: UI ramifica em **`error.code`**; falha de rede e código desconhecido têm mensagem genérica; `unauthorized` é tratado pelo cliente HTTP. URL do avatar vale 1 h: em `onError`, refazer `GET /me`.
 
@@ -140,9 +140,9 @@ Em todas: UI ramifica em **`error.code`**; falha de rede e código desconhecido 
 
 | Tela | No protótipo | No EP01 |
 |------|--------------|---------|
-| F04 | QR e “mostre para entrar com sua conta” | Sem QR: nenhum contrato autentica por ele |
-| F05 | “uma conta nova pode ser criada” ao sair | Sair mantém o `clientUuid` e a conta |
-| F02 · F05 | linhas e e-mail de outros EPs | Só as cinco linhas do wireframe |
+| F06 | QR e “mostre para entrar com sua conta” | Sem QR: nenhum contrato autentica por ele |
+| F08 | “uma conta nova pode ser criada” ao sair | Sair mantém o `clientUuid` e a conta |
+| F02 · F08 | linhas e e-mail de outros EPs | Só as cinco linhas do wireframe |
 
 ## Fora do EP01
 

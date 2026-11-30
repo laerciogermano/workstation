@@ -653,6 +653,7 @@ Cenário: navegador
   <h3>Cliente</h3>
   <ul>
     <li>Modele a tela com a união <code>permission | denied | waiting | connecting | connected | stopped</code>.</li>
+    <li>Ao abrir, consulte se câmera e microfone já estão liberados. Se sim, entre na fila sem a caixa. Se não, mostre a caixa.</li>
     <li>Permissão negada explica como liberar de novo e não chama <code>queue.join</code>.</li>
     <li>Aba oculta por 10 s sai da fila, para não parear com alguém que não está olhando.</li>
     <li><code>RandomCallScreen</code> compõe. <code>VideoStage</code>, <code>SelfPip</code>, <code>SessionChat</code> e <code>CallControls</code> recebem dados por props.</li>

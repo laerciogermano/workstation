@@ -39,7 +39,7 @@ function noteOf(isAsking: boolean, hasMessages: boolean) {
 /** Entrada do app: compõe a chamada. O estado muda só em `useRandomCall`. */
 export function RandomCallScreen() {
   const call = useRandomCall()
-  const { state, peer, matchId, messages, media, report } = call
+  const { state, peer, matchId, messages, media, report, isProbing } = call
   const isPhone = useIsPhone()
   const navigate = useNavigate()
   const remoteVideo = useRef<HTMLVideoElement>(null)
@@ -48,7 +48,7 @@ export function RandomCallScreen() {
   useScreenTitle('Random Call')
 
   const isAsking = state === 'permission' || state === 'denied'
-  const showsCard = isAsking && isCardOpen
+  const showsCard = !isProbing && isAsking && isCardOpen
   const hasPeer = state === 'connecting' || state === 'connected'
 
   function dismissCard() {

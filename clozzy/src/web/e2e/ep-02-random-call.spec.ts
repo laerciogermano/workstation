@@ -9,9 +9,12 @@ const DESKTOP = { width: 1280, height: 800 }
 
 type Person = { page: Page; sent: string[]; problems: string[] }
 
+type PersonOptions = { viewport?: { width: number; height: number }; permissions?: ('camera' | 'microphone')[] }
+
 /** Outro aparelho: contexto próprio, com nome para o par reconhecer. */
-async function person(browser: Browser, name: string, viewport = DESKTOP): Promise<Person> {
-  const context = await browser.newContext({ viewport })
+async function person(browser: Browser, name: string, options: PersonOptions = {}): Promise<Person> {
+  const { viewport = DESKTOP, permissions } = options
+  const context = await browser.newContext(permissions ? { viewport, permissions } : { viewport })
   const page = await context.newPage()
   const sent: string[] = []
   const problems: string[] = []
@@ -52,7 +55,7 @@ async function expectInCall(page: Page, peerName: string, timeout = 8_000) {
 }
 
 async function pair(browser: Browser, viewport = DESKTOP) {
-  const ana = await person(browser, 'Ana Júlia', viewport)
+  const ana = await person(browser, 'Ana Júlia', { viewport })
   const rafa = await person(browser, 'Rafa')
   await join(ana)
   await join(rafa)
@@ -90,11 +93,18 @@ test('F01: pede câmera e microfone antes de entrar na fila', async ({ browser }
 })
 
 test('F01: no celular, a chamada montada atrás da caixa', async ({ browser }) => {
-  const ana = await person(browser, 'Ana Júlia', PHONE)
+  const ana = await person(browser, 'Ana Júlia', { viewport: PHONE })
   for (const text of ['Aguardando', 'ninguém ainda', 'você']) {
     await expect(ana.page.getByText(text, { exact: true })).toBeVisible()
   }
   await expect(ana.page.getByLabel('tempo da chamada')).toHaveText('00:00')
+  await leave(ana)
+})
+
+test('F01: já liberados neste navegador, entra na fila sem a caixa', async ({ browser }) => {
+  const ana = await person(browser, 'Ana Júlia', { permissions: ['camera', 'microphone'] })
+  await expect(ana.page.getByRole('heading', { name: 'libere câmera e microfone' })).toHaveCount(0)
+  await expect(ana.page.getByText('Procurando alguém…')).toBeVisible()
   await leave(ana)
 })
 
@@ -202,7 +212,7 @@ for (const theme of ['preto', 'branco-preto'] as const) {
   for (const [device, viewport] of [['celular', PHONE], ['computador', DESKTOP]] as const) {
     test(`WCAG 2.2 AA na chamada · ${theme} · ${device}`, async ({ browser, browserName }) => {
       test.skip(browserName !== 'chromium', 'o axe lê o mesmo DOM nos dois')
-      const ana = await person(browser, 'Ana Júlia', viewport)
+      const ana = await person(browser, 'Ana Júlia', { viewport })
       await ana.page.evaluate((value) => localStorage.setItem('clozzy.tema', value), theme)
       await ana.page.reload()
       await expect(heading(ana.page, 'libere câmera e microfone')).toBeVisible()

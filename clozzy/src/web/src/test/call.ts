@@ -83,7 +83,10 @@ export const endMatch = (matchId = 'match-1') =>
 type FakeTrack = { kind: string; enabled: boolean; stop: () => void }
 
 /** `getUserMedia` que entrega trilhas falsas; `refuse` simula a pessoa negando. */
-export function fakeMedia({ refuse }: { refuse?: string } = {}) {
+export function fakeMedia({
+  refuse,
+  permission = 'prompt',
+}: { refuse?: string; permission?: PermissionState } = {}) {
   const tracks: FakeTrack[] = []
   const getUserMedia = vi.fn((constraints: MediaStreamConstraints) => {
     if (refuse) return Promise.reject(new DOMException('recusado', refuse))
@@ -95,5 +98,9 @@ export function fakeMedia({ refuse }: { refuse?: string } = {}) {
     return Promise.resolve({ getTracks: () => own, addTrack: (track: FakeTrack) => own.push(track) })
   })
   Object.defineProperty(navigator, 'mediaDevices', { configurable: true, value: { getUserMedia } })
+  Object.defineProperty(navigator, 'permissions', {
+    configurable: true,
+    value: { query: vi.fn(async () => ({ state: permission })) },
+  })
   return { getUserMedia, tracks }
 }

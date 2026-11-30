@@ -21,6 +21,22 @@ function problemOf(error: unknown): MediaProblem {
 
 const stopAll = (stream: MediaStream | null) => stream?.getTracks().forEach((track) => track.stop())
 
+async function permissionState(name: MediaKind): Promise<PermissionState | 'unknown'> {
+  try {
+    if (!navigator.permissions?.query) return 'unknown'
+    const status = await navigator.permissions.query({ name } as PermissionDescriptor)
+    return status.state
+  } catch {
+    return 'unknown'
+  }
+}
+
+/** `true` só quando câmera e microfone já estão liberados neste navegador. */
+export async function mediaAlreadyAllowed(): Promise<boolean> {
+  const [camera, microphone] = await Promise.all([permissionState('camera'), permissionState('microphone')])
+  return camera === 'granted' && microphone === 'granted'
+}
+
 /**
  * Câmera e microfone: cada um é pedido uma vez, e o mesmo `MediaStream` atravessa os pulos.
  * As trilhas param ao sair da tela.

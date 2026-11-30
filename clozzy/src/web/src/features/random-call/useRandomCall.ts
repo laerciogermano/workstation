@@ -1,12 +1,12 @@
 import { useMutation } from '@tanstack/react-query'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { apiFetch } from '@/shared/api/client'
 import type { Report } from '@/shared/api/types'
 import { setRandomCallDisabled } from './availability'
 import { CHAT_MAX_LENGTH, type MatchEnded, type MatchFound, type Peer } from './contract'
 import { createPeer, type PeerLink } from './peer'
 import { createSignaling, type Signaling } from './signaling'
-import { useLocalMedia, type MediaKind } from './useLocalMedia'
+import { mediaAlreadyAllowed, useLocalMedia, type MediaKind } from './useLocalMedia'
 
 export const RESTART_ICE_DELAY_MS = 3_000
 export const SOCKET_GRACE_MS = 5_000
@@ -303,13 +303,36 @@ export function useRandomCall() {
   const [call, setCall] = useState(IDLE)
   const [machine] = useState(() => createCall(setCall))
   const media = useLocalMedia()
+  const mediaRef = useRef(media)
+  mediaRef.current = media
+  /** enquanto consulta se a permissão já existe: a caixa ainda não aparece */
+  const [isProbing, setProbing] = useState(true)
   const report = useMutation({ mutationFn: sendReport })
 
   useEffect(() => machine.mount(), [machine])
 
+  useEffect(() => {
+    let alive = true
+    void (async () => {
+      try {
+        if (!(await mediaAlreadyAllowed())) return
+        const stream = await mediaRef.current.request()
+        if (!alive) return
+        if (stream) machine.start(stream)
+        else machine.deny()
+      } finally {
+        if (alive) setProbing(false)
+      }
+    })()
+    return () => {
+      alive = false
+    }
+  }, [machine])
+
   return {
     ...call,
     media,
+    isProbing,
     /** pede o que falta e entra na fila */
     start: async () => {
       const stream = await media.request()

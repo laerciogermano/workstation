@@ -71,6 +71,15 @@ describe('F01 · permissão', () => {
     expect(signaling().join).not.toHaveBeenCalled()
   })
 
+  test('já liberados neste navegador: entra na fila sem a caixa', async () => {
+    const { getUserMedia } = fakeMedia({ permission: 'granted' })
+    renderApp('/')
+    await screen.findByText('Procurando alguém…')
+    expect(screen.queryByRole('heading', { name: 'libere câmera e microfone' })).toBeNull()
+    expect(getUserMedia).toHaveBeenCalledTimes(1)
+    expect(signaling().join).toHaveBeenCalledTimes(1)
+  })
+
   test('"Agora não" avisa, não entra na fila e deixa chegar às configurações', async () => {
     const { router, getUserMedia } = await open()
     press('Agora não')

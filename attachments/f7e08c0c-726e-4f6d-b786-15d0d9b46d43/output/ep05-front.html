@@ -1,0 +1,46 @@
+<section id="stack">
+<ul>
+  <li>Mesma stack do EP02: React 19 · Vite · TypeScript · Socket.IO client.</li>
+  <li>Animação de coração em CSS; sem lib de partículas.</li>
+</ul>
+</section>
+
+<section id="tecnicos">
+<ul>
+  <li>Hook <code>useCallLike(socket, matchId)</code> emite e escuta os eventos.</li>
+  <li>Botão só com match ativo e flag ligada.</li>
+  <li>Estado local: <code>iLiked</code> · <code>peerLiked</code> · <code>mutual</code>.</li>
+  <li>Overlay mútuo: texto “Vocês se curtiram”; a chamada continua.</li>
+  <li>Não abra Direct neste épico.</li>
+  <li>Ordem: registry/API → hook → botão na <code>RandomCallScreen</code> → e2e.</li>
+  <li>Rollback: ocultar UI se flag off.</li>
+</ul>
+</section>
+
+<section id="modulos">
+<ul>
+  <li><code>useCallLike</code> — emit/on e estado.</li>
+  <li><code>LikeButton</code> — coração e feedback visual.</li>
+  <li><code>RandomCallScreen</code> — encaixa o botão na barra da chamada.</li>
+</ul>
+</section>
+
+<section id="arvore">
+<ul>
+  <li><code>+ web/src/features/random-call/useCallLike.ts</code></li>
+  <li><code>+ web/src/features/random-call/useCallLike.test.ts</code></li>
+  <li><code>+ web/src/features/random-call/LikeButton.tsx</code></li>
+  <li><code>+ web/src/features/random-call/LikeButton.test.tsx</code></li>
+  <li><code>~ web/src/features/random-call/RandomCallScreen.tsx</code></li>
+  <li><code>+ web/e2e/ep-05-curtir.spec.ts</code></li>
+</ul>
+</section>
+
+<section id="praticas">
+<ul>
+  <li>Não envie <code>accountId</code> interno ao peer; use <code>fromPublicId</code>.</li>
+  <li>Trate ack <code>already_liked</code> como sucesso visual local.</li>
+  <li>Ignore eventos com <code>matchId</code> diferente do match atual.</li>
+  <li>Teste com socket mock; não dependa de WebRTC no unitário.</li>
+</ul>
+</section>

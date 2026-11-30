@@ -45,6 +45,7 @@ const plans = {
   EP02: read(root, 'implementation-plan/EP-02-random-call.md'),
   EP03: read(root, 'implementation-plan/EP-03-pessoas-proximas.md'),
   EP04: read(root, 'implementation-plan/EP-04-deteccao-facial.md'),
+  EP05: read(root, 'implementation-plan/EP-05-curtir.md'),
 }
 const pages = { EP01: read(docs, 'ep01/conteudo.html'), EP02: read(docs, 'ep02/conteudo.html') }
 const requirements = read(docs, 'requisitos.md')
@@ -661,6 +662,36 @@ function ep04() {
   }
 }
 
+/* EP05: visão + plano (reação Curtir no match). Sem wireframe/hi-fi/DS/classes. Random Like (roleta) fica fora. */
+function ep05() {
+  return {
+    title: 'Curtir',
+    sectionsOnly: true,
+    visao: '',
+    contexto: own('ep05-visao.html', 'contexto'),
+    objetivo: own('ep05-visao.html', 'objetivo'),
+    requisitos: '',
+    funcionais: own('ep05-requisitos.html', 'funcionais'),
+    'nao-funcionais': own('ep05-requisitos.html', 'nao-funcionais'),
+    bdd: own('ep05-requisitos.html', 'bdd'),
+    frontend: '',
+    'front-stack': own('ep05-front.html', 'stack'),
+    'front-tecnicos': own('ep05-front.html', 'tecnicos') + h4('Decisão', markdown(section(plans.EP05, 'Decisão'))) + h4('Ordem de execução', markdown(section(plans.EP05, 'Ordem de execução'))) + h4('Como utilizar', markdown(section(plans.EP05, 'Como utilizar'))) + h4('Rollback', markdown(section(plans.EP05, 'Rollback'))),
+    'front-modulos': own('ep05-front.html', 'modulos'),
+    'front-arvore': own('ep05-front.html', 'arvore'),
+    'front-praticas': own('ep05-front.html', 'praticas'),
+    backend: '',
+    'back-stack': own('ep05-back.html', 'stack'),
+    'back-componentes': own('ep05-back.html', 'componentes'),
+    'back-tecnicos': own('ep05-back.html', 'tecnicos') + h4('Contrato', markdown(section(plans.EP05, 'Contrato'))),
+    'back-endpoints': own('ep05-back.html', 'endpoints'),
+    'back-modulos': own('ep05-back.html', 'modulos'),
+    'back-sequencias': own('ep05-back.html', 'sequencias'),
+    'back-arvore': own('ep05-back.html', 'arvore'),
+    'back-praticas': own('ep05-back.html', 'praticas'),
+  }
+}
+
 /* ---------- diagramas ---------- */
 function renderDiagrams(sources) {
   const page = join(tmp, 'diagramas.html')
@@ -689,7 +720,7 @@ const unescape = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&
 
 /* ---------- montagem ---------- */
 const frames = { hifi: prototype(), ds: await designSystem() }
-const epics = { EP01: ep01(), EP02: ep02(), EP03: ep03(), EP04: ep04() }
+const epics = { EP01: ep01(), EP02: ep02(), EP03: ep03(), EP04: ep04(), EP05: ep05() }
 const wires = Object.fromEntries(Object.keys(epics).map((ep) => [ep, epics[ep].sectionsOnly ? '' : wireframe(ep)]))
 
 const sources = []

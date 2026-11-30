@@ -1,0 +1,32 @@
+<section id="funcionais">
+<ul>
+  <li><b>RF-01</b> Com match ativo e flag ligada, mostre o botão Curtir.</li>
+  <li><b>RF-02</b> No toque, emita <code>call.like</code> com <code>{ matchId }</code>.</li>
+  <li><b>RF-03</b> Se o emissor está no match, registre a curtida e envie <code>call.liked</code> ao par.</li>
+  <li><b>RF-04</b> Se o par já curtiu, emita <code>call.mutual_like</code> aos dois uma vez.</li>
+  <li><b>RF-05</b> Curtir não chama <code>match.ended</code> e não altera vídeo, áudio nem chat.</li>
+  <li><b>RF-06</b> Sem match ativo ou <code>matchId</code> errado → ack <code>not_in_call</code>.</li>
+  <li><b>RF-07</b> Flag desligada → ack <code>like_disabled</code>; botão oculto na web.</li>
+  <li><b>RF-08</b> Ao <code>match.ended</code>, limpe o estado de curtida com o match.</li>
+</ul>
+</section>
+
+<section id="nao-funcionais">
+<ul>
+  <li><b>RNF-01</b> Latência socket (emit → peer) ≤ 200 ms p95 no lab local.</li>
+  <li><b>RNF-02</b> Sem escrita em PostgreSQL neste épico.</li>
+  <li><b>RNF-03</b> Rate limit: ≤ 5 <code>call.like</code> / 10 s por conta.</li>
+  <li><b>RNF-04</b> Não logue PII além de <code>accountId</code> e <code>matchId</code> já usados no EP02.</li>
+  <li>Flag <code>CALL_LIKE_ENABLED</code> desliga a reação sem afetar o Random Call.</li>
+</ul>
+</section>
+
+<section id="bdd">
+<ul>
+  <li>A curte → B recebe <code>call.liked</code>; sem mútuo.</li>
+  <li>A e B curtem → ambos recebem <code>call.mutual_like</code> uma vez.</li>
+  <li>Segundo toque de A → ack <code>already_liked</code>; sem evento extra.</li>
+  <li>Sem match → ack <code>not_in_call</code>.</li>
+  <li><code>CALL_LIKE_ENABLED=false</code> → botão Curtir oculto.</li>
+</ul>
+</section>

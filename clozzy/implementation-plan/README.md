@@ -11,8 +11,9 @@
 | EP02 | Random Call (front + backend F01–F05) | [`EP-02-random-call.md`](EP-02-random-call.md) |
 | EP03 | Pessoas próximas (pareamento por localização) | [`EP-03-pessoas-proximas.md`](EP-03-pessoas-proximas.md) |
 | EP04 | Detecção facial (gate preto sem rosto no Random Call) | [`EP-04-deteccao-facial.md`](EP-04-deteccao-facial.md) |
+| EP05 | Curtir (reação no match da Random Call) | [`EP-05-curtir.md`](EP-05-curtir.md) |
 
-Conta sem encerrar a chamada é **RN-11 do EP02** (seção no plano EP-02), não épico separado.
+Conta sem encerrar a chamada é **RN-11 do EP02** (seção no plano EP-02), não épico separado. Random Like (roleta de foto) fica fora do EP05.
 
 ## Rollback
 

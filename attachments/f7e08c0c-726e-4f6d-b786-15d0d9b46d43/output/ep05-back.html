@@ -1,0 +1,80 @@
+<section id="stack">
+<ul>
+  <li>Mesma stack do EP02: NestJS · Socket.IO · MatchRegistry em memória.</li>
+  <li>Sem entidade TypeORM e sem endpoint REST novo.</li>
+</ul>
+</section>
+
+<section id="tecnicos">
+<ul>
+  <li>Estenda <code>Match</code> com <code>likedBy: Set&lt;string&gt;</code> e flag <code>mutualEmitted</code>.</li>
+  <li>Valide: conta no match · flag ligada · rate limit.</li>
+  <li>Emita <code>call.liked</code> só ao par; <code>call.mutual_like</code> aos dois na transição 1→2.</li>
+  <li>Limpe o set no <code>end</code> do registry.</li>
+  <li>Flag <code>CALL_LIKE_ENABLED</code>.</li>
+</ul>
+</section>
+
+<section id="endpoints">
+<ul>
+  <li>Socket <code>call.like</code>: <code>{ matchId }</code> + ack.</li>
+  <li>Socket out <code>call.liked</code>: <code>{ matchId, fromPublicId }</code>.</li>
+  <li>Socket out <code>call.mutual_like</code>: <code>{ matchId }</code>.</li>
+  <li>Ack: ok · <code>already_liked</code> · <code>not_in_call</code> · <code>rate_limited</code> · <code>like_disabled</code>.</li>
+  <li>REST de denúncia e demais eventos do EP02: sem alteração.</li>
+</ul>
+</section>
+
+<section id="modulos">
+<ul>
+  <li><code>MatchRegistry</code> — estado <code>likedBy</code>.</li>
+  <li><code>RandomCallGateway</code> — handler <code>call.like</code>.</li>
+  <li><code>events.ts</code> — tipos ServerEvents.</li>
+</ul>
+</section>
+
+<section id="sequencias">
+<pre class="mermaid">sequenceDiagram
+  participant A
+  participant S as API
+  participant B
+  A->>S: call.like matchId
+  S-->>A: ack ok
+  S-->>B: call.liked matchId fromPublicId
+  B->>S: call.like matchId
+  S-->>B: ack ok
+  S-->>A: call.mutual_like matchId
+  S-->>B: call.mutual_like matchId
+  Note over A,B: vídeo e chat seguem
+</pre>
+</section>
+
+<section id="arvore">
+<ul>
+  <li><code>~ api/src/random-call/match-registry.ts</code></li>
+  <li><code>~ api/src/random-call/match-registry.spec.ts</code></li>
+  <li><code>~ api/src/random-call/events.ts</code></li>
+  <li><code>~ api/src/random-call/random-call.gateway.ts</code></li>
+  <li><code>+ api/test/bdd/ep-05-curtir.e2e-spec.ts</code></li>
+  <li><code>~ .env.example</code> — <code>CALL_LIKE_ENABLED</code></li>
+</ul>
+</section>
+
+<section id="praticas">
+<ul>
+  <li>Não persista curtida no banco neste épico.</li>
+  <li>Não encerre o match no Curtir.</li>
+  <li>Teste mútuo com dois clientes Socket.IO.</li>
+  <li>Rollback: <code>CALL_LIKE_ENABLED=false</code>.</li>
+</ul>
+</section>
+
+<section id="componentes">
+<pre class="mermaid">flowchart LR
+  A[Web A] -->|call.like| API[RandomCallGateway]
+  API -->|call.liked| B[Web B]
+  B -->|call.like| API
+  API -->|call.mutual_like| A
+  API -->|call.mutual_like| B
+</pre>
+</section>

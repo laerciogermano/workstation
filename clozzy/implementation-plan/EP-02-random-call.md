@@ -7,6 +7,10 @@
 **Fora:** gravação, histórico de chat, foto no chat (ep06f02), seguir/Direct, filtros pagos, moderação completa (EP26), idade (EP32).  
 **Documento único:** [`clozzy-ep02.html`](../docs/ep02/clozzy-ep02.html).
 
+## Requisitos negociais
+
+- **Permissão já concedida.** Se câmera e microfone já estiverem liberados neste navegador, a caixa “libere câmera e microfone” não aparece de novo. Ela só volta quando a permissão falta ou foi recusada.
+
 ## Decisão
 
 | Parte | Escolha | Motivo |
@@ -264,6 +268,7 @@ sequenceDiagram
 5. A denuncia B → chamada encerra; nunca mais são pareados.
 6. Conexão não completa em 8 s → ambos voltam à fila.
 7. `signal` de quem não está no match → ignorado.
+8. Câmera e microfone já liberados ao abrir o Random Call → a caixa não aparece.
 
 ## Como utilizar
 

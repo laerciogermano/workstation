@@ -411,11 +411,13 @@ select reporter_id
     <li><b>RN-07</b> Pular devolve as duas pessoas à fila. Parar tira quem parou da fila e devolve a outra.</li>
     <li><b>RN-08</b> O texto da chamada não vira mensagem do Direct e o vídeo não fica gravado.</li>
     <li><b>RN-09</b> A denúncia encerra a chamada na hora e guarda o caso para a moderação.</li>
+    <li><b>RN-10</b> Com câmera e microfone já liberados neste navegador, a caixa de permissão não aparece de novo. Ela só volta se a permissão faltar ou tiver sido recusada.</li>
   </ul>
 
   <h3>F01 — Entrada com permissão</h3>
   <ul>
     <li>A chamada já aparece montada, sem tela de boas-vindas.</li>
+    <li>Se câmera e microfone já estiverem liberados, a caixa não aparece.</li>
     <li>Título da caixa: “libere câmera e microfone”.</li>
     <li>Texto: “precisamos disso para abrir sua prévia e te conectar na chamada”.</li>
     <li>Linhas <b>Câmera</b> e <b>Microfone</b>, cada uma com <b>Permitir</b>.</li>
@@ -464,7 +466,7 @@ select reporter_id
   <h3>Conflitos</h3>
   <ul>
     <li><b>C-01</b> O hi-fi manda <b>Denunciar</b> para uma tela de outro épico. A denúncia do EP02 é <code>POST /v1/random-call/reports</code>, na própria chamada.</li>
-    <li><b>C-02</b> O menu do hi-fi mostra épicos posteriores. A entrega liga Random Call e Configurações. O restante continua como aviso.</li>
+    <li><b>C-02</b> O menu do hi-fi mostra épicos posteriores. A entrega mostra só Random Call e Configurações; o restante fica oculto. Antes, cada item aparecia e avisava “chega em um próximo épico”. Reverter: recolocar os itens <code>later</code> em <code>web/src/app/MainMenu.tsx</code>.</li>
     <li><b>C-03</b> Nome, cidade e foto do hi-fi são ilustração. No produto vêm de <code>peer</code> em <code>match.found</code>.</li>
     <li><b>C-04</b> No celular o hi-fi usa uma foto no lugar da câmera. No produto os dois quadros são a câmera.</li>
   </ul>
@@ -512,6 +514,11 @@ Cenário: continuar
   Quando toco em "Continuar"
   Então vejo a chamada
   E o quadro "você" aparece
+
+Cenário: permissão já concedida
+  Dado câmera e microfone já liberados neste navegador
+  Quando abro o Random Call
+  Então não vejo "libere câmera e microfone"
 
 Cenário: espera no celular
   Dado a caixa de permissão no celular

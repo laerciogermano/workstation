@@ -55,10 +55,11 @@ const STATUS = '<div class="status-bar"><span>9:41</span><i class="island"></i><
 /* chamada no celular (câmera e chat): sempre como no tema preto */
 const DARK_CALL = ['ep02f02', 'ep02f03', 'ep02f04', 'ep02f05'];
 const mobilePhone = (id, t = theme) => {
+  const chosen = t; /* as caixas sobre a chamada seguem o tema escolhido */
   if (DARK_CALL.includes(id)) t = 'preto';
   const s = (CFG.mobile || SCREENS)[id];
   const inner = s ? brandFor(s.html, s.cls, t) : `<div class="body center"><p>${short(id)} sem tela</p></div>`;
-  return `<div class="phone" data-t="${t}"><div class="screen ${s ? s.cls : ''}" data-screen="${id}">${STATUS}${inner}<i class="homebar"></i></div></div>`;
+  return `<div class="phone" data-t="${t}" data-chosen="${chosen}"><div class="screen ${s ? s.cls : ''}" data-screen="${id}">${STATUS}${inner}<i class="homebar"></i></div></div>`;
 };
 const phone = (id, t = theme, level = 0) => WF.on() ? WF.frame(id) : scopeEpic(CFG.frame ? CFG.frame(id, t) : mobilePhone(id, t), id, level); /* js/epic.js */
 
@@ -216,25 +217,83 @@ function movePip(me, fx, fy) {
   Object.assign(me.style, { left: `${b.gap + pipAt[b.key][0] * b.w}px`, top: `${b.top + b.gap + pipAt[b.key][1] * b.h}px`, right: 'auto' });
 }
 function placePip() {
-  $$('#live [data-pip]').forEach((me) => { const p = pipAt[pipBox(me).key]; if (p) movePip(me, ...p); });
+  $$('#live [data-pip]').forEach((me) => {
+    const { key } = pipBox(me);
+    if (pipWidth[key]) { me.dataset.base = me.offsetWidth; setPipWidth(me, pipWidth[key]); }
+    if (pipAt[key]) movePip(me, ...pipAt[key]);
+  });
 }
 function dragPip(e) {
   const me = e.target.closest('[data-pip]'); if (!me) return;
   e.preventDefault();
+  if (e.target.closest('[data-grip]')) { sizePip(me, e); return; }
   const b = pipBox(me), k = b.rv.getBoundingClientRect().width / b.rv.offsetWidth || 1; /* o aparelho pode estar reduzido */
   const x = me.offsetLeft, y = me.offsetTop, sx = e.clientX, sy = e.clientY;
   const move = (m) => movePip(me, (x + (m.clientX - sx) / k - b.gap) / (b.w || 1), (y + (m.clientY - sy) / k - b.top - b.gap) / (b.h || 1));
-  const up = () => { me.classList.remove('drag'); ['pointermove', 'pointerup', 'pointercancel'].forEach((n, i) => me.removeEventListener(n, i ? up : move)); };
+  let moved = false;
+  const up = (u) => {
+    me.classList.remove('drag'); ['pointermove', 'pointerup', 'pointercancel'].forEach((n, i) => me.removeEventListener(n, i ? up : move));
+    /* um toque sem arrasto aumenta; no maior, volta ao original */
+    moved = moved || Math.hypot(u.clientX - sx, u.clientY - sy) > 6;
+    if (!moved && u.type === 'pointerup') setPipWidth(me, pipWidth[b.key] ? 0 : pipBase(me) * 2);
+  };
   me.setPointerCapture(e.pointerId); me.classList.add('drag');
   me.addEventListener('pointermove', move); me.addEventListener('pointerup', up); me.addEventListener('pointercancel', up);
 }
 
+/* RN-13: tamanho livre em 3:4, com a borda direita parada; no original, volta ao estilo da folha */
+const pipWidth = {}; /* por moldura */
+function pipBase(me) {
+  if (!pipWidth[pipBox(me).key]) me.dataset.base = me.offsetWidth;
+  return +me.dataset.base || me.offsetWidth;
+}
+function setPipWidth(me, width, right = me.offsetLeft + me.offsetWidth) {
+  const { rv, key } = pipBox(me), base = pipBase(me);
+  const next = Math.min(width, rv.clientWidth, (rv.clientHeight * 3) / 4);
+  pipWidth[key] = next > base ? next : 0;
+  const w = pipWidth[key] || base;
+  Object.assign(me.style, pipWidth[key] ? { width: `${w}px`, height: `${(w * 4) / 3}px`, zIndex: 20 } : { width: '', height: '', zIndex: '' });
+  me.style.left = `${Math.max(0, Math.min(right - w, rv.clientWidth - w))}px`;
+  me.style.top = `${Math.max(0, Math.min(me.offsetTop, rv.clientHeight - me.offsetHeight))}px`;
+  me.style.right = 'auto';
+}
+function sizePip(me, e) {
+  const b = pipBox(me), k = b.rv.getBoundingClientRect().width / b.rv.offsetWidth || 1;
+  const base = pipBase(me), width = me.offsetWidth, right = me.offsetLeft + width, sx = e.clientX, sy = e.clientY;
+  const move = (m) => {
+    const across = (sx - m.clientX) / k, down = ((m.clientY - sy) / k) * 0.75;
+    setPipWidth(me, Math.max(base, width + (Math.abs(across) > Math.abs(down) ? across : down)), right);
+  };
+  const up = () => ['pointermove', 'pointerup', 'pointercancel'].forEach((n, i) => me.removeEventListener(n, i ? up : move));
+  me.setPointerCapture(e.pointerId);
+  me.addEventListener('pointermove', move); me.addEventListener('pointerup', up); me.addEventListener('pointercancel', up);
+}
+
+/* som de tirar foto, feito no aparelho */
+let shutterAudio;
+function playShutter() {
+  if (!window.AudioContext) return;
+  shutterAudio ??= new AudioContext();
+  shutterAudio.resume();
+  [[0, 0.9], [0.09, 0.6]].forEach(([delay, volume]) => {
+    const buffer = shutterAudio.createBuffer(1, Math.ceil(shutterAudio.sampleRate * 0.05), shutterAudio.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < data.length; i += 1) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length) ** 4;
+    const source = shutterAudio.createBufferSource(), filter = shutterAudio.createBiquadFilter(), gain = shutterAudio.createGain();
+    source.buffer = buffer; filter.type = 'highpass'; filter.frequency.value = 1200; gain.gain.value = volume;
+    source.connect(filter).connect(gain).connect(shutterAudio.destination);
+    source.start(shutterAudio.currentTime + delay);
+  });
+}
+
 /* interações genéricas dentro do aparelho */
 function onPhone(e) {
-  const t = e.target.closest('[data-go],[data-back],[data-toast],[data-pick],[data-toggle],[data-radio],[data-multi],[data-like],[data-play],[data-up],[data-step],[data-call-stop],[data-allow],[data-settheme]');
+  const t = e.target.closest('[data-go],[data-back],[data-toast],[data-pick],[data-toggle],[data-radio],[data-multi],[data-like],[data-play],[data-up],[data-step],[data-call-stop],[data-allow],[data-settheme],[data-report],[data-report-close]');
   if (!t) return;
   if (t.dataset.settheme) { applyTheme(t.dataset.settheme); notify('Tema aplicado'); return; }
   const scr = t.closest('.screen');
+  if (t.matches('[data-report]')) { playShutter(); $('.rpt', scr).hidden = false; return; }
+  if (t.matches('[data-report-close]')) $('.rpt', scr).hidden = true;
   if (t.matches('[data-pick]')) {
     $$('[data-pick]', t.parentElement).forEach((c) => c.classList.toggle('on', c === t));
     if (t.closest('.skin')) $('.mini-page', scr).dataset.skin = t.textContent.toLowerCase();

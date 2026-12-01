@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { Button } from './Button'
 import { Notice } from './Notice'
 import styles from './ConfirmSheet.module.css'
@@ -8,6 +8,8 @@ type Props = {
   onOpenChange: (open: boolean) => void
   title: string
   body: string
+  /** entre o texto e os botões (a foto da denúncia) */
+  media?: ReactNode
   confirmLabel: string
   onConfirm: () => void
   busy?: boolean
@@ -19,6 +21,7 @@ export function ConfirmSheet({
   onOpenChange,
   title,
   body,
+  media,
   confirmLabel,
   onConfirm,
   busy,
@@ -48,6 +51,7 @@ export function ConfirmSheet({
       <div className={styles.form}>
         <h2 className={styles.title}>{title}</h2>
         <p className={styles.body}>{body}</p>
+        {media}
         {errorCode ? <Notice tone="error">{errorCode}</Notice> : null}
         <div className={styles.actions}>
           <Button loading={busy} onPress={onConfirm}>

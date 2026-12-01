@@ -344,7 +344,7 @@ const EP02_FILES = {
     '~': ['.env.example', 'package.json', 'src/app.module.ts', 'src/common/configure-app.ts', 'src/common/env.ts'],
   },
   'clozzy/web': {
-    '+': ['playwright.config.ts', 'e2e/ep-02-random-call.spec.ts', ...call('useRandomCall.ts', 'useLocalMedia.ts', 'signaling.ts', 'peer.ts', 'RandomCallScreen.tsx', 'RandomCallScreen.test.tsx', 'PermissionCard.tsx', 'VideoStage.tsx', 'SelfPip.tsx', 'CallHeader.tsx', 'CallControls.tsx', 'SessionChat.tsx', 'PlusMenu.tsx')],
+    '+': ['playwright.config.ts', 'e2e/ep-02-random-call.spec.ts', ...call('useRandomCall.ts', 'useLocalMedia.ts', 'signaling.ts', 'peer.ts', 'RandomCallScreen.tsx', 'RandomCallScreen.test.tsx', 'PermissionCard.tsx', 'VideoStage.tsx', 'SelfPip.tsx', 'CallHeader.tsx', 'CallControls.tsx', 'SessionChat.tsx', 'PlusMenu.tsx', 'ReportPhoto.tsx', 'shutterSound.ts')],
     '~': ['package.json', 'src/app/AppShell.tsx', 'src/app/routes.tsx'],
   },
   'clozzy/deploy': { '+': ['turnserver.conf'], '~': ['nginx-clozzy.conf'] },
@@ -394,6 +394,15 @@ const STRUCTURE = [
     ['back-praticas', 'Boas práticas'],
   ]],
 ]
+/* ---------- versões: um histórico só, do produto inteiro (fora do filtro por épico) ---------- */
+const changelog = read(here, 'changelog.md')
+const version = changelog.match(/^## (\d+\.\d+\.\d+)/m)?.[1]
+if (!version || !changelog.includes(`Versão atual: **${version}**`)) throw new Error('changelog sem versão atual no topo')
+for (const app of ['web', 'api']) {
+  const found = JSON.parse(read(root, 'src', app, 'package.json')).version
+  if (found !== version) throw new Error(`src/${app}/package.json está em ${found}; o changelog está em ${version}`)
+}
+
 /* lista plana: [id, título, número, nível] */
 const flatten = (nodes, prefix = '', level = 0) => nodes.flatMap(([id, title, children], i) => {
   const number = `${prefix}${i + 1}`
@@ -752,17 +761,19 @@ const templates = Object.entries(epics).map(([ep, data]) => {
   return [ep, html]
 })
 const svgs = renderDiagrams(sources)
+templates.push(['CHANGELOG', `<h1>Change log</h1>\n${markdown(changelog.replace(/^# .*\n/, ''), 0)}`])
 
 const logo = dataUri(join(hifi, 'brand/logo-horizontal-preto-transparente.svg'))
 const nav = OUTLINE.map(([id, title, number, level]) => `<a href="#${id}" data-sec="${id}"${level ? ` class="sub${level > 1 ? ' sub2' : ''}"` : ''}>${number} · ${title}</a>`).join('')
 const options = Object.entries(epics).map(([ep, d]) => `<option value="${ep}">${ep} · ${d.title}</option>`).join('')
+  + `<option value="CHANGELOG">Change log · ${version}</option>`
 
 const font = (name, file) => `@font-face{font-family:${name};src:url(${dataUri(join(hifi, 'fonts', file))});font-weight:300 900}`
 const style = `${font('Gabarito', 'Gabarito-Variable.ttf')}${font('Figtree', 'Figtree-Variable.ttf')}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:#1a1a1a;font:15px/1.55 Figtree,system-ui,sans-serif;display:grid;grid-template-columns:270px minmax(0,1fr)}
 aside{position:sticky;top:0;height:100vh;overflow:auto;background:#000;color:#fff;padding:22px 14px;display:flex;flex-direction:column;gap:2px}
-aside img{height:28px;align-self:flex-start;margin:0 10px 18px}
+aside img{height:28px;align-self:flex-start;margin:0 10px 8px}.versao{flex:none;align-self:flex-start;margin:0 10px 18px;padding:0;border:0;background:none;color:#ccc;font:13px Figtree,sans-serif;text-decoration:underline;cursor:pointer}.versao:focus-visible{outline:3px solid #e0005a}
 aside label{font-weight:700;padding:0 10px 4px}
 aside select{font:700 14px Figtree,sans-serif;background:#fff;color:#000;border:0;border-radius:99px;padding:9px 12px;margin:0 4px 18px;cursor:pointer}
 aside select:focus-visible{outline:3px solid #e0005a}
@@ -818,6 +829,7 @@ function start(){
   show(document.getElementById('tpl-'+asked)?asked:select.options[0].value);
   if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
 }
+document.querySelector('.versao').addEventListener('click',()=>{select.value='CHANGELOG';select.dispatchEvent(new Event('change'))});
 select.addEventListener('change',()=>{
   const ep=select.value;show(ep);scrollTo(0,0);
   try{localStorage.setItem('cz-doc-ep',ep)}catch(e){}
@@ -830,7 +842,7 @@ start();`
 const html = `<!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clozzy · Documento técnico</title><style>${style}</style></head>
-<body><aside><img src="${logo}" alt="Clozzy"><label for="ep">Épico</label><select id="ep">${options}</select><nav aria-label="Índice" style="display:contents">${nav}</nav></aside><main></main>
+<body><aside><img src="${logo}" alt="Clozzy"><button class="versao" type="button">Versão ${version} · change log</button><label for="ep">Épico</label><select id="ep">${options}</select><nav aria-label="Índice" style="display:contents">${nav}</nav></aside><main></main>
 ${templates.map(([ep, t]) => `<template id="tpl-${ep}">${t.replace(/\{\{svg:(\d+)\}\}/g, (_, i) => `<div class="diagrama">${svgs[i]}</div>`)}</template>`).join('\n')}
 <script>${inlineScript(script)}</script></body></html>
 `

@@ -127,9 +127,9 @@
 /* controles sobre o vídeo: cinza escuro em qualquer tema, como o + da chamada no celular */
 .phone.win[data-t] .screen .rvcall .callbar{background:#000}
 .phone.win[data-t] .screen .rvcall .callbar>.btn{border:0;background:#222;color:#fff}
-.phone.win[data-t] .screen .rvcall .callbar>.btn.report{background:#FF7A00;color:#fff}
+.phone.win[data-t] .screen .rvcall .callbar>.btn.report{background:#B45309;color:#fff}
 .phone.win[data-t] .screen .rvcall .callbar>.btn.report .i{color:#fff}
-.phone.win[data-t] .screen .rvcall .callbar>.btn.paused{background:var(--verde);color:#fff}
+.phone.win[data-t] .screen .rvcall .callbar>.btn.paused{background:#15803D;color:#fff}
 .phone.win[data-t] .screen .rvcall .callbar>.btn.paused .i{color:#fff}
 .win .rv>.rv-a>.nm{bottom:88px}
 .win .rv>.rv-me{top:14px;right:14px;width:156px;height:208px;border-radius:18px}

@@ -15,6 +15,13 @@
   min-height: 0;
   overflow: hidden;
   background: var(--color-call-surface);
+  /* a primeira linha do palco, fora do entalhe */
+  --call-top: max(var(--space-2), env(safe-area-inset-top));
+  --call-row: var(--call-top);
+}
+/* com as abas Random Call · Pessoas próximas no topo, o resto desce uma linha */
+.stage[data-switch] {
+  --call-row: calc(var(--call-top) + 34px + var(--space-3));
 }
 .hidden {
   position: absolute;
@@ -24,18 +31,28 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
-/* celular: a pessoa e o tempo em cima, ao lado do seu quadro */
+/* celular: a pessoa em cima, o tempo embaixo dela, ao lado do seu quadro */
 .top {
   position: absolute;
   z-index: 3;
-  top: var(--space-3);
+  top: var(--call-row);
   left: var(--space-3);
   right: calc(90px + var(--space-5));
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-2);
 }
-.top > :last-child {
-  margin: 0 auto;
+.top > * {
+  max-width: 100%;
+}
+/* computador: o mesmo par, em cima da conversa */
+.person {
+  display: grid;
+  gap: var(--space-2);
+}
+.person > :last-child:not(:first-child) {
+  justify-self: start;
 }
 /* conversa à esquerda, controles à direita, caixa embaixo */
 .sheet {
@@ -48,7 +65,7 @@
     'composer composer';
   align-items: end;
   gap: var(--space-3);
-  padding: 0 var(--space-3) var(--space-5);
+  padding: 0 var(--space-3) max(var(--space-5), env(safe-area-inset-bottom));
 }
 .sheet > [role='group'] {
   grid-area: controls;

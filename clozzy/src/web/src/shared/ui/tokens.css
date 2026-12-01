@@ -49,10 +49,9 @@
   --color-call-ink: var(--cz-branco);
   --color-call-muted: #bbbbbb;
   --color-call-end: #e0161b;
-  --color-call-report: #ff7a00;
-  --color-call-resume: var(--cz-verde-close);
-  /* sobre laranja e verde o texto é preto: com branco o contraste não chega a 4,5:1 */
-  --color-call-on-bright: var(--cz-preto);
+  /* com texto branco, os três passam de 4,5:1 */
+  --color-call-report: #b45309;
+  --color-call-resume: #15803d;
   --radius-sm: var(--cz-raio-sm);
   --radius-lg: var(--cz-raio-lg);
   --radius-xl: var(--cz-raio-xl);
@@ -98,6 +97,11 @@ html {
   overflow: hidden;
   overscroll-behavior: none;
   touch-action: manipulation;
+}
+/* chamada na tela: nada de branco em cima ou embaixo (iOS), mesmo no tema Claro (RNF-30) */
+html[data-chamada],
+html[data-chamada] body {
+  background: var(--cz-preto);
 }
 body {
   background: var(--color-surface);

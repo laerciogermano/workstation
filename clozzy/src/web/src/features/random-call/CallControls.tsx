@@ -34,7 +34,10 @@ type ControlProps = {
   onPress: () => void
 }
 
-/** Controles da chamada. No celular, só ícones; no computador, Pular, Stop e Denunciar. */
+/**
+ * Controles da chamada. No celular, só ícones, em coluna; no computador, uma barra.
+ * Nos dois, Denunciar fica longe e Pular fica à mão (RN-14).
+ */
 export function CallControls({ variant, isStopped, onResume, onStop, ...props }: Props) {
   const isBar = variant === 'bar'
 
@@ -58,9 +61,9 @@ export function CallControls({ variant, isStopped, onResume, onStop, ...props }:
   const power = isStopped
     ? control({ icon: 'phone', label: isBar ? 'Voltar' : 'voltar', tone: 'resume', onPress: onResume })
     : control({
-        icon: isBar ? 'x' : 'phone',
+        icon: 'phone',
         label: isBar ? 'Stop' : 'desligar',
-        tone: isBar ? undefined : 'end',
+        tone: 'end',
         disabled: !props.canStop,
         onPress: onStop,
       })
@@ -81,28 +84,27 @@ export function CallControls({ variant, isStopped, onResume, onStop, ...props }:
     >
       {isBar ? (
         <>
-          {skip}
+          {report}
           {power}
           {props.like}
-          {report}
+          {skip}
         </>
       ) : (
         <>
+          {report}
           {control({ icon: 'user', label: 'configurações', onPress: props.onSettings })}
-          {power}
-          {skip}
+          {control({
+            icon: 'shuffle',
+            label: 'inverter',
+            disabled: !props.hasMedia,
+            onPress: props.onSwitchCamera,
+          })}
           {control({
             icon: props.isCameraOff ? 'videooff' : 'video',
             label: 'câmera',
             isPressed: props.isCameraOff,
             disabled: !props.hasMedia,
             onPress: props.onToggleCamera,
-          })}
-          {control({
-            icon: 'shuffle',
-            label: 'inverter',
-            disabled: !props.hasMedia,
-            onPress: props.onSwitchCamera,
           })}
           {control({
             icon: props.isMuted ? 'micoff' : 'mic',
@@ -112,7 +114,8 @@ export function CallControls({ variant, isStopped, onResume, onStop, ...props }:
             onPress: props.onToggleMute,
           })}
           {props.like}
-          {report}
+          {power}
+          {skip}
         </>
       )}
     </div>

@@ -25,13 +25,15 @@ Object.keys(CALLS).forEach((id) => {
   def(id, `
   <section class="rvcall" aria-label="Vídeos">
     ${callVideo(entry)}
-    ${entry ? '' : callBar(c.next, 'sec')}
+    ${entry ? '' : modeSwitch + callBar(c.next, 'sec')}
   </section>
   <section class="rvchat${entry ? ' dim' : ''}" aria-label="Chat"${entry ? ' inert' : ''}>
     ${peerCard('bia')}
+    ${entry ? '' : '<span class="pclock"><em class="rdot"></em><time data-calltime>00:42</time></span>'}
     ${body(`${c.msgs ? thread(c.msgs) : ''}<p class="hint">${c.note}</p>`, 'chat')}
     ${c.input}
-  </section>`);
+  </section>
+  ${entry ? '' : reportModal()}`);
 });
 
 /* ================= publicar foto ================= */

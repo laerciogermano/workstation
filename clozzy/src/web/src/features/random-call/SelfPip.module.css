@@ -1,7 +1,7 @@
 .pip {
   position: absolute;
   z-index: 4;
-  top: var(--space-3);
+  top: var(--call-row, var(--space-3));
   right: var(--space-3);
   width: 90px;
   height: 120px;
@@ -35,7 +35,7 @@
 }
 .label {
   position: absolute;
-  left: var(--space-2);
+  right: var(--space-2);
   bottom: var(--space-2);
   padding: 2px 9px;
   border-radius: var(--radius-pill);
@@ -43,6 +43,26 @@
   color: var(--color-call-ink);
   font: var(--type-label);
   font-size: 11px;
+}
+/* o canto que aumenta e diminui: puxe para fora ou para dentro */
+.grip {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  cursor: nesw-resize;
+}
+.grip::before {
+  content: '';
+  position: absolute;
+  left: var(--space-2);
+  bottom: var(--space-2);
+  width: 14px;
+  height: 14px;
+  border: solid var(--color-call-ink);
+  border-width: 0 0 3px 3px;
+  border-radius: 0 0 0 var(--cz-raio-xs);
 }
 .pip[data-large] {
   z-index: 5;
@@ -60,4 +80,13 @@
     width: min(300px, 60%);
     height: auto;
   }
+}
+/* largura escolhida pela pessoa. Sem caber, o quadro sobe e encosta na borda */
+.pip[data-sized] {
+  z-index: 5;
+  width: var(--pip-width);
+  height: auto;
+  aspect-ratio: 3 / 4;
+  top: max(0px, min(var(--call-row, var(--space-3)), calc(100% - var(--pip-width) * 4 / 3)));
+  right: max(0px, min(var(--space-3), calc(100% - var(--pip-width))));
 }

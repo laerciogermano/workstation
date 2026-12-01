@@ -21,8 +21,9 @@
     <li>Protótipo navegável do EP02, em celular e navegador, nos temas Preto e Branco preto.</li>
     <li>Toque em uma tela para navegar. <kbd>←</kbd> <kbd>→</kbd> trocam a tela. <kbd>Esc</kbd> fecha.</li>
     <li>O fundo da chamada fica preto nos dois temas, no celular e no navegador. O menu e a conversa também ficam pretos. As caixas de permissão, de localização e de denúncia seguem o tema.</li>
-    <li>Foto no chat, emoji, áudio, seguir e a tela de denúncia são de épicos posteriores. No EP02 o toque avisa onde continua.</li>
-    <li>Onde o hi-fi e o plano divergem, vale o plano (denúncia nesta chamada, chat só de texto). A lista está na seção 3.5.</li>
+    <li>Foto no chat, emoji, áudio e seguir são de épicos posteriores. No EP02 o toque avisa onde continua.</li>
+    <li>A denúncia mostra a foto na própria chamada, com som.</li>
+    <li>Onde o hi-fi e o plano divergem, vale o plano (chat só de texto). A lista está na seção 3.5.</li>
     <li>Pessoas e fotos são ilustrativas (Pexels). Uso interno. Ana Júlia e Curitiba representam o par.</li>
   </ul>
   {{frame:hifi}}
@@ -413,10 +414,21 @@ select reporter_id
     <li><b>RN-06</b> Um par recém-visto espera 10 s para se repetir, e fica bloqueado por 10 min enquanto houver outra opção.</li>
     <li><b>RN-07</b> Pular devolve as duas pessoas à fila. Parar tira quem parou da fila e devolve a outra.</li>
     <li><b>RN-08</b> O texto da chamada não vira mensagem do Direct e o vídeo não fica gravado.</li>
-    <li><b>RN-09</b> A denúncia encerra a chamada na hora e guarda o caso para a moderação.</li>
+    <li><b>RN-09</b> A denúncia confirmada encerra a chamada na hora e guarda o caso para a moderação.</li>
     <li><b>RN-10</b> A caixa de permissão só aparece se a pessoa ainda não liberou câmera e microfone. Com ambos já liberados neste navegador, a caixa não aparece de novo. Ela só volta se a permissão faltar ou tiver sido recusada.</li>
     <li><b>RN-11</b> Abrir Conta / Configurações durante a chamada não encerra vídeo, áudio, socket nem chat. A UI de Conta fica sobre a chamada. Encerrar só com stop, skip, denúncia, fim do par ou logout / desativar / excluir.</li>
     <li><b>RN-12</b> A pessoa pode aumentar o quadro da própria câmera (PiP “você”) durante a chamada. O aumento altera só o tamanho local do PiP. O vídeo enviado ao par não muda. Um novo toque devolve o tamanho normal. O estado do tamanho fica só na memória da visita.</li>
+    <li><b>RN-13</b> A pessoa escolhe qualquer tamanho para o próprio quadro. O mínimo é o tamanho original. O máximo é o que cabe no palco. O formato continua 3:4. Formas: puxar o canto inferior esquerdo, abrir ou fechar dois dedos, ou as teclas <code>+</code> e <code>−</code>. Um toque no quadro redimensionado volta ao original; a tecla <code>0</code> também.</li>
+    <li><b>RN-14</b> Posição dos itens da chamada:
+      <ul>
+        <li>As abas <b>Random Call</b> · <b>Pessoas próximas</b> ficam no topo, no centro, em tamanho pequeno.</li>
+        <li>O tempo da chamada fica embaixo do perfil da pessoa. No celular, sobre o vídeo; no navegador, em cima da conversa.</li>
+        <li>Coluna do celular, de cima para baixo: denunciar, configurações, inverter, câmera, mudo, curtir, desligar, pular.</li>
+        <li>Barra do navegador, da esquerda para a direita: Denunciar, Stop, Curtir, Pular.</li>
+        <li>Curtir segue o EP05 e só aparece com par.</li>
+      </ul>
+    </li>
+    <li><b>RN-15</b> O toque em <b>denunciar</b> tira uma foto do vídeo da outra pessoa e toca o som de tirar foto. A caixa mostra essa foto com <b>denunciar</b> e <b>cancelar</b>. <b>Cancelar</b> descarta a foto e a chamada continua. <b>Denunciar</b> envia essa mesma foto. A foto é a do momento do toque, mesmo que a pessoa saia com a caixa aberta. Sem imagem no toque, a caixa avisa “Sem imagem da pessoa nesta hora.” e a denúncia segue sem foto.</li>
   </ul>
 
   <h3>F01 — Entrada com permissão</h3>
@@ -437,12 +449,14 @@ select reporter_id
   <ul>
     <li>O vídeo remoto ocupa a altura máxima. O quadro “você” é um PiP lateral e arrastável.</li>
     <li>Toque no PiP “você” aumenta o quadro. Novo toque volta ao tamanho normal. O aumento é só local; o par não vê mudança de enquadramento.</li>
+    <li>O canto inferior esquerdo do PiP muda o tamanho livremente (RN-13). O nome “você” fica no canto direito.</li>
     <li>No celular a tela é cheia, sem menu embaixo. No navegador: menu, palco e chat.</li>
-    <li>Cabeçalho do par: foto, nome e cidade. O relógio corre (no hi-fi, parado em 00:42).</li>
-    <li>Controles: <b>pular</b>, <b>desligar</b>, <b>câmera</b>, <b>inverter</b>, <b>mudo</b> e <b>denunciar</b>. <b>Configurações</b> abre a conta do EP01 sem encerrar a chamada (RN-11).</li>
-    <li>No navegador a barra é <b>Pular</b>, <b>Stop</b> e <b>Denunciar</b>.</li>
+    <li>Cabeçalho do par: foto, nome e cidade. O relógio fica embaixo do cabeçalho e corre (RN-14).</li>
+    <li>Controles do celular, em ordem: <b>denunciar</b>, <b>configurações</b>, <b>inverter</b>, <b>câmera</b>, <b>mudo</b>, <b>desligar</b> e <b>pular</b>. <b>Configurações</b> abre a conta do EP01 sem encerrar a chamada (RN-11).</li>
+    <li>No navegador a barra é <b>Denunciar</b>, <b>Stop</b> e <b>Pular</b>.</li>
+    <li>Cores e ícones dos botões seguem o RNF-33.</li>
     <li><b>Pular</b> avisa “Nova pessoa na chamada”.</li>
-    <li><b>Desligar</b> pausa e vira o botão verde <b>voltar</b>, que entra de novo na fila.</li>
+    <li><b>Desligar</b> (no navegador, <b>Stop</b>) pausa e vira o botão verde <b>voltar</b>, que entra de novo na fila.</li>
     <li>Câmera e mudo alternam na própria chamada.</li>
     <li><b>Inverter</b> troca frente ↔ traseira (`facingMode`). A trilha nova entra no WebRTC com `replaceTrack`. Sem câmera alternativa, o toast avisa e a trilha atual fica.</li>
     <li>Prévia local: espelho só na frente (`scaleX(-1)`). Na traseira, sem espelho.</li>
@@ -471,9 +485,17 @@ select reporter_id
     <li>No navegador esta tela repete o par da F03.</li>
   </ul>
 
+  <h3>F06 — Denúncia com foto</h3>
+  <ul>
+    <li>O toque em <b>denunciar</b> toca o som e abre a caixa “Denunciar esta pessoa?” (RN-15).</li>
+    <li>A caixa mostra o texto “A chamada acaba agora e vocês não se encontram de novo.”, a foto, <b>denunciar</b> e <b>cancelar</b>.</li>
+    <li><b>Denunciar</b> envia, encerra a chamada e avisa “Denúncia enviada”.</li>
+    <li>Falha no envio mantém a caixa e avisa “Não deu para enviar a denúncia. Tente de novo.”</li>
+  </ul>
+
   <h3>Conflitos</h3>
   <ul>
-    <li><b>C-01</b> O hi-fi manda <b>Denunciar</b> para uma tela de outro épico. A denúncia do EP02 é <code>POST /v1/random-call/reports</code>, na própria chamada.</li>
+    <li><b>C-01</b> Resolvido: o hi-fi mostra a denúncia na própria chamada, com a foto. O envio é <code>POST /v1/random-call/reports</code>.</li>
     <li><b>C-02</b> O menu do hi-fi mostra épicos posteriores. A entrega mostra só Random Call e Configurações; o restante fica oculto. Antes, cada item aparecia e avisava “chega em um próximo épico”. Reverter: recolocar os itens <code>later</code> em <code>web/src/app/MainMenu.tsx</code>.</li>
     <li><b>C-03</b> Nome, cidade e foto do hi-fi são ilustração. No produto vêm de <code>peer</code> em <code>match.found</code>.</li>
     <li><b>C-04</b> No celular o hi-fi usa uma foto no lugar da câmera. No produto os dois quadros são a câmera.</li>
@@ -603,6 +625,51 @@ Cenário: navegador
   Dado o menu do "+" no navegador
   Então vejo a mesma chamada da tela de mensagens</code></pre>
 
+  <h3>F06 · Denúncia com foto</h3>
+<pre><code>Cenário: tirar a foto
+  Dado que estou na chamada com um par
+  Quando toco em "denunciar"
+  Então ouço o som de tirar foto
+  E vejo a foto da pessoa
+  E vejo os botões "denunciar" e "cancelar"
+
+Cenário: cancelar
+  Dado a caixa de denúncia aberta
+  Quando toco em "cancelar"
+  Então a caixa fecha
+  E a chamada continua
+
+Cenário: confirmar
+  Dado a caixa de denúncia aberta
+  Quando toco em "denunciar"
+  Então a foto mostrada é enviada
+  E a chamada encerra
+  E vejo "Denúncia enviada"</code></pre>
+
+  <h3>Tela da chamada</h3>
+<pre><code>Cenário: mudar o tamanho do meu quadro
+  Dado que estou na chamada
+  Quando puxo o canto do quadro "você"
+  Então o quadro cresce ou diminui entre o original e o tamanho do palco
+  E o vídeo enviado ao par não muda
+  Quando toco no quadro
+  Então ele volta ao tamanho original
+
+Cenário: posição dos itens
+  Dado que estou na chamada
+  Então vejo as abas no topo, no centro
+  E vejo o tempo embaixo do perfil da pessoa
+
+Cenário: cores dos botões
+  Quando toco em "desligar" ou "Stop"
+  Então o botão fica verde com o texto "voltar" ou "Voltar" em branco
+
+Cenário: tema claro no iOS
+  Dado o tema Branco preto
+  Quando a chamada está na tela
+  Então a tela fica preta também em cima e embaixo
+  E só a caixa aberta usa o tema claro</code></pre>
+
   <h3>Aceite da API</h3>
   {{plano:BDDs}}
 </section>
@@ -677,7 +744,10 @@ Cenário: navegador
     <li><code>CallHost</code> permanece montado ao abrir Conta. Conta é overlay; <code>CallMiniBadge</code> volta à <code>/</code>.</li>
     <li>Logout / desativar / excluir desmonta o host e encerra a chamada.</li>
     <li><code>RandomCallScreen</code> compõe. <code>VideoStage</code>, <code>SelfPip</code>, <code>SessionChat</code> e <code>CallControls</code> recebem dados por props.</li>
-    <li>O PiP guarda a posição e o tamanho ampliado só na memória da visita.</li>
+    <li>O PiP guarda a posição e o tamanho só na memória da visita.</li>
+    <li>Toque o som dentro do toque, antes de qualquer <code>await</code>: o iOS só libera o áudio assim.</li>
+    <li>Crie o endereço da foto (<code>createObjectURL</code>) com a imagem e libere quando ela sair.</li>
+    <li>Use <code>useCallBackdrop</code> para pintar a página e a <code>theme-color</code> de preto só enquanto a chamada está na tela.</li>
     <li>Mantenha o fundo da chamada, o menu e a conversa pretos nos dois temas, no celular e no navegador. As caixas de permissão, de localização e de denúncia seguem o tema escolhido.</li>
     <li><code>CallHost</code> fixa <code>data-tema="preto"</code>. <code>FollowTheme</code> devolve o tema escolhido às caixas.</li>
   </ul>

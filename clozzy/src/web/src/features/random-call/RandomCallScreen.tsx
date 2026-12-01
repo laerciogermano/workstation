@@ -17,8 +17,10 @@ import { ModeSwitch } from './ModeSwitch'
 import { peerName } from './peerName'
 import { PermissionCard } from './PermissionCard'
 import styles from './RandomCallScreen.module.css'
+import { ReportPhoto } from './ReportPhoto'
 import { SelfPip } from './SelfPip'
 import { SessionChat } from './SessionChat'
+import { playShutter } from './shutterSound'
 import { useCallLike } from './useCallLike'
 import type { CallProblem, CallState, ReportTarget, useRandomCall } from './useRandomCall'
 import { VideoStage } from './VideoStage'
@@ -118,6 +120,8 @@ export function RandomCallScreen({ call, isCovered }: Props) {
   /** o quadro é do momento do toque: o par pode sair com a confirmação aberta */
   async function askReport() {
     if (!matchId) return
+    // antes de qualquer espera: o iOS só toca o som dentro do toque
+    playShutter()
     const frame = await captureFrame(remoteVideo.current)
     setTarget({ matchId, frame })
   }
@@ -163,6 +167,14 @@ export function RandomCallScreen({ call, isCovered }: Props) {
       }
     />
   )
+  const clock = <CallClock startedAt={call.connectedAt} endedAt={call.endedAt} />
+  /** no computador, quem está na chamada e o tempo embaixo ficam em cima da conversa */
+  const person = (
+    <div className={styles.person}>
+      <CallHeader variant="card" peer={peer} distanceM={distanceM} />
+      {showsCard ? null : clock}
+    </div>
+  )
   const chat = (
     <SessionChat
       // conversa nova a cada par
@@ -172,17 +184,16 @@ export function RandomCallScreen({ call, isCovered }: Props) {
       peerName={peer ? peerName(peer) : ''}
       canSend={state === 'connected'}
       isLocked={!isPhone && isAsking}
-      header={isPhone ? null : <CallHeader variant="card" peer={peer} distanceM={distanceM} />}
+      header={isPhone ? null : person}
       note={noteOf(isAsking, messages.length > 0)}
       onSend={send}
       onPhoto={() => showToast(PHOTO_LATER)}
     />
   )
-  const clock = <CallClock startedAt={call.connectedAt} endedAt={call.endedAt} />
 
   return (
     <div className={styles.screen} data-state={state}>
-      <section className={styles.stage} aria-label="chamada">
+      <section className={styles.stage} aria-label="chamada" data-switch={!isNearbyDisabled || undefined}>
         <h1 className={styles.hidden}>Random Call</h1>
         <VideoStage
           ref={remoteVideo}
@@ -224,7 +235,6 @@ export function RandomCallScreen({ call, isCovered }: Props) {
           </>
         ) : showsCard ? null : (
           <>
-            {clock}
             {peer ? <span className={styles.name}>{peerName(peer)}</span> : null}
             {controls}
           </>
@@ -255,6 +265,7 @@ export function RandomCallScreen({ call, isCovered }: Props) {
           onOpenChange={closeReport}
           title="Denunciar esta pessoa?"
           body="A chamada acaba agora e vocês não se encontram de novo."
+          media={target ? <ReportPhoto frame={target.frame} /> : null}
           confirmLabel="denunciar"
           onConfirm={confirmReport}
           busy={report.isPending}

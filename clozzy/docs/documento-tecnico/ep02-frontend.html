@@ -4,6 +4,7 @@
   <li>Sinalização: <code>socket.io-client</code>.</li>
   <li>Mídia: <code>getUserMedia</code> e <code>RTCPeerConnection</code>.</li>
   <li>Chat: <code>RTCDataChannel</code>.</li>
+  <li>Som da denúncia: Web Audio.</li>
   <li>E2E: Playwright com câmera falsa.</li>
 </ul>
 </section>
@@ -51,12 +52,21 @@ classDiagram
     CallControls
     SessionChat
     PlusMenu
+    ReportPhoto
+  }
+  class shutterSound["shutterSound.ts"] {
+    +playShutter()
+  }
+  class theme["shared/theme"] {
+    +useCallBackdrop()
   }
   CallHost --> RandomCallScreen
   CallHost --> CallMiniBadge
   CallHost --> useRandomCall
   RandomCallScreen --> useRandomCall
   RandomCallScreen --> Views
+  RandomCallScreen --> shutterSound
+  CallHost --> theme
   useRandomCall --> useLocalMedia
   useRandomCall --> signaling
   useRandomCall --> peer

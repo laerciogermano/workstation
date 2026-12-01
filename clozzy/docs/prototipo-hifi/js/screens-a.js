@@ -99,15 +99,27 @@ CALLS.ep02f05 = CALLS.ep02f03; /* o ep02f03 com o menu do + aberto (só muda no 
 /* câmeras sem foto, só fundo preto: parceiro e você em PiP arrastável; na entrada, só a caixa de permissão */
 const callVideo = (entry) => (entry
   ? `<div class="rv"><div class="rv-a" style="background:#000">${permModal()}</div></div>`
-  : `<div class="rv"><div class="rv-a" style="background:#000"><span class="live"><em class="rdot"></em><time data-calltime>00:42</time></span><span class="nm handle">@anajulia</span></div><div class="rv-me" data-pip title="Arraste para mover" style="background:#000"><span>você</span></div></div>`);
-const callBar = (next, v) => `<div class="callbar">${btn('Pular', go(next) + toast('Nova pessoa na chamada'), 'sec', 'skip')}${btn('Stop', ' data-call-stop', v, 'x')}${btn('Denunciar', go('ep04f03'), `${v} report`, 'flag')}</div>`;
+  : `<div class="rv"><div class="rv-a" style="background:#000"><span class="live"><em class="rdot"></em><time data-calltime>00:42</time></span><span class="nm handle">@anajulia</span></div><div class="rv-me" data-pip title="Arraste para mover; puxe o canto para mudar o tamanho" style="background:#000"><span>você</span><i data-grip aria-hidden="true"></i></div></div>`);
+/* RN-14: Denunciar longe, Pular à mão; Stop é o telefone vermelho e vira Voltar verde */
+const callBar = (next, v) => `<div class="callbar">${btn('Denunciar', ' data-report', `${v} report`, 'flag')}${btn('Stop', ' data-call-stop data-stop-icon="phone"', `${v} stop`, 'phone')}${btn('Pular', go(next) + toast('Nova pessoa na chamada'), v, 'skip')}</div>`;
+
+/* em cima, no centro: quem encontrar */
+const modeSwitch = `<div class="modes" role="group" aria-label="quem encontrar"><button class="on" data-radio>Random Call</button><button data-radio>Pessoas próximas</button></div>`;
+
+/* RN-15: o toque tira a foto (com som) e mostra a foto antes de denunciar */
+const reportModal = () => `<div class="rpt" hidden><div class="rpt-card" role="dialog" aria-label="Denunciar esta pessoa?">
+  <h2>Denunciar esta pessoa?</h2>
+  <p>A chamada acaba agora e vocês não se encontram de novo.</p>
+  <div class="rpt-foto">${ph(PEOPLE.bia[2], '', '76% 40%')}</div>
+  ${btn('denunciar', ' data-report-close' + toast('Denúncia enviada'), 'primary')}${btn('cancelar', ' data-report-close', 'sec')}
+</div></div>`;
 
 /* celular: o + é um menu; as opções sobem em bolas (por ora, foto) e ele vira × */
 const plusMenu = (open) => `<details class="plusmenu"${open ? ' open' : ''}><summary class="ib solid" aria-label="Menu">${ico('plus')}</summary><div class="bubbles">${[['Foto', 'camera', 'ep06f02']].map(([t, i, f]) => `<button${go(f)}>${ico(i)}<span>${t}</span></button>`).join('')}</div></details>`;
 
 /* controles da chamada no celular, como na Videochamada: mudo e câmera ligam e desligam; pular troca de pessoa; desligar pausa e vira o botão verde de ligar, que volta ao Random Call */
 const twoIcons = (i, off, label) => `<button class="call" data-toggle aria-label="${label}">${ico(i)}${ico(off)}<span>${label}</span></button>`;
-const callControls = (next) => `<div class="calls"><button class="call"${go('ep01f02')} aria-label="Configurações">${ico('user')}<span>configurações</span></button><button class="call end" data-call-stop data-stop-icon="phone" data-stop-label="desligar" data-play-label="voltar" aria-label="desligar">${ico('phone')}<span>desligar</span></button><button class="call"${go(next)}${toast('Nova pessoa na chamada')} data-call-next aria-label="pular">${ico('skip')}<span>pular</span></button>${twoIcons('video', 'videooff', 'câmera')}<button class="call" aria-label="inverter">${ico('shuffle')}<span>inverter</span></button>${twoIcons('mic', 'micoff', 'mudo')}<button class="call report"${go('ep04f03')} aria-label="Denunciar">${ico('flag')}<span>denunciar</span></button></div>`;
+const callControls = (next) => `<div class="calls"><button class="call report" data-report aria-label="Denunciar">${ico('flag')}<span>denunciar</span></button><button class="call"${go('ep01f02')} aria-label="Configurações">${ico('user')}<span>configurações</span></button><button class="call" aria-label="inverter">${ico('shuffle')}<span>inverter</span></button>${twoIcons('video', 'videooff', 'câmera')}${twoIcons('mic', 'micoff', 'mudo')}<button class="call end" data-call-stop data-stop-icon="phone" data-stop-label="desligar" data-play-label="voltar" aria-label="desligar">${ico('phone')}<span>desligar</span></button><button class="call"${go(next)}${toast('Nova pessoa na chamada')} data-call-next aria-label="pular">${ico('skip')}<span>pular</span></button></div>`;
 
 /* celular: como nas Lives. Vídeo na tela toda; em cima a pessoa e o tempo no meio; Configurações e Denunciar na coluna de controles; embaixo a conversa e a mesma caixa */
 const CALL_CHAT = { ep02f03: [['Ana Júlia', 'oi'], ['Você', 'e aí']], ep02f04: [['Ana Júlia', 'e aí']] };
@@ -121,10 +133,10 @@ const call2 = (id) => {
   /* a sua vai à direita, sem nome */
   const chat = (CALL_CHAT[id] || []).map(([n, t]) => (n === 'Você' ? `<p class="lmsg me">${t}</p>` : `<p class="lmsg"><b>${n}</b> ${t}</p>`)).join('');
   const input = `<div class="composer">${plusMenu(id === 'ep02f05')}<div class="inp pill"><input placeholder="mensagem" aria-label="Mensagem">${ib('smile', 'Emoji', go('ep09f01'), 'sm')}${ib('mic', 'Áudio', go('ep08f01'), 'sm')}</div>${ib('send', 'Enviar', go(id === 'ep02f04' ? 'ep02f03' : 'ep02f04'), 'on-photo')}</div>`;
-  return body(`${video}
+  return body(`${video}${modeSwitch}
   <div class="rvtop">${entry ? `<div class="tag"><span class="av anon" style="--s:26px">${ico('user')}</span><span><b>Aguardando</b><small>ninguém ainda</small></span></div>` : `<button class="tag"${go('ep15f01')}>${av('bia', 26)}<span><b>${PEOPLE.bia[0]}</b><small>${ico('pin')}${CITY.bia}</small></span></button>`}
     <span class="clock"><em class="rdot"></em>${entry ? '<time>00:00</time>' : '<time data-calltime>00:42</time>'}</span></div>
-  <div class="rvsheet"><div class="lchat">${chat}</div>${input}${callControls(CALLS[id].next || 'ep02f02')}</div>${entry ? permModal() : ''}`, 'nopad rvcall' + (entry ? ' rventry' : ''));
+  <div class="rvsheet"><div class="lchat">${chat}</div>${input}${callControls(CALLS[id].next || 'ep02f02')}</div>${entry ? permModal() : reportModal()}`, 'nopad rvcall' + (entry ? ' rventry' : ''));
 };
 
 ['ep02f01', 'ep02f02', 'ep02f03', 'ep02f04', 'ep02f05'].forEach((id) => def(id, call2(id), 'photo'));

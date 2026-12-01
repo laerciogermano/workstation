@@ -1,25 +1,33 @@
-/* sobre o palco: escuro nos dois temas. No celular, embaixo do cabeçalho */
+/* sobre o palco: escuro nos dois temas. Em cima, no centro, no celular e no computador */
 .switch {
   position: absolute;
   z-index: 3;
-  top: calc(var(--space-3) + 44px + var(--space-2));
-  left: var(--space-3);
+  top: var(--call-top);
+  left: 50%;
   display: flex;
   gap: 2px;
-  max-width: calc(100% - 90px - var(--space-6));
   padding: 2px;
   border-radius: var(--radius-pill);
   background: var(--color-call-surface);
+  white-space: nowrap;
+  transform: translateX(-50%);
 }
 .option {
-  min-height: 44px;
-  padding: 0 var(--space-3);
+  position: relative;
+  min-height: 30px;
+  padding: 0 10px;
   border: 0;
   border-radius: var(--radius-pill);
   background: transparent;
   color: var(--color-call-ink);
-  font: 700 12px/1.1 var(--font-display);
+  font: 700 11px/1.1 var(--font-display);
   cursor: pointer;
+}
+/* o botão é pequeno; a área de toque segue com 44px de altura */
+.option::before {
+  content: '';
+  position: absolute;
+  inset: -7px 0;
 }
 .option[aria-pressed='true'] {
   background: var(--color-call-ink);
@@ -27,13 +35,4 @@
 }
 .option:focus-visible {
   outline-color: var(--color-call-ink);
-}
-@media (min-width: 768px) {
-  .switch {
-    top: var(--space-3);
-    left: 50%;
-    max-width: none;
-    white-space: nowrap;
-    transform: translateX(-50%);
-  }
 }

@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from 'react'
+import { useCallBackdrop } from '@/shared/theme/theme'
 import { CallMiniBadge } from './CallMiniBadge'
 import styles from './CallHost.module.css'
 import { useCallMode } from './callMode'
@@ -21,6 +22,7 @@ type Props = {
 export function CallHost({ menu, isCovered, onMatchChange }: Props) {
   const call = useRandomCall({ mode: useCallMode(), isAway: isCovered })
   const hasMatch = call.matchId !== null
+  useCallBackdrop(!isCovered)
 
   useEffect(() => {
     onMatchChange(hasMatch)

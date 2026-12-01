@@ -16,13 +16,20 @@ import {
 } from '@/test/call'
 import { renderApp } from '@/test/render'
 import { noContent, problem, server } from '@/test/server'
+import { captureFrame } from './captureFrame'
+import { playShutter } from './shutterSound'
 import { LOCATION_REFRESH_MS } from './useGeolocation'
 import { HIDDEN_LEAVE_MS, REPORT_REASON, RESTART_ICE_DELAY_MS, SOCKET_GRACE_MS } from './useRandomCall'
+
+// o jsdom não desenha vídeo nem toca som
+vi.mock('./captureFrame', () => ({ captureFrame: vi.fn(() => Promise.resolve(undefined)) }))
+vi.mock('./shutterSound', () => ({ playShutter: vi.fn() }))
 
 let phoneQuery: typeof window.matchMedia
 beforeEach(() => (phoneQuery = window.matchMedia))
 afterEach(() => {
   vi.useRealTimers()
+  vi.mocked(playShutter).mockClear()
   window.matchMedia = phoneQuery
   Object.defineProperty(document, 'visibilityState', { configurable: true, value: 'visible' })
 })
@@ -131,6 +138,31 @@ describe('F01 · permissão', () => {
     expect(pip.getAttribute('aria-pressed')).toBe('true')
     // nada muda no vídeo enviado
     expect(peer().replaceVideoTrack).not.toHaveBeenCalled()
+  })
+
+  test('RN-13: o quadro muda de tamanho livremente e um toque volta ao original', async () => {
+    await enterCall()
+    const pip = screen.getByRole('button', { name: /você: arraste/ })
+    pip.setPointerCapture = () => {}
+    const sized = () => pip.style.getPropertyValue('--pip-width')
+
+    // o jsdom não mede o quadro: vale o original de 90px do celular
+    fireEvent.keyDown(pip, { key: '+' })
+    expect(sized()).toBe('122px')
+    expect(pip.getAttribute('aria-pressed')).toBe('true')
+    fireEvent.keyDown(pip, { key: '0' })
+    expect(sized()).toBe('')
+    expect(pip.getAttribute('aria-pressed')).toBe('false')
+
+    const corner = pip.querySelector('[data-resize]') as Element
+    fireEvent.pointerDown(corner, { pointerId: 1, clientX: 200, clientY: 100 })
+    fireEvent.pointerMove(pip, { pointerId: 1, clientX: 60, clientY: 110 })
+    fireEvent.pointerUp(pip, { pointerId: 1 })
+    fireEvent.click(pip)
+    expect(sized()).toBe('230px')
+    fireEvent.click(pip)
+    expect(sized()).toBe('')
+    expect(pip.getAttribute('aria-pressed')).toBe('false')
   })
 
   test('Permitir pede um aparelho de cada vez, sem repetir', async () => {
@@ -345,6 +377,23 @@ describe('F02 · chamada', () => {
 })
 
 describe('denúncia', () => {
+  test('RN-15: o toque tira a foto e a confirmação mostra a foto, denunciar e cancelar', async () => {
+    const frame = new Blob(['jpeg'], { type: 'image/jpeg' })
+    vi.mocked(captureFrame).mockResolvedValueOnce(frame)
+    const revoke = vi.fn()
+    URL.createObjectURL = () => 'blob:foto'
+    URL.revokeObjectURL = revoke
+    await enterCall()
+    press('denunciar')
+    expect(playShutter).toHaveBeenCalledOnce()
+    const dialog = await screen.findByRole('dialog')
+    expect(within(dialog).getByRole('img', { name: /foto da pessoa/ }).getAttribute('src')).toBe('blob:foto')
+    expect(within(dialog).getByRole('button', { name: 'denunciar' })).toBeTruthy()
+    fireEvent.click(within(dialog).getByRole('button', { name: 'cancelar' }))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(revoke).toHaveBeenCalledWith('blob:foto')
+  })
+
   test('confirma, envia o par na própria chamada e avisa', async () => {
     const sent: Record<string, unknown>[] = []
     server.use(

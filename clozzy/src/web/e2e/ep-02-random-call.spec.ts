@@ -106,6 +106,11 @@ test('denúncia encerra a chamada e os dois não se encontram de novo', async ({
 
   await control(ana.page, 'Denunciar').click()
   const dialog = ana.page.getByRole('dialog')
+  // RN-15: a foto tirada no toque aparece, com denunciar e cancelar
+  await expect
+    .poll(() => dialog.getByRole('img', { name: /foto da pessoa/ }).evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0)
+  await expect(dialog.getByRole('button', { name: 'cancelar' })).toBeVisible()
   const reported = ana.page.waitForResponse('**/v1/random-call/reports')
   await dialog.getByRole('button', { name: 'denunciar' }).click()
   expect((await reported).status()).toBe(201)
@@ -198,6 +203,94 @@ test('RN-12: tocar no seu quadro aumenta e outro toque volta', async ({ browser 
   }
 })
 
+test('RN-13: o quadro cresce pelo canto até caber no palco e volta ao original', async ({ browser }) => {
+  for (const viewport of [PHONE, DESKTOP]) {
+    const { ana, rafa } = await pair(browser, viewport)
+    const { page } = ana
+    const pip = control(page, 'você: arraste ou use as setas para mover seu quadro')
+    const box = async () => (await pip.boundingBox())!
+    const normal = await box()
+    const drag = async (dx: number, dy: number) => {
+      const from = await box()
+      await page.mouse.move(from.x + 12, from.y + from.height - 12)
+      await page.mouse.down()
+      await page.mouse.move(from.x + 12 + dx, from.y + from.height - 12 + dy, { steps: 8 })
+      await page.mouse.up()
+    }
+
+    await drag(-120, 0)
+    await expect.poll(async () => Math.round((await box()).width)).toBe(Math.round(normal.width + 120))
+    // a borda direita fica parada e o formato segue 3:4
+    const grown = await box()
+    expect(Math.round(grown.x + grown.width)).toBe(Math.round(normal.x + normal.width))
+    expect(grown.height / grown.width).toBeCloseTo(4 / 3, 1)
+
+    // até o canto de baixo da janela: o Firefox do teste não entrega o mouse fora dela
+    const area = (await stage(page).boundingBox())!
+    await drag(area.x - grown.x, viewport.height - grown.y - grown.height)
+    const full = await box()
+    expect(full.width).toBeGreaterThan(grown.width)
+    expect(full.x).toBeGreaterThanOrEqual(area.x - 1)
+    expect(full.y).toBeGreaterThanOrEqual(area.y - 1)
+    expect(full.y + full.height).toBeLessThanOrEqual(area.y + area.height + 1)
+
+    // um toque volta ao original
+    await pip.click()
+    await expect.poll(async () => Math.round((await box()).width)).toBe(Math.round(normal.width))
+    await leave(ana, rafa)
+  }
+})
+
+test('RN-14: abas no topo, tempo sob o perfil, botões na ordem e com texto branco', async ({ browser }) => {
+  const paint = (locator: Locator) =>
+    locator.evaluate((el) => [getComputedStyle(el).backgroundColor, getComputedStyle(el).color])
+  const WHITE = 'rgb(255, 255, 255)'
+  const RED = 'rgb(224, 22, 27)'
+  const GREEN = 'rgb(21, 128, 61)'
+  const ORANGE = 'rgb(180, 83, 9)'
+
+  for (const viewport of [PHONE, DESKTOP]) {
+    const isPhone = viewport === PHONE
+    const { ana, rafa } = await pair(browser, viewport)
+    const { page } = ana
+    const [report, stop, resume, next] = isPhone
+      ? ['denunciar', 'desligar', 'voltar', 'pular']
+      : ['Denunciar', 'Stop', 'Voltar', 'Pular']
+
+    const tabs = (await page.getByRole('group', { name: 'quem encontrar' }).boundingBox())!
+    const area = (await stage(page).boundingBox())!
+    expect(tabs.height).toBeLessThanOrEqual(36)
+    expect(tabs.y - area.y).toBeLessThanOrEqual(12)
+    expect(Math.abs(tabs.x + tabs.width / 2 - (area.x + area.width / 2))).toBeLessThanOrEqual(1)
+
+    // o perfil fica sobre o vídeo no celular e em cima da conversa no computador
+    const profile = (isPhone ? stage(page) : chat(page)).getByText('Rafa', { exact: true }).first()
+    const person = (await profile.boundingBox())!
+    const clock = (await page.getByLabel('tempo da chamada').boundingBox())!
+    expect(clock.y).toBeGreaterThan(person.y + person.height)
+    expect(clock.y).toBeGreaterThan(tabs.y + tabs.height)
+
+    const names = await page
+      .getByRole('group', { name: 'controles da chamada' })
+      .getByRole('button')
+      .evaluateAll((all) => all.map((el) => el.getAttribute('aria-label') ?? el.textContent))
+    expect(names).toEqual(
+      isPhone
+        ? ['denunciar', 'configurações', 'inverter', 'câmera', 'mudo', 'curtir', 'desligar', 'pular']
+        : ['Denunciar', 'Stop', 'Curtir', 'Pular'],
+    )
+
+    expect(await paint(control(page, report))).toEqual([ORANGE, WHITE])
+    expect(await paint(control(page, stop))).toEqual([RED, WHITE])
+    expect((await paint(control(page, next)))[1]).toBe(WHITE)
+    await expect(control(page, stop).locator('[data-icon]')).toHaveAttribute('data-icon', 'phone')
+    await control(page, stop).click()
+    expect(await paint(control(page, resume))).toEqual([GREEN, WHITE])
+    await expect(control(page, resume).locator('[data-icon]')).toHaveAttribute('data-icon', 'phone')
+    await leave(ana, rafa)
+  }
+})
+
 test('RNF-30: no tema Claro a chamada fica preta; as caixas seguem o tema', async ({ browser }) => {
   const BLACK = 'rgb(0, 0, 0)'
   const WHITE = 'rgb(255, 255, 255)'
@@ -221,6 +314,11 @@ test('RNF-30: no tema Claro a chamada fica preta; as caixas seguem o tema', asyn
     await join(ana)
     await join(rafa)
     await expectInCall(page, 'Rafa')
+    // iOS: o fundo da página e a barra do navegador também ficam pretos
+    const bar = page.locator('meta[name="theme-color"]')
+    expect(await background(page.locator('html'))).toBe(BLACK)
+    expect(await background(page.locator('body'))).toBe(BLACK)
+    await expect(bar).toHaveAttribute('content', '#000000')
     expect(await seen(stage(page))).toBe(BLACK)
     expect(await seen(chat(page).getByRole('log'))).toBe(BLACK)
     if (viewport === DESKTOP) {
@@ -241,6 +339,8 @@ test('RNF-30: no tema Claro a chamada fica preta; as caixas seguem o tema', asyn
     }
     await expect(heading(page, 'Configurações')).toBeVisible()
     expect(await seen(heading(page, 'Configurações'))).toBe(WHITE)
+    expect(await background(page.locator('body'))).toBe(WHITE)
+    await expect(page.locator('meta[name="theme-color"]')).not.toHaveAttribute('content', '#000000')
     await leave(ana, rafa)
   }
 })

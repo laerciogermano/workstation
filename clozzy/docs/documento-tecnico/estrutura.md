@@ -40,3 +40,10 @@
 - Diagramas de sequência
 - Árvore de arquivos
 - Boas práticas
+
+## Change log
+
+- Fica fora do filtro por épico: é a opção **Change log** do seletor.
+- Fonte: `changelog.md`. A versão do topo aparece no menu e abre o histórico.
+- Registre cada entrega na mesma mudança do código.
+- O build falha se `src/web` ou `src/api` tiver outra versão.

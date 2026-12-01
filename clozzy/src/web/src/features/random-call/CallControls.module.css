@@ -44,7 +44,7 @@
   left: 50%;
   bottom: 28px;
   display: grid;
-  grid-template-columns: 1fr 1fr 1.3fr;
+  grid-template-columns: 1.3fr 1fr 1fr;
   gap: 6px;
   width: calc(100% - 56px);
   max-width: 480px;
@@ -54,7 +54,7 @@
   transform: translateX(-50%);
 }
 .bar[data-like] {
-  grid-template-columns: 1fr 1fr 1fr 1.3fr;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr;
   max-width: 580px;
 }
 .bar .control {
@@ -66,20 +66,21 @@
 .column .control:disabled {
   background: var(--color-call-chip);
 }
-.controls .end:enabled {
+/* vermelho, verde e laranja com texto e ícone brancos */
+.controls .end:enabled,
+.bar .end {
   background: var(--color-call-end);
 }
-.column .end svg {
+/* o telefone deitado é o de desligar */
+.end svg {
   transform: rotate(135deg);
 }
 .controls .resume {
   background: var(--color-call-resume);
-  color: var(--color-call-on-bright);
 }
 .controls .report:enabled,
 .bar .report {
   background: var(--color-call-report);
-  color: var(--color-call-on-bright);
 }
 @media (prefers-reduced-motion: reduce) {
   .control:active:enabled {

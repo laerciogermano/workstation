@@ -348,6 +348,74 @@ describe('EP02 · Random Call', () => {
     })
   })
 
+  describe('RN-20 · lista de denunciados', () => {
+    type Item = { id: string; createdAt: string; displayName: string | null; photoUrl: string | null }
+    const listOf = async (auth: Auth) =>
+      (await api.http().get('/v1/random-call/reports').set(auth).expect(200)).body as Item[]
+    const remove = (auth: Auth, id: string) => api.http().delete(`/v1/random-call/reports/${id}`).set(auth)
+
+    it('mostra só as próprias denúncias, com o nome e a foto', async () => {
+      const { a, b, matchId } = await pair()
+      await api.http().patch('/v1/me').set(b.auth).send({ displayName: 'Bia' }).expect(200)
+      await report(a.auth, { matchId, reason: 'ofensa' }, await photo()).expect(201)
+
+      const res = await api.http().get('/v1/random-call/reports').set(a.auth).expect(200)
+      expect(res.headers['cache-control']).toBe('no-store')
+      const [item, ...rest] = res.body as Item[]
+      expect(rest).toEqual([])
+      expect(item).toMatchObject({ displayName: 'Bia' })
+      const picture = await fetch(item?.photoUrl ?? '')
+      expect(picture.status).toBe(200)
+      expect(await listOf(b.auth)).toEqual([])
+    })
+
+    it('remover apaga a linha e a foto, e os dois voltam a parear', async () => {
+      const { a, b, matchId } = await pair()
+      await report(a.auth, { matchId, reason: 'ofensa' }, await photo()).expect(201)
+      const [item] = await listOf(a.auth)
+
+      await remove(a.auth, item?.id ?? '').expect(204)
+
+      expect(await listOf(a.auth)).toEqual([])
+      expect((await fetch(item?.photoUrl ?? '')).status).toBe(404)
+      await Promise.all([a.call.next('match.ended'), b.call.next('match.ended')])
+      await a.call.join()
+      await b.call.join()
+      clock.jump(11 * 60_000)
+      await expect(a.call.next('match.found')).resolves.toBeTruthy()
+    })
+
+    it('com outra denúncia entre os dois, o par segue separado', async () => {
+      const { a, b, matchId } = await pair()
+      await report(a.auth, { matchId, reason: 'ofensa' }).expect(201)
+      await api.db.query(
+        `insert into clozzy.random_call_reports (match_id, reporter_id, reported_id, reason)
+         select match_id, reported_id, reporter_id, 'de volta' from clozzy.random_call_reports where match_id = $1`,
+        [matchId],
+      )
+      const [item] = await listOf(a.auth)
+      await remove(a.auth, item?.id ?? '').expect(204)
+
+      await a.call.join()
+      await b.call.join()
+      clock.jump(11 * 60_000)
+      await quiet()
+      expect(a.call.received('match.found')).toBe(false)
+    })
+
+    it('outra conta não remove: 404; sem sessão: 401; id inválido: 400', async () => {
+      const { a, b, matchId } = await pair()
+      await report(a.auth, { matchId, reason: 'ofensa' }).expect(201)
+      const [item] = await listOf(a.auth)
+      const other = await remove(b.auth, item?.id ?? '').expect(404)
+      expect(other.body).toMatchObject({ code: 'report_not_found' })
+      await api.http().get('/v1/random-call/reports').expect(401)
+      await api.http().delete(`/v1/random-call/reports/${item?.id}`).expect(401)
+      await remove(a.auth, 'x').expect(400)
+      expect(await listOf(a.auth)).toHaveLength(1)
+    })
+  })
+
   describe('função desligada', () => {
     it('RANDOM_CALL_ENABLED=false recusa a fila e a denúncia', async () => {
       const config = api.app.get(ConfigService)

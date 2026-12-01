@@ -1,12 +1,14 @@
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { useNavigate } from 'react-router'
 import { useIsPhone } from '@/features/account/useIsPhone'
 import { useScreenTitle } from '@/features/account/useScreenTitle'
 import { ConfirmSheet } from '@/shared/ui/ConfirmSheet'
+import { Icon } from '@/shared/ui/Icon'
 import { showToast } from '@/shared/ui/toastStore'
 import { CallClock } from './CallClock'
 import { CallControls } from './CallControls'
 import { CallHeader } from './CallHeader'
+import { CallMenu } from './CallMenu'
 import { setCallMode, useIsNearbyDisabled, type CallMode } from './callMode'
 import { captureFrame } from './captureFrame'
 import { FollowTheme } from './FollowTheme'
@@ -26,6 +28,7 @@ import type { CallProblem, CallState, ReportTarget, useRandomCall } from './useR
 import { VideoStage } from './VideoStage'
 
 const PHOTO_LATER = 'A foto continua no épico de fotos do Direct.'
+const NO_FACE = 'Coloque o rosto na câmera. Sem rosto, seu vídeo fica preto.'
 const PROBLEMS: Record<CallProblem, string> = {
   offline: 'Sem conexão. Tentando de novo…',
   rate_limited: 'Muitas trocas em pouco tempo. Espere um minuto e volte.',
@@ -52,12 +55,14 @@ function noteOf(isAsking: boolean, hasMessages: boolean) {
 
 type Props = {
   call: ReturnType<typeof useRandomCall>
+  /** menu do computador */
+  menu?: ReactNode
   /** outra tela está por cima */
   isCovered?: boolean
 }
 
 /** Entrada do app: compõe a chamada. O estado muda só em `useRandomCall`. */
-export function RandomCallScreen({ call, isCovered }: Props) {
+export function RandomCallScreen({ call, menu, isCovered }: Props) {
   const { state, peer, matchId, messages, media, report, isProbing, mode, location, distanceM } = call
   const likes = useCallLike(call.likes, matchId)
   const isNearbyDisabled = useIsNearbyDisabled()
@@ -156,7 +161,6 @@ export function RandomCallScreen({ call, isCovered }: Props) {
       onStop={stop}
       onResume={resume}
       onReport={() => void askReport()}
-      onSettings={() => void navigate('/conta')}
       onToggleCamera={media.toggleCamera}
       onToggleMute={media.toggleMute}
       onSwitchCamera={() => void switchCamera()}
@@ -193,8 +197,14 @@ export function RandomCallScreen({ call, isCovered }: Props) {
 
   return (
     <div className={styles.screen} data-state={state}>
-      <section className={styles.stage} aria-label="chamada" data-switch={!isNearbyDisabled || undefined}>
+      <section className={styles.stage} aria-label="chamada">
         <h1 className={styles.hidden}>Random Call</h1>
+        {/* coberta pela Conta, a gaveta sai: aberta, ficaria por cima dela */}
+        {isPhone || isCovered ? null : <CallMenu>{menu}</CallMenu>}
+        {/* RN-16: a conta fica no canto de cima, acima do seu quadro, mesmo com uma caixa aberta */}
+        <button type="button" className={styles.account} aria-label="configurações" onClick={() => void navigate('/conta')}>
+          <Icon name="user" size={20} />
+        </button>
         <VideoStage
           ref={remoteVideo}
           stream={call.remoteStream}
@@ -203,6 +213,8 @@ export function RandomCallScreen({ call, isCovered }: Props) {
               ? undefined
               : statusOf({ state, problem: call.problem, mode, isLocating: !location.position })
           }
+          // com uma caixa aberta, o aviso espera
+          warning={call.isFaceHidden && !isBlocked ? NO_FACE : undefined}
         />
         {showsCard || isNearbyDisabled ? null : <ModeSwitch mode={mode} onChange={setCallMode} />}
         {matchId ? (

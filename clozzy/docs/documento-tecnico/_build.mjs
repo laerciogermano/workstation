@@ -249,6 +249,8 @@ function placeholderHome(){
   MOBILE.ep02f01=SCREENS.ep02f01={html,cls:''};
   META.ep02f01={...META.ep02f01,name:'Tela provisória',funcs:['Botão Configurações'],ep:EPS[0],p:['comum'],code:''};
   ORDER.splice(ORDER.indexOf('ep02f01'),1);
+  /* Denunciados é do EP02: sai das Configurações do EP01 */
+  SCREENS.ep01f02.html=SCREENS.ep01f02.html.replace(/<div class="row [^>]*data-go="ep02f07"[\\s\\S]*?<\\/div>/,'');
 }
 /* dentro de um iframe srcdoc o endereço não pode mudar */
 {const r=history.replaceState.bind(history);history.replaceState=(...a)=>{try{r(...a)}catch(e){}};}`
@@ -275,7 +277,7 @@ function wireframe(ep) {
     drop(/<li>A chamada fica sempre escura<\/li>/g)
     drop(/<div class="muted">a chamada fica sempre escura<\/div>/g)
     drop(/<div class="rail-item(?: on)?">(?:Random Like|Feed|Shorts|Lives|Explorar|\+|Direct)<\/div>/g)
-    drop(/<div class="list-row"><div class="grow">(?:completar cadastro|notificações)<\/div>(?:(?!<div class="list-row">)[\s\S])*?›<\/(?:a|div)><\/div>/g)
+    drop(/<div class="list-row"><div class="grow">(?:completar cadastro|notificações|denunciados)<\/div>(?:(?!<div class="list-row">)[\s\S])*?›<\/(?:a|div)><\/div>/g)
     drop(/<li>Foto sem anel: ainda não há stories<\/li>/g)
     drop(/<div class="btn[^"]*"[^>]*>compartilhar<\/div>/g)
   }
@@ -344,7 +346,7 @@ const EP02_FILES = {
     '~': ['.env.example', 'package.json', 'src/app.module.ts', 'src/common/configure-app.ts', 'src/common/env.ts'],
   },
   'clozzy/web': {
-    '+': ['playwright.config.ts', 'e2e/ep-02-random-call.spec.ts', ...call('useRandomCall.ts', 'useLocalMedia.ts', 'signaling.ts', 'peer.ts', 'RandomCallScreen.tsx', 'RandomCallScreen.test.tsx', 'PermissionCard.tsx', 'VideoStage.tsx', 'SelfPip.tsx', 'CallHeader.tsx', 'CallControls.tsx', 'SessionChat.tsx', 'PlusMenu.tsx', 'ReportPhoto.tsx', 'shutterSound.ts')],
+    '+': ['playwright.config.ts', 'e2e/ep-02-random-call.spec.ts', ...call('useRandomCall.ts', 'useLocalMedia.ts', 'signaling.ts', 'peer.ts', 'RandomCallScreen.tsx', 'RandomCallScreen.test.tsx', 'PermissionCard.tsx', 'VideoStage.tsx', 'SelfPip.tsx', 'CallHeader.tsx', 'CallControls.tsx', 'SessionChat.tsx', 'PlusMenu.tsx', 'ReportPhoto.tsx', 'shutterSound.ts', 'CallMenu.tsx', 'ReportsScreen.tsx', 'ReportsScreen.test.tsx', 'ReportsView.tsx', 'reports.ts')],
     '~': ['package.json', 'src/app/AppShell.tsx', 'src/app/routes.tsx'],
   },
   'clozzy/deploy': { '+': ['turnserver.conf'], '~': ['nginx-clozzy.conf'] },

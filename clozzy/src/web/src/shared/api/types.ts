@@ -30,3 +30,6 @@ export type Badge = { code: string }
 
 /** `POST /v1/random-call/reports` */
 export type Report = { id: string }
+
+/** `GET /v1/random-call/reports` (RN-20) */
+export type ReportItem = { id: string; createdAt: string; displayName: string | null; photoUrl: string | null }

@@ -1,0 +1,58 @@
+/* canto superior esquerdo do palco; passa por cima das caixas */
+.toggle,
+.close {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-call-surface);
+  color: var(--color-call-ink);
+  cursor: pointer;
+}
+.toggle {
+  position: absolute;
+  z-index: 16;
+  top: var(--call-top);
+  left: var(--space-3);
+}
+/* o botão é pequeno; a área de toque tem 44px */
+.toggle::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+.toggle:focus-visible,
+.close:focus-visible {
+  outline-color: var(--color-call-ink);
+}
+/* gaveta à esquerda, na altura toda; o resto da chamada segue visível */
+.drawer {
+  width: fit-content;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.drawer::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.close {
+  flex: none;
+  margin: max(var(--space-2), env(safe-area-inset-top)) var(--space-3) 0;
+}
+.panel > nav {
+  flex: 1;
+  min-height: 0;
+}

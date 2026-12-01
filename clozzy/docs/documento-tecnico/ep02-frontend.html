@@ -17,6 +17,12 @@ classDiagram
     +match ativo sob Conta
     +não fecha no unmount Conta
   }
+  class CallMenu {
+    +gaveta do computador
+  }
+  class ReportsScreen {
+    +lista e remove denúncias
+  }
   class CallMiniBadge {
     +volta para /
   }
@@ -62,6 +68,7 @@ classDiagram
   }
   CallHost --> RandomCallScreen
   CallHost --> CallMiniBadge
+  RandomCallScreen --> CallMenu
   CallHost --> useRandomCall
   RandomCallScreen --> useRandomCall
   RandomCallScreen --> Views

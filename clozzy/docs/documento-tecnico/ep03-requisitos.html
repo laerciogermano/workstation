@@ -12,6 +12,7 @@
   <li><b>F02</b> Na fila, o cliente atualiza lat/lng enquanto espera.</li>
   <li><b>F03</b> No pareamento, o cabeçalho mostra distância aproximada do par.</li>
   <li><b>RN-09</b> As abas <b>Random Call</b> · <b>Pessoas próximas</b> ficam no topo, no centro, em tamanho pequeno (EP02 RN-14).</li>
+  <li><b>RN-10</b> No iPhone e no iPad, a caixa de localização bloqueada mostra três passos: Serviços de Localização ligado; Sites do Safari (ou o navegador) em Durante o Uso; Ajustes do Site em Permitir. O botão é <b>Recarregar</b>: recarrega a página e mantém o modo Pessoas próximas. Nos outros aparelhos, o botão continua <b>Tentar de novo</b>.</li>
 </ul>
 </section>
 
@@ -30,6 +31,8 @@
   <li>Dois a 40 km com espera menor que 3 s → não pareiam.</li>
   <li>Após 8 s sem par perto → raio 100 km permite o match.</li>
   <li>Sem permissão de localização → cliente não envia <code>queue.join</code>.</li>
+  <li>iPhone com localização recusada → a caixa mostra os três passos e <b>Recarregar</b>.</li>
+  <li><b>Recarregar</b> → a página volta no modo Pessoas próximas e pede a localização de novo.</li>
   <li><code>queue.join</code> nearby sem lat → ack de erro; não entra na fila.</li>
   <li>Denúncia e anti-repetição do EP02 valem no modo nearby.</li>
   <li>Modo <code>random</code> não exige lat/lng.</li>

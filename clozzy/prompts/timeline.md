@@ -55,3 +55,4 @@ Como registrar: [`README.md`](README.md).
 | 047 | 2026-11-28 | Random Video passa a Random Call | [047-2026-11-28-renomear-random-call.md](047-2026-11-28-renomear-random-call.md) | Wireframes e protótipo: nome trocado no menu, no EP02 e nas telas. |
 | 048 | 2026-11-28 | Plano de implementação front e backend | [048-2026-11-28-plano-implementacao-front-backend.md](048-2026-11-28-plano-implementacao-front-backend.md) | Plano único do EP01 Conta (web + API), TSK-002…016 e Gantt. |
 | 049 | 2026-11-28 | Épico de transferência no wireframe | [049-2026-11-28-epico-transferencia.md](049-2026-11-28-epico-transferencia.md) | EP36 · Transferência (F181–F187) no wireframe mobile e web. |
+| 050 | 2026-12-01 | Cards de ajustes da chamada | [050-2026-12-01-cards-ajustes.md](050-2026-12-01-cards-ajustes.md) | Oito cards: conta, menu, aviso de rosto, 16:9, denunciados, input, iPhone e ícones (1.5.0). |

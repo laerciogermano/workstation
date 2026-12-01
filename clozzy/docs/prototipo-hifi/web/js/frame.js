@@ -36,8 +36,12 @@ function frame(id, t) {
   const menu = META[id].ep.id === 'EP02' ? MENU_ENTRADA : MENU;
   const cls = s ? s.cls : '';
   /* no Direct só a coluna da mensagem escurece para a mídia; menu e lista seguem o tema */
-  const html = brandFor((on ? rail(on, menu) : '') + (direct ? inbox(id) : '') + `<div class="page">${inner}</div>`, direct ? cls.replace('photo', '') : cls, t);
-  return `<div class="phone win" data-t="${t}"><div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">${ico('lock')}${URLS[id] || 'clozzy.app'}</span><span></span></div><div class="screen ${direct ? cls.replace('photo', '') : cls}${on ? ' has-rail' : ''}${direct ? ' has-inbox' : ''}" data-screen="${id}">${html}</div></div>`;
+  /* RN-17: na chamada o menu fica oculto atrás dos três traços */
+  const calls = id in CALLS;
+  const side = on ? rail(on, menu) : '';
+  const nav = calls ? `<details class="cmenu"><summary aria-label="abrir menu">${ico('menu')}</summary>${side}</details>` : side;
+  const html = brandFor(nav + (direct ? inbox(id) : '') + `<div class="page">${inner}</div>`, direct ? cls.replace('photo', '') : cls, t);
+  return `<div class="phone win" data-t="${t}"><div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">${ico('lock')}${URLS[id] || 'clozzy.app'}</span><span></span></div><div class="screen ${direct ? cls.replace('photo', '') : cls}${on && !calls ? ' has-rail' : ''}${direct ? ' has-inbox' : ''}" data-screen="${id}">${html}</div></div>`;
 }
 
 window.CFG = { frame, size: [1282, 802], min: .2, pad: 150, side: 40 };

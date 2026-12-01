@@ -1,0 +1,50 @@
+.list {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-surface-2);
+}
+.item:last-child {
+  border-bottom: 0;
+}
+.item > button {
+  flex: none;
+  width: auto;
+}
+.photo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 72px;
+  border-radius: var(--radius-md);
+  background: var(--color-chip);
+  color: var(--color-muted);
+  font: var(--type-support);
+  text-align: center;
+  object-fit: cover;
+}
+.copy {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+.name {
+  overflow: hidden;
+  color: var(--color-title);
+  font: var(--type-row);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.date {
+  color: var(--color-muted);
+  font: var(--type-support);
+}

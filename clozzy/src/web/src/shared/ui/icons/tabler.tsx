@@ -28,6 +28,7 @@ import {
   IconMicrophoneOff,
   IconFlag,
   IconMapPin,
+  IconMenu2,
 } from '@tabler/icons-react'
 import type { ComponentType } from 'react'
 import type { IconSet } from './types'
@@ -69,5 +70,6 @@ export const tabler: IconSet = {
     micoff: wrap(IconMicrophoneOff),
     flag: wrap(IconFlag),
     pin: wrap(IconMapPin),
+    menu: wrap(IconMenu2),
   },
 }

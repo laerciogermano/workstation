@@ -31,6 +31,7 @@ export const iconNames = [
   'micoff',
   'flag',
   'pin',
+  'menu',
 ] as const
 
 export type IconName = (typeof iconNames)[number]

@@ -20,3 +20,13 @@ export class CreateReportDto {
 export class ReportDto {
   @ApiProperty({ format: 'uuid' }) id: string
 }
+
+/** Uma denúncia na lista de quem a fez. */
+export class ReportItemDto {
+  @ApiProperty({ format: 'uuid' }) id: string
+  @ApiProperty({ format: 'date-time' }) createdAt: string
+  @ApiProperty({ type: String, nullable: true, description: 'Nome atual da pessoa denunciada' })
+  displayName: string | null
+  @ApiProperty({ type: String, nullable: true, description: 'Foto da denúncia: GET assinada, válida por 1 h' })
+  photoUrl: string | null
+}

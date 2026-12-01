@@ -125,11 +125,14 @@ Handshake: JWT em `auth.token` (nunca na URL), validado como no REST. Todo event
 | C → S | `call.skip` · `call.stop` | `matchId` |
 | S → C | `match.ended` | `matchId`, `reason`: skipped · stopped · reported · timeout · disconnected |
 | REST | `POST /v1/random-call/reports` | `matchId`, `reason`, `frame?` (captura do vídeo remoto) → `201` |
+| REST | `GET /v1/random-call/reports` | → `200` com `id`, `createdAt`, `displayName?`, `photoUrl?` (só as próprias) |
+| REST | `DELETE /v1/random-call/reports/{id}` | → `204`; apaga a linha e a foto |
 
 - **Pular:** encerra para os dois; cada cliente envia `queue.join`. **Stop:** quem parou fica parado; o outro volta à fila.
 - **Sem conexão em 8 s:** `timeout`, ambos voltam à fila.
 - **Queda:** `restartIce` após 3 s em `disconnected`; socket fora por 5 s encerra.
 - **Denúncia:** aceita até 10 min após o match, só de participante; encerra e exclui o par.
+- **Remoção:** só pelo autor; sem outra denúncia entre os dois, o par volta a ser possível.
 - **Limites:** 30 `queue.join`/min por conta; credencial TURN com validade de 1 h.
 
 ## Rápido e com qualidade
@@ -209,7 +212,7 @@ denied-peer-ip=192.168.0.0-192.168.255.255
 | `MatchmakingService` | fila e algoritmo (puro, sem I/O) |
 | `MatchRegistry` | matches ativos e recentes, timeouts |
 | `IceService` | STUN + credencial TURN efêmera do coturn, sem chamada externa (porta trocável) |
-| `ReportsController` / `ReportsService` | denúncia, captura no MinIO, lista de exclusão |
+| `ReportsController` / `ReportsService` | denúncia, lista, remoção, captura no MinIO, lista de exclusão |
 
 Tabela `random_call_reports`: `public_id`, `match_id`, `reporter_id`, `reported_id`, `reason`, `evidence_key?`, `created_at`; índices em `reporter_id` e `reported_id`.
 
@@ -228,6 +231,8 @@ Tabela `random_call_reports`: `public_id`, `match_id`, `reporter_id`, `reported_
 | `CallHeader` · `CallControls` | perfil, denunciar · pular, stop, começar |
 | `SessionChat` | mensagens sobre o vídeo (texto puro, ≤ 500) |
 | `PlusMenu` | F05 (só celular) |
+| `CallMenu` | menu oculto do computador (RN-17) |
+| `ReportsScreen` · `ReportsView` | F07 · Denunciados |
 
 ```text
 + api/src/random-call/      module · gateway · matchmaking.service · match-registry · ice.service

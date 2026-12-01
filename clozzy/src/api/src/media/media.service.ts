@@ -64,7 +64,7 @@ export class MediaService {
     }
   }
 
-  signedUrl(asset: MediaAsset): Promise<string> {
-    return this.storage.signedGetUrl(asset.storageKey, SIGNED_URL_TTL_SECONDS)
+  signedUrl({ storageKey }: Pick<MediaAsset, 'storageKey'>): Promise<string> {
+    return this.storage.signedGetUrl(storageKey, SIGNED_URL_TTL_SECONDS)
   }
 }

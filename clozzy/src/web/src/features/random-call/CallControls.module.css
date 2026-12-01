@@ -34,6 +34,12 @@
   padding: 0;
   background: var(--color-call-surface);
 }
+/* tela baixa: a coluna encolhe para não passar por baixo do seu quadro */
+@media (max-height: 700px) {
+  .column {
+    gap: var(--space-2);
+  }
+}
 .column .control[aria-pressed='true'] {
   background: var(--color-call-ink);
   color: var(--color-call-surface);
@@ -70,6 +76,11 @@
 .controls .end:enabled,
 .bar .end {
   background: var(--color-call-end);
+}
+/* desligar e voltar: telefone preenchido (RNF-33) */
+.end svg,
+.resume svg {
+  fill: currentColor;
 }
 /* o telefone deitado é o de desligar */
 .end svg {

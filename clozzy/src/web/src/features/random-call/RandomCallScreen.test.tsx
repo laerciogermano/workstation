@@ -7,6 +7,7 @@ import {
   endMatch,
   faceWatch,
   fakeLocation,
+  FakeMediaStream,
   fakeMedia,
   found,
   peer,
@@ -146,9 +147,9 @@ describe('F01 · permissão', () => {
     pip.setPointerCapture = () => {}
     const sized = () => pip.style.getPropertyValue('--pip-width')
 
-    // o jsdom não mede o quadro: vale o original de 90px do celular
+    // o jsdom não mede o quadro: vale o original de 81px do celular
     fireEvent.keyDown(pip, { key: '+' })
-    expect(sized()).toBe('122px')
+    expect(sized()).toBe('113px')
     expect(pip.getAttribute('aria-pressed')).toBe('true')
     fireEvent.keyDown(pip, { key: '0' })
     expect(sized()).toBe('')
@@ -159,7 +160,7 @@ describe('F01 · permissão', () => {
     fireEvent.pointerMove(pip, { pointerId: 1, clientX: 60, clientY: 110 })
     fireEvent.pointerUp(pip, { pointerId: 1 })
     fireEvent.click(pip)
-    expect(sized()).toBe('230px')
+    expect(sized()).toBe('221px')
     fireEvent.click(pip)
     expect(sized()).toBe('')
     expect(pip.getAttribute('aria-pressed')).toBe('false')
@@ -436,6 +437,9 @@ describe('F03 e F04 · mensagens no computador', () => {
     expect(screen.queryByText('você')).toBeNull()
     expect(screen.getByText('as mensagens aparecem aqui depois de liberar')).toBeTruthy()
     expect(screen.getByRole('region', { name: 'conversa da chamada' }).hasAttribute('inert')).toBe(true)
+    // RN-17: o menu fica oculto até os três traços
+    expect(screen.queryByRole('navigation', { name: 'principal' })).toBeNull()
+    press('abrir menu')
     expect(screen.getByRole('link', { name: 'Random Call' }).getAttribute('aria-current')).toBe('page')
     expect(screen.getByRole('link', { name: 'Configurações' })).toBeTruthy()
     for (const name of ['Random Like', 'Feed', 'Shorts', 'Lives', 'Explorar', 'Direct', 'Criar']) {
@@ -505,6 +509,67 @@ describe('F05 · menu do +', () => {
     await enterCall()
     expect(screen.queryByRole('button', { name: /áudio|emoji/i })).toBeNull()
     expect(screen.getByRole('textbox', { name: 'Mensagem' }).getAttribute('placeholder')).toBe('mensagem')
+  })
+})
+
+describe('RN-16 e RN-17 · conta e menu no topo', () => {
+  test('a conta fica fora da coluna de controles', async () => {
+    await enterCall()
+    const controls = screen.getByRole('group', { name: 'controles da chamada' })
+    expect(within(controls).queryByRole('button', { name: 'configurações' })).toBeNull()
+    expect(screen.getByRole('button', { name: 'configurações' })).toBeTruthy()
+  })
+
+  test('no celular não há menu', async () => {
+    await enterCall()
+    expect(screen.queryByRole('button', { name: 'abrir menu' })).toBeNull()
+    expect(screen.queryByRole('navigation', { name: 'principal' })).toBeNull()
+  })
+
+  test('no computador, os três traços abrem e fecham o menu', async () => {
+    asDesktop()
+    await enterCall()
+    press('abrir menu')
+    expect(screen.getByRole('navigation', { name: 'principal' })).toBeTruthy()
+    press('fechar menu')
+    expect(screen.queryByRole('navigation', { name: 'principal' })).toBeNull()
+  })
+
+  test('um item do menu fecha a gaveta e a chamada continua', async () => {
+    asDesktop()
+    const { router } = await enterCall()
+    press('abrir menu')
+    fireEvent.click(screen.getByRole('link', { name: 'Configurações' }))
+    await waitFor(() => expect(router.state.location.pathname).toBe('/conta'))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(signaling().close).not.toHaveBeenCalled()
+  })
+})
+
+describe('RN-18 · aviso de rosto', () => {
+  const NO_FACE = 'Coloque o rosto na câmera. Sem rosto, seu vídeo fica preto.'
+
+  test('aparece com o vídeo preto e some quando o rosto volta', async () => {
+    await enterCall()
+    expect(screen.queryByText(NO_FACE)).toBeNull()
+    faceWatch().see(false)
+    expect((await screen.findByRole('alert')).textContent).toBe(NO_FACE)
+    faceWatch().see(true)
+    await waitFor(() => expect(screen.queryByText(NO_FACE)).toBeNull())
+  })
+
+  test('vale também na fila, antes do par', async () => {
+    await enterQueue()
+    faceWatch().see(false)
+    expect(await screen.findByText(NO_FACE)).toBeTruthy()
+  })
+
+  test('com a câmera desligada pela pessoa, não aparece', async () => {
+    await enterCall()
+    faceWatch().see(false)
+    await screen.findByText(NO_FACE)
+    press('câmera')
+    await waitFor(() => expect(screen.queryByText(NO_FACE)).toBeNull())
   })
 })
 
@@ -588,6 +653,25 @@ describe('EP03 · Pessoas próximas', () => {
     press('Tentar de novo')
     await waitFor(() => expect(lastJoin()).toEqual(NEARBY))
     expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  test('EP03 RN-10: no iPhone, mostra os passos dos Ajustes e recarrega no mesmo modo', async () => {
+    vi.spyOn(window.navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0)')
+    const reload = vi.fn()
+    vi.stubGlobal('location', { ...window.location, reload })
+    fakeLocation({ code: 1 })
+    await enterQueue()
+    choose('Pessoas próximas')
+    expect((await screen.findByRole('alert')).textContent).toContain('Localização bloqueada')
+    expect(screen.getByText(/Serviços de Localização/)).toBeTruthy()
+    expect(screen.queryByText(/ícone ao lado do endereço/)).toBeNull()
+    press('Recarregar')
+    expect(reload).toHaveBeenCalledOnce()
+    expect(sessionStorage.getItem('clozzy:modo-da-chamada')).toBe('nearby')
+    sessionStorage.clear()
+    vi.unstubAllGlobals()
+    vi.stubGlobal('MediaStream', FakeMediaStream)
+    vi.restoreAllMocks()
   })
 
   test.each([2, 3] as const)('GPS sem resposta (código %i): mensagem e saída para o Random Call', async (code) => {

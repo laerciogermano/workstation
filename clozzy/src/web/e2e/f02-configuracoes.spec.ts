@@ -6,7 +6,7 @@ test('Cenário: abrir as Configurações, com a conta sem nome', async ({ page }
   await openSettings(page)
   await expect(page.getByRole('textbox', { name: 'seu nome' })).toHaveAttribute('placeholder', 'Sem nome')
   await expect(page.getByRole('main')).not.toContainText('@')
-  for (const row of ['Alterar nome', 'Foto de perfil', 'Tema', 'Cartão de autenticação', 'Sair']) {
+  for (const row of ['Alterar nome', 'Foto de perfil', 'Tema', 'Cartão de autenticação', 'Denunciados', 'Sair']) {
     await expect(page.getByRole('main').getByRole('link', { name: row })).toBeVisible()
   }
 })

@@ -1,9 +1,30 @@
-import { Body, Controller, Post, UploadedFile, UseGuards, UseInterceptors } from '@nestjs/common'
+import {
+  Body,
+  Controller,
+  Delete,
+  Get,
+  Header,
+  HttpCode,
+  Param,
+  ParseUUIDPipe,
+  Post,
+  UploadedFile,
+  UseGuards,
+  UseInterceptors,
+} from '@nestjs/common'
 import { FileInterceptor } from '@nestjs/platform-express'
-import { ApiBearerAuth, ApiBody, ApiConsumes, ApiCreatedResponse, ApiTags } from '@nestjs/swagger'
+import {
+  ApiBearerAuth,
+  ApiBody,
+  ApiConsumes,
+  ApiCreatedResponse,
+  ApiNoContentResponse,
+  ApiOkResponse,
+  ApiTags,
+} from '@nestjs/swagger'
 import { CurrentAuth, type AuthContext } from '../auth/current-auth.decorator.js'
 import { SessionGuard } from '../auth/session.guard.js'
-import { CreateReportDto, REASON_MAX_LENGTH, ReportDto } from './dto/create-report.dto.js'
+import { CreateReportDto, REASON_MAX_LENGTH, ReportDto, ReportItemDto } from './dto/create-report.dto.js'
 import { ReportsService } from './reports.service.js'
 
 export const FRAME_MAX_BYTES = 2 * 1024 * 1024
@@ -14,6 +35,20 @@ export const FRAME_MAX_BYTES = 2 * 1024 * 1024
 @Controller('random-call/reports')
 export class ReportsController {
   constructor(private readonly reports: ReportsService) {}
+
+  @Get()
+  @Header('Cache-Control', 'no-store')
+  @ApiOkResponse({ type: [ReportItemDto] })
+  list(@CurrentAuth() auth: AuthContext) {
+    return this.reports.listBy(auth.accountId)
+  }
+
+  @Delete(':id')
+  @HttpCode(204)
+  @ApiNoContentResponse()
+  remove(@CurrentAuth() auth: AuthContext, @Param('id', ParseUUIDPipe) id: string) {
+    return this.reports.remove(auth.accountId, id)
+  }
 
   @Post()
   @ApiConsumes('multipart/form-data')

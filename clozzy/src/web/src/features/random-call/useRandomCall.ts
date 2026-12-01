@@ -456,6 +456,8 @@ export function useRandomCall({ mode = 'random', isAway = false }: Options = {})
     media,
     /** o que a prévia mostra e o par recebe */
     outgoingStream: gatedStream,
+    /** o gate de rosto está mandando o preto (RN-18) */
+    isFaceHidden: gatedStream !== media.stream,
     mode,
     location,
     likes: machine.likes,

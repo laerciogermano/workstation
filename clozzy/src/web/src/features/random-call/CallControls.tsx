@@ -17,7 +17,6 @@ type Props = {
   onStop: () => void
   onResume: () => void
   onReport: () => void
-  onSettings: () => void
   onToggleCamera: () => void
   onToggleMute: () => void
   onSwitchCamera: () => void
@@ -92,7 +91,6 @@ export function CallControls({ variant, isStopped, onResume, onStop, ...props }:
       ) : (
         <>
           {report}
-          {control({ icon: 'user', label: 'configurações', onPress: props.onSettings })}
           {control({
             icon: 'shuffle',
             label: 'inverter',

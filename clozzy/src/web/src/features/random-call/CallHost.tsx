@@ -7,7 +7,7 @@ import { RandomCallScreen } from './RandomCallScreen'
 import { useRandomCall } from './useRandomCall'
 
 type Props = {
-  /** menu do computador, ao lado da chamada */
+  /** menu do computador, oculto atrás dos três traços (RN-17) */
   menu: ReactNode
   /** a Conta está aberta por cima */
   isCovered: boolean
@@ -33,9 +33,8 @@ export function CallHost({ menu, isCovered, onMatchChange }: Props) {
     <>
       {/* RNF-30: menu, palco e conversa ficam no tema Escuro, qualquer que seja o escolhido */}
       <div className={styles.host} data-tema="preto" inert={isCovered}>
-        {isCovered ? null : menu}
         <div className={styles.stage} role={isCovered ? undefined : 'main'}>
-          <RandomCallScreen call={call} isCovered={isCovered} />
+          <RandomCallScreen call={call} menu={menu} isCovered={isCovered} />
         </div>
       </div>
       {isCovered ? <CallMiniBadge /> : null}

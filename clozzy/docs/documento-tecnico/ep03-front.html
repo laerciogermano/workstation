@@ -9,6 +9,7 @@
 <ul>
   <li>Peça GPS ao entrar no modo Pessoas próximas.</li>
   <li>Sem permissão: mostre como liberar; não chame <code>queue.join</code>.</li>
+  <li>No iOS, recarregue a página para ler a permissão nova. Guarde só o modo em <code>sessionStorage</code> e apague na leitura.</li>
   <li>Atualize lat/lng a cada 60 s na fila.</li>
   <li>Reuse <code>useRandomCall</code> com <code>mode: "nearby"</code>.</li>
   <li>Mostre distância no cabeçalho; abaixo de 100 m use o texto “perto”.</li>
@@ -19,6 +20,7 @@
 <section id="modulos">
 <ul>
   <li><code>useGeolocation</code> — permissão, coords, erro/negado.</li>
+  <li><code>LocationCard</code> · <code>device.ts</code> — passos do iPhone e recarga.</li>
   <li><code>useRandomCall</code> — ramo <code>nearby</code> no join e no header.</li>
   <li><code>RandomCallScreen</code> — entrada do modo.</li>
 </ul>
@@ -27,6 +29,8 @@
 <section id="arvore">
 <ul>
   <li><code>+ web/src/features/random-call/useGeolocation.ts</code></li>
+  <li><code>+ web/src/features/random-call/device.ts</code></li>
+  <li><code>~ web/src/features/random-call/LocationCard.tsx</code></li>
   <li><code>~ web/src/features/random-call/useRandomCall.ts</code></li>
   <li><code>~ web/src/features/random-call/RandomCallScreen.tsx</code></li>
   <li><code>+ web/e2e/ep-03-pessoas-proximas.spec.ts</code></li>

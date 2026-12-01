@@ -23,7 +23,14 @@ test('F02: cartão sem @ e lista na ordem', async () => {
     .getAllByRole('link')
     .map((link) => link.getAttribute('aria-label'))
     .filter((label) => label && label !== 'voltar' && !['Início', 'Configurações'].includes(label))
-  expect(rows).toEqual(['Alterar nome', 'Foto de perfil', 'Tema', 'Cartão de autenticação', 'Sair'])
+  expect(rows).toEqual([
+    'Alterar nome',
+    'Foto de perfil',
+    'Tema',
+    'Cartão de autenticação',
+    'Denunciados',
+    'Sair',
+  ])
 })
 
 test('F02: o nome salva ao sair do campo, aparado', async () => {

@@ -14,7 +14,9 @@ const SIZE_STEP = 32
 /** abaixo disso o toque não é arrasto (o dedo treme) */
 const DRAG_THRESHOLD = 6
 /** largura do quadro no celular, se o navegador ainda não mediu */
-const BASE_WIDTH = 90
+const BASE_WIDTH = 81
+/** retrato de celular: 9 de largura por 16 de altura (RN-19) */
+const RATIO = 9 / 16
 const ARROWS: Record<string, [number, number]> = {
   ArrowLeft: [-KEY_STEP, 0],
   ArrowRight: [KEY_STEP, 0],
@@ -44,10 +46,10 @@ function within(element: HTMLElement, { left, top }: Position): Position {
   }
 }
 
-/** A maior largura que ainda cabe no palco, em 3:4. */
+/** A maior largura que ainda cabe no palco, em 9:16. */
 function widest(element: HTMLElement) {
   const stage = element.offsetParent as HTMLElement | null
-  return stage ? Math.min(stage.clientWidth, (stage.clientHeight * 3) / 4) : Number.POSITIVE_INFINITY
+  return stage ? Math.min(stage.clientWidth, stage.clientHeight * RATIO) : Number.POSITIVE_INFINITY
 }
 
 /** o que o dedo ou o mouse está fazendo com o quadro */
@@ -135,7 +137,7 @@ export function SelfPip({ stream, isCameraOff, mirrored = true }: Props) {
       wasDragged.current = true
       // puxar para a esquerda ou para baixo aumenta: vale o eixo que mais andou
       const across = held.startX - clientX
-      const down = ((clientY - held.startY) * 3) / 4
+      const down = (clientY - held.startY) * RATIO
       resize(currentTarget, held.width + (Math.abs(across) > Math.abs(down) ? across : down), held.right)
       return
     }

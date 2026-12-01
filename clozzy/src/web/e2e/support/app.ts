@@ -26,17 +26,10 @@ export async function enter(page: Page) {
   await expect(heading(page, 'Random Call')).toBeVisible()
 }
 
-/** Do Random Call às Configurações: pelo menu no computador, pelos controles no celular. */
+/** Do Random Call às Configurações: pelo botão da conta no canto de cima (RN-16). */
 export async function goToSettings(page: Page) {
-  const rail = page.getByRole('navigation', { name: 'principal' })
   await expect(heading(page, 'Random Call')).toBeVisible()
-  if (await rail.isVisible()) {
-    await rail.getByRole('link', { name: 'Configurações' }).click()
-  } else {
-    // celular: os controles ficam atrás da caixa de permissão
-    await page.getByRole('button', { name: 'Agora não' }).click()
-    await page.getByRole('button', { name: 'configurações', exact: true }).click()
-  }
+  await page.getByRole('button', { name: 'configurações', exact: true }).click()
   await expect(page.getByRole('textbox', { name: 'seu nome' })).toBeVisible()
 }
 

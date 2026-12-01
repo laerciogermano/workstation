@@ -28,6 +28,7 @@ import {
   MicOff,
   Flag,
   MapPin,
+  Menu,
 } from 'lucide-react'
 import type { ComponentType } from 'react'
 import type { IconSet } from './types'
@@ -69,5 +70,6 @@ export const lucide: IconSet = {
     micoff: wrap(MicOff),
     flag: wrap(Flag),
     pin: wrap(MapPin),
+    menu: wrap(Menu),
   },
 }

@@ -1,7 +1,6 @@
 import { Logger } from '@nestjs/common'
 import type { EntityManager } from 'typeorm'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import type { MediaAsset } from './entities/media-asset.entity.js'
 import { MediaService } from './media.service.js'
 
 describe('MediaService', () => {
@@ -47,7 +46,7 @@ describe('MediaService', () => {
   })
 
   it('URL assinada vale 1 h', async () => {
-    await service.signedUrl({ storageKey: 'k' } as MediaAsset)
+    await service.signedUrl({ storageKey: 'k' })
     expect(storage.signedGetUrl).toHaveBeenCalledWith('k', 3600)
   })
 })

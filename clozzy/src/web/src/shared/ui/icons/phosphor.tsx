@@ -28,6 +28,7 @@ import {
   MicrophoneSlashIcon,
   FlagIcon,
   MapPinIcon,
+  ListIcon,
 } from '@phosphor-icons/react'
 import type { ComponentType } from 'react'
 import type { IconSet } from './types'
@@ -69,5 +70,6 @@ export const phosphor: IconSet = {
     micoff: wrap(MicrophoneSlashIcon),
     flag: wrap(FlagIcon),
     pin: wrap(MapPinIcon),
+    menu: wrap(ListIcon),
   },
 }

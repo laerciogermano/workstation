@@ -92,8 +92,13 @@ test('sem rosto, o seu quadro e o par ficam pretos; com rosto, o vídeo volta', 
   })
   await expectPicture(rafa.page, 'remote')
   await expectPicture(ana.page, 'self')
+  // RN-18: o aviso aparece só para quem saiu do quadro
+  const warning = (page: Page) => page.getByText('Coloque o rosto na câmera.', { exact: false })
+  await expect(warning(ana.page)).toHaveCount(0)
 
   await showFace(ana.page, false)
+  await expect(warning(ana.page)).toBeVisible({ timeout: DETECTOR_TIMEOUT })
+  await expect(warning(rafa.page)).toHaveCount(0)
   await expectBlack(ana.page, 'self')
   await expectBlack(rafa.page, 'remote')
   // só quem saiu do quadro some
@@ -101,6 +106,7 @@ test('sem rosto, o seu quadro e o par ficam pretos; com rosto, o vídeo volta', 
 
   await showFace(ana.page, true)
   await expectPicture(ana.page, 'self')
+  await expect(warning(ana.page)).toHaveCount(0)
   await expectPicture(rafa.page, 'remote')
   expect(await ana.page.evaluate(() => (window as unknown as Fixture).cameraRequests)).toBe(1)
   expect(external).toEqual([])

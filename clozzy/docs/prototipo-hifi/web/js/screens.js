@@ -25,6 +25,7 @@ Object.keys(CALLS).forEach((id) => {
   def(id, `
   <section class="rvcall" aria-label="Vídeos">
     ${callVideo(entry)}
+    ${callAccount}
     ${entry ? '' : modeSwitch + callBar(c.next, 'sec')}
   </section>
   <section class="rvchat${entry ? ' dim' : ''}" aria-label="Chat"${entry ? ' inert' : ''}>

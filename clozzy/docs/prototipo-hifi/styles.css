@@ -1057,6 +1057,25 @@ button[data-like].save.on .i{color:var(--fg);fill:var(--fg)}
 .pclock .rdot{width:6px;height:6px}
 .win .rv>.rv-a>.live{display:none}
 .win .rv>.rv-me{top:54px}
+/* conta no canto de cima, à direita (RN-16) */
+.rv-account{position:absolute;z-index:16;top:50px;right:12px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:999px;background:#000;color:#fff;cursor:pointer}
+.phone[data-t] .screen .rv-account{background:#000;color:#fff}
+.rv-account::before{content:"";position:absolute;inset:-5px}
+.rv-account .i{width:20px;height:20px;color:#fff}
+.win .rv-account{top:14px;right:14px}
+/* seu quadro em retrato de celular, 16:9 (RN-19) */
+.phone:not(.win) .rvcall>.rv>.rv-me{width:81px;height:144px}
+.win .rv>.rv-me{width:144px;height:256px}
+/* telefone preenchido em desligar, Stop e voltar */
+.phone .screen .rvcall :is(.call.end,.callbar>.btn.stop) .i{fill:currentColor}
+/* computador: o menu oculto na chamada; os três traços abrem por cima (RN-17) */
+.cmenu{position:absolute;z-index:30;top:14px;left:14px}
+.cmenu>summary{display:grid;place-items:center;width:34px;height:34px;border-radius:999px;background:#000;color:#fff;list-style:none;cursor:pointer}
+.cmenu>summary::-webkit-details-marker{display:none}
+.cmenu>summary .i{width:20px;height:20px}
+.cmenu[open]{top:0;bottom:0;left:0;display:flex;flex-direction:column;background:#000;border-right:1px solid #222}
+.cmenu[open]>summary{flex:none;margin:14px 0 0 14px}
+.cmenu>.rail{flex:1;min-height:0;border:0}
 /* denúncia: a foto, denunciar e cancelar */
 .rpt{position:absolute;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:0 20px;background:rgba(0,0,0,.6)}
 .rpt[hidden]{display:none}

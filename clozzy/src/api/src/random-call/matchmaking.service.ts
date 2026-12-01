@@ -76,6 +76,11 @@ export class MatchmakingService {
     this.blocked.add(pairKey(a, b))
   }
 
+  /** Denúncia removida: o par volta a ser possível (RN-20). */
+  unblock(a: string, b: string): void {
+    this.blocked.delete(pairKey(a, b))
+  }
+
   /** Quem já espera passa a aceitar as regras relaxadas. */
   tick(): void {
     for (const queue of [this.randomQueue, this.nearbyQueue]) {

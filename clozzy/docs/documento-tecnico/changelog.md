@@ -1,6 +1,6 @@
 # Change log
 
-- Versão atual: **1.4.0**.
+- Versão atual: **1.5.0**.
 - A versão segue `MAIOR.MENOR.CORREÇÃO`.
 - Suba `MAIOR` quando o contrato quebrar.
 - Suba `MENOR` quando entrar função ou regra nova.
@@ -8,6 +8,18 @@
 - Registre cada entrega aqui, na mesma mudança do código.
 - Use a mesma versão em `src/web/package.json` e `src/api/package.json`.
 - As versões antes de 1.4.0 foram marcadas depois, pelo histórico do Git.
+
+## 1.5.0 · 2026-12-01 · Conta no topo e Denunciados
+
+- A conta fica no canto de cima, à direita, acima do seu quadro (RN-16).
+- No navegador, o menu fica oculto na chamada. Os três traços abrem o menu (RN-17).
+- Sem rosto na câmera, um aviso pede para colocar o rosto (RN-18).
+- O seu quadro vira retrato de celular, 9:16 (RN-19).
+- Configurações ganha **Denunciados**: listar e remover (RN-20).
+- Rotas novas: `GET` e `DELETE /v1/random-call/reports`.
+- Campo com foco não ganha borda (RNF-37).
+- No iPhone, a localização bloqueada mostra os passos e recarrega (EP03 RN-10).
+- O telefone de desligar, Stop e voltar fica preenchido (RNF-33).
 
 ## 1.4.0 · 2026-12-01 · Ajustes da chamada
 

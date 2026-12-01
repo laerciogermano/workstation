@@ -17,11 +17,34 @@
   background: var(--color-call-surface);
   /* a primeira linha do palco, fora do entalhe */
   --call-top: max(var(--space-2), env(safe-area-inset-top));
-  --call-row: var(--call-top);
-}
-/* com as abas Random Call · Pessoas próximas no topo, o resto desce uma linha */
-.stage[data-switch] {
+  /* a primeira linha é das abas e da conta; o resto fica embaixo */
   --call-row: calc(var(--call-top) + 34px + var(--space-3));
+}
+/* canto de cima, à direita; passa por cima das caixas do palco */
+.account {
+  position: absolute;
+  z-index: 16;
+  top: var(--call-top);
+  right: var(--space-3);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-call-surface);
+  color: var(--color-call-ink);
+  cursor: pointer;
+}
+/* o botão é pequeno; a área de toque tem 44px */
+.account::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+.account:focus-visible {
+  outline-color: var(--color-call-ink);
 }
 .hidden {
   position: absolute;
@@ -37,7 +60,7 @@
   z-index: 3;
   top: var(--call-row);
   left: var(--space-3);
-  right: calc(90px + var(--space-5));
+  right: calc(81px + var(--space-5));
   display: flex;
   flex-direction: column;
   align-items: flex-start;

@@ -3,8 +3,9 @@
   z-index: 4;
   top: var(--call-row, var(--space-3));
   right: var(--space-3);
-  width: 90px;
-  height: 120px;
+  /* retrato de celular, 16:9 em pé (RN-19) */
+  width: 81px;
+  height: 144px;
   padding: 0;
   overflow: hidden;
   border: 0;
@@ -66,18 +67,18 @@
 }
 .pip[data-large] {
   z-index: 5;
-  width: min(180px, 60%);
+  width: min(180px, 60%, 40dvh);
   height: auto;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 9 / 16;
 }
 @media (min-width: 768px) {
   .pip {
-    width: 156px;
-    height: 208px;
+    width: 144px;
+    height: 256px;
     border: 1px solid var(--color-call-line);
   }
   .pip[data-large] {
-    width: min(300px, 60%);
+    width: min(270px, 60%, 40dvh);
     height: auto;
   }
 }
@@ -86,7 +87,7 @@
   z-index: 5;
   width: var(--pip-width);
   height: auto;
-  aspect-ratio: 3 / 4;
-  top: max(0px, min(var(--call-row, var(--space-3)), calc(100% - var(--pip-width) * 4 / 3)));
+  aspect-ratio: 9 / 16;
+  top: max(0px, min(var(--call-row, var(--space-3)), calc(100% - var(--pip-width) * 16 / 9)));
   right: max(0px, min(var(--space-3), calc(100% - var(--pip-width))));
 }

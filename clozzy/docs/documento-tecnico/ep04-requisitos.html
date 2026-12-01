@@ -6,6 +6,7 @@
   <li><b>RF-04</b> Com câmera desligada pelo usuário (<code>isCameraOff</code>), mantenha o preto do EP02. Não rode o detector.</li>
   <li><b>RF-05</b> O áudio não muda com a detecção.</li>
   <li><b>RF-06</b> Se o detector falhar ao iniciar, mantenha o vídeo real e registre aviso no console. Não derrube a chamada.</li>
+  <li><b>RF-07</b> Enquanto a falta de rosto deixar o vídeo preto, mostre no centro: “Coloque o rosto na câmera. Sem rosto, seu vídeo fica preto.” (EP02 RN-18).</li>
 </ul>
 </section>
 
@@ -24,6 +25,7 @@
 <ul>
   <li>Câmera ligada e rosto no quadro → PiP e peer recebem o vídeo real.</li>
   <li>Nenhum rosto por 300 ms → PiP e peer recebem quadro preto.</li>
+  <li>Quadro preto por falta de rosto → o aviso aparece só para quem saiu do quadro; some quando o rosto volta.</li>
   <li>Rosto volta por 150 ms → vídeo real volta sem nova permissão de câmera.</li>
   <li>Câmera desligada pelo controle → detector não roda; quadro segue o preto do EP02.</li>
   <li>Detector indisponível → vídeo real segue; a chamada não encerra.</li>

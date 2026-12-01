@@ -39,6 +39,12 @@ export const routes: RouteObject[] = [
             lazy: async () => ({ Component: (await import('@/features/account/BadgeScreen')).BadgeScreen }),
           },
           {
+            path: '/conta/denunciados',
+            lazy: async () => ({
+              Component: (await import('@/features/random-call/ReportsScreen')).ReportsScreen,
+            }),
+          },
+          {
             path: '/conta/sair',
             lazy: async () => ({
               Component: (await import('@/features/account/AccountLifecycleScreen')).AccountLifecycleScreen,

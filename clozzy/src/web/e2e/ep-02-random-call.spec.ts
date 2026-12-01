@@ -66,7 +66,23 @@ test('F02 a F04: dois em vídeo, com a conversa na mesma tela', async ({ browser
   const { ana, rafa } = await pair(browser)
 
   for (const name of ['Pular', 'Stop', 'Denunciar']) await expect(control(ana.page, name)).toBeVisible()
-  await expect(ana.page.getByRole('navigation', { name: 'principal' })).toBeVisible()
+  // RN-17: o menu fica oculto; os três traços, no canto esquerdo, o abrem
+  const rail = ana.page.getByRole('navigation', { name: 'principal' })
+  await expect(rail).toHaveCount(0)
+  const toggle = (await control(ana.page, 'abrir menu').boundingBox())!
+  const area = (await stage(ana.page).boundingBox())!
+  expect([area.x, toggle.x - area.x <= 16, toggle.y - area.y <= 12]).toEqual([0, true, true])
+  await control(ana.page, 'abrir menu').click()
+  await expect(rail).toBeVisible()
+  await expectAccessible(ana.page)
+  await ana.page.keyboard.press('Escape')
+  await expect(rail).toHaveCount(0)
+  // a gaveta fica à esquerda; tocar fora dela fecha
+  await control(ana.page, 'abrir menu').click()
+  const drawer = (await ana.page.getByRole('dialog', { name: 'menu' }).boundingBox())!
+  expect([drawer.x, drawer.width < 300]).toEqual([0, true])
+  await ana.page.mouse.click(drawer.width + 200, 300)
+  await expect(rail).toHaveCount(0)
   await expect(ana.page.getByText('As mensagens ficam só nesta chamada.')).toBeVisible()
   await expect(control(ana.page, 'você: arraste ou use as setas para mover seu quadro')).toBeVisible()
 
@@ -176,6 +192,7 @@ test('RN-11: no celular, a Conta cobre a chamada e voltar não entra na fila de 
 
 test('RN-11: no computador, o menu abre a Conta sem encerrar; Stop depois encerra', async ({ browser }) => {
   const { ana, rafa } = await pair(browser)
+  await control(ana.page, 'abrir menu').click()
   await ana.page.getByRole('navigation', { name: 'principal' }).getByRole('link', { name: 'Configurações' }).click()
   await expect(heading(ana.page, 'Configurações')).toBeVisible()
   await expect(ana.page.getByRole('navigation', { name: 'principal' })).toHaveCount(1)
@@ -186,6 +203,47 @@ test('RN-11: no computador, o menu abre a Conta sem encerrar; Stop depois encerr
   await expectInCall(ana.page, 'Rafa')
   await control(ana.page, 'Stop').click()
   await expect(rafa.page.getByText('Procurando alguém…')).toBeVisible()
+  await leave(ana, rafa)
+})
+
+test('RN-16: a conta fica no canto de cima, acima do seu quadro', async ({ browser }) => {
+  for (const viewport of [PHONE, DESKTOP]) {
+    const { ana, rafa } = await pair(browser, viewport)
+    const area = (await stage(ana.page).boundingBox())!
+    const account = (await control(ana.page, 'configurações').boundingBox())!
+    const pip = (await control(ana.page, 'você: arraste ou use as setas para mover seu quadro').boundingBox())!
+    expect(area.x + area.width - (account.x + account.width)).toBeLessThanOrEqual(16)
+    expect(account.y - area.y).toBeLessThanOrEqual(12)
+    expect(account.y + account.height).toBeLessThanOrEqual(pip.y)
+    // RN-19: o seu quadro é um retrato de celular
+    expect(pip.height / pip.width).toBeCloseTo(16 / 9, 1)
+    await leave(ana, rafa)
+  }
+})
+
+test('RN-20: a denúncia aparece em Denunciados; remover libera o par', async ({ browser }) => {
+  test.setTimeout(90_000)
+  const { ana, rafa } = await pair(browser)
+  await control(ana.page, 'Denunciar').click()
+  await ana.page.getByRole('dialog').getByRole('button', { name: 'denunciar' }).click()
+  await expect(ana.page.getByText('Denúncia enviada')).toBeVisible()
+
+  await control(ana.page, 'configurações').click()
+  await ana.page.getByRole('link', { name: 'Denunciados' }).click()
+  await expect(heading(ana.page, 'Denunciados')).toBeVisible()
+  const photo = ana.page.getByRole('img', { name: 'foto da denúncia de Rafa' })
+  await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0)
+  await expectAccessible(ana.page)
+
+  await control(ana.page, 'remover').click()
+  await ana.page.getByRole('dialog').getByRole('button', { name: 'remover' }).click()
+  await expect(ana.page.getByText('ninguém por aqui')).toBeVisible()
+
+  await ana.page.getByRole('link', { name: 'voltar' }).click()
+  await ana.page.getByRole('navigation', { name: 'principal' }).getByRole('link', { name: 'Random Call' }).click()
+  // a permissão não ficou guardada neste navegador: a caixa volta
+  await join(ana)
+  await expectInCall(ana.page, 'Rafa', REPEAT_TIMEOUT)
   await leave(ana, rafa)
 })
 
@@ -220,10 +278,10 @@ test('RN-13: o quadro cresce pelo canto até caber no palco e volta ao original'
 
     await drag(-120, 0)
     await expect.poll(async () => Math.round((await box()).width)).toBe(Math.round(normal.width + 120))
-    // a borda direita fica parada e o formato segue 3:4
+    // a borda direita fica parada e o formato segue 9:16
     const grown = await box()
     expect(Math.round(grown.x + grown.width)).toBe(Math.round(normal.x + normal.width))
-    expect(grown.height / grown.width).toBeCloseTo(4 / 3, 1)
+    expect(grown.height / grown.width).toBeCloseTo(16 / 9, 1)
 
     // até o canto de baixo da janela: o Firefox do teste não entrega o mouse fora dela
     const area = (await stage(page).boundingBox())!
@@ -276,7 +334,7 @@ test('RN-14: abas no topo, tempo sob o perfil, botões na ordem e com texto bran
       .evaluateAll((all) => all.map((el) => el.getAttribute('aria-label') ?? el.textContent))
     expect(names).toEqual(
       isPhone
-        ? ['denunciar', 'configurações', 'inverter', 'câmera', 'mudo', 'curtir', 'desligar', 'pular']
+        ? ['denunciar', 'inverter', 'câmera', 'mudo', 'curtir', 'desligar', 'pular']
         : ['Denunciar', 'Stop', 'Curtir', 'Pular'],
     )
 
@@ -284,7 +342,11 @@ test('RN-14: abas no topo, tempo sob o perfil, botões na ordem e com texto bran
     expect(await paint(control(page, stop))).toEqual([RED, WHITE])
     expect((await paint(control(page, next)))[1]).toBe(WHITE)
     await expect(control(page, stop).locator('[data-icon]')).toHaveAttribute('data-icon', 'phone')
+    // desligar e voltar: telefone preenchido
+    const glyph = (name: string) => control(page, name).locator('svg')
+    await expect(glyph(stop)).not.toHaveCSS('fill', 'none')
     await control(page, stop).click()
+    await expect(glyph(resume)).not.toHaveCSS('fill', 'none')
     expect(await paint(control(page, resume))).toEqual([GREEN, WHITE])
     await expect(control(page, resume).locator('[data-icon]')).toHaveAttribute('data-icon', 'phone')
     await leave(ana, rafa)
@@ -322,21 +384,19 @@ test('RNF-30: no tema Claro a chamada fica preta; as caixas seguem o tema', asyn
     expect(await seen(stage(page))).toBe(BLACK)
     expect(await seen(chat(page).getByRole('log'))).toBe(BLACK)
     if (viewport === DESKTOP) {
+      await control(page, 'abrir menu').click()
       const menu = page.getByRole('navigation', { name: 'principal' })
       expect(await seen(menu)).toBe(BLACK)
       // o logo é o de fundo escuro
       await expect(menu.locator('img:visible')).toHaveAttribute('src', /logo-escuro/)
+      await control(page, 'fechar menu').click()
     }
     await control(page, 'Denunciar').or(control(page, 'denunciar')).first().click()
     expect(await background(page.getByRole('dialog'))).toBe('rgb(242, 242, 242)')
     await page.getByRole('button', { name: 'cancelar' }).click()
 
     // fora da chamada o tema Claro continua
-    if (viewport === DESKTOP) {
-      await page.getByRole('navigation', { name: 'principal' }).getByRole('link', { name: 'Configurações' }).click()
-    } else {
-      await control(page, 'configurações').click()
-    }
+    await control(page, 'configurações').click()
     await expect(heading(page, 'Configurações')).toBeVisible()
     expect(await seen(heading(page, 'Configurações'))).toBe(WHITE)
     expect(await background(page.locator('body'))).toBe(WHITE)

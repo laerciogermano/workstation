@@ -19,6 +19,7 @@
   <h2><span>1</span>Design hi-fi</h2>
   <ul>
     <li>Protótipo navegável do EP02, em celular e navegador, nos temas Preto e Branco preto.</li>
+    <li>No navegador, os três traços abrem o menu por cima da chamada. A conta fica no canto de cima, à direita.</li>
     <li>Toque em uma tela para navegar. <kbd>←</kbd> <kbd>→</kbd> trocam a tela. <kbd>Esc</kbd> fecha.</li>
     <li>O fundo da chamada fica preto nos dois temas, no celular e no navegador. O menu e a conversa também ficam pretos. As caixas de permissão, de localização e de denúncia seguem o tema.</li>
     <li>Foto no chat, emoji, áudio e seguir são de épicos posteriores. No EP02 o toque avisa onde continua.</li>
@@ -125,8 +126,8 @@ flowchart LR
       <tr><td><code>MatchmakingService</code></td><td>Fila em memória e as regras de pareamento. Puro, sem I/O</td><td>Abre socket nem lê o banco no meio do <code>pick</code></td></tr>
       <tr><td><code>MatchRegistry</code></td><td>Pares ativos, pares recentes e o tempo de 8 s</td><td>Persiste a chamada</td></tr>
       <tr><td><code>IceService</code></td><td>STUN e credencial TURN de 1 h. Porta trocável</td><td>Encaminha mídia</td></tr>
-      <tr><td><code>ReportsController</code></td><td><code>POST /v1/random-call/reports</code></td><td>Mostra fila de moderação</td></tr>
-      <tr><td><code>ReportsService</code></td><td>Grava a denúncia, a captura e a lista de quem nunca mais se encontra</td><td>Analisa o vídeo ao vivo</td></tr>
+      <tr><td><code>ReportsController</code></td><td><code>POST</code> · <code>GET</code> · <code>DELETE /v1/random-call/reports</code></td><td>Mostra fila de moderação</td></tr>
+      <tr><td><code>ReportsService</code></td><td>Grava, lista e remove a denúncia; guarda a captura e a lista de exclusão</td><td>Analisa o vídeo ao vivo</td></tr>
     </tbody>
   </table>
   {{plano:Componentes}}
@@ -171,14 +172,25 @@ flowchart LR
     <li><code>frame</code> é opcional: um quadro do vídeo remoto, JPEG ou WebP, até 2 MiB. A API tira o EXIF e grava no armazenamento. A linha guarda <code>evidence_key</code>.</li>
     <li>Sucesso: <code>201</code> com <code>{ id }</code>. A chamada encerra para os dois com <code>match.ended</code> e <code>reason: reported</code>.</li>
   </ul>
+  <h3>Lista de denunciados</h3>
+  <ul>
+    <li><code>GET /v1/random-call/reports</code> responde <code>200</code> com <code>[{ id, createdAt, displayName, photoUrl }]</code>. <code>displayName</code> e <code>photoUrl</code> aceitam nulo.</li>
+    <li>Só as denúncias da conta autenticada. Ordem: da mais nova para a mais antiga. Máximo: 100.</li>
+    <li><code>photoUrl</code> é URL assinada, válida por 1 h. A resposta usa <code>Cache-Control: no-store</code>.</li>
+    <li><code>DELETE /v1/random-call/reports/{id}</code> responde <code>204</code>. Apaga a linha e a foto.</li>
+    <li>As duas rotas funcionam com <code>RANDOM_CALL_ENABLED=false</code>: a pessoa sempre administra os próprios registros.</li>
+  </ul>
+
+  <h3>Erros</h3>
   <table>
     <thead><tr><th>HTTP</th><th><code>code</code></th><th>Quando</th></tr></thead>
     <tbody>
-      <tr><td>400</td><td><code>validation_error</code></td><td>Corpo inválido, <code>signal</code> acima de 16 KB ou texto de chat acima de 500</td></tr>
+      <tr><td>400</td><td><code>validation_error</code></td><td>Corpo inválido, <code>id</code> de denúncia fora de UUID, <code>signal</code> acima de 16 KB ou texto de chat acima de 500</td></tr>
       <tr><td>401</td><td><code>unauthorized</code></td><td>Socket ou REST sem sessão válida</td></tr>
       <tr><td>403</td><td><code>forbidden</code></td><td>Denúncia de quem não estava no par, ou depois de 10 min</td></tr>
       <tr><td>403</td><td><code>random_call_disabled</code></td><td><code>RANDOM_CALL_ENABLED=false</code></td></tr>
       <tr><td>404</td><td><code>match_not_found</code></td><td><code>matchId</code> desconhecido</td></tr>
+      <tr><td>404</td><td><code>report_not_found</code></td><td>Denúncia inexistente ou de outra conta</td></tr>
       <tr><td>409</td><td><code>not_in_call</code></td><td><code>call.skip</code>, <code>call.stop</code> ou <code>signal</code> sem par ativo</td></tr>
       <tr><td>413</td><td><code>payload_too_large</code></td><td>Quadro acima de 2 MiB</td></tr>
       <tr><td>415</td><td><code>unsupported_media_type</code></td><td>Quadro fora de JPEG e WebP</td></tr>
@@ -299,6 +311,25 @@ sequenceDiagram
   S-->>B: match.ended (reported)
   Note over DB: os dois entram na exclusão um do outro
 </pre>
+
+  <h3>Remover denúncia</h3>
+<pre class="mermaid">
+sequenceDiagram
+  actor A as Web A
+  participant Rep as Reports
+  participant DB as Postgres
+  participant St as Storage
+  participant M as Matchmaking
+  A->>Rep: DELETE /v1/random-call/reports/{id}
+  Rep->>DB: busca por id e reporter_id
+  Rep->>DB: delete
+  Rep->>St: apaga a foto
+  Rep->>DB: sobrou denúncia entre os dois?
+  opt não sobrou
+    Rep->>M: unblock
+  end
+  Rep-->>A: 204
+</pre>
 </section>
 
 <section id="modelagem">
@@ -349,7 +380,7 @@ classDiagram
     <thead><tr><th>Coluna</th><th>Regra</th></tr></thead>
     <tbody>
       <tr><td><code>id</code></td><td><code>bigint</code> gerado. Uso interno.</td></tr>
-      <tr><td><code>public_id</code></td><td>UUID único. É o <code>id</code> da resposta <code>201</code>.</td></tr>
+      <tr><td><code>public_id</code></td><td>UUID único. É o <code>id</code> da resposta <code>201</code>, da lista e da remoção.</td></tr>
       <tr><td><code>match_id</code></td><td>UUID do par. Índice para achar a denúncia daquela chamada.</td></tr>
       <tr><td><code>reporter_id</code> · <code>reported_id</code></td><td>Contas do EP01. Os dois são obrigatórios e diferentes.</td></tr>
       <tr><td><code>reason</code></td><td>Texto até 280 caracteres.</td></tr>
@@ -381,6 +412,7 @@ select reporter_id
   <ul>
     <li>Índice em <code>reporter_id</code> e índice em <code>reported_id</code>.</li>
     <li>Quem denunciou e quem foi denunciado ficam de fora um do outro.</li>
+    <li>A remoção (RN-20) apaga a linha. Sem outra linha entre os dois, o par volta a ser possível.</li>
   </ul>
 
   <h3>No navegador</h3>
@@ -409,7 +441,7 @@ select reporter_id
     <li><b>RN-01</b> A chamada é 1 a 1. A mídia vai de navegador a navegador.</li>
     <li><b>RN-02</b> A pessoa só entra na fila depois de liberar câmera e microfone.</li>
     <li><b>RN-03</b> A própria conta nunca forma par consigo. Duas abas contam como uma conta: a conexão nova fica, a antiga cai.</li>
-    <li><b>RN-04</b> Quem denunciou ou foi denunciado não se encontra de novo.</li>
+    <li><b>RN-04</b> Quem denunciou ou foi denunciado não se encontra de novo, enquanto a denúncia existir (RN-20).</li>
     <li><b>RN-05</b> A mesma região (UF do IP) tem preferência. Depois de 2 s, qualquer região serve.</li>
     <li><b>RN-06</b> Um par recém-visto espera 10 s para se repetir, e fica bloqueado por 10 min enquanto houver outra opção.</li>
     <li><b>RN-07</b> Pular devolve as duas pessoas à fila. Parar tira quem parou da fila e devolve a outra.</li>
@@ -418,17 +450,23 @@ select reporter_id
     <li><b>RN-10</b> A caixa de permissão só aparece se a pessoa ainda não liberou câmera e microfone. Com ambos já liberados neste navegador, a caixa não aparece de novo. Ela só volta se a permissão faltar ou tiver sido recusada.</li>
     <li><b>RN-11</b> Abrir Conta / Configurações durante a chamada não encerra vídeo, áudio, socket nem chat. A UI de Conta fica sobre a chamada. Encerrar só com stop, skip, denúncia, fim do par ou logout / desativar / excluir.</li>
     <li><b>RN-12</b> A pessoa pode aumentar o quadro da própria câmera (PiP “você”) durante a chamada. O aumento altera só o tamanho local do PiP. O vídeo enviado ao par não muda. Um novo toque devolve o tamanho normal. O estado do tamanho fica só na memória da visita.</li>
-    <li><b>RN-13</b> A pessoa escolhe qualquer tamanho para o próprio quadro. O mínimo é o tamanho original. O máximo é o que cabe no palco. O formato continua 3:4. Formas: puxar o canto inferior esquerdo, abrir ou fechar dois dedos, ou as teclas <code>+</code> e <code>−</code>. Um toque no quadro redimensionado volta ao original; a tecla <code>0</code> também.</li>
+    <li><b>RN-13</b> A pessoa escolhe qualquer tamanho para o próprio quadro. O mínimo é o tamanho original. O máximo é o que cabe no palco. O formato continua 9:16 (RN-19). Formas: puxar o canto inferior esquerdo, abrir ou fechar dois dedos, ou as teclas <code>+</code> e <code>−</code>. Um toque no quadro redimensionado volta ao original; a tecla <code>0</code> também.</li>
     <li><b>RN-14</b> Posição dos itens da chamada:
       <ul>
         <li>As abas <b>Random Call</b> · <b>Pessoas próximas</b> ficam no topo, no centro, em tamanho pequeno.</li>
         <li>O tempo da chamada fica embaixo do perfil da pessoa. No celular, sobre o vídeo; no navegador, em cima da conversa.</li>
-        <li>Coluna do celular, de cima para baixo: denunciar, configurações, inverter, câmera, mudo, curtir, desligar, pular.</li>
+        <li>Coluna do celular, de cima para baixo: denunciar, inverter, câmera, mudo, curtir, desligar, pular.</li>
+        <li><b>Configurações</b> fica fora da coluna e da barra (RN-16).</li>
         <li>Barra do navegador, da esquerda para a direita: Denunciar, Stop, Curtir, Pular.</li>
         <li>Curtir segue o EP05 e só aparece com par.</li>
       </ul>
     </li>
     <li><b>RN-15</b> O toque em <b>denunciar</b> tira uma foto do vídeo da outra pessoa e toca o som de tirar foto. A caixa mostra essa foto com <b>denunciar</b> e <b>cancelar</b>. <b>Cancelar</b> descarta a foto e a chamada continua. <b>Denunciar</b> envia essa mesma foto. A foto é a do momento do toque, mesmo que a pessoa saia com a caixa aberta. Sem imagem no toque, a caixa avisa “Sem imagem da pessoa nesta hora.” e a denúncia segue sem foto.</li>
+    <li><b>RN-16</b> O botão <b>configurações</b> (ícone de conta) fica no canto de cima, à direita, acima do quadro “você”. Vale no celular e no navegador. Ele continua ativo com a caixa de permissão ou de localização aberta.</li>
+    <li><b>RN-17</b> No navegador, o menu fica oculto na Random Call. O botão de três traços fica no canto de cima, à esquerda, e abre o menu por cima da chamada. Fecham o menu: tocar num item, tocar fora, a tecla <code>Esc</code> e os três traços. O menu não encerra a chamada. Com a Conta aberta, o menu volta a ficar ao lado.</li>
+    <li><b>RN-18</b> Quando a falta de rosto deixa o seu vídeo preto (EP04), a chamada mostra no centro: “Coloque o rosto na câmera. Sem rosto, seu vídeo fica preto.” O aviso vale na fila e com par. Ele some quando o rosto volta. Ele não aparece com a câmera desligada pela pessoa nem com uma caixa aberta.</li>
+    <li><b>RN-19</b> O quadro “você” é um retrato de celular, 9:16: 81 × 144 no celular e 144 × 256 no navegador. O vídeo enviado ao par não muda.</li>
+    <li><b>RN-20</b> <b>Configurações → Denunciados</b> lista quem a própria conta denunciou: foto da denúncia, nome atual e data, da mais nova para a mais antiga, até 100 itens. Ninguém vê a denúncia de outra conta. <b>Remover</b> pede confirmação, apaga a denúncia e a foto, sem volta. Os dois só voltam a se encontrar se não existir outra denúncia entre eles, de qualquer lado. Quem já esperava na fila aplica a mudança na próxima entrada.</li>
   </ul>
 
   <h3>F01 — Entrada com permissão</h3>
@@ -450,9 +488,12 @@ select reporter_id
     <li>O vídeo remoto ocupa a altura máxima. O quadro “você” é um PiP lateral e arrastável.</li>
     <li>Toque no PiP “você” aumenta o quadro. Novo toque volta ao tamanho normal. O aumento é só local; o par não vê mudança de enquadramento.</li>
     <li>O canto inferior esquerdo do PiP muda o tamanho livremente (RN-13). O nome “você” fica no canto direito.</li>
-    <li>No celular a tela é cheia, sem menu embaixo. No navegador: menu, palco e chat.</li>
+    <li>No celular a tela é cheia, sem menu embaixo. No navegador: palco e chat; o menu abre pelos três traços (RN-17).</li>
+    <li>O botão de conta fica no canto de cima, à direita (RN-16). O quadro “você” fica abaixo dele, em 9:16 (RN-19).</li>
+    <li>Sem rosto na câmera, o aviso aparece no centro (RN-18).</li>
     <li>Cabeçalho do par: foto, nome e cidade. O relógio fica embaixo do cabeçalho e corre (RN-14).</li>
-    <li>Controles do celular, em ordem: <b>denunciar</b>, <b>configurações</b>, <b>inverter</b>, <b>câmera</b>, <b>mudo</b>, <b>desligar</b> e <b>pular</b>. <b>Configurações</b> abre a conta do EP01 sem encerrar a chamada (RN-11).</li>
+    <li>Controles do celular, em ordem: <b>denunciar</b>, <b>inverter</b>, <b>câmera</b>, <b>mudo</b>, <b>desligar</b> e <b>pular</b>.</li>
+    <li><b>Configurações</b> abre a conta do EP01 sem encerrar a chamada (RN-11).</li>
     <li>No navegador a barra é <b>Denunciar</b>, <b>Stop</b> e <b>Pular</b>.</li>
     <li>Cores e ícones dos botões seguem o RNF-33.</li>
     <li><b>Pular</b> avisa “Nova pessoa na chamada”.</li>
@@ -493,6 +534,16 @@ select reporter_id
     <li>Falha no envio mantém a caixa e avisa “Não deu para enviar a denúncia. Tente de novo.”</li>
   </ul>
 
+  <h3>F07 — Denunciados</h3>
+  <ul>
+    <li>Entrada: <b>Configurações → Denunciados</b>, rota <code>/conta/denunciados</code> (RN-20).</li>
+    <li>Cada linha mostra a foto, o nome (ou “Sem nome”), a data e <b>remover</b>. Sem foto, a linha mostra “sem foto”.</li>
+    <li><b>Remover</b> abre “Remover denúncia?” com o texto “A foto é apagada e vocês podem se encontrar de novo.”</li>
+    <li><b>Remover</b> na caixa apaga e avisa “Denúncia removida”.</li>
+    <li>Falha mantém a caixa e avisa “Não deu para remover a denúncia. Tente de novo.”</li>
+    <li>Lista vazia: “ninguém por aqui”.</li>
+  </ul>
+
   <h3>Conflitos</h3>
   <ul>
     <li><b>C-01</b> Resolvido: o hi-fi mostra a denúncia na própria chamada, com a foto. O envio é <code>POST /v1/random-call/reports</code>.</li>
@@ -520,7 +571,7 @@ select reporter_id
 </section>
 
 <section id="bdd">
-  <h2><span>3.7</span>BDD · F01 a F05 do hi-fi</h2>
+  <h2><span>3.7</span>BDD · F01 a F07</h2>
   <ul>
     <li>Um bloco por função do hi-fi. Telas, textos e botões do hi-fi no EP02.</li>
     <li>Fila, tempos e erros que o hi-fi não desenha ficam no aceite da API, abaixo, e nos contratos (3.2).</li>
@@ -591,7 +642,8 @@ Cenário: celular sem menu
 
 Cenário: navegador com chat ao lado
   Dado a chamada no navegador
-  Então vejo o menu, o vídeo e o chat
+  Então vejo o vídeo e o chat
+  E não vejo o menu
   E vejo "As mensagens ficam só nesta chamada."</code></pre>
 
   <h3>F03 · Mensagens do par</h3>
@@ -670,6 +722,60 @@ Cenário: tema claro no iOS
   Então a tela fica preta também em cima e embaixo
   E só a caixa aberta usa o tema claro</code></pre>
 
+  <h3>Conta, menu, quadro e campo</h3>
+<pre><code>Cenário: conta no topo
+  Dado que estou na chamada
+  Então vejo "configurações" no canto de cima, à direita, acima do quadro "você"
+  E a coluna de controles não tem "configurações"
+
+Cenário: menu oculto no navegador
+  Dado a chamada no navegador
+  Quando toco nos três traços no canto de cima, à esquerda
+  Então o menu abre por cima da chamada
+  Quando toco fora do menu
+  Então o menu fecha e a chamada continua
+
+Cenário: aviso de rosto
+  Dado que o meu rosto saiu da câmera
+  Então o meu vídeo fica preto
+  E vejo "Coloque o rosto na câmera. Sem rosto, seu vídeo fica preto."
+  Quando o rosto volta
+  Então o aviso some
+
+Cenário: quadro em retrato
+  Dado que estou na chamada
+  Então o quadro "você" tem a proporção 9:16
+
+Cenário: campo sem borda
+  Quando toco no campo de mensagem
+  Então o campo não ganha borda nem contorno
+
+Cenário: telefone preenchido
+  Dado que estou na chamada
+  Então o telefone de "desligar", "Stop" e "voltar" é preenchido</code></pre>
+
+  <h3>F07 · Denunciados</h3>
+<pre><code>Cenário: ver os denunciados
+  Dado que denunciei uma pessoa
+  Quando abro Configurações e toco em "Denunciados"
+  Então vejo a foto, o nome e a data
+
+Cenário: não ver as denúncias dos outros
+  Dado que outra pessoa me denunciou
+  Quando abro "Denunciados"
+  Então essa denúncia não aparece
+
+Cenário: remover
+  Quando toco em "remover" e confirmo
+  Então vejo "Denúncia removida"
+  E a foto é apagada
+  E posso encontrar essa pessoa de novo
+
+Cenário: outra denúncia entre os dois
+  Dado que a outra pessoa também me denunciou
+  Quando removo a minha denúncia
+  Então não nos encontramos de novo</code></pre>
+
   <h3>Aceite da API</h3>
   {{plano:BDDs}}
 </section>
@@ -730,6 +836,9 @@ Cenário: tema claro no iOS
     <li>Aceite denúncia só de quem está no <code>matchId</code>, até 10 min depois.</li>
     <li>Grave o quadro sem EXIF. Guarde a chave, não o binário, na linha.</li>
     <li>A denúncia encerra os dois na hora e os coloca na exclusão mútua.</li>
+    <li>Liste e apague só com <code>reporter_id</code> da sessão. Responda <code>404</code> para a denúncia de outra conta.</li>
+    <li>Ao remover, apague a foto e só libere o par sem outra denúncia entre os dois.</li>
+    <li>A remoção apaga a evidência. Antes de abrir ao público, a fila de análise precisa guardar a própria cópia (RNF-17).</li>
     <li>Em P2P um lado consegue ver o IP do outro. <code>RANDOM_CALL_ICE_POLICY=relay</code> força o TURN quando essa decisão estiver tomada. Homologação começa com <code>all</code>.</li>
     <li>Não abra o Random Call ao público sem a aferição de idade (EP32) e sem fila para ler as denúncias.</li>
     <li>Credencial TURN dura 1 h, nasce no servidor e não vai para o repositório. <code>TURN_SECRET</code> fica só na API e no coturn.</li>
@@ -743,6 +852,10 @@ Cenário: tema claro no iOS
     <li>Aba oculta por 10 s sai da fila, para não parear com alguém que não está olhando.</li>
     <li><code>CallHost</code> permanece montado ao abrir Conta. Conta é overlay; <code>CallMiniBadge</code> volta à <code>/</code>.</li>
     <li>Logout / desativar / excluir desmonta o host e encerra a chamada.</li>
+    <li>Use <code>dialog</code> modal para a gaveta do menu. Remova a gaveta quando a Conta cobrir a chamada.</li>
+    <li>Mostre o aviso de rosto quando o stream enviado for diferente do stream da câmera.</li>
+    <li>Não guarde a lista de denunciados depois da tela (<code>gcTime: 0</code>).</li>
+    <li>Não ponha contorno em campo com foco.</li>
     <li><code>RandomCallScreen</code> compõe. <code>VideoStage</code>, <code>SelfPip</code>, <code>SessionChat</code> e <code>CallControls</code> recebem dados por props.</li>
     <li>O PiP guarda a posição e o tamanho só na memória da visita.</li>
     <li>Toque o som dentro do toque, antes de qualquer <code>await</code>: o iOS só libera o áudio assim.</li>

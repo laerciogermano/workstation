@@ -7,8 +7,9 @@ export function useScreenTitle(title: string | null) {
     if (title === null) return
     const { name } = getBrand()
     document.title = title ? `${title} · ${name}` : name
-    const heading = document.querySelector('h1, h2')
-    if (!(heading instanceof HTMLElement)) return
+    // o que está coberto (a chamada sob a Conta) fica `inert` e não recebe o foco
+    const heading = [...document.querySelectorAll<HTMLElement>('h1, h2')].find((item) => !item.closest('[inert]'))
+    if (!heading) return
     heading.tabIndex = -1
     heading.focus()
   }, [title])

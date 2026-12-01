@@ -1,0 +1,20 @@
+.notice {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  text-align: left;
+  background: var(--color-surface-2);
+}
+.info {
+  color: var(--color-ink);
+}
+.error {
+  border-color: var(--color-line);
+  color: var(--color-title);
+}
+.body {
+  font: var(--type-support);
+}

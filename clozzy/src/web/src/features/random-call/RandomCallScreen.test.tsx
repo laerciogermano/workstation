@@ -5,14 +5,18 @@ import {
   calls,
   connectPeer,
   endMatch,
+  faceWatch,
+  fakeLocation,
   fakeMedia,
+  found,
   peer,
   receiveMatch,
   receiveMessage,
   signaling,
 } from '@/test/call'
 import { renderApp } from '@/test/render'
-import { problem, server } from '@/test/server'
+import { noContent, problem, server } from '@/test/server'
+import { LOCATION_REFRESH_MS } from './useGeolocation'
 import { HIDDEN_LEAVE_MS, REPORT_REASON, RESTART_ICE_DELAY_MS, SOCKET_GRACE_MS } from './useRandomCall'
 
 let phoneQuery: typeof window.matchMedia
@@ -105,6 +109,28 @@ describe('F01 · permissão', () => {
     expect(signaling().join).toHaveBeenCalledTimes(1)
     expect(screen.queryByRole('heading', { name: 'libere câmera e microfone' })).toBeNull()
     expect(screen.getByText('você')).toBeTruthy()
+  })
+
+  test('RN-12: tocar no seu quadro aumenta; tocar de novo volta; arrastar não muda o tamanho', async () => {
+    await enterCall()
+    const pip = screen.getByRole('button', { name: /você: arraste/ })
+    pip.setPointerCapture = () => {}
+    expect(pip.getAttribute('aria-pressed')).toBe('false')
+    fireEvent.click(pip)
+    expect(pip.getAttribute('aria-pressed')).toBe('true')
+    fireEvent.click(pip)
+    expect(pip.getAttribute('aria-pressed')).toBe('false')
+
+    fireEvent.pointerDown(pip, { clientX: 100, clientY: 100 })
+    fireEvent.pointerMove(pip, { clientX: 40, clientY: 160 })
+    fireEvent.pointerUp(pip)
+    fireEvent.click(pip)
+    expect(pip.getAttribute('aria-pressed')).toBe('false')
+    // o toque seguinte volta a valer
+    fireEvent.click(pip)
+    expect(pip.getAttribute('aria-pressed')).toBe('true')
+    // nada muda no vídeo enviado
+    expect(peer().replaceVideoTrack).not.toHaveBeenCalled()
   })
 
   test('Permitir pede um aparelho de cada vez, sem repetir', async () => {
@@ -234,14 +260,14 @@ describe('F02 · chamada', () => {
     expect(tracks.find((track) => track.kind === 'video')?.stop).not.toHaveBeenCalled()
   })
 
-  test('configurações sai da tela, fecha o socket e para as trilhas', async () => {
-    const { router, tracks } = await enterCall()
+  test('configurações sem par encerra: fecha o socket e para as trilhas', async () => {
+    const { router, tracks } = await enterQueue()
     press('configurações')
     await screen.findByRole('heading', { name: 'Configurações' })
     expect(router.state.location.pathname).toBe('/conta')
     expect(signaling().close).toHaveBeenCalled()
-    expect(peer().close).toHaveBeenCalled()
     for (const track of tracks) expect(track.stop).toHaveBeenCalled()
+    expect(screen.queryByRole('link', { name: /em chamada/ })).toBeNull()
   })
 
   test('em disconnected, renegocia uma vez depois de 3 s', async () => {
@@ -430,5 +456,279 @@ describe('F05 · menu do +', () => {
     await enterCall()
     expect(screen.queryByRole('button', { name: /áudio|emoji/i })).toBeNull()
     expect(screen.getByRole('textbox', { name: 'Mensagem' }).getAttribute('placeholder')).toBe('mensagem')
+  })
+})
+
+describe('RN-11 · Conta durante a chamada', () => {
+  const openSettings = async () => {
+    press('configurações')
+    await screen.findByRole('heading', { name: 'Configurações' })
+  }
+
+  test('a Conta cobre a chamada: socket, par, câmera e mensagens continuam', async () => {
+    const view = await enterCall()
+    receiveMessage('oi')
+    await openSettings()
+    expect(view.router.state.location.pathname).toBe('/conta')
+    expect(signaling().close).not.toHaveBeenCalled()
+    expect(peer().close).not.toHaveBeenCalled()
+    for (const track of view.tracks) expect(track.stop).not.toHaveBeenCalled()
+    expect(screen.getByRole('region', { name: 'chamada' }).closest('[inert]')).toBeTruthy()
+    expect(document.activeElement?.textContent).toBe('Configurações')
+
+    receiveMessage('ainda aqui')
+    fireEvent.click(screen.getByRole('link', { name: /em chamada/ }))
+    await screen.findByText('ainda aqui')
+    await waitFor(() => expect(view.router.state.location.pathname).toBe('/'))
+    expect(screen.getByRole('region', { name: 'chamada' }).closest('[inert]')).toBeNull()
+    expect(screen.getByText('oi')).toBeTruthy()
+    expect(signaling().join).toHaveBeenCalledTimes(1)
+    expect(calls.signalings).toHaveLength(1)
+    expect(view.getUserMedia).toHaveBeenCalledTimes(1)
+    expect(document.title).toContain('Random Call')
+  })
+
+  test('se o par acaba com a Conta aberta, a chamada se encerra sem voltar à fila', async () => {
+    const { tracks } = await enterCall()
+    await openSettings()
+    endMatch()
+    await waitFor(() => expect(signaling().close).toHaveBeenCalled())
+    expect(signaling().join).toHaveBeenCalledTimes(1)
+    for (const track of tracks) expect(track.stop).toHaveBeenCalled()
+    expect(screen.queryByRole('link', { name: /em chamada/ })).toBeNull()
+  })
+
+  test('sair da conta encerra a chamada', async () => {
+    server.use(http.delete('*/v1/sessions/current', () => noContent()))
+    const { router, tracks } = await enterCall()
+    await openSettings()
+    await act(() => router.navigate('/conta/sair'))
+    fireEvent.click(await screen.findByRole('button', { name: 'Sair deste aparelho' }))
+    await waitFor(() => expect(signaling().close).toHaveBeenCalled())
+    expect(peer().close).toHaveBeenCalled()
+    for (const track of tracks) expect(track.stop).toHaveBeenCalled()
+  })
+})
+
+describe('EP03 · Pessoas próximas', () => {
+  const choose = (name: string) => press(name)
+  const lastJoin = () => (signaling().join.mock.calls as unknown[][]).at(-1)?.[0]
+  const NEARBY = { mode: 'nearby', lat: -25.4284, lng: -49.2733 }
+
+  test('só pede a localização ao entrar no modo, e entra na fila com ela', async () => {
+    const location = fakeLocation()
+    await enterQueue()
+    expect(location.getCurrentPosition).not.toHaveBeenCalled()
+    expect(lastJoin()).toBeUndefined()
+
+    choose('Pessoas próximas')
+    await screen.findByText('Procurando alguém por perto…')
+    expect(signaling().leave).toHaveBeenCalled()
+    await waitFor(() => expect(lastJoin()).toEqual(NEARBY))
+    expect(screen.getByRole('button', { name: 'Pessoas próximas' }).getAttribute('aria-pressed')).toBe('true')
+  })
+
+  test('sem permissão, mostra como liberar e não entra na fila', async () => {
+    const location = fakeLocation({ code: 1 })
+    await enterQueue()
+    choose('Pessoas próximas')
+    expect((await screen.findByRole('alert')).textContent).toContain('Localização bloqueada')
+    expect(signaling().join).toHaveBeenCalledTimes(1)
+
+    location.answer = { lat: -25.4284, lng: -49.2733 }
+    press('Tentar de novo')
+    await waitFor(() => expect(lastJoin()).toEqual(NEARBY))
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  test.each([2, 3] as const)('GPS sem resposta (código %i): mensagem e saída para o Random Call', async (code) => {
+    fakeLocation({ code })
+    await enterQueue()
+    choose('Pessoas próximas')
+    expect((await screen.findByRole('alert')).textContent).toContain('Não deu para achar sua localização')
+    press('Voltar ao Random Call')
+    await screen.findByText('Procurando alguém…')
+    expect(lastJoin()).toBeUndefined()
+    expect(signaling().join).toHaveBeenCalledTimes(2)
+  })
+
+  test('na fila, renova a posição a cada 60 s; com par, não', async () => {
+    const location = fakeLocation()
+    await enterQueue()
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    choose('Pessoas próximas')
+    await waitFor(() => expect(lastJoin()).toEqual(NEARBY))
+
+    location.answer = { lat: -25.5, lng: -49.3 }
+    await act(() => vi.advanceTimersByTimeAsync(LOCATION_REFRESH_MS))
+    expect(lastJoin()).toEqual({ mode: 'nearby', lat: -25.5, lng: -49.3, refresh: true })
+
+    const joins = signaling().join.mock.calls.length
+    receiveMatch({ distanceM: 800 })
+    location.answer = { lat: -25.6, lng: -49.4 }
+    await act(() => vi.advanceTimersByTimeAsync(LOCATION_REFRESH_MS))
+    expect(signaling().join).toHaveBeenCalledTimes(joins)
+    // o próximo par usa a posição mais nova
+    endMatch()
+    expect(lastJoin()).toEqual({ mode: 'nearby', lat: -25.6, lng: -49.4 })
+  })
+
+  test.each([
+    [0, 'Curitiba · perto'],
+    [800, 'Curitiba · 800 m'],
+    [1_200, 'Curitiba · 1,2 km'],
+  ])('o cabeçalho mostra a distância %i como "%s"', async (distanceM, text) => {
+    fakeLocation()
+    await enterQueue()
+    choose('Pessoas próximas')
+    await waitFor(() => expect(lastJoin()).toEqual(NEARBY))
+    receiveMatch({ distanceM })
+    expect(screen.getByText(text)).toBeTruthy()
+  })
+
+  test('trocar de modo encerra o par; o par atrasado da outra fila é recusado', async () => {
+    fakeLocation()
+    await enterCall()
+    choose('Pessoas próximas')
+    expect(signaling().stop).toHaveBeenCalledWith('match-1')
+    expect(peer().close).toHaveBeenCalled()
+    await waitFor(() => expect(lastJoin()).toEqual(NEARBY))
+    receiveMatch({ matchId: 'atrasado' })
+    expect(signaling().stop).toHaveBeenCalledWith('atrasado')
+    expect(calls.peers).toHaveLength(1)
+  })
+
+  test('desligado na API: a entrada some e volta o Random Call', async () => {
+    fakeLocation()
+    await enterQueue()
+    signaling().join.mockResolvedValueOnce('nearby_disabled')
+    choose('Pessoas próximas')
+    await screen.findByText('Procurando alguém…')
+    expect(screen.queryByRole('group', { name: 'quem encontrar' })).toBeNull()
+    await waitFor(() => expect(lastJoin()).toBeUndefined())
+  })
+})
+
+describe('EP04 · gate de rosto na chamada', () => {
+  const peerStream = () => (peer().options as { stream: MediaStream }).stream
+
+  test('sem rosto o par recebe o preto; com rosto volta a câmera, sem novo getUserMedia', async () => {
+    const { getUserMedia, tracks } = await enterCall()
+    const camera = tracks.find((track) => track.kind === 'video')
+    faceWatch().see(false)
+    await waitFor(() => expect(peer().replaceVideoTrack).toHaveBeenLastCalledWith(calls.covers[0]?.track))
+    faceWatch().see(true)
+    await waitFor(() => expect(peer().replaceVideoTrack).toHaveBeenLastCalledWith(camera))
+    expect(calls.covers[0]?.stop).toHaveBeenCalled()
+    expect(getUserMedia).toHaveBeenCalledTimes(1)
+    // o áudio não muda
+    expect(tracks.find((track) => track.kind === 'audio')?.enabled).toBe(true)
+  })
+
+  test('o par que chega sem rosto na imagem nunca recebe a câmera', async () => {
+    await enterQueue()
+    faceWatch().see(false)
+    receiveMatch()
+    expect(peerStream().getVideoTracks()).toEqual([calls.covers[0]?.track])
+    expect(peerStream().getAudioTracks()).toHaveLength(1)
+    expect(peer().replaceVideoTrack).not.toHaveBeenCalled()
+  })
+
+  test('inverter com o vídeo preto não mostra a câmera nova', async () => {
+    const { getUserMedia } = await enterCall()
+    faceWatch().see(false)
+    await waitFor(() => expect(peer().replaceVideoTrack).toHaveBeenCalledTimes(1))
+    press('inverter')
+    await waitFor(() => expect(getUserMedia).toHaveBeenCalledTimes(2))
+    await waitFor(() => expect(faceWatch().wasPresent).toBe(false))
+    for (const [track] of peer().replaceVideoTrack.mock.calls as unknown[][]) {
+      expect(calls.covers.map((cover) => cover.track)).toContain(track)
+    }
+  })
+
+  test('câmera desligada: o detector para', async () => {
+    const { tracks } = await enterCall()
+    const watch = faceWatch()
+    press('câmera')
+    expect(watch.stop).toHaveBeenCalled()
+    expect(calls.faces).toHaveLength(1)
+    expect(tracks.find((track) => track.kind === 'video')?.enabled).toBe(false)
+  })
+
+  test('detector com falha: vídeo real e a chamada segue', async () => {
+    await enterCall()
+    faceWatch().see(null)
+    expect(peer().replaceVideoTrack).not.toHaveBeenCalled()
+    expect(peer().close).not.toHaveBeenCalled()
+  })
+})
+
+describe('EP05 · Curtir', () => {
+  const liked = (matchId = 'match-1') =>
+    act(() => signaling().handlers.onLiked({ matchId, fromPublicId: 'conta-do-par' }))
+  const mutual = () => act(() => signaling().handlers.onMutualLike({ matchId: 'match-1' }))
+
+  async function enterLikable() {
+    await enterQueue()
+    receiveMatch({ likeEnabled: true })
+    await connectPeer()
+  }
+
+  test('o botão só aparece com par e com a API aceitando', async () => {
+    await enterQueue()
+    expect(screen.queryByRole('button', { name: 'curtir' })).toBeNull()
+    receiveMatch()
+    expect(screen.queryByRole('button', { name: 'curtir' })).toBeNull()
+    endMatch()
+    receiveMatch({ matchId: 'match-2', likeEnabled: true })
+    expect(screen.getByRole('button', { name: 'curtir' })).toBeTruthy()
+  })
+
+  test('um toque envia a curtida e marca o botão, sem mexer na chamada', async () => {
+    await enterLikable()
+    press('curtir')
+    await waitFor(() => expect(screen.getByRole('button', { name: 'curtir' }).getAttribute('aria-pressed')).toBe('true'))
+    expect(signaling().like).toHaveBeenCalledWith('match-1')
+    expect(peer().close).not.toHaveBeenCalled()
+  })
+
+  test('o par curte, depois os dois: o aviso mútuo aparece e acaba com o par', async () => {
+    await enterLikable()
+    liked('antigo')
+    expect(screen.queryByTestId('coracao')).toBeNull()
+    liked()
+    expect(screen.getByTestId('coracao')).toBeTruthy()
+    expect(screen.getByText('Ana Júlia curtiu você')).toBeTruthy()
+    mutual()
+    expect(screen.getByText('Vocês se curtiram')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'desligar' })).toBeTruthy()
+    endMatch()
+    expect(screen.queryByText('Vocês se curtiram')).toBeNull()
+    receiveMatch({ ...found({ matchId: 'match-2' }), likeEnabled: true })
+    expect(screen.getByRole('button', { name: 'curtir' }).getAttribute('aria-pressed')).toBe('false')
+  })
+
+  test.each([
+    ['rate_limited', 'Muitos toques. Espere um instante.'],
+    ['timeout', 'Não deu para curtir. Tente de novo.'],
+  ] as const)('%s avisa e não marca', async (code, text) => {
+    await enterLikable()
+    signaling().like.mockResolvedValueOnce(code)
+    press('curtir')
+    expect(await screen.findByText(text)).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'curtir' }).getAttribute('aria-pressed')).toBe('false')
+  })
+
+  test('like_disabled esconde o botão', async () => {
+    await enterLikable()
+    signaling().like.mockResolvedValueOnce('like_disabled')
+    press('curtir')
+    await waitFor(() => expect(screen.queryByRole('button', { name: 'curtir' })).toBeNull())
+  })
+
+  test('no computador, Curtir entra na barra', async () => {
+    asDesktop()
+    await enterLikable()
+    expect(screen.getByRole('button', { name: 'Curtir' })).toBeTruthy()
   })
 })

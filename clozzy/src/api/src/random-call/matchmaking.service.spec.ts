@@ -141,6 +141,111 @@ describe('MatchmakingService', () => {
     expect(paired.length + service.size).toBe(accounts)
   })
 
+  describe('Pessoas próximas (EP03)', () => {
+    /** metros para o norte de um ponto em Curitiba */
+    const at = (meters: number) => ({ lat: -25.4284 + meters / 111_195, lng: -49.2733 })
+    const near = (id: string, meters: number, excluded = NOBODY) =>
+      service.join({ id, region: 'PR', excluded, position: at(meters) })
+
+    it('pareia a 800 m na hora e informa a distância', () => {
+      near('a', 0)
+      near('b', 800)
+      expect(pairs()).toEqual([['a', 'b']])
+      expect(matches[0]?.nearby).toEqual({ distanceM: 800, radiusM: 5_000, queuedMs: 0 })
+    })
+
+    it('a 40 km não pareia nos primeiros raios; aos 8 s o raio de 100 km permite', () => {
+      near('a', 0)
+      near('b', 40_000)
+      wait(2_500)
+      expect(pairs()).toEqual([])
+      wait(5_000)
+      expect(pairs()).toEqual([])
+      wait(500)
+      expect(pairs()).toEqual([['a', 'b']])
+      expect(matches[0]?.nearby).toMatchObject({ radiusM: 100_000, queuedMs: 8_000 })
+    })
+
+    it('além de 100 km, só depois de 15 s', () => {
+      near('a', 0)
+      near('b', 400_000)
+      wait(14_500)
+      expect(pairs()).toEqual([])
+      wait(500)
+      expect(pairs()).toEqual([['a', 'b']])
+    })
+
+    it('prefere o mais perto, mesmo que outro tenha chegado antes', () => {
+      near('longe', 8_000)
+      near('perto', 20_000)
+      wait(2_000)
+      near('eu', 19_000)
+      expect(pairs()).toEqual([['perto', 'eu']])
+    })
+
+    it('as duas filas não se misturam', () => {
+      join('mundo')
+      near('perto', 0)
+      wait(20_000)
+      expect(pairs()).toEqual([])
+      expect(service.size).toBe(2)
+      near('outro', 10)
+      expect(pairs()).toEqual([['perto', 'outro']])
+    })
+
+    it('trocar de fila deixa um lugar só', () => {
+      near('a', 0)
+      join('a')
+      expect(service.size).toBe(1)
+      near('b', 0)
+      expect(pairs()).toEqual([])
+    })
+
+    it('posição nova mantém a espera e pareia quem chegou perto', () => {
+      near('a', 0)
+      near('b', 60_000)
+      wait(4_000)
+      service.move('b', at(20_000))
+      expect(pairs()).toEqual([['b', 'a']])
+      expect(matches[0]?.nearby).toMatchObject({ distanceM: 20_000, queuedMs: 4_000 })
+    })
+
+    it('posição nova de quem não espera não entra na fila', () => {
+      service.move('a', at(0))
+      expect(service.size).toBe(0)
+    })
+
+    it('exclusão por denúncia vale', () => {
+      near('a', 0, new Set(['b']))
+      near('b', 10)
+      wait(60_000)
+      expect(pairs()).toEqual([])
+    })
+
+    it('par recém-visto só se repete depois de 10 s', () => {
+      near('a', 0)
+      near('b', 10)
+      registry.end(matches[0]?.id ?? '', 'skipped')
+      near('a', 0)
+      near('b', 10)
+      wait(9_500)
+      expect(pairs()).toHaveLength(1)
+      wait(500)
+      expect(pairs()).toHaveLength(2)
+    })
+
+    it('com outra opção no raio, o par recém-visto fica de fora', () => {
+      near('a', 0)
+      near('b', 10)
+      registry.end(matches[0]?.id ?? '', 'skipped')
+      near('b', 10)
+      wait(11_000)
+      near('c', 3_000, new Set(['b']))
+      near('a', 0)
+      expect(pairs().at(-1)).toEqual(['c', 'a'])
+    })
+  })
+
   /** contas bloqueadas entre si, para ocuparem a fila sem formar par */
   const ids = (count: number) => Array.from({ length: count }, (_, i) => `blocked-${i}`)
 })

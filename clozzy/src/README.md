@@ -1,7 +1,10 @@
-# Clozzy — EP01 Conta simplificada · EP02 Random Call
+# Clozzy — EP01 a EP05
 
 - **EP01:** conta sem cadastro: entrada pelo aparelho, nome, foto, tema, cartão com QR, entrada por crachá e saída.
-- **EP02:** duas pessoas ao acaso em vídeo (WebRTC P2P), com conversa só durante a chamada, pular, parar e denunciar.
+- **EP02:** duas pessoas ao acaso em vídeo (WebRTC P2P), com conversa só durante a chamada, pular, parar e denunciar. A Conta abre por cima sem encerrar a chamada.
+- **EP03:** Pessoas próximas: a mesma chamada, pareada por localização.
+- **EP04:** sem rosto na imagem, a sua câmera fica preta. A detecção roda no navegador.
+- **EP05:** Curtir o par; curtida mútua gera aviso.
 
 Especificação: [documento técnico](../docs/documento-tecnico/clozzy-documento-tecnico.html).
 
@@ -31,7 +34,7 @@ cd clozzy/src/web && npm ci && npm run dev             # http://localhost:5173
 
 Use Chrome ou Firefox em `localhost`. No celular, só HTTPS libera câmera e microfone.
 
-**Random Call:** o `.env.example` já traz `RANDOM_CALL_ENABLED=true`; num `.env` antigo, acrescente as variáveis (sem elas a função fica desligada).
+**Random Call:** o `.env.example` já traz `RANDOM_CALL_ENABLED`, `NEARBY_CALL_ENABLED` (EP03) e `CALL_LIKE_ENABLED` (EP05) ligadas; num `.env` antigo, acrescente as variáveis (sem elas a função fica desligada).
 O par se forma com dois navegadores, ou com uma janela anônima. Sem `TURN_HOST`, a chamada só conecta na mesma rede.
 
 Porta ocupada: exporte `POSTGRES_PORT`, `S3_PORT` ou `S3_CONSOLE_PORT` antes do `docker compose` e ajuste `DATABASE_URL`, `S3_ENDPOINT` e `S3_PUBLIC_ENDPOINT` no `.env`. Na web, use `API_ORIGIN` e `STORAGE_ORIGIN`.

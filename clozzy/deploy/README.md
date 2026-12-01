@@ -28,7 +28,7 @@
 SSHPASS='…' bash deploy/publicar-app.sh
 ```
 
-`RANDOM_CALL_ENABLED=true` no `.env` do servidor. Sem coturn (`TURN_HOST` vazio), a chamada só conecta na mesma rede. `/socket.io/` sem API no ar responde 502.
+`RANDOM_CALL_ENABLED=true` no `.env` do servidor. Pessoas próximas e Curtir pedem `NEARBY_CALL_ENABLED=true` e `CALL_LIKE_ENABLED=true`. Sem coturn (`TURN_HOST` vazio), a chamada só conecta na mesma rede. `/socket.io/` sem API no ar responde 502.
 
 ## Site estático (`clozzy.laerciogermano.com`)
 

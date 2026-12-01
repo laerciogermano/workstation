@@ -1,0 +1,9 @@
+/* depois de curtir: botão claro e coração cheio */
+.like.like[aria-pressed='true'] {
+  background: var(--color-call-ink);
+  color: var(--color-call-surface);
+}
+.like[aria-pressed='true'] svg {
+  fill: var(--color-detail);
+  color: var(--color-detail);
+}

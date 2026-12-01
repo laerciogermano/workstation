@@ -1,0 +1,44 @@
+.frame {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.frame > * {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+
+.solo,
+.withRail {
+  min-height: 100dvh;
+}
+.main {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  max-width: 480px;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+  width: 100%;
+}
+.shell {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+}
+@media (min-width: 900px) {
+  .withRail {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+  .withRail .main {
+    margin: 0;
+    max-width: 640px;
+  }
+}

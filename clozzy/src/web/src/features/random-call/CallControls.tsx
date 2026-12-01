@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { Icon, type IconName } from '@/shared/ui/Icon'
 import styles from './CallControls.module.css'
 
@@ -20,6 +21,8 @@ type Props = {
   onToggleCamera: () => void
   onToggleMute: () => void
   onSwitchCamera: () => void
+  /** o botão Curtir, quando há par e a API aceita */
+  like?: ReactNode
 }
 
 type ControlProps = {
@@ -70,11 +73,17 @@ export function CallControls({ variant, isStopped, onResume, onStop, ...props }:
   })
 
   return (
-    <div className={`${styles.controls} ${styles[variant]}`} role="group" aria-label="controles da chamada">
+    <div
+      className={`${styles.controls} ${styles[variant]}`}
+      data-like={props.like ? true : undefined}
+      role="group"
+      aria-label="controles da chamada"
+    >
       {isBar ? (
         <>
           {skip}
           {power}
+          {props.like}
           {report}
         </>
       ) : (
@@ -102,6 +111,7 @@ export function CallControls({ variant, isStopped, onResume, onStop, ...props }:
             disabled: !props.hasMedia,
             onPress: props.onToggleMute,
           })}
+          {props.like}
           {report}
         </>
       )}

@@ -1,10 +1,17 @@
 import type { AddressInfo } from 'node:net'
 import { io, type Socket } from 'socket.io-client'
-import type { Ack, MatchEnded, MatchFound } from '../../src/random-call/events.js'
+import type { Ack, CallLiked, CallMutualLike, MatchEnded, MatchFound } from '../../src/random-call/events.js'
 import type { SignalPayload } from '../../src/random-call/signal-payload.js'
 import type { Api } from './api.js'
 
-type Events = { 'match.found': MatchFound; 'match.ended': MatchEnded; signal: SignalPayload; disconnect: string }
+type Events = {
+  'match.found': MatchFound
+  'match.ended': MatchEnded
+  signal: SignalPayload
+  'call.liked': CallLiked
+  'call.mutual_like': CallMutualLike
+  disconnect: string
+}
 
 const WAIT_MS = 12_000
 
@@ -47,8 +54,8 @@ export class CallClient {
     return (body === undefined ? request.emitWithAck(event) : request.emitWithAck(event, body)) as Promise<Ack>
   }
 
-  join() {
-    return this.send('queue.join')
+  join(body?: object) {
+    return this.send('queue.join', body)
   }
 
   /** Próximo evento desse nome (consome). */

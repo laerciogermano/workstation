@@ -1,9 +1,10 @@
 import { cleanup } from '@testing-library/react'
 import { afterAll, afterEach, beforeAll, vi } from 'vitest'
 import { setRandomCallDisabled } from '@/features/random-call/availability'
+import { setCallMode, setNearbyDisabled } from '@/features/random-call/callMode'
 import { endLocalSession } from '@/shared/auth/session'
 import { dismissToast } from '@/shared/ui/toastStore'
-import { calls, createFakePeer, createFakeSignaling } from './call'
+import { calls, createFakeFaceWatch, createFakePeer, createFakeSignaling, FakeMediaStream } from './call'
 import { server } from './server'
 
 vi.mock('@/features/random-call/signaling', () => ({
@@ -18,6 +19,21 @@ vi.mock('@/features/random-call/peer', () => ({
     const fake = createFakePeer(options.events, options)
     calls.peers.push(fake)
     return fake
+  },
+}))
+
+vi.mock('@/features/random-call/watchFace', () => ({
+  watchFace: (options: Parameters<typeof createFakeFaceWatch>[0]) => {
+    const fake = createFakeFaceWatch(options)
+    calls.faces.push(fake)
+    return fake.stop
+  },
+}))
+vi.mock('@/features/random-call/blackTrack', () => ({
+  createBlackTrack: () => {
+    const cover = { track: { kind: 'video', enabled: true } as MediaStreamTrack, stop: vi.fn() }
+    calls.covers.push(cover)
+    return cover
   },
 }))
 
@@ -41,6 +57,7 @@ function polyfillMatchMedia() {
 beforeAll(() => {
   polyfillDialog()
   polyfillMatchMedia()
+  vi.stubGlobal('MediaStream', FakeMediaStream)
   server.listen({ onUnhandledFrame: 'error' })
 })
 afterEach(() => {
@@ -52,5 +69,7 @@ afterEach(() => {
   localStorage.clear()
   calls.reset()
   setRandomCallDisabled(false)
+  setNearbyDisabled(false)
+  setCallMode('random')
 })
 afterAll(() => server.close())

@@ -1,0 +1,25 @@
+.badge {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: var(--space-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-call-line);
+  border-radius: var(--radius-pill);
+  background: var(--color-call-surface);
+  color: var(--color-call-ink);
+  font: var(--type-button);
+  text-decoration: none;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-call-resume);
+}

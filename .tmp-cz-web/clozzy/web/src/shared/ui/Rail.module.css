@@ -1,0 +1,61 @@
+.rail {
+  display: none;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 232px;
+  padding: 20px var(--space-3);
+  border-right: 1px solid var(--color-line);
+}
+.always {
+  display: flex;
+}
+@media (min-width: 768px) {
+  .rail {
+    display: flex;
+  }
+}
+.logo {
+  display: flex;
+  margin: 0 0 var(--space-4) 6px;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: var(--cz-controle-g);
+  padding: 0 var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  color: var(--color-muted);
+  text-decoration: none;
+  font: 800 16px/1.2 var(--font-display);
+  white-space: nowrap;
+  transition:
+    border-color var(--cz-dur-rapido),
+    color var(--cz-dur-rapido);
+}
+/* selecionado: só um contorno cinza discreto, sem preenchimento */
+.on {
+  border-color: var(--color-line);
+  color: var(--color-title);
+}
+.on svg {
+  stroke-width: 2.4;
+}
+/* no Claro os ícones são pretos e o rosa marca só o selecionado */
+:global([data-tema='branco-preto']) .item svg {
+  color: var(--color-title);
+}
+:global([data-tema='branco-preto']) .on svg {
+  color: var(--color-detail);
+}
+@media (hover: hover) {
+  .item:hover {
+    border-color: var(--color-surface-2);
+    color: var(--color-title);
+  }
+  .on:hover {
+    border-color: var(--color-line);
+  }
+}

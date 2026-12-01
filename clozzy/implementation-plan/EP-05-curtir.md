@@ -70,6 +70,7 @@ flowchart LR
 - Servidor → ambos: `call.mutual_like` `{ matchId }` (só na transição 1→2).
 - Ack: `{ }` ok · `not_in_call` · `already_liked` · `rate_limited` · `like_disabled`.
 - `fromPublicId` = `publicId` do EP01/EP02; não envie `accountId` interno ao peer.
+- `match.found` traz `likeEnabled: true` com a flag ligada. Sem o campo, a web não mostra o botão.
 
 ## Ordem de execução
 

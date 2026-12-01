@@ -1,0 +1,32 @@
+<section id="funcionais">
+<ul>
+  <li><b>RF-01</b> Com chamada em <code>waiting</code> ou <code>matched</code>, ao ir para <code>/conta*</code>, não feche socket, peer nem chat.</li>
+  <li><b>RF-02</b> Com Conta aberta e match ativo, áudio e vídeo do par continuam.</li>
+  <li><b>RF-03</b> Mensagens do chat chegadas com Conta aberta permanecem no estado ao voltar à <code>/</code>.</li>
+  <li><b>RF-04</b> Voltar à <code>/</code> restaura a UI full sem novo <code>queue.join</code> se o match ainda existe.</li>
+  <li><b>RF-05</b> <code>stop</code>, <code>skip</code>, denúncia com fim de match, <code>match.ended</code> e saída do peer encerram a chamada também com Conta aberta.</li>
+  <li><b>RF-06</b> Sem chamada ativa, Conta comporta-se como no EP01.</li>
+  <li><b>RF-07</b> Logout / desativar / excluir conta desmonta o host e encerra a chamada.</li>
+</ul>
+</section>
+
+<section id="nao-funcionais">
+<ul>
+  <li><b>RNF-01</b> Tracks de <code>getUserMedia</code> não param só por navegação para Conta.</li>
+  <li><b>RNF-02</b> Latência Conta → UI full ≤ 100 ms no lab (sem rejoin).</li>
+  <li><b>RNF-03</b> Um host de chamada por aba; sem segundo <code>createSignaling</code> paralelo.</li>
+  <li><b>RNF-04</b> Conta overlay com foco; <code>Esc</code> / voltar restaura a chamada.</li>
+  <li><b>RNF-05</b> Teste: navegar para Conta não chama <code>signaling.close</code>.</li>
+  <li>Flag <code>CALL_PERSIST_UNDER_ACCOUNT</code> desliga a persistência e volta ao EP02.</li>
+</ul>
+</section>
+
+<section id="bdd">
+<ul>
+  <li>Match ativo → abrir Conta → socket e peer seguem; áudio não corta.</li>
+  <li>Conta aberta → par envia chat → mensagem aparece ao voltar.</li>
+  <li>Conta aberta → voltar à <code>/</code> → UI full sem novo <code>queue.join</code>.</li>
+  <li>Conta aberta → stop ou fim do par → chamada termina e mídia libera.</li>
+  <li>Sem chamada → Conta segue o fluxo EP01.</li>
+</ul>
+</section>

@@ -21,6 +21,10 @@ export type Env = {
   BADGE_RATE_LIMIT: number
   RANDOM_CALL_ENABLED: boolean
   RANDOM_CALL_ICE_POLICY: IcePolicy
+  /** fila Pessoas próximas (EP03) */
+  NEARBY_CALL_ENABLED: boolean
+  /** botão Curtir na chamada (EP05) */
+  CALL_LIKE_ENABLED: boolean
   /** vazio = sem STUN/TURN (só no lab, na mesma rede) */
   TURN_HOST: string
   TURN_SECRET: string
@@ -60,6 +64,12 @@ export function validateEnv(raw: Record<string, unknown>): Record<string, unknow
     }
     return value
   }
+  /** desligado por padrão */
+  const flag = (name: string) => {
+    const value = read(name, 'false')
+    if (value !== 'true' && value !== 'false') throw new Error(`${name} deve ser true ou false`)
+    return value === 'true'
+  }
   const duration = (name: string, fallback: string) => {
     const [, amount, unit] = /^([1-9]\d*)([smhd])$/.exec(read(name, fallback)) ?? []
     const factor = SECONDS_BY_UNIT[unit ?? '']
@@ -89,9 +99,8 @@ export function validateEnv(raw: Record<string, unknown>): Record<string, unknow
 
   const endpoint = httpUrl('S3_ENDPOINT', read('S3_ENDPOINT', 'http://localhost:9000'))
 
-  // desligado por padrão: abrir ao público exige aferição de idade e análise das denúncias
-  const randomCall = read('RANDOM_CALL_ENABLED', 'false')
-  if (randomCall !== 'true' && randomCall !== 'false') throw new Error('RANDOM_CALL_ENABLED deve ser true ou false')
+  // abrir ao público exige aferição de idade e análise das denúncias
+  const randomCall = flag('RANDOM_CALL_ENABLED')
 
   const icePolicy = read('RANDOM_CALL_ICE_POLICY', 'all')
   if (icePolicy !== 'all' && icePolicy !== 'relay') throw new Error('RANDOM_CALL_ICE_POLICY deve ser all ou relay')
@@ -122,8 +131,10 @@ export function validateEnv(raw: Record<string, unknown>): Record<string, unknow
     GLOBAL_RATE_LIMIT: positiveInteger('GLOBAL_RATE_LIMIT', 100),
     SESSIONS_RATE_LIMIT: positiveInteger('SESSIONS_RATE_LIMIT', 10),
     BADGE_RATE_LIMIT: positiveInteger('BADGE_RATE_LIMIT', 5),
-    RANDOM_CALL_ENABLED: randomCall === 'true',
+    RANDOM_CALL_ENABLED: randomCall,
     RANDOM_CALL_ICE_POLICY: icePolicy,
+    NEARBY_CALL_ENABLED: flag('NEARBY_CALL_ENABLED'),
+    CALL_LIKE_ENABLED: flag('CALL_LIKE_ENABLED'),
     TURN_HOST: turnHost,
     TURN_SECRET: turnSecret,
   }

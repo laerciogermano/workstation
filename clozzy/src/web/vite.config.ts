@@ -10,18 +10,21 @@ const api = process.env.API_ORIGIN ?? 'http://localhost:3000'
 const root = fileURLToPath(new URL('.', import.meta.url))
 const certFile = `${root}.certs/cert.pem`
 const keyFile = `${root}.certs/key.pem`
-/** HTTPS no lab (celular): certificado em `.certs/`. Sem arquivos, fica em HTTP. */
+/**
+ * HTTPS no lab (celular): certificado em `.certs/`. Sem arquivos, fica em HTTP.
+ * `LAB_HTTPS=false` força HTTP (o e2e fala com `http://localhost`).
+ */
 const https =
-  existsSync(certFile) && existsSync(keyFile)
+  process.env.LAB_HTTPS !== 'false' && existsSync(certFile) && existsSync(keyFile)
     ? { cert: readFileSync(certFile), key: readFileSync(keyFile) }
     : undefined
 
-const permissions = { 'Permissions-Policy': 'camera=(self), microphone=(self)' }
+const permissions = { 'Permissions-Policy': 'camera=(self), microphone=(self), geolocation=(self)' }
 
 /** Só no `preview`: o servidor de desenvolvimento injeta script em linha. */
 const contentSecurityPolicy = [
   "default-src 'self'",
-  // o leitor de QR é WebAssembly
+  // o leitor de QR e o detector de rosto são WebAssembly
   "script-src 'self' 'wasm-unsafe-eval'",
   "style-src 'self' 'unsafe-inline'",
   `img-src 'self' data: blob: ${storage}`,

@@ -1,0 +1,39 @@
+/* sobre o palco: escuro nos dois temas. No celular, embaixo do cabeçalho */
+.switch {
+  position: absolute;
+  z-index: 3;
+  top: calc(var(--space-3) + 44px + var(--space-2));
+  left: var(--space-3);
+  display: flex;
+  gap: 2px;
+  max-width: calc(100% - 90px - var(--space-6));
+  padding: 2px;
+  border-radius: var(--radius-pill);
+  background: var(--color-call-surface);
+}
+.option {
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-call-ink);
+  font: 700 12px/1.1 var(--font-display);
+  cursor: pointer;
+}
+.option[aria-pressed='true'] {
+  background: var(--color-call-ink);
+  color: var(--color-call-surface);
+}
+.option:focus-visible {
+  outline-color: var(--color-call-ink);
+}
+@media (min-width: 768px) {
+  .switch {
+    top: var(--space-3);
+    left: 50%;
+    max-width: none;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+}

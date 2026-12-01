@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common'
 import { Clock } from './clock.js'
+import { distanceBetween, publicDistance, radiusFor, type Position } from './geo.js'
 import { MatchRegistry, pairKey } from './match-registry.js'
 
 export const SCAN_LIMIT = 50
@@ -13,7 +14,14 @@ export type Waiter = {
   region: string
   since: number
   excluded: ReadonlySet<string>
+  /** só na fila Pessoas próximas, e só na memória (EP03) */
+  position?: Position
 }
+
+type NearbyWaiter = Waiter & { position: Position }
+type Candidate = { waiter: Waiter; distance: number }
+
+const isNearby = (waiter: Waiter): waiter is NearbyWaiter => waiter.position !== undefined
 
 /** FIFO por ordem de inserção. Com duas instâncias da API, troca-se por um adaptador em Redis. */
 export type MatchQueue = Map<string, Waiter>
@@ -24,7 +32,8 @@ export type MatchQueue = Map<string, Waiter>
  */
 @Injectable()
 export class MatchmakingService {
-  private readonly queue: MatchQueue = new Map()
+  private readonly randomQueue: MatchQueue = new Map()
+  private readonly nearbyQueue: MatchQueue = new Map()
   /** denúncias feitas com o processo no ar: valem mesmo para quem já tinha carregado a exclusão */
   private readonly blocked = new Set<string>()
 
@@ -34,29 +43,33 @@ export class MatchmakingService {
   ) {}
 
   get size(): number {
-    return this.queue.size
+    return this.randomQueue.size + this.nearbyQueue.size
   }
 
   isWaiting(id: string): boolean {
-    return this.queue.has(id)
+    return this.randomQueue.has(id) || this.nearbyQueue.has(id)
   }
 
+  /** Com `position`, entra na fila Pessoas próximas; sem ela, na fila do mundo todo. */
   join(entry: Omit<Waiter, 'since'>): void {
-    const now = this.clock.now()
-    const waiter = { ...entry, since: now }
-    this.queue.delete(waiter.id)
-    const partner = this.pick(waiter, now)
-    if (!partner) {
-      this.queue.set(waiter.id, waiter)
-      return
-    }
-    this.queue.delete(partner.id)
+    const waiter = { ...entry, since: this.clock.now() }
+    this.leave(waiter.id)
     // o mais antigo cria a offer
-    this.registry.create(partner.id, waiter.id)
+    if (!this.pair(waiter, 'partner')) this.queueOf(waiter).set(waiter.id, waiter)
+  }
+
+  /** Posição nova de quem espera por perto: a espera continua contando. */
+  move(id: string, position: Position): void {
+    const waiter = this.nearbyQueue.get(id)
+    if (!waiter) return
+    const moved = { ...waiter, position }
+    this.nearbyQueue.set(id, moved)
+    this.pair(moved, 'waiter')
   }
 
   leave(id: string): void {
-    this.queue.delete(id)
+    this.randomQueue.delete(id)
+    this.nearbyQueue.delete(id)
   }
 
   block(a: string, b: string): void {
@@ -65,13 +78,37 @@ export class MatchmakingService {
 
   /** Quem já espera passa a aceitar as regras relaxadas. */
   tick(): void {
-    for (const waiter of [...this.queue.values()]) {
-      if (!this.queue.has(waiter.id)) continue // já pareado neste ciclo
-      const partner = this.pick(waiter, this.clock.now())
-      if (!partner) continue
-      this.queue.delete(waiter.id)
-      this.queue.delete(partner.id)
-      this.registry.create(waiter.id, partner.id)
+    for (const queue of [this.randomQueue, this.nearbyQueue]) {
+      for (const waiter of [...queue.values()]) {
+        if (!queue.has(waiter.id)) continue // já pareado neste ciclo
+        this.pair(waiter, 'waiter')
+      }
+    }
+  }
+
+  private queueOf(waiter: Waiter): MatchQueue {
+    return isNearby(waiter) ? this.nearbyQueue : this.randomQueue
+  }
+
+  /** Forma o par, se houver. `offer` diz qual dos dois cria a offer. */
+  private pair(waiter: Waiter, offer: 'waiter' | 'partner'): boolean {
+    const now = this.clock.now()
+    const partner = isNearby(waiter) ? this.pickNearby(waiter, now) : this.pick(waiter, now)
+    if (!partner) return false
+    this.leave(waiter.id)
+    this.leave(partner.id)
+    const [first, second] = offer === 'waiter' ? [waiter, partner] : [partner, waiter]
+    this.registry.create(first.id, second.id, this.nearbyDetails(waiter, partner, now))
+    return true
+  }
+
+  private nearbyDetails(waiter: Waiter, partner: Waiter, now: number) {
+    if (!isNearby(waiter) || !isNearby(partner)) return undefined
+    const queuedMs = now - Math.min(waiter.since, partner.since)
+    return {
+      distanceM: publicDistance(distanceBetween(waiter.position, partner.position)),
+      radiusM: radiusFor(queuedMs),
+      queuedMs,
     }
   }
 
@@ -82,10 +119,7 @@ export class MatchmakingService {
   private pick(waiter: Waiter, now: number): Waiter | undefined {
     let otherRegion: Waiter | undefined
     let repeated: Waiter | undefined
-    let scanned = 0
-    for (const candidate of this.queue.values()) {
-      if (scanned++ === SCAN_LIMIT) break
-      if (candidate.id === waiter.id || this.isExcluded(waiter, candidate)) continue
+    for (const candidate of this.eligible(waiter, this.randomQueue)) {
       const waited = now - Math.min(waiter.since, candidate.since)
       if (this.registry.metRecently(waiter.id, candidate.id)) {
         if (waited >= REPEAT_WAIT_MS) repeated ??= candidate
@@ -95,6 +129,36 @@ export class MatchmakingService {
       if (waited >= REGION_FALLBACK_MS) otherRegion ??= candidate
     }
     return otherRegion ?? repeated
+  }
+
+  /**
+   * Entre os 50 mais antigos: o mais perto dentro do raio da espera;
+   * par recém-visto só depois de 10 s e se não houver outra opção.
+   */
+  private pickNearby(waiter: NearbyWaiter, now: number): Waiter | undefined {
+    let closest: Candidate | undefined
+    let repeated: Candidate | undefined
+    for (const candidate of this.eligible(waiter, this.nearbyQueue)) {
+      if (!isNearby(candidate)) continue
+      const waited = now - Math.min(waiter.since, candidate.since)
+      const distance = distanceBetween(waiter.position, candidate.position)
+      if (distance > radiusFor(waited)) continue
+      const found = { waiter: candidate, distance }
+      if (this.registry.metRecently(waiter.id, candidate.id)) {
+        if (waited >= REPEAT_WAIT_MS && distance < (repeated?.distance ?? Infinity)) repeated = found
+        continue
+      }
+      if (distance < (closest?.distance ?? Infinity)) closest = found
+    }
+    return (closest ?? repeated)?.waiter
+  }
+
+  private *eligible(waiter: Waiter, queue: MatchQueue): Generator<Waiter> {
+    let scanned = 0
+    for (const candidate of queue.values()) {
+      if (scanned++ === SCAN_LIMIT) return
+      if (candidate.id !== waiter.id && !this.isExcluded(waiter, candidate)) yield candidate
+    }
   }
 
   private isExcluded(a: Waiter, b: Waiter): boolean {

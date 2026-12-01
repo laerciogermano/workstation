@@ -1,4 +1,4 @@
-# Clozzy — API (EP01 · EP02)
+# Clozzy — API (EP01 · EP02 · EP03 · EP05)
 
 REST `/v1` em NestJS 12 (ESM), TypeORM 1 e PostgreSQL 18. Como rodar: [`../README.md`](../README.md).
 
@@ -31,20 +31,27 @@ Todo evento de chamada leva `matchId`. Erro de evento volta no ack como `{ code 
 
 | Direção | Evento | Dados |
 |---------|--------|-------|
-| C → S | `queue.join` · `queue.leave` | — |
-| S → C | `match.found` | `matchId`, `role`, `peer { name, city?, avatarUrl? }`, `iceServers`, `iceTransportPolicy?` (só com `relay`) |
+| C → S | `queue.join` | sem corpo (mundo todo) ou `{ mode: "nearby", lat, lng, refresh? }` |
+| C → S | `queue.leave` | — |
+| S → C | `match.found` | `matchId`, `role`, `peer { name, city?, avatarUrl? }`, `iceServers`, `iceTransportPolicy?` (só com `relay`), `distanceM?` (perto, passos de 100 m), `likeEnabled?` |
 | C ↔ S | `signal` | `matchId` + `description` ou `candidate` (≤ 16 KB) |
 | C → S | `call.connected` | `matchId`, `relay` |
 | C → S | `call.skip` · `call.stop` | `matchId` |
 | S → C | `match.ended` | `matchId`, `reason` |
+| C → S | `call.like` | `matchId` |
+| S → C | `call.liked` | `matchId`, `fromPublicId` (só ao par) |
+| S → C | `call.mutual_like` | `matchId` (aos dois, uma vez) |
 
 | Variável | Padrão | Uso |
 |----------|--------|-----|
 | `RANDOM_CALL_ENABLED` | `false` | recusa a fila e a denúncia |
+| `NEARBY_CALL_ENABLED` | `false` | recusa a fila Pessoas próximas (`nearby_disabled`) |
+| `CALL_LIKE_ENABLED` | `false` | recusa `call.like` e esconde o botão |
 | `RANDOM_CALL_ICE_POLICY` | `all` | `relay` manda a web usar só o TURN |
 | `TURN_HOST` · `TURN_SECRET` | vazios | STUN e credencial TURN de 1 h ([`turnserver.conf`](../../deploy/turnserver.conf)) |
 
 A fila e os pares ficam na memória: uma instância só; o reinício esvazia a fila.
+Latitude e longitude ficam só na memória da fila: não vão para o banco nem para o log.
 Região e cidade vêm de `X-Geo-Region` e `X-Geo-City`, definidos pelo proxy e lidos só com `TRUST_PROXY`.
 
 ## Verificar
@@ -66,8 +73,8 @@ src/
   accounts/  # /me · foto · desativar · excluir
   media/     # imagem 512×512 WebP sem EXIF · media_assets
   storage/   # porta ObjectStorage → S3
-  random-call/ # gateway · fila (matchmaking) · pares (registry) · ICE · denúncias
-test/bdd/    # um arquivo por função do EP01 · ep-02 · limites · migrations
+  random-call/ # gateway · fila (matchmaking) · pares (registry) · ICE · denúncias · geo (distância)
+test/bdd/    # um arquivo por função do EP01 · ep-02 · ep-03 · ep-05 · limites · migrations
 ```
 
 O compose usa o nome `clozzy-ep01`: não toca nos volumes de composes anteriores.

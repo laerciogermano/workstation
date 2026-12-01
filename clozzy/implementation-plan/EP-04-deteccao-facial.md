@@ -37,6 +37,8 @@
 - Cadência: ≤ 8 Hz.
 - Histerese: ausência ≥ 300 ms → preto; presença ≥ 150 ms → vídeo.
 - API: sem endpoint novo. Processamento só no cliente.
+- MediaPipe fixo em `@mediapipe/tasks-vision` `0.10.35`. A linha 1.x envia métricas ao Google e contraria o RNF-01. Não atualize sem conferir.
+- Antes da primeira leitura do detector, o vídeo real segue.
 
 ```mermaid
 flowchart LR

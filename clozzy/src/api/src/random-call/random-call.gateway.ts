@@ -15,7 +15,9 @@ import type { Env } from '../common/env.js'
 import { Clock } from './clock.js'
 import type { Ack, AckError, CallSocket, Client } from './events.js'
 import { IceService } from './ice.service.js'
+import { parseJoinRequest } from './join-request.js'
 import { JoinLimiter } from './join-limiter.js'
+import { LikeLimiter } from './like-limiter.js'
 import { MatchRegistry, partnerOf, type EndReason, type Match } from './match-registry.js'
 import { MatchmakingService, TICK_MS } from './matchmaking.service.js'
 import { ReportsService } from './reports.service.js'
@@ -50,6 +52,7 @@ export class RandomCallGateway implements OnGatewayInit, OnGatewayConnection, On
     private readonly registry: MatchRegistry,
     private readonly ice: IceService,
     private readonly limiter: JoinLimiter,
+    private readonly likeLimiter: LikeLimiter,
     private readonly config: ConfigService<Env, true>,
     private readonly clock: Clock,
   ) {}
@@ -93,10 +96,20 @@ export class RandomCallGateway implements OnGatewayInit, OnGatewayConnection, On
   }
 
   @SubscribeMessage('queue.join')
-  async joinQueue(@ConnectedSocket() socket: CallSocket): Promise<Ack> {
+  async joinQueue(@ConnectedSocket() socket: CallSocket, @MessageBody() body: unknown): Promise<Ack> {
     const { client } = socket.data
     if (!this.config.get('RANDOM_CALL_ENABLED', { infer: true })) return fail('random_call_disabled')
+    const wanted = parseJoinRequest(body)
+    if (!wanted) return fail('validation_error')
+    if (wanted.mode === 'nearby' && !this.config.get('NEARBY_CALL_ENABLED', { infer: true })) {
+      return fail('nearby_disabled')
+    }
     if (!this.limiter.allow(client.accountId)) return fail('rate_limited')
+    // posição nova de quem espera: se o par já se formou, nada muda
+    if (wanted.mode === 'nearby' && wanted.isRefresh) {
+      this.matchmaking.move(client.accountId, wanted.position)
+      return ok
+    }
 
     const request = ++client.queueRequest
     if (this.clock.now() - client.loadedAt > PROFILE_TTL_MS) {
@@ -112,7 +125,12 @@ export class RandomCallGateway implements OnGatewayInit, OnGatewayConnection, On
 
     // quem pede fila já não está no par anterior
     this.endCallOf(client.accountId)
-    this.matchmaking.join({ id: client.accountId, region: client.region, excluded: client.excluded })
+    this.matchmaking.join({
+      id: client.accountId,
+      region: client.region,
+      excluded: client.excluded,
+      position: wanted.mode === 'nearby' ? wanted.position : undefined,
+    })
     return ok
   }
 
@@ -160,6 +178,28 @@ export class RandomCallGateway implements OnGatewayInit, OnGatewayConnection, On
     client.queueRequest++
     this.matchmaking.leave(client.accountId)
     return this.leaveCall(socket, body, 'stopped')
+  }
+
+  @SubscribeMessage('call.like')
+  likeCall(@ConnectedSocket() socket: CallSocket, @MessageBody() body: unknown): Ack {
+    if (!this.config.get('CALL_LIKE_ENABLED', { infer: true })) return fail('like_disabled')
+    const matchId = matchIdOf(body)
+    if (!matchId) return fail('validation_error')
+    const { accountId, publicId } = socket.data.client
+    const match = this.registry.activeOf(accountId)
+    if (match?.id !== matchId) return fail('not_in_call')
+    if (!this.likeLimiter.allow(accountId)) return fail('rate_limited')
+    const result = this.registry.like(matchId, accountId)
+    if (result === 'not_in_call' || result === 'already_liked') return fail(result)
+
+    const partner = this.sockets.get(partnerOf(match, accountId))
+    // o par conhece só a conta pública
+    partner?.emit('call.liked', { matchId, fromPublicId: publicId })
+    if (result === 'mutual') {
+      for (const target of [socket, partner]) target?.emit('call.mutual_like', { matchId })
+    }
+    this.logger.log({ event: 'call.liked', matchId, accountId, mutual: result === 'mutual' })
+    return ok
   }
 
   private leaveCall(socket: CallSocket, body: unknown, reason: 'skipped' | 'stopped'): Ack {
@@ -238,11 +278,14 @@ export class RandomCallGateway implements OnGatewayInit, OnGatewayConnection, On
         matchId: match.id,
         role,
         peer: other.data.client.peer,
+        ...(match.nearby && { distanceM: match.nearby.distanceM }),
+        ...(this.config.get('CALL_LIKE_ENABLED', { infer: true }) && { likeEnabled: true as const }),
         ...this.ice.configFor(socket.data.client.publicId),
       })
     send(offer, 'offer', answer)
     send(answer, 'answer', offer)
-    this.logger.log({ event: 'match.found', matchId: match.id, waiting: this.matchmaking.size })
+    // nunca a posição: só a espera, o raio e a distância arredondada
+    this.logger.log({ event: 'match.found', matchId: match.id, waiting: this.matchmaking.size, ...match.nearby })
   }
 
   private notifyEnd(match: Match, reason: EndReason, recipients: string[]): void {
@@ -256,5 +299,6 @@ export class RandomCallGateway implements OnGatewayInit, OnGatewayConnection, On
     this.matchmaking.tick()
     this.registry.purge()
     this.limiter.purge()
+    this.likeLimiter.purge()
   }
 }

@@ -41,6 +41,8 @@ export const testEnv = {
   BADGE_RATE_LIMIT: '10000',
   RANDOM_CALL_ENABLED: 'true',
   RANDOM_CALL_ICE_POLICY: 'all',
+  NEARBY_CALL_ENABLED: 'true',
+  CALL_LIKE_ENABLED: 'true',
   TURN_HOST: 'turn.test',
   TURN_SECRET: 'segredo-do-turn-so-para-testes-0123456789',
 }

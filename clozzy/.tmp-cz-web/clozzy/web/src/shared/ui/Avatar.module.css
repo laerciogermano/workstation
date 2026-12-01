@@ -1,0 +1,69 @@
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--color-chip);
+  flex: none;
+  border: 0;
+  padding: 0;
+  color: var(--color-muted);
+}
+.avatar:is(button) {
+  cursor: pointer;
+}
+.avatar:is(button):active:enabled {
+  transform: scale(0.97);
+  transition: transform var(--duration-fast);
+}
+.sm {
+  width: var(--size-avatar-sm);
+  height: var(--size-avatar-sm);
+  min-width: var(--size-avatar-sm);
+  min-height: var(--size-avatar-sm);
+}
+.md {
+  width: var(--size-avatar-md);
+  height: var(--size-avatar-md);
+  min-width: var(--size-avatar-md);
+  min-height: var(--size-avatar-md);
+}
+.lg {
+  width: var(--size-avatar-lg);
+  height: var(--size-avatar-lg);
+  min-width: var(--size-avatar-lg);
+  min-height: var(--size-avatar-lg);
+}
+.xl {
+  width: var(--size-avatar-xl);
+  height: var(--size-avatar-xl);
+  min-width: var(--size-avatar-xl);
+  min-height: var(--size-avatar-xl);
+}
+.img {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  object-fit: cover;
+  display: block;
+}
+.placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+.placeholder > span {
+  width: 45%;
+  height: 45%;
+}
+.placeholder svg {
+  width: 100%;
+  height: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .avatar:is(button):active:enabled {
+    transform: none;
+  }
+}

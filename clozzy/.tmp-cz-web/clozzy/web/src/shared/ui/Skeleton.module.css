@@ -1,0 +1,33 @@
+.skeleton {
+  display: block;
+  background: linear-gradient(90deg, var(--color-chip), var(--color-line), var(--color-chip));
+  background-size: 200% 100%;
+  animation: shimmer var(--cz-dur-lento) linear infinite;
+  border-radius: var(--radius-md);
+}
+.avatar {
+  width: var(--size-avatar-md);
+  height: var(--size-avatar-md);
+  border-radius: var(--radius-pill);
+}
+.row {
+  height: var(--cz-controle-m);
+  width: 100%;
+}
+.block {
+  height: 72px;
+  width: 100%;
+}
+@keyframes shimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+  }
+}

@@ -36,6 +36,9 @@
 - Rejeite `queue.join` nearby sem lat/lng válidos (`ack` com erro).
 - Faixa válida: lat ∈ [-90, 90] · lng ∈ [-180, 180] · números finitos.
 - `match.found` acrescenta `distanceM` (inteiro, metros) no payload do peer.
+- `distanceM` sai em passos de 100 m. `0` = a menos de 100 m. O algoritmo usa a distância exata.
+- Posição nova de quem espera: `queue.join` nearby com `refresh: true`. A espera continua contando. Se o par já se formou, nada muda.
+- Flag desligada: ack `nearby_disabled`. A web esconde a entrada.
 - Demais eventos (`signal`, `call.*`, `match.ended`, denúncia REST): iguais ao EP02.
 - Modo global do EP02 continua com `queue.join` sem `mode` ou `mode: "random"`.
 

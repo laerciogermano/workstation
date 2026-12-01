@@ -78,4 +78,29 @@ describe('MatchRegistry', () => {
     expect(registry.reportable(id, 'a')).toEqual({ status: 'unknown' })
     expect(registry.metRecently('a', 'b')).toBe(false)
   })
+
+  describe('curtida (EP05)', () => {
+    it('a primeira é simples, a segunda é mútua e repetir não conta', () => {
+      const { id } = registry.create('a', 'b')
+      expect(registry.like(id, 'a')).toBe('liked')
+      expect(registry.like(id, 'a')).toBe('already_liked')
+      expect(registry.like(id, 'b')).toBe('mutual')
+      expect(registry.like(id, 'b')).toBe('already_liked')
+      expect(registry.activeOf('a')?.id).toBe(id)
+    })
+
+    it('recusa quem não está no par e o par errado', () => {
+      const { id } = registry.create('a', 'b')
+      expect(registry.like(id, 'c')).toBe('not_in_call')
+      expect(registry.like('outro', 'a')).toBe('not_in_call')
+    })
+
+    it('o fim do par apaga as curtidas', () => {
+      const match = registry.create('a', 'b')
+      registry.like(match.id, 'a')
+      registry.end(match.id, 'skipped')
+      expect(match.likedBy.size).toBe(0)
+      expect(registry.like(match.id, 'a')).toBe('not_in_call')
+    })
+  })
 })

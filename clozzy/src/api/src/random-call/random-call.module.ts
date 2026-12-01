@@ -6,6 +6,7 @@ import { MediaModule } from '../media/media.module.js'
 import { Clock, systemClock } from './clock.js'
 import { IceService } from './ice.service.js'
 import { JoinLimiter } from './join-limiter.js'
+import { LikeLimiter } from './like-limiter.js'
 import { MatchRegistry } from './match-registry.js'
 import { MatchmakingService } from './matchmaking.service.js'
 import { RandomCallGateway } from './random-call.gateway.js'
@@ -22,6 +23,7 @@ import { ReportsService } from './reports.service.js'
     MatchmakingService,
     IceService,
     JoinLimiter,
+    LikeLimiter,
     ReportsService,
     RandomCallGateway,
   ],

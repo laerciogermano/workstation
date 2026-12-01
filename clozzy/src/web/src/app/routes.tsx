@@ -1,5 +1,4 @@
 import type { RouteObject } from 'react-router'
-import { AppShell } from './AppShell'
 import { NotFound } from './NotFound'
 import { RouteError } from './RouteError'
 import { SessionBootstrap } from './SessionBootstrap'
@@ -16,7 +15,7 @@ export const routes: RouteObject[] = [
         lazy: async () => ({ Component: (await import('@/features/account/BadgeSignInScreen')).BadgeSignInScreen }),
       },
       {
-        element: <AppShell />,
+        lazy: async () => ({ Component: (await import('./AppShell')).AppShell }),
         children: [
           { path: '/', lazy: async () => ({ Component: (await import('./Home')).Home }) },
           {

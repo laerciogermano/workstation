@@ -1,6 +1,14 @@
 import { io, type Socket } from 'socket.io-client'
 import { getAccessToken, renewSession } from '@/shared/auth/session'
-import type { AckError, MatchEnded, MatchFound, Signal, SignalMessage } from './contract'
+import type {
+  AckError,
+  CallLiked,
+  MatchEnded,
+  MatchFound,
+  NearbyJoin,
+  Signal,
+  SignalMessage,
+} from './contract'
 
 /** reconexão espalhada: atraso aleatório de 0 a 10 s */
 const RECONNECT = { reconnectionDelay: 5_000, reconnectionDelayMax: 10_000, randomizationFactor: 1 }
@@ -13,6 +21,8 @@ export type SignalingHandlers = {
   onMatch: (found: MatchFound) => void
   onSignal: (message: SignalMessage) => void
   onEnded: (ended: MatchEnded) => void
+  onLiked: (liked: CallLiked) => void
+  onMutualLike: (liked: Pick<CallLiked, 'matchId'>) => void
 }
 
 export type AckResult = AckError | 'timeout' | undefined
@@ -22,12 +32,14 @@ export type Signaling = {
   connect: () => void
   /** abre sessão nova e volta a se ligar (a API recusou o token) */
   refresh: () => Promise<void>
-  join: () => Promise<AckResult>
+  /** sem argumento, a fila do mundo todo */
+  join: (nearby?: NearbyJoin) => Promise<AckResult>
   leave: () => void
   signal: (matchId: string, signal: Signal) => Promise<AckResult>
   confirm: (matchId: string, relay: boolean) => void
   skip: (matchId: string) => Promise<AckResult>
   stop: (matchId: string) => void
+  like: (matchId: string) => Promise<AckResult>
   close: () => void
 }
 
@@ -35,6 +47,8 @@ type ServerEvents = {
   'match.found': (found: MatchFound) => void
   'match.ended': (ended: MatchEnded) => void
   signal: (message: SignalMessage) => void
+  'call.liked': (liked: CallLiked) => void
+  'call.mutual_like': (liked: Pick<CallLiked, 'matchId'>) => void
 }
 
 type ClientEvents = Record<string, (...args: unknown[]) => void>
@@ -96,6 +110,8 @@ export function createSignaling(handlers: SignalingHandlers): Signaling {
   socket.on('match.found', handlers.onMatch)
   socket.on('match.ended', handlers.onEnded)
   socket.on('signal', handlers.onSignal)
+  socket.on('call.liked', handlers.onLiked)
+  socket.on('call.mutual_like', handlers.onMutualLike)
 
   return {
     isConnected: () => socket.connected,
@@ -103,7 +119,7 @@ export function createSignaling(handlers: SignalingHandlers): Signaling {
       if (!socket.active) socket.connect()
     },
     refresh,
-    join: () => request('queue.join'),
+    join: (nearby) => request('queue.join', nearby),
     // desconectado, o servidor já tirou a conta da fila
     leave: () => {
       if (socket.connected) socket.emit('queue.leave')
@@ -112,6 +128,7 @@ export function createSignaling(handlers: SignalingHandlers): Signaling {
     confirm: (matchId, relay) => void socket.emit('call.connected', { matchId, relay }),
     skip: (matchId) => request('call.skip', { matchId }),
     stop: (matchId) => void socket.emit('call.stop', { matchId }),
+    like: (matchId) => request('call.like', { matchId }),
     close: () => {
       window.clearTimeout(retry)
       socket.removeAllListeners()

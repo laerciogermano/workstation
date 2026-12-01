@@ -7,13 +7,19 @@ import { showToast } from '@/shared/ui/toastStore'
 import { CallClock } from './CallClock'
 import { CallControls } from './CallControls'
 import { CallHeader } from './CallHeader'
+import { setCallMode, useIsNearbyDisabled, type CallMode } from './callMode'
 import { captureFrame } from './captureFrame'
+import { LikeButton } from './LikeButton'
+import { LikeFeedback } from './LikeFeedback'
+import { LocationCard } from './LocationCard'
+import { ModeSwitch } from './ModeSwitch'
 import { peerName } from './peerName'
 import { PermissionCard } from './PermissionCard'
 import styles from './RandomCallScreen.module.css'
 import { SelfPip } from './SelfPip'
 import { SessionChat } from './SessionChat'
-import { useRandomCall, type CallProblem, type CallState, type ReportTarget } from './useRandomCall'
+import { useCallLike } from './useCallLike'
+import type { CallProblem, CallState, ReportTarget, useRandomCall } from './useRandomCall'
 import { VideoStage } from './VideoStage'
 
 const PHOTO_LATER = 'A foto continua no épico de fotos do Direct.'
@@ -23,8 +29,13 @@ const PROBLEMS: Record<CallProblem, string> = {
   other_tab: 'O Random Call abriu em outra aba.',
 }
 
-function statusOf(state: CallState, problem: CallProblem | null): string | undefined {
+type StatusInput = { state: CallState; problem: CallProblem | null; mode: CallMode; isLocating: boolean }
+
+function statusOf({ state, problem, mode, isLocating }: StatusInput): string | undefined {
   if (problem) return PROBLEMS[problem]
+  if (state === 'waiting' && mode === 'nearby') {
+    return isLocating ? 'Pedindo a localização…' : 'Procurando alguém por perto…'
+  }
   if (state === 'waiting') return 'Procurando alguém…'
   if (state === 'connecting') return 'Conectando…'
   if (state === 'stopped') return 'Você saiu da fila.'
@@ -36,20 +47,31 @@ function noteOf(isAsking: boolean, hasMessages: boolean) {
   return hasMessages ? 'O vídeo da ligação não fica salvo na conversa.' : 'As mensagens ficam só nesta chamada.'
 }
 
+type Props = {
+  call: ReturnType<typeof useRandomCall>
+  /** outra tela está por cima */
+  isCovered?: boolean
+}
+
 /** Entrada do app: compõe a chamada. O estado muda só em `useRandomCall`. */
-export function RandomCallScreen() {
-  const call = useRandomCall()
-  const { state, peer, matchId, messages, media, report, isProbing } = call
+export function RandomCallScreen({ call, isCovered }: Props) {
+  const { state, peer, matchId, messages, media, report, isProbing, mode, location, distanceM } = call
+  const likes = useCallLike(call.likes, matchId)
+  const isNearbyDisabled = useIsNearbyDisabled()
   const isPhone = useIsPhone()
   const navigate = useNavigate()
   const remoteVideo = useRef<HTMLVideoElement>(null)
   const [isCardOpen, setCardOpen] = useState(true)
   const [target, setTarget] = useState<ReportTarget | null>(null)
-  useScreenTitle('Random Call')
+  useScreenTitle(isCovered ? null : 'Random Call')
 
   const isAsking = state === 'permission' || state === 'denied'
   const showsCard = !isProbing && isAsking && isCardOpen
   const hasPeer = state === 'connecting' || state === 'connected'
+  const locationProblem = mode === 'nearby' && !showsCard ? location.problem : null
+  const showsLike = hasPeer && call.canLike && !likes.isDisabled
+  /** com uma caixa aberta, o resto do palco não recebe toque nem foco */
+  const isBlocked = showsCard || locationProblem !== null
 
   function dismissCard() {
     setCardOpen(false)
@@ -84,6 +106,12 @@ export function RandomCallScreen() {
 
   async function switchCamera() {
     if (!(await call.switchCamera())) showToast('Não deu para inverter a câmera')
+  }
+
+  async function like() {
+    const refusal = await likes.like()
+    if (refusal === 'rate_limited') showToast('Muitos toques. Espere um instante.')
+    if (refusal === 'timeout') showToast('Não deu para curtir. Tente de novo.')
   }
 
   /** o quadro é do momento do toque: o par pode sair com a confirmação aberta */
@@ -127,6 +155,11 @@ export function RandomCallScreen() {
       onToggleCamera={media.toggleCamera}
       onToggleMute={media.toggleMute}
       onSwitchCamera={() => void switchCamera()}
+      like={
+        showsLike ? (
+          <LikeButton variant={isPhone ? 'column' : 'bar'} isLiked={likes.iLiked} onLike={() => void like()} />
+        ) : undefined
+      }
     />
   )
   const chat = (
@@ -138,7 +171,7 @@ export function RandomCallScreen() {
       peerName={peer ? peerName(peer) : ''}
       canSend={state === 'connected'}
       isLocked={!isPhone && isAsking}
-      header={isPhone ? null : <CallHeader variant="card" peer={peer} />}
+      header={isPhone ? null : <CallHeader variant="card" peer={peer} distanceM={distanceM} />}
       note={noteOf(isAsking, messages.length > 0)}
       onSend={send}
       onPhoto={() => showToast(PHOTO_LATER)}
@@ -150,18 +183,40 @@ export function RandomCallScreen() {
     <div className={styles.screen} data-state={state}>
       <section className={styles.stage} aria-label="chamada">
         <h1 className={styles.hidden}>Random Call</h1>
-        <VideoStage ref={remoteVideo} stream={call.remoteStream} status={showsCard ? undefined : statusOf(state, call.problem)} />
+        <VideoStage
+          ref={remoteVideo}
+          stream={call.remoteStream}
+          status={
+            showsCard || locationProblem
+              ? undefined
+              : statusOf({ state, problem: call.problem, mode, isLocating: !location.position })
+          }
+        />
+        {showsCard || isNearbyDisabled ? null : <ModeSwitch mode={mode} onChange={setCallMode} />}
+        {matchId ? (
+          <LikeFeedback
+            // animação nova a cada par
+            key={matchId}
+            peerName={peer ? peerName(peer) : ''}
+            peerLiked={likes.peerLiked}
+            isMutual={likes.mutual}
+          />
+        ) : null}
         {/* no computador, a entrada mostra só a caixa sobre o palco preto */}
         {isPhone || !showsCard ? (
-          <SelfPip stream={media.stream} isCameraOff={media.isCameraOff} mirrored={media.facingMode === 'user'} />
+          <SelfPip
+            stream={call.outgoingStream}
+            isCameraOff={media.isCameraOff}
+            mirrored={media.facingMode === 'user'}
+          />
         ) : null}
         {isPhone ? (
           <>
-            <div className={styles.top} inert={showsCard}>
-              <CallHeader variant="tag" peer={peer} />
+            <div className={styles.top} inert={isBlocked}>
+              <CallHeader variant="tag" peer={peer} distanceM={distanceM} />
               {clock}
             </div>
-            <div className={styles.sheet} inert={showsCard}>
+            <div className={styles.sheet} inert={isBlocked}>
               {chat}
               {controls}
             </div>
@@ -173,6 +228,13 @@ export function RandomCallScreen() {
             {controls}
           </>
         )}
+        {locationProblem ? (
+          <LocationCard
+            problem={locationProblem}
+            onRetry={location.retry}
+            onLeave={() => setCallMode('random')}
+          />
+        ) : null}
         {showsCard ? (
           <PermissionCard
             granted={media.granted}
@@ -185,7 +247,7 @@ export function RandomCallScreen() {
       </section>
       {isPhone ? null : chat}
       <ConfirmSheet
-        open={target !== null}
+        open={target !== null && !isCovered}
         onOpenChange={closeReport}
         title="Denunciar esta pessoa?"
         body="A chamada acaba agora e vocês não se encontram de novo."

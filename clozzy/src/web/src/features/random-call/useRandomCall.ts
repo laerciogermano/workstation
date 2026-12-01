@@ -1,11 +1,15 @@
 import { useMutation } from '@tanstack/react-query'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useEffectEvent, useState } from 'react'
 import { apiFetch } from '@/shared/api/client'
 import type { Report } from '@/shared/api/types'
 import { setRandomCallDisabled } from './availability'
-import { CHAT_MAX_LENGTH, type MatchEnded, type MatchFound, type Peer } from './contract'
+import { setNearbyDisabled, type CallMode } from './callMode'
+import { CHAT_MAX_LENGTH, type MatchEnded, type MatchFound, type Peer, type Position } from './contract'
 import { createPeer, type PeerLink } from './peer'
 import { createSignaling, type Signaling } from './signaling'
+import type { LikeChannel, LikeEvent } from './useCallLike'
+import { useFaceGatedStream } from './useFaceGatedStream'
+import { useGeolocation } from './useGeolocation'
 import { mediaAlreadyAllowed, useLocalMedia, type MediaKind } from './useLocalMedia'
 
 export const RESTART_ICE_DELAY_MS = 3_000
@@ -29,6 +33,9 @@ export type Call = {
   connectedAt: number | null
   endedAt: number | null
   problem: CallProblem | null
+  /** Pessoas próximas: distância do par */
+  distanceM: number | null
+  canLike: boolean
 }
 
 const IDLE: Call = {
@@ -40,11 +47,20 @@ const IDLE: Call = {
   connectedAt: null,
   endedAt: null,
   problem: null,
+  distanceM: null,
+  canLike: false,
 }
 
 const isSearching = (state: CallState) => state === 'waiting' || state === 'connecting' || state === 'connected'
 
-type Match = { id: string; link: PeerLink; hasConnected: boolean; hasRestarted: boolean }
+type Match = {
+  id: string
+  link: PeerLink
+  hasConnected: boolean
+  hasRestarted: boolean
+  /** a trilha de vídeo que o par está recebendo */
+  video: MediaStreamTrack | undefined
+}
 
 /** Máquina da chamada: o único lugar que muda o estado. Fala com o socket e com o WebRTC. */
 function createCall(publish: (call: Call) => void) {
@@ -53,6 +69,12 @@ function createCall(publish: (call: Call) => void) {
   let stream: MediaStream | null = null
   let match: Match | null = null
   let isHiddenTooLong = false
+  /** a pessoa está em outra tela, sem par: não entra em fila */
+  let isAway = false
+  let mode: CallMode = 'random'
+  /** só no modo Pessoas próximas: sem posição não há `queue.join` */
+  let position: Position | null = null
+  const likeListeners = new Set<(event: LikeEvent) => void>()
   /** pedido de fila sem resposta: um segundo `queue.join` derrubaria o par recém-formado */
   let pendingJoin: symbol | null = null
   let nextMessageId = 0
@@ -79,20 +101,29 @@ function createCall(publish: (call: Call) => void) {
       peer: null,
       remoteStream: null,
       messages: [],
+      distanceM: null,
+      canLike: false,
       connectedAt: keepClock ? call.connectedAt : null,
       endedAt: keepClock && call.connectedAt ? Date.now() : null,
     })
   }
 
+  const canQueue = () =>
+    call.state === 'waiting' && !match && !isHiddenTooLong && !isAway && Boolean(signaling?.isConnected())
+
+  const nearbyRequest = () => (position ? ({ mode: 'nearby', ...position } as const) : undefined)
+
   async function join() {
-    if (call.state !== 'waiting' || match || pendingJoin || isHiddenTooLong || !signaling?.isConnected()) return
+    if (pendingJoin || !signaling || !canQueue()) return
+    if (mode === 'nearby' && !position) return
     const request = Symbol()
     pendingJoin = request
-    const code = await signaling.join()
+    const code = await signaling.join(mode === 'nearby' ? nearbyRequest() : undefined)
     // saiu da fila ou caiu enquanto a resposta vinha
     if (pendingJoin !== request) return
     pendingJoin = null
     if (code === 'random_call_disabled') setRandomCallDisabled(true)
+    if (code === 'nearby_disabled') setNearbyDisabled(true)
     if (code === 'rate_limited') update({ state: 'stopped', problem: 'rate_limited' })
     if (code === 'unauthorized') await signaling.refresh()
     if (code === 'timeout') schedule('retry', () => void join(), JOIN_RETRY_MS)
@@ -143,6 +174,13 @@ function createCall(publish: (call: Call) => void) {
       signaling?.stop(found.matchId)
       return
     }
+    // par da fila anterior, formado enquanto o modo trocava
+    if ((found.distanceM !== undefined) !== (mode === 'nearby')) {
+      signaling?.stop(found.matchId)
+      pendingJoin = null
+      void join()
+      return
+    }
     if (match) endMatch()
     const { matchId } = found
     const isCurrent = () => match?.id === matchId
@@ -167,8 +205,31 @@ function createCall(publish: (call: Call) => void) {
         },
       },
     })
-    match = { id: matchId, link, hasConnected: false, hasRestarted: false }
-    update({ state: 'connecting', matchId, peer: found.peer, connectedAt: null, endedAt: null, problem: null })
+    match = { id: matchId, link, hasConnected: false, hasRestarted: false, video: stream.getVideoTracks()[0] }
+    update({
+      state: 'connecting',
+      matchId,
+      peer: found.peer,
+      distanceM: found.distanceM ?? null,
+      canLike: found.likeEnabled === true,
+      connectedAt: null,
+      endedAt: null,
+      problem: null,
+    })
+  }
+
+  function onLike(type: LikeEvent['type'], matchId: string) {
+    if (match?.id === matchId) likeListeners.forEach((listener) => listener({ type, matchId }))
+  }
+
+  const likes: LikeChannel = {
+    send: (matchId) => signaling?.like(matchId) ?? Promise.resolve('not_in_call'),
+    subscribe: (listener) => {
+      likeListeners.add(listener)
+      return () => {
+        likeListeners.delete(listener)
+      }
+    },
   }
 
   function append(from: ChatMessage['from'], text: string) {
@@ -231,6 +292,7 @@ function createCall(publish: (call: Call) => void) {
   }
 
   return {
+    likes,
     /** liga o socket ao entrar na tela, antes do par */
     mount() {
       signaling = createSignaling({
@@ -238,6 +300,8 @@ function createCall(publish: (call: Call) => void) {
         onDisconnect,
         onMatch,
         onEnded,
+        onLiked: ({ matchId }) => onLike('liked', matchId),
+        onMutualLike: ({ matchId }) => onLike('mutual', matchId),
         onSignal: (message) => {
           if (match?.id === message.matchId) match.link.receive(message)
         },
@@ -256,7 +320,8 @@ function createCall(publish: (call: Call) => void) {
       }
     },
     start(local: MediaStream) {
-      stream = local
+      // o que vai ao par é decidido pelo gate de rosto (`useStream`)
+      stream ??= local
       update({ state: 'waiting', problem: null })
       signaling?.connect()
       void join()
@@ -288,9 +353,47 @@ function createCall(publish: (call: Call) => void) {
       append('me', message)
       return true
     },
-    /** envia a trilha nova ao par atual; sem par, só a prévia muda */
-    replaceVideo(track: MediaStreamTrack) {
-      void match?.link.replaceVideoTrack(track)
+    /** o que sai para o par, agora e nos próximos; a trilha nova entra sem renegociar */
+    useStream(next: MediaStream) {
+      stream = next
+      const video = next.getVideoTracks()[0]
+      if (!match || !video || video === match.video) return
+      match.video = video
+      void match.link.replaceVideoTrack(video)
+    },
+    /** trocar de fila encerra o par atual */
+    setMode(next: CallMode) {
+      if (mode === next) return
+      if (match) signaling?.stop(match.id)
+      else leaveQueue()
+      pendingJoin = null
+      endMatch()
+      mode = next
+      position = null
+      if (!isSearching(call.state)) return
+      update({ state: 'waiting', problem: null })
+      void join()
+    },
+    /** `null` = sem permissão: sai da fila. A posição nova só atualiza quem já espera. */
+    locate(next: Position | null) {
+      if (mode !== 'nearby') return
+      const hadPosition = position !== null
+      position = next
+      if (!next) {
+        if (!match) leaveQueue()
+        return
+      }
+      if (!hadPosition) {
+        void join()
+        return
+      }
+      const request = nearbyRequest()
+      if (request && !pendingJoin && canQueue()) void signaling?.join({ ...request, refresh: true })
+    },
+    setAway(next: boolean) {
+      if (isAway === next) return
+      isAway = next
+      if (!isAway) void join()
     },
   }
 }
@@ -303,24 +406,39 @@ function sendReport({ matchId, frame }: ReportTarget) {
   return apiFetch<Report>('/v1/random-call/reports', { method: 'POST', body })
 }
 
-export function useRandomCall() {
+type Options = {
+  mode?: CallMode
+  /** a pessoa está em outra tela */
+  isAway?: boolean
+}
+
+export function useRandomCall({ mode = 'random', isAway = false }: Options = {}) {
   const [call, setCall] = useState(IDLE)
   const [machine] = useState(() => createCall(setCall))
   const media = useLocalMedia()
-  const mediaRef = useRef(media)
-  mediaRef.current = media
+  const { gatedStream } = useFaceGatedStream(media.stream, { enabled: !media.isCameraOff })
+  const outgoingVideo = gatedStream?.getVideoTracks()[0]
+  const location = useGeolocation({ enabled: mode === 'nearby' })
+  const requestOnEntry = useEffectEvent(() => media.request())
   /** enquanto consulta se a permissão já existe: a caixa ainda não aparece */
   const [isProbing, setProbing] = useState(true)
   const report = useMutation({ mutationFn: sendReport })
 
   useEffect(() => machine.mount(), [machine])
+  useEffect(() => machine.setAway(isAway), [machine, isAway])
+  useEffect(() => machine.setMode(mode), [machine, mode])
+  useEffect(() => machine.locate(location.position), [machine, location.position])
+  // a trilha muda dentro do mesmo `MediaStream` quando a câmera é invertida
+  useEffect(() => {
+    if (gatedStream) machine.useStream(gatedStream)
+  }, [machine, gatedStream, outgoingVideo])
 
   useEffect(() => {
     let alive = true
     void (async () => {
       try {
         if (!(await mediaAlreadyAllowed())) return
-        const stream = await mediaRef.current.request()
+        const stream = await requestOnEntry()
         if (!alive) return
         if (stream) machine.start(stream)
         else machine.deny()
@@ -336,6 +454,11 @@ export function useRandomCall() {
   return {
     ...call,
     media,
+    /** o que a prévia mostra e o par recebe */
+    outgoingStream: gatedStream,
+    mode,
+    location,
+    likes: machine.likes,
     isProbing,
     /** pede o que falta e entra na fila */
     start: async () => {
@@ -351,11 +474,7 @@ export function useRandomCall() {
     stop: machine.stop,
     resume: machine.resume,
     send: machine.send,
-    switchCamera: async () => {
-      const track = await media.switchCamera()
-      if (track) machine.replaceVideo(track)
-      return track !== null
-    },
+    switchCamera: async () => (await media.switchCamera()) !== null,
     report,
   }
 }

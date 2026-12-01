@@ -10,14 +10,23 @@
   min-width: 0;
 }
 
-/* Random Call: menu · palco · conversa, na largura toda */
-.wide {
+.page {
   display: flex;
-  min-width: 0;
+  flex-direction: column;
 }
-.stage {
-  display: flex;
+.page > * {
   flex: 1;
-  min-width: 0;
   min-height: 0;
+}
+/* Conta por cima da chamada; sobra espaço para o atalho de volta */
+.over {
+  composes: page;
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  overflow-y: auto;
+  background: var(--color-surface);
+}
+.over main {
+  padding-bottom: calc(44px + var(--space-5));
 }

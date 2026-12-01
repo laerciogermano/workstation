@@ -53,6 +53,10 @@
   background: var(--color-call-surface);
   transform: translateX(-50%);
 }
+.bar[data-like] {
+  grid-template-columns: 1fr 1fr 1fr 1.3fr;
+  max-width: 580px;
+}
 .bar .control {
   min-height: 46px;
   padding: 0 var(--space-2);

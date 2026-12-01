@@ -1,80 +1,20 @@
-import type { Browser, Page } from '@playwright/test'
 import { expect, expectAccessible, heading, PHONE, test } from './support/app'
+import {
+  chat,
+  control,
+  DESKTOP,
+  expectInCall,
+  join,
+  leave,
+  pair,
+  person,
+  REPEAT_TIMEOUT,
+  say,
+  stage,
+} from './support/call'
 
 // um par de cada vez na fila
 test.describe.configure({ mode: 'serial' })
-
-const REPEAT_TIMEOUT = 20_000
-const DESKTOP = { width: 1280, height: 800 }
-
-type Person = { page: Page; sent: string[]; problems: string[] }
-
-type PersonOptions = { viewport?: { width: number; height: number }; permissions?: ('camera' | 'microphone')[] }
-
-/** Outro aparelho: contexto próprio, com nome para o par reconhecer. */
-async function person(browser: Browser, name: string, options: PersonOptions = {}): Promise<Person> {
-  const { viewport = DESKTOP, permissions } = options
-  const context = await browser.newContext(permissions ? { viewport, permissions } : { viewport })
-  const page = await context.newPage()
-  const sent: string[] = []
-  const problems: string[] = []
-  page.on('pageerror', (error) => problems.push(error.message))
-  page.on('console', (message) => {
-    if (/content.security.policy/i.test(message.text())) problems.push(message.text())
-  })
-  page.on('websocket', (socket) => socket.on('framesent', (frame) => sent.push(String(frame.payload))))
-
-  const opened = page.waitForResponse('**/v1/sessions')
-  await page.goto('/')
-  const { accessToken } = (await (await opened).json()) as { accessToken: string }
-  await page.request.patch('/v1/me', {
-    headers: { Authorization: `Bearer ${accessToken}` },
-    data: { displayName: name },
-  })
-  await page.reload()
-  await expect(heading(page, 'Random Call')).toBeVisible()
-  return { page, sent, problems }
-}
-
-const control = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
-const stage = (page: Page) => page.getByRole('region', { name: 'chamada', exact: true })
-const chat = (page: Page) => page.getByRole('region', { name: 'conversa da chamada' })
-const remoteVideo = (page: Page) => page.getByLabel('vídeo da outra pessoa')
-
-async function join({ page }: Person) {
-  await control(page, 'Continuar').click()
-}
-
-/** O vídeo do par está chegando e o relógio corre. */
-async function expectInCall(page: Page, peerName: string, timeout = 8_000) {
-  await expect(page.getByText(peerName, { exact: true }).first()).toBeVisible({ timeout })
-  await expect
-    .poll(() => remoteVideo(page).evaluate((video: HTMLVideoElement) => video.videoWidth), { timeout })
-    .toBeGreaterThan(0)
-  await expect(page.getByLabel('tempo da chamada')).not.toHaveText('00:00')
-}
-
-async function pair(browser: Browser, viewport = DESKTOP) {
-  const ana = await person(browser, 'Ana Júlia', { viewport })
-  const rafa = await person(browser, 'Rafa')
-  await join(ana)
-  await join(rafa)
-  await expectInCall(ana.page, 'Rafa')
-  await expectInCall(rafa.page, 'Ana Júlia')
-  return { ana, rafa }
-}
-
-async function leave(...people: Person[]) {
-  for (const { page, problems } of people) {
-    expect(problems).toEqual([])
-    await page.context().close()
-  }
-}
-
-async function say(page: Page, text: string) {
-  await page.getByRole('textbox', { name: 'Mensagem' }).fill(text)
-  await control(page, 'Enviar').click()
-}
 
 test('F01: pede câmera e microfone antes de entrar na fila', async ({ browser }) => {
   const ana = await person(browser, 'Ana Júlia')
@@ -101,7 +41,8 @@ test('F01: no celular, a chamada montada atrás da caixa', async ({ browser }) =
   await leave(ana)
 })
 
-test('F01: já liberados neste navegador, entra na fila sem a caixa', async ({ browser }) => {
+test('F01: já liberados neste navegador, entra na fila sem a caixa', async ({ browser, browserName }) => {
+  test.skip(browserName !== 'chromium', 'o Playwright só concede câmera e microfone no Chromium')
   const ana = await person(browser, 'Ana Júlia', { permissions: ['camera', 'microphone'] })
   await expect(ana.page.getByRole('heading', { name: 'libere câmera e microfone' })).toHaveCount(0)
   await expect(ana.page.getByText('Procurando alguém…')).toBeVisible()
@@ -202,10 +143,58 @@ test('celular: tela cheia, controles na coluna, menu do + e configurações', as
   await control(page, 'Foto').click()
   await expect(page.getByText('A foto continua no épico de fotos do Direct.')).toBeVisible()
 
+  await leave(ana, rafa)
+})
+
+test('RN-11: no celular, a Conta cobre a chamada e voltar não entra na fila de novo', async ({ browser }) => {
+  const { ana, rafa } = await pair(browser, PHONE)
+  const { page } = ana
+  const joins = () => ana.sent.filter((frame) => frame.includes('queue.join')).length
+  await say(rafa.page, 'antes')
+  await expect(chat(page)).toContainText('antes')
+  const before = joins()
+
   await control(page, 'configurações').click()
   await expect(heading(page, 'Configurações')).toBeVisible()
+  // o par segue vendo o vídeo e a conversa chega mesmo com a Conta por cima
+  await say(rafa.page, 'durante')
+  await expectInCall(rafa.page, 'Ana Júlia')
+  await expectAccessible(page)
+
+  await page.getByRole('link', { name: 'em chamada · voltar' }).click()
+  await expect(chat(page)).toContainText('durante')
+  await expectInCall(page, 'Rafa')
+  expect(joins()).toBe(before)
+  await leave(ana, rafa)
+})
+
+test('RN-11: no computador, o menu abre a Conta sem encerrar; Stop depois encerra', async ({ browser }) => {
+  const { ana, rafa } = await pair(browser)
+  await ana.page.getByRole('navigation', { name: 'principal' }).getByRole('link', { name: 'Configurações' }).click()
+  await expect(heading(ana.page, 'Configurações')).toBeVisible()
+  await expect(ana.page.getByRole('navigation', { name: 'principal' })).toHaveCount(1)
+  await expectInCall(rafa.page, 'Ana Júlia')
+  await expectAccessible(ana.page)
+
+  await ana.page.getByRole('navigation', { name: 'principal' }).getByRole('link', { name: 'Random Call' }).click()
+  await expectInCall(ana.page, 'Rafa')
+  await control(ana.page, 'Stop').click()
   await expect(rafa.page.getByText('Procurando alguém…')).toBeVisible()
   await leave(ana, rafa)
+})
+
+test('RN-12: tocar no seu quadro aumenta e outro toque volta', async ({ browser }) => {
+  for (const viewport of [PHONE, DESKTOP]) {
+    const { ana, rafa } = await pair(browser, viewport)
+    const pip = control(ana.page, 'você: arraste ou use as setas para mover seu quadro')
+    const width = async () => (await pip.boundingBox())?.width ?? 0
+    const normal = await width()
+    await pip.click()
+    await expect.poll(width).toBeGreaterThan(normal * 1.5)
+    await pip.press('Enter')
+    await expect.poll(width).toBe(normal)
+    await leave(ana, rafa)
+  }
 })
 
 for (const theme of ['preto', 'branco-preto'] as const) {

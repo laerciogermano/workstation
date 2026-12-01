@@ -1,0 +1,13 @@
+.radio {
+  appearance: none;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 0;
+  border: 1.5px solid var(--color-muted);
+  border-radius: 50%;
+  cursor: pointer;
+}
+.radio:checked {
+  border: 7px solid var(--color-accent);
+}

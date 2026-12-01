@@ -17,7 +17,16 @@ export type Match = {
   answerAccountId: string
   createdAt: number
   endedAt: number | null
+  /** quem curtiu neste par; some com o fim dele */
+  likedBy: Set<string>
+  /** só nos pares formados pela proximidade (EP03) */
+  nearby?: NearbyDetails
 }
+
+export type NearbyDetails = { distanceM: number; radiusM: number; queuedMs: number }
+
+/** `mutual`: a segunda curtida; acontece uma vez por par */
+export type LikeResult = 'liked' | 'mutual' | 'already_liked' | 'not_in_call'
 
 export type MatchListener = {
   matched(match: Match): void
@@ -56,8 +65,16 @@ export class MatchRegistry implements OnModuleDestroy {
     this.listener = listener
   }
 
-  create(offerAccountId: string, answerAccountId: string): Match {
-    const match: Match = { id: randomUUID(), offerAccountId, answerAccountId, createdAt: this.clock.now(), endedAt: null }
+  create(offerAccountId: string, answerAccountId: string, nearby?: NearbyDetails): Match {
+    const match: Match = {
+      id: randomUUID(),
+      offerAccountId,
+      answerAccountId,
+      createdAt: this.clock.now(),
+      endedAt: null,
+      likedBy: new Set(),
+      nearby,
+    }
     this.matches.set(match.id, match)
     for (const accountId of participantsOf(match)) this.activeByAccount.set(accountId, match)
     this.remember(match)
@@ -82,6 +99,15 @@ export class MatchRegistry implements OnModuleDestroy {
     return true
   }
 
+  /** Uma curtida por conta em cada par. Curtir não muda o resto da chamada. */
+  like(matchId: string, accountId: string): LikeResult {
+    const match = this.activeOf(accountId)
+    if (match?.id !== matchId) return 'not_in_call'
+    if (match.likedBy.has(accountId)) return 'already_liked'
+    match.likedBy.add(accountId)
+    return match.likedBy.size === 2 ? 'mutual' : 'liked'
+  }
+
   /** `silent`: participante que causou o fim e não precisa do aviso. */
   end(matchId: string, reason: EndReason, { silent }: { silent?: string } = {}): boolean {
     const match = this.matches.get(matchId)
@@ -89,6 +115,7 @@ export class MatchRegistry implements OnModuleDestroy {
     match.endedAt = this.clock.now()
     this.clearConnectTimer(matchId)
     this.connected.delete(matchId)
+    match.likedBy.clear()
     this.endedIds.add(matchId)
     for (const accountId of participantsOf(match)) {
       this.activeByAccount.delete(accountId)

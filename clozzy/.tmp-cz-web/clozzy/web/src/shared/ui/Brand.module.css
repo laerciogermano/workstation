@@ -1,0 +1,40 @@
+.symbol {
+  display: block;
+  width: 148px;
+  height: 148px;
+  object-fit: contain;
+}
+.logo {
+  display: block;
+  height: 34px;
+  max-width: 100%;
+  object-fit: contain;
+}
+.initial {
+  display: grid;
+  place-items: center;
+  border: 8px dashed var(--color-detail);
+  border-radius: 50%;
+  color: var(--color-title);
+  font: 900 64px/1 var(--font-display);
+  text-transform: uppercase;
+}
+.wordmark {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--color-title);
+  font: 900 28px/34px var(--font-display);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.onLight {
+  display: none;
+}
+:global([data-tema='branco-preto']) .onLight {
+  display: block;
+}
+:global([data-tema='branco-preto']) .onDark {
+  display: none;
+}

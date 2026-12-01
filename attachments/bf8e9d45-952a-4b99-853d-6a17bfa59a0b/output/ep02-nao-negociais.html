@@ -1,0 +1,35 @@
+<h4>Desempenho e escala</h4>
+<ul>
+  <li><b>RNF-01</b> Forme o par em menos de 500 ms quando há pessoa na fila (p95).</li>
+  <li><b>RNF-02</b> Conecte o vídeo em menos de 3 s (p95).</li>
+  <li><b>RNF-03</b> Mantenha a falha de conexão abaixo de 3% (p95).</li>
+  <li><b>RNF-04</b> Projete para 10 mil pessoas online ao mesmo tempo.</li>
+  <li><b>RNF-05</b> Envie vídeo em 480p, 24 fps e no máximo 600 kbps.</li>
+</ul>
+
+<h4>Segurança e privacidade</h4>
+<ul>
+  <li><b>RNF-10</b> Autentique o socket com o JWT de acesso em <code>auth.token</code>. Não coloque token na URL.</li>
+  <li><b>RNF-11</b> Limite <code>queue.join</code> a 30 por minuto por conta.</li>
+  <li><b>RNF-12</b> Recuse <code>signal</code> acima de 16 KB e texto de chat acima de 500 caracteres.</li>
+  <li><b>RNF-13</b> Gere a credencial TURN no servidor, com validade de 1 h.</li>
+  <li><b>RNF-14</b> Não grave vídeo nem texto da chamada. A captura da denúncia é a única imagem guardada, sem EXIF.</li>
+  <li><b>RNF-15</b> Não escreva SDP, candidato ICE nem token no log.</li>
+  <li><b>RNF-16</b> Decida entre <code>all</code> e <code>relay</code> antes de abrir ao público: em P2P uma pessoa pode ver o IP da outra.</li>
+  <li><b>RNF-17</b> Não abra ao público sem aferição de idade e sem fila de análise das denúncias.</li>
+</ul>
+
+<h4>Disponibilidade e operação</h4>
+<ul>
+  <li><b>RNF-20</b> Espalhe a reconexão com atraso aleatório de até 10 s.</li>
+  <li><b>RNF-21</b> Aceite a perda da fila no reinício da API. Os clientes entram de novo.</li>
+  <li><b>RNF-22</b> Desligue a função com <code>RANDOM_CALL_ENABLED=false</code>.</li>
+  <li><b>RNF-23</b> Alerte com atraso do event loop (p99) acima de 50 ms, CPU acima de 70% e banda acima de 70% da porta.</li>
+</ul>
+
+<h4>Interface</h4>
+<ul>
+  <li><b>RNF-30</b> Mantenha o fundo da Random Call preto nos dois temas (Preto e Branco preto), no celular e no navegador. Inclua o menu e a conversa. As caixas de permissão, de localização e de denúncia seguem o tema.</li>
+  <li><b>RNF-31</b> Siga o hi-fi nas telas, nos textos e no visual.</li>
+  <li><b>RNF-32</b> Use Chrome ou Firefox, em <code>https</code> ou <code>localhost</code>.</li>
+</ul>

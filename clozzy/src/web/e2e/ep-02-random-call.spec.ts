@@ -1,3 +1,4 @@
+import type { BrowserContext, Locator } from '@playwright/test'
 import { expect, expectAccessible, heading, PHONE, test } from './support/app'
 import {
   chat,
@@ -193,6 +194,53 @@ test('RN-12: tocar no seu quadro aumenta e outro toque volta', async ({ browser 
     await expect.poll(width).toBeGreaterThan(normal * 1.5)
     await pip.press('Enter')
     await expect.poll(width).toBe(normal)
+    await leave(ana, rafa)
+  }
+})
+
+test('RNF-30: no tema Claro a chamada fica preta; as caixas seguem o tema', async ({ browser }) => {
+  const BLACK = 'rgb(0, 0, 0)'
+  const WHITE = 'rgb(255, 255, 255)'
+  const background = (locator: Locator) => locator.evaluate((el) => getComputedStyle(el).backgroundColor)
+  /** a cor que se vê: a do primeiro ancestral com fundo */
+  const seen = (locator: Locator) =>
+    locator.evaluate((el) => {
+      let node: Element | null = el
+      while (node && getComputedStyle(node).backgroundColor === 'rgba(0, 0, 0, 0)') node = node.parentElement
+      return node ? getComputedStyle(node).backgroundColor : ''
+    })
+  const light = (context: BrowserContext) =>
+    context.addInitScript(() => localStorage.setItem('clozzy.tema', 'branco-preto'))
+
+  for (const viewport of [PHONE, DESKTOP]) {
+    const ana = await person(browser, 'Ana Júlia', { viewport, setup: light })
+    const { page } = ana
+    expect(await background(page.getByRole('group', { name: 'Libere câmera e microfone' }))).toBe(WHITE)
+
+    const rafa = await person(browser, 'Rafa')
+    await join(ana)
+    await join(rafa)
+    await expectInCall(page, 'Rafa')
+    expect(await seen(stage(page))).toBe(BLACK)
+    expect(await seen(chat(page).getByRole('log'))).toBe(BLACK)
+    if (viewport === DESKTOP) {
+      const menu = page.getByRole('navigation', { name: 'principal' })
+      expect(await seen(menu)).toBe(BLACK)
+      // o logo é o de fundo escuro
+      await expect(menu.locator('img:visible')).toHaveAttribute('src', /logo-escuro/)
+    }
+    await control(page, 'Denunciar').or(control(page, 'denunciar')).first().click()
+    expect(await background(page.getByRole('dialog'))).toBe('rgb(242, 242, 242)')
+    await page.getByRole('button', { name: 'cancelar' }).click()
+
+    // fora da chamada o tema Claro continua
+    if (viewport === DESKTOP) {
+      await page.getByRole('navigation', { name: 'principal' }).getByRole('link', { name: 'Configurações' }).click()
+    } else {
+      await control(page, 'configurações').click()
+    }
+    await expect(heading(page, 'Configurações')).toBeVisible()
+    expect(await seen(heading(page, 'Configurações'))).toBe(WHITE)
     await leave(ana, rafa)
   }
 })

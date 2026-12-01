@@ -53,14 +53,15 @@
   background: var(--color-accent);
   color: var(--color-accent-ink);
 }
-/* no Claro os ícones são pretos e o rosa marca só o selecionado */
-:global([data-tema='branco-preto']) .item svg {
+/* no Claro os ícones são pretos e o rosa marca só o selecionado.
+   O `:not` deixa de fora o menu dentro de um trecho Escuro (Random Call) */
+:global([data-tema='branco-preto']) .item svg:not(:global([data-tema='preto']) *) {
   color: var(--color-title);
 }
-:global([data-tema='branco-preto']) .on svg {
+:global([data-tema='branco-preto']) .on svg:not(:global([data-tema='preto']) *) {
   color: var(--color-detail);
 }
-:global([data-tema='branco-preto']) .action svg {
+:global([data-tema='branco-preto']) .action svg:not(:global([data-tema='preto']) *) {
   color: var(--color-accent-ink);
 }
 @media (hover: hover) {

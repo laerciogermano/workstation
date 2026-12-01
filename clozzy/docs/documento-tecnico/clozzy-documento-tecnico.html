@@ -1447,7 +1447,7 @@ create index accounts_avatar_asset_id_idx on accounts (avatar_asset_id);
 
 <h4>Interface</h4>
 <ul>
-  <li><b>RNF-30</b> Mantenha o fundo da Random Call preto nos dois temas (Preto e Branco preto), no celular e no navegador. A caixa de permissão segue o tema.</li>
+  <li><b>RNF-30</b> Mantenha o fundo da Random Call preto nos dois temas (Preto e Branco preto), no celular e no navegador. Inclua o menu e a conversa. As caixas de permissão, de localização e de denúncia seguem o tema.</li>
   <li><b>RNF-31</b> Siga o hi-fi nas telas, nos textos e no visual.</li>
   <li><b>RNF-32</b> Use Chrome ou Firefox, em <code>https</code> ou <code>localhost</code>.</li>
 </ul>
@@ -1577,7 +1577,7 @@ Cenário: navegador
   <ul>
     <li>Protótipo navegável do EP02, em celular e navegador, nos temas Preto e Branco preto.</li>
     <li>Toque em uma tela para navegar. <kbd>←</kbd> <kbd>→</kbd> trocam a tela. <kbd>Esc</kbd> fecha.</li>
-    <li>O fundo da chamada fica preto nos dois temas, no celular e no navegador. A caixa de permissão segue o tema.</li>
+    <li>O fundo da chamada fica preto nos dois temas, no celular e no navegador. O menu e a conversa também ficam pretos. As caixas de permissão, de localização e de denúncia seguem o tema.</li>
     <li>Foto no chat, emoji, áudio, seguir e a tela de denúncia são de épicos posteriores. No EP02 o toque avisa onde continua.</li>
     <li>Onde o hi-fi e o plano divergem, vale o plano (denúncia nesta chamada, chat só de texto). A lista está na seção 2.1.</li>
     <li>Pessoas e fotos são ilustrativas (Pexels). Uso interno. Ana Júlia e Curitiba representam o par.</li>
@@ -1782,7 +1782,8 @@ Cenário: navegador
     <li>Logout / desativar / excluir desmonta o host e encerra a chamada.</li>
     <li><code>RandomCallScreen</code> compõe. <code>VideoStage</code>, <code>SelfPip</code>, <code>SessionChat</code> e <code>CallControls</code> recebem dados por props.</li>
     <li>O PiP guarda a posição e o tamanho ampliado só na memória da visita.</li>
-    <li>Mantenha o fundo da chamada preto nos dois temas, no celular e no navegador. A caixa de permissão segue o tema escolhido.</li>
+    <li>Mantenha o fundo da chamada, o menu e a conversa pretos nos dois temas, no celular e no navegador. As caixas de permissão, de localização e de denúncia seguem o tema escolhido.</li>
+    <li><code>CallHost</code> fixa <code>data-tema="preto"</code>. <code>FollowTheme</code> devolve o tema escolhido às caixas.</li>
   </ul>
 
   </div><div><h4>Chat</h4>

@@ -9,6 +9,7 @@ import { CallControls } from './CallControls'
 import { CallHeader } from './CallHeader'
 import { setCallMode, useIsNearbyDisabled, type CallMode } from './callMode'
 import { captureFrame } from './captureFrame'
+import { FollowTheme } from './FollowTheme'
 import { LikeButton } from './LikeButton'
 import { LikeFeedback } from './LikeFeedback'
 import { LocationCard } from './LocationCard'
@@ -228,34 +229,38 @@ export function RandomCallScreen({ call, isCovered }: Props) {
             {controls}
           </>
         )}
-        {locationProblem ? (
-          <LocationCard
-            problem={locationProblem}
-            onRetry={location.retry}
-            onLeave={() => setCallMode('random')}
-          />
-        ) : null}
-        {showsCard ? (
-          <PermissionCard
-            granted={media.granted}
-            problem={media.problem}
-            onAllow={(kind) => void call.allow(kind)}
-            onDismiss={dismissCard}
-            onContinue={() => void call.start()}
-          />
-        ) : null}
+        <FollowTheme>
+          {locationProblem ? (
+            <LocationCard
+              problem={locationProblem}
+              onRetry={location.retry}
+              onLeave={() => setCallMode('random')}
+            />
+          ) : null}
+          {showsCard ? (
+            <PermissionCard
+              granted={media.granted}
+              problem={media.problem}
+              onAllow={(kind) => void call.allow(kind)}
+              onDismiss={dismissCard}
+              onContinue={() => void call.start()}
+            />
+          ) : null}
+        </FollowTheme>
       </section>
       {isPhone ? null : chat}
-      <ConfirmSheet
-        open={target !== null && !isCovered}
-        onOpenChange={closeReport}
-        title="Denunciar esta pessoa?"
-        body="A chamada acaba agora e vocês não se encontram de novo."
-        confirmLabel="denunciar"
-        onConfirm={confirmReport}
-        busy={report.isPending}
-        errorCode={report.isError ? 'Não deu para enviar a denúncia. Tente de novo.' : undefined}
-      />
+      <FollowTheme>
+        <ConfirmSheet
+          open={target !== null && !isCovered}
+          onOpenChange={closeReport}
+          title="Denunciar esta pessoa?"
+          body="A chamada acaba agora e vocês não se encontram de novo."
+          confirmLabel="denunciar"
+          onConfirm={confirmReport}
+          busy={report.isPending}
+          errorCode={report.isError ? 'Não deu para enviar a denúncia. Tente de novo.' : undefined}
+        />
+      </FollowTheme>
     </div>
   )
 }

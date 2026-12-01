@@ -20,7 +20,7 @@
   <ul>
     <li>Protótipo navegável do EP02, em celular e navegador, nos temas Preto e Branco preto.</li>
     <li>Toque em uma tela para navegar. <kbd>←</kbd> <kbd>→</kbd> trocam a tela. <kbd>Esc</kbd> fecha.</li>
-    <li>O fundo da chamada fica preto nos dois temas, no celular e no navegador. A caixa de permissão segue o tema.</li>
+    <li>O fundo da chamada fica preto nos dois temas, no celular e no navegador. O menu e a conversa também ficam pretos. As caixas de permissão, de localização e de denúncia seguem o tema.</li>
     <li>Foto no chat, emoji, áudio, seguir e a tela de denúncia são de épicos posteriores. No EP02 o toque avisa onde continua.</li>
     <li>Onde o hi-fi e o plano divergem, vale o plano (denúncia nesta chamada, chat só de texto). A lista está na seção 3.5.</li>
     <li>Pessoas e fotos são ilustrativas (Pexels). Uso interno. Ana Júlia e Curitiba representam o par.</li>
@@ -678,7 +678,8 @@ Cenário: navegador
     <li>Logout / desativar / excluir desmonta o host e encerra a chamada.</li>
     <li><code>RandomCallScreen</code> compõe. <code>VideoStage</code>, <code>SelfPip</code>, <code>SessionChat</code> e <code>CallControls</code> recebem dados por props.</li>
     <li>O PiP guarda a posição e o tamanho ampliado só na memória da visita.</li>
-    <li>Mantenha o fundo da chamada preto nos dois temas, no celular e no navegador. A caixa de permissão segue o tema escolhido.</li>
+    <li>Mantenha o fundo da chamada, o menu e a conversa pretos nos dois temas, no celular e no navegador. As caixas de permissão, de localização e de denúncia seguem o tema escolhido.</li>
+    <li><code>CallHost</code> fixa <code>data-tema="preto"</code>. <code>FollowTheme</code> devolve o tema escolhido às caixas.</li>
   </ul>
 
   <h3>Testes</h3>

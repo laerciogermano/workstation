@@ -1,0 +1,236 @@
+diff --git a/clozzy/src/web/e2e/ep-02-random-call.spec.ts b/clozzy/src/web/e2e/ep-02-random-call.spec.ts
+index 652e1aaf..3c3c4bb7 100644
+--- a/clozzy/src/web/e2e/ep-02-random-call.spec.ts
++++ b/clozzy/src/web/e2e/ep-02-random-call.spec.ts
+@@ -1,3 +1,4 @@
++import type { BrowserContext, Locator } from '@playwright/test'
+ import { expect, expectAccessible, heading, PHONE, test } from './support/app'
+ import {
+   chat,
+@@ -197,6 +198,53 @@ test('RN-12: tocar no seu quadro aumenta e outro toque volta', async ({ browser
+   }
+ })
+ 
++test('RNF-30: no tema Claro a chamada fica preta; as caixas seguem o tema', async ({ browser }) => {
++  const BLACK = 'rgb(0, 0, 0)'
++  const WHITE = 'rgb(255, 255, 255)'
++  const background = (locator: Locator) => locator.evaluate((el) => getComputedStyle(el).backgroundColor)
++  /** a cor que se vê: a do primeiro ancestral com fundo */
++  const seen = (locator: Locator) =>
++    locator.evaluate((el) => {
++      let node: Element | null = el
++      while (node && getComputedStyle(node).backgroundColor === 'rgba(0, 0, 0, 0)') node = node.parentElement
++      return node ? getComputedStyle(node).backgroundColor : ''
++    })
++  const light = (context: BrowserContext) =>
++    context.addInitScript(() => localStorage.setItem('clozzy.tema', 'branco-preto'))
++
++  for (const viewport of [PHONE, DESKTOP]) {
++    const ana = await person(browser, 'Ana Júlia', { viewport, setup: light })
++    const { page } = ana
++    expect(await background(page.getByRole('group', { name: 'Libere câmera e microfone' }))).toBe(WHITE)
++
++    const rafa = await person(browser, 'Rafa')
++    await join(ana)
++    await join(rafa)
++    await expectInCall(page, 'Rafa')
++    expect(await seen(stage(page))).toBe(BLACK)
++    expect(await seen(chat(page).getByRole('log'))).toBe(BLACK)
++    if (viewport === DESKTOP) {
++      const menu = page.getByRole('navigation', { name: 'principal' })
++      expect(await seen(menu)).toBe(BLACK)
++      // o logo é o de fundo escuro
++      await expect(menu.locator('img:visible')).toHaveAttribute('src', /logo-escuro/)
++    }
++    await control(page, 'Denunciar').or(control(page, 'denunciar')).first().click()
++    expect(await background(page.getByRole('dialog'))).toBe('rgb(242, 242, 242)')
++    await page.getByRole('button', { name: 'cancelar' }).click()
++
++    // fora da chamada o tema Claro continua
++    if (viewport === DESKTOP) {
++      await page.getByRole('navigation', { name: 'principal' }).getByRole('link', { name: 'Configurações' }).click()
++    } else {
++      await control(page, 'configurações').click()
++    }
++    await expect(heading(page, 'Configurações')).toBeVisible()
++    expect(await seen(heading(page, 'Configurações'))).toBe(WHITE)
++    await leave(ana, rafa)
++  }
++})
++
+ for (const theme of ['preto', 'branco-preto'] as const) {
+   for (const [device, viewport] of [['celular', PHONE], ['computador', DESKTOP]] as const) {
+     test(`WCAG 2.2 AA na chamada · ${theme} · ${device}`, async ({ browser, browserName }) => {
+diff --git a/clozzy/src/web/src/features/random-call/CallHost.module.css b/clozzy/src/web/src/features/random-call/CallHost.module.css
+index f1165559..87db2a33 100644
+--- a/clozzy/src/web/src/features/random-call/CallHost.module.css
++++ b/clozzy/src/web/src/features/random-call/CallHost.module.css
+@@ -4,6 +4,8 @@
+   isolation: isolate;
+   display: flex;
+   min-width: 0;
++  background: var(--color-surface);
++  color: var(--color-ink);
+ }
+ .stage {
+   display: flex;
+diff --git a/clozzy/src/web/src/features/random-call/CallHost.tsx b/clozzy/src/web/src/features/random-call/CallHost.tsx
+index 6f05682f..0fc375de 100644
+--- a/clozzy/src/web/src/features/random-call/CallHost.tsx
++++ b/clozzy/src/web/src/features/random-call/CallHost.tsx
+@@ -29,7 +29,8 @@ export function CallHost({ menu, isCovered, onMatchChange }: Props) {
+ 
+   return (
+     <>
+-      <div className={styles.host} inert={isCovered}>
++      {/* RNF-30: menu, palco e conversa ficam no tema Escuro, qualquer que seja o escolhido */}
++      <div className={styles.host} data-tema="preto" inert={isCovered}>
+         {isCovered ? null : menu}
+         <div className={styles.stage} role={isCovered ? undefined : 'main'}>
+           <RandomCallScreen call={call} isCovered={isCovered} />
+diff --git a/clozzy/src/web/src/features/random-call/FollowTheme.module.css b/clozzy/src/web/src/features/random-call/FollowTheme.module.css
+new file mode 100644
+index 00000000..c64fb8a8
+--- /dev/null
++++ b/clozzy/src/web/src/features/random-call/FollowTheme.module.css
+@@ -0,0 +1,4 @@
++.scope {
++  display: contents;
++  color: var(--color-ink);
++}
+diff --git a/clozzy/src/web/src/features/random-call/FollowTheme.tsx b/clozzy/src/web/src/features/random-call/FollowTheme.tsx
+new file mode 100644
+index 00000000..58952955
+--- /dev/null
++++ b/clozzy/src/web/src/features/random-call/FollowTheme.tsx
+@@ -0,0 +1,13 @@
++import type { ReactNode } from 'react'
++import { useTheme } from '@/shared/theme/theme'
++import styles from './FollowTheme.module.css'
++
++/** RNF-30: dentro da chamada preta, a caixa volta ao tema escolhido. */
++export function FollowTheme({ children }: { children: ReactNode }) {
++  const [theme] = useTheme()
++  return (
++    <div className={styles.scope} data-tema={theme}>
++      {children}
++    </div>
++  )
++}
+diff --git a/clozzy/src/web/src/features/random-call/RandomCallScreen.tsx b/clozzy/src/web/src/features/random-call/RandomCallScreen.tsx
+index 25c1f648..7b4e6fb9 100644
+--- a/clozzy/src/web/src/features/random-call/RandomCallScreen.tsx
++++ b/clozzy/src/web/src/features/random-call/RandomCallScreen.tsx
+@@ -9,6 +9,7 @@ import { CallControls } from './CallControls'
+ import { CallHeader } from './CallHeader'
+ import { setCallMode, useIsNearbyDisabled, type CallMode } from './callMode'
+ import { captureFrame } from './captureFrame'
++import { FollowTheme } from './FollowTheme'
+ import { LikeButton } from './LikeButton'
+ import { LikeFeedback } from './LikeFeedback'
+ import { LocationCard } from './LocationCard'
+@@ -228,34 +229,38 @@ export function RandomCallScreen({ call, isCovered }: Props) {
+             {controls}
+           </>
+         )}
+-        {locationProblem ? (
+-          <LocationCard
+-            problem={locationProblem}
+-            onRetry={location.retry}
+-            onLeave={() => setCallMode('random')}
+-          />
+-        ) : null}
+-        {showsCard ? (
+-          <PermissionCard
+-            granted={media.granted}
+-            problem={media.problem}
+-            onAllow={(kind) => void call.allow(kind)}
+-            onDismiss={dismissCard}
+-            onContinue={() => void call.start()}
+-          />
+-        ) : null}
++        <FollowTheme>
++          {locationProblem ? (
++            <LocationCard
++              problem={locationProblem}
++              onRetry={location.retry}
++              onLeave={() => setCallMode('random')}
++            />
++          ) : null}
++          {showsCard ? (
++            <PermissionCard
++              granted={media.granted}
++              problem={media.problem}
++              onAllow={(kind) => void call.allow(kind)}
++              onDismiss={dismissCard}
++              onContinue={() => void call.start()}
++            />
++          ) : null}
++        </FollowTheme>
+       </section>
+       {isPhone ? null : chat}
+-      <ConfirmSheet
+-        open={target !== null && !isCovered}
+-        onOpenChange={closeReport}
+-        title="Denunciar esta pessoa?"
+-        body="A chamada acaba agora e vocês não se encontram de novo."
+-        confirmLabel="denunciar"
+-        onConfirm={confirmReport}
+-        busy={report.isPending}
+-        errorCode={report.isError ? 'Não deu para enviar a denúncia. Tente de novo.' : undefined}
+-      />
++      <FollowTheme>
++        <ConfirmSheet
++          open={target !== null && !isCovered}
++          onOpenChange={closeReport}
++          title="Denunciar esta pessoa?"
++          body="A chamada acaba agora e vocês não se encontram de novo."
++          confirmLabel="denunciar"
++          onConfirm={confirmReport}
++          busy={report.isPending}
++          errorCode={report.isError ? 'Não deu para enviar a denúncia. Tente de novo.' : undefined}
++        />
++      </FollowTheme>
+     </div>
+   )
+ }
+diff --git a/clozzy/src/web/src/shared/ui/Brand.module.css b/clozzy/src/web/src/shared/ui/Brand.module.css
+index 5d4a01ad..ceaf80f5 100644
+--- a/clozzy/src/web/src/shared/ui/Brand.module.css
++++ b/clozzy/src/web/src/shared/ui/Brand.module.css
+@@ -32,9 +32,9 @@
+ .onLight {
+   display: none;
+ }
+-:global([data-tema='branco-preto']) .onLight {
++:global([data-tema='branco-preto']) .onLight:not(:global([data-tema='preto']) *) {
+   display: block;
+ }
+-:global([data-tema='branco-preto']) .onDark {
++:global([data-tema='branco-preto']) .onDark:not(:global([data-tema='preto']) *) {
+   display: none;
+ }
+diff --git a/clozzy/src/web/src/shared/ui/Rail.module.css b/clozzy/src/web/src/shared/ui/Rail.module.css
+index afb685c2..781dfd88 100644
+--- a/clozzy/src/web/src/shared/ui/Rail.module.css
++++ b/clozzy/src/web/src/shared/ui/Rail.module.css
+@@ -53,14 +53,15 @@
+   background: var(--color-accent);
+   color: var(--color-accent-ink);
+ }
+-/* no Claro os ícones são pretos e o rosa marca só o selecionado */
+-:global([data-tema='branco-preto']) .item svg {
++/* no Claro os ícones são pretos e o rosa marca só o selecionado.
++   O `:not` deixa de fora o menu dentro de um trecho Escuro (Random Call) */
++:global([data-tema='branco-preto']) .item svg:not(:global([data-tema='preto']) *) {
+   color: var(--color-title);
+ }
+-:global([data-tema='branco-preto']) .on svg {
++:global([data-tema='branco-preto']) .on svg:not(:global([data-tema='preto']) *) {
+   color: var(--color-detail);
+ }
+-:global([data-tema='branco-preto']) .action svg {
++:global([data-tema='branco-preto']) .action svg:not(:global([data-tema='preto']) *) {
+   color: var(--color-accent-ink);
+ }
+ @media (hover: hover) {

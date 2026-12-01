@@ -32,9 +32,9 @@
 .onLight {
   display: none;
 }
-:global([data-tema='branco-preto']) .onLight {
+:global([data-tema='branco-preto']) .onLight:not(:global([data-tema='preto']) *) {
   display: block;
 }
-:global([data-tema='branco-preto']) .onDark {
+:global([data-tema='branco-preto']) .onDark:not(:global([data-tema='preto']) *) {
   display: none;
 }

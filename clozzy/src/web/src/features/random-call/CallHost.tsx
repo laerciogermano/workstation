@@ -29,7 +29,8 @@ export function CallHost({ menu, isCovered, onMatchChange }: Props) {
 
   return (
     <>
-      <div className={styles.host} inert={isCovered}>
+      {/* RNF-30: menu, palco e conversa ficam no tema Escuro, qualquer que seja o escolhido */}
+      <div className={styles.host} data-tema="preto" inert={isCovered}>
         {isCovered ? null : menu}
         <div className={styles.stage} role={isCovered ? undefined : 'main'}>
           <RandomCallScreen call={call} isCovered={isCovered} />

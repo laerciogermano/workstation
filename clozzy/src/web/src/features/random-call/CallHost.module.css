@@ -4,6 +4,8 @@
   isolation: isolate;
   display: flex;
   min-width: 0;
+  background: var(--color-surface);
+  color: var(--color-ink);
 }
 .stage {
   display: flex;

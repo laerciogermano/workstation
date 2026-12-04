@@ -497,6 +497,11 @@ async function main() {
     (await fetchPageHtmlPaginated('pedidos', fq, { all: true })).html,
   );
   console.log(' ', pedidos.length);
+  if (!pedidos.length && !hasFlag('allow-empty')) {
+    throw new Error(
+      'pedidos=0 — sessão inválida ou filtro vazio. Abortado antes do DELETE. Use --allow-empty para gravar vazio.',
+    );
+  }
 
   // orcamentos: portal ignora id_franqueado_rel (lista = sessão).
   // Outras franquias → só stubs dos pedidos. Sessão (default 9) → lista completa + stubs faltantes.

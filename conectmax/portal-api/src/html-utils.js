@@ -51,6 +51,7 @@ export function maxCurrentPage(html) {
 export function isLoginPage(html) {
   return (
     /name=["']usuario["']/i.test(html) ||
+    /location\s*=\s*["'][^"']*login\.php/i.test(html) ||
     (/login\.php/i.test(html) && /senha/i.test(html))
   );
 }

@@ -268,6 +268,7 @@ node scripts/sync-campinas-postgres.mjs --contato --skip-itens
 - Detalhe: `page=orcamentos_edicao&id_orcamento={idGlobal}`.
 
 Antes → depois:
+- Cookie morto devolvia `<script>location = "login.php"</script>` (39 bytes). `isLoginPage` não reconhecia, o parse vinha 0 e o sync full apagava a franquia. Agora esse redirect força re-login; `pedidos=0` aborta antes do DELETE (`--allow-empty` libera). Rollback: tirar o teste `location = login.php` em `src/html-utils.js` e o throw em `scripts/sync-campinas-postgres.mjs`.
 - Sync full limpava tudo da franquia (incluindo itens). Com `--delta`, pedidos/itens existentes ficam; só entram registros novos e itens que faltavam.
 - `orcamento.id` era PK global → colisão entre franquias (`ON CONFLICT DO NOTHING` deixava orçamentos=0). Agora PK `(franquia_id, id)` + FK composta em `pedido`. Rollback: restaurar PK só em `id` e FK `pedido.orcamento_id → orcamento(id)` (quebra inserts cross-franquia de novo).
 - Stubs de orçamento vinham com `total`/`status` null → dashboard “desconhecido” e R$ 0. Agora herdam do pedido ligado. Rollback: `stubsFromPedidos` com `status/total` null de novo.

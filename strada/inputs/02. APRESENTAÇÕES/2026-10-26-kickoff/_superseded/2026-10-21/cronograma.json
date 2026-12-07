@@ -1,0 +1,89 @@
+{
+  "colunas": [
+    "S1 · 26/10",
+    "S3 · 09/11",
+    "S5 · 23/11",
+    "S7 · 07/12",
+    "Recesso",
+    "S9 · 04/01",
+    "S11 · 18/01",
+    "S13 · 01/02"
+  ],
+  "linhas": [
+    {
+      "nome": "Refinamento de requisitos",
+      "resp": "Leany e Strada",
+      "de": 0,
+      "ate": 1.0,
+      "cor": "azul-suave"
+    },
+    {
+      "nome": "Acesso aos sistemas da Strada",
+      "resp": "Strada e Leany",
+      "de": 0,
+      "ate": 3.0,
+      "cor": "azul-suave"
+    },
+    {
+      "nome": "Design da aplicação",
+      "resp": "Leany",
+      "de": 0.5,
+      "ate": 2.0,
+      "cor": "azul-suave"
+    },
+    {
+      "nome": "Aplicação de triagem",
+      "resp": "Leany",
+      "de": 1.5,
+      "ate": 6.0,
+      "cor": "azul"
+    },
+    {
+      "nome": "Leitura óptica dos documentos",
+      "resp": "Leany",
+      "de": 2.0,
+      "ate": 3.5,
+      "cor": "azul"
+    },
+    {
+      "nome": "Integração com o back-office",
+      "resp": "Leany",
+      "de": 3.0,
+      "ate": 6.0,
+      "cor": "azul"
+    },
+    {
+      "nome": "Testes e piloto sombra",
+      "resp": "Leany e Strada",
+      "de": 5.5,
+      "ate": 7.0,
+      "cor": "verde"
+    },
+    {
+      "nome": "Produção assistida",
+      "resp": "Strada e Leany",
+      "de": 7.0,
+      "ate": 7.5,
+      "cor": "amarelo"
+    }
+  ],
+  "marcos": [
+    {
+      "em": 1.5,
+      "rot": "Requisitos validados",
+      "sub": "13/11"
+    },
+    {
+      "em": 3.0,
+      "rot": "Revisão",
+      "sub": "S7 · 07/12"
+    },
+    {
+      "em": 7.0,
+      "rot": "Produção assistida",
+      "sub": "01/02/2027"
+    }
+  ],
+  "hoje": 4.0,
+  "hoje_rot": "21/12 a 01/01"
+}

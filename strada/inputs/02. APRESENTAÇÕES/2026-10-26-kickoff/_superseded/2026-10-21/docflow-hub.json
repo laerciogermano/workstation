@@ -1,0 +1,32 @@
+{
+  "centro": [
+    "DocFlow",
+    "conferência automática e registrada"
+  ],
+  "itens": [
+    [
+      "Identifica o lote",
+      "Código da capa monta lote e contratos."
+    ],
+    [
+      "Lê os documentos",
+      "Recibo, ticket, notas, CT-e e canhotos."
+    ],
+    [
+      "Confere as regras",
+      "Peso, produto, nota, CT-e, viagem e documentos."
+    ],
+    [
+      "Tela de triagem",
+      "Pessoa decide só o campo divergente."
+    ],
+    [
+      "Integra ao back-office",
+      "Imagem e dado, sem digitação."
+    ],
+    [
+      "Indexa o arquivo",
+      "Caixa e posição de cada contrato."
+    ]
+  ]
+}

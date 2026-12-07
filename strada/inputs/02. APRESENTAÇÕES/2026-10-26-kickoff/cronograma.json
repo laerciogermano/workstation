@@ -1,0 +1,99 @@
+{
+ "inicio": "2026-10-26",
+ "fim": "2027-08-03",
+ "escala": "meses",
+ "linhas": [
+  {
+   "fase": "Fundação"
+  },
+  {
+   "nome": "Requisitos e design",
+   "de": "2026-10-26",
+   "ate": "2026-12-11"
+  },
+  {
+   "nome": "Integração ao back-office",
+   "de": "2026-10-26",
+   "ate": "2027-01-15"
+  },
+  {
+   "nome": "Tela de triagem",
+   "de": "2026-11-16",
+   "ate": "2027-01-15"
+  },
+  {
+   "nome": "Leitura óptica",
+   "de": "2026-11-23",
+   "ate": "2026-12-11"
+  },
+  {
+   "fase": "Desenvolvimento e implantação"
+  },
+  {
+   "nome": "Piloto sombra",
+   "de": "2027-01-11",
+   "ate": "2027-01-29"
+  },
+  {
+   "nome": "Produção assistida",
+   "de": "2027-02-01",
+   "ate": "2027-02-05"
+  },
+  {
+   "fase": "Evolução do produto"
+  },
+  {
+   "nome": "Evolução contínua",
+   "de": "2027-02-08",
+   "ate": "2027-08-03"
+  }
+ ],
+ "marcos": [
+  {
+   "em": "2026-11-13",
+   "rot": "Requisitos validados",
+   "sub": "13/11"
+  },
+  {
+   "em": "2027-02-01",
+   "rot": "Go-live",
+   "sub": "01/02/2027"
+  },
+  {
+   "em": "2027-08-03",
+   "rot": "Revisão de ciclo",
+   "sub": "03/08/2027"
+  }
+ ],
+ "hoje": "2026-12-21",
+ "rotulos": [
+  "Out",
+  "Nov",
+  "Dez",
+  "Jan",
+  "Fev",
+  "Mar",
+  "Abr",
+  "Mai",
+  "Jun",
+  "Jul",
+  "Ago"
+ ],
+ "fases": [
+  [
+   "2026-10-26",
+   "2026-12-07",
+   "#35679A"
+  ],
+  [
+   "2026-12-07",
+   "2027-02-08",
+   "#4F7D70"
+  ],
+  [
+   "2027-02-08",
+   "2027-08-04",
+   "#C28A34"
+  ]
+ ]
+}

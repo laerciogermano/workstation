@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Strada: fluxo atual</title>
+<style>body{font:15px/1.55 system-ui,sans-serif;max-width:1040px;margin:0 auto;padding:24px 16px;background:#fff;color:#1a1a1a}h2{margin-top:40px;border-top:1px solid #ddd;padding-top:20px}figure{margin:16px 0;overflow-x:auto}pre.mermaid{margin:0;width:max-content;min-width:100%}.t{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:6px 10px;text-align:left;vertical-align:top}th{background:#f4f4f4}</style></head><body>
+<h1>Fluxo atual da operação</h1>
+<p>Como a documentação de frete é tratada hoje na central de triagem de Rondonópolis, em três fases: recebimento, conferência e envio. Cada passo indica quem faz, o que entra, o que é feito e o que sai.</p>
+<h2>Fluxo em imagem</h2>
+<figure><a href="images/fluxo-atual-ilustrado.svg"><img src="images/fluxo-atual-ilustrado.svg" alt="Fluxo atual em três fases, com personas e objetos" style="width:100%"></a></figure>
+<h2>Personas</h2>
+<div class="t"><table><tr><th>Persona</th><th>Quem é</th><th>O que faz no processo</th></tr><tr><td>Embarcador (contratante)</td><td>Dono da carga, como ADM, Amaggi, LDC e Cargill</td><td>Contrata o frete e recebe a documentação conferida</td></tr><tr><td>Transportador</td><td>Dono dos caminhões</td><td>Adianta o frete ao motorista. Pode ser finalizador e destino de documentos</td></tr><tr><td>Motorista</td><td>Quem leva a carga</td><td>Carrega, descarrega e entrega os papéis ao finalizador</td></tr><tr><td>Finalizador</td><td>Posto credenciado ou transportador</td><td>Finaliza a viagem no sistema, monta o lote e envia à Strada</td></tr><tr><td>Correio ou entregador</td><td>Correio, transportadora de encomendas ou o próprio cliente</td><td>Leva o lote até a central</td></tr><tr><td>Recebedor</td><td>Pessoa da central</td><td>Abre os envelopes e registra os lotes</td></tr><tr><td>Conferente</td><td>Equipe da central</td><td>Confere, ajusta e penaliza</td></tr><tr><td>Expedidor</td><td>Pessoa da central</td><td>Registra a caixa, monta as listas e despacha</td></tr><tr><td>Guarda de arquivo</td><td>Empresa que armazena o papel</td><td>Recebe as caixas</td></tr></table></div>
+<h2>Objetos</h2>
+<div class="t"><table><tr><th>Objeto</th><th>Descrição</th></tr><tr><td>Contrato</td><td>Registro de uma viagem no sistema. É a unidade que se confere</td></tr><tr><td>Capa de lote</td><td>Folha com número do lote, CNPJ e nome do finalizador, data de corte e lista de contratos</td></tr><tr><td>Recibo de quitação</td><td>Comprovante padrão da finalização, impresso do sistema. É a referência da conferência</td></tr><tr><td>Ticket de descarga</td><td>Pesagem no local de entrega, com peso líquido. Não tem padrão</td></tr><tr><td>Nota fiscal (NF)</td><td>Nota da mercadoria, de venda ou de remessa</td></tr><tr><td>CT-e</td><td>Conhecimento de Transporte Eletrônico, com locais de saída e de chegada</td></tr><tr><td>Canhoto assinado</td><td>Comprovante de entrega da NF ou do CT-e, com nome, RG ou CPF e data, ou carimbo</td></tr><tr><td>Carta de correção</td><td>Carta ou e-mail que justifica uma mudança, como troca de motorista</td></tr><tr><td>Lote</td><td>Capa de lote e a documentação dos contratos listados nela</td></tr><tr><td>Envelope (malote) ou caixa</td><td>Embalagem em que os lotes chegam</td></tr><tr><td>Pilha do dia</td><td>Lotes recebidos no mesmo dia, aguardando conferência</td></tr><tr><td>Planilha de localização</td><td>Planilha na nuvem com contrato, caixa, prateleira e código</td></tr><tr><td>Caixa de arquivo</td><td>Caixa identificada, de um contratante, com o papel conferido</td></tr><tr><td>Arquivo .txt</td><td>Lista de contratos de uma caixa, enviada à empresa de guarda</td></tr><tr><td>Planilha da ADM</td><td>Lista de contratos de uma caixa, no formato da ADM</td></tr><tr><td>Protocolo</td><td>Lista dos documentos enviados a um transportador</td></tr></table></div>
+<h2>Antes da central</h2>
+<p>Contexto: acontece fora da Strada e produz o lote que entra na fase 1.</p>
+<h3>A. Viagem e entrega</h3>
+<ul><li><strong>Quem:</strong> embarcador, transportador e motorista.</li><li><strong>Entrada:</strong> carga e contrato de frete.</li><li><strong>O que faz:</strong> o motorista recebe o adiantamento (60 a 70%), carrega, transporta e descarrega.</li><li><strong>Saída:</strong> NF, CT-e, ticket de descarga ou canhotos assinados.</li></ul>
+<h3>B. Finalização</h3>
+<ul><li><strong>Quem:</strong> finalizador.</li><li><strong>Entrada:</strong> papéis da viagem.</li><li><strong>O que faz:</strong> finaliza a viagem no sistema com o peso de chegada e paga o saldo. Se a quebra de peso for muito grande, o sistema bloqueia aquele valor; a diferença é corrigida depois, na conferência.</li><li><strong>Saída:</strong> recibo de quitação.</li></ul>
+<h3>C. Montagem e envio do lote</h3>
+<ul><li><strong>Quem:</strong> finalizador.</li><li><strong>Entrada:</strong> recibos e comprovantes do período.</li><li><strong>O que faz:</strong> grampeia a documentação de cada contrato, imprime a capa de lote e envia em até 15 dias do faturamento.</li><li><strong>Saída:</strong> envelope ou caixa com o lote.</li></ul>
+<h2>Fase 1: Recebimento</h2>
+<p>Começa na chegada do envelope e termina quando o lote fica «Recebido» e vai para a pilha.</p>
+<figure><pre class="mermaid">flowchart TD
+    A(["Envelope chega"]) --&gt; B["Passo 1: Abrir e verificar"]
+    B --&gt; C{"Tem capa de lote&lt;br/&gt;e recibo de quitação?"}
+    C -- não --&gt; X["Exceção: devolver ao remetente"]
+    C -- sim --&gt; D["Passo 2: Registrar o recebimento"]
+    D --&gt; E["Passo 3: Empilhar por data"]
+    E --&gt; F(["Fase 2"])</pre></figure>
+<h3>1. Abrir e verificar</h3>
+<ul><li><strong>Quem:</strong> recebedor.</li><li><strong>Entrada:</strong> envelope ou caixa.</li><li><strong>O que faz:</strong> abre, verifica se há capa de lote e recibo de quitação e separa os lotes de posto dos lotes de transportador.</li><li><strong>Saída:</strong> lotes separados por tipo de finalizador.</li></ul>
+<h3>2. Registrar o recebimento</h3>
+<ul><li><strong>Quem:</strong> recebedor.</li><li><strong>Entrada:</strong> capa de lote.</li><li><strong>O que faz:</strong> abre a tela de rede credenciada (posto) ou de contratado (transportador), digita o CNPJ e a data de corte, localiza o lote e clica em Receber.</li><li><strong>Saída:</strong> lote «Recebido», com data e usuário. Todos os contratos da capa contam como recebidos.</li></ul>
+<h3>3. Empilhar por data</h3>
+<ul><li><strong>Quem:</strong> recebedor.</li><li><strong>Entrada:</strong> lote recebido.</li><li><strong>O que faz:</strong> coloca o lote na pilha identificada com a data do recebimento.</li><li><strong>Saída:</strong> pilha do dia.</li></ul>
+<h3>Exceções do recebimento</h3>
+<div class="t"><table><tr><th>Exceção</th><th>O que se faz</th><th>Saída</th></tr><tr><td>Falta capa de lote ou recibo de quitação</td><td>Volta ao envelope com recado do que falta. O correio recolhe no dia seguinte. Nada é registrado no sistema</td><td>Envelope devolvido ao remetente</td></tr><tr><td>Lote veio incompleto</td><td>Não é percebido nesta fase: o lote inteiro é recebido</td><td>Tratado na conferência</td></tr></table></div>
+<h2>Fase 2: Conferência</h2>
+<p>Começa na pilha mais antiga e termina no check do contrato no sistema.</p>
+<figure><pre class="mermaid">flowchart TD
+    A(["Pilha mais antiga"]) --&gt; B["Passo 4: Abrir o lote"]
+    B --&gt; C{"O papel do&lt;br/&gt;contrato veio?"}
+    C -- não --&gt; X1["Exceção: contrato pendente"]
+    C -- sim --&gt; D["Passo 5: Conferir o papel"]
+    D --&gt; E{"Resultado"}
+    E -- "sem comprovação ou&lt;br/&gt;não é da viagem" --&gt; X2["Exceção: penalizar"]
+    E -- "peso a menor" --&gt; X3["Exceção: ajustar o peso"]
+    E -- "tudo confere" --&gt; F["Passo 6: Dar o check"]
+    X3 --&gt; F
+    F --&gt; G{"Há mais contratos&lt;br/&gt;no lote?"}
+    X1 --&gt; G
+    X2 --&gt; G
+    G -- sim --&gt; C
+    G -- não --&gt; H(["Fase 3"])</pre></figure>
+<h3>4. Abrir o lote</h3>
+<ul><li><strong>Quem:</strong> conferente.</li><li><strong>Entrada:</strong> lote da pilha mais antiga.</li><li><strong>O que faz:</strong> digita o lote no sistema e abre a lista de contratos.</li><li><strong>Saída:</strong> lista de contratos do lote na tela.</li></ul>
+<h3>5. Conferir o papel</h3>
+<ul><li><strong>Quem:</strong> conferente.</li><li><strong>Entrada:</strong> recibo de quitação, ticket de descarga, NF, CT-e, canhotos e carta de correção, quando houver.</li><li><strong>O que faz:</strong> compara os papéis de cada contrato com o recibo, em três verificações:</li><li><strong>Comprovação:</strong> grãos exigem ticket de descarga; fertilizantes, algodão, palete e óleo exigem CT-e e canhoto assinado. A documentação deve ser original.</li><li><strong>Viagem:</strong> confere placa, motorista, CPF, produto, NF, CT-e, peso de origem e local de descarga. A NF sozinha não decide; vale o conjunto. Se o ticket não bastar, consulta o CT-e e os canhotos.</li><li><strong>Peso:</strong> conforme as regras abaixo.</li><li><strong>Saída:</strong> contrato aprovado, com ajuste de peso ou com divergência.</li></ul>
+<div class="t"><table><tr><th>Peso</th><th>Regra</th></tr><tr><td>Grãos</td><td>Vale o peso líquido do ticket de descarga</td></tr><tr><td>Fertilizantes, algodão, palete e óleo</td><td>Vale o peso de origem</td></tr><tr><td>Chegou menos</td><td>Desconta a diferença, salvo complemento de carga ou tolerância do contrato</td></tr><tr><td>Chegou mais</td><td>Não há ajuste. O sistema limita o pagamento ao peso de origem</td></tr></table></div>
+<p>Para reconhecer um ticket: se tem peso líquido, NF e placa, provavelmente é um ticket. O endereço no CT-e mostra se é de carregamento ou de descarga.</p>
+<h3>6. Dar o check</h3>
+<ul><li><strong>Quem:</strong> conferente.</li><li><strong>Entrada:</strong> contrato conferido.</li><li><strong>O que faz:</strong> marca o contrato no sistema (de X vermelho para verde).</li><li><strong>Saída:</strong> contrato conferido, com o nome de quem conferiu. O lote fica «Processando» e passa a «Conferido» quando todos os contratos têm check.</li></ul>
+<h3>Exceções da conferência</h3>
+<div class="t"><table><tr><th>Exceção</th><th>O que se faz</th><th>Saída</th></tr><tr><td>Peso a menor</td><td>Na tela de ajuste, informa o peso do ticket, lança o valor calculado e escreve a observação</td><td>Desconto na fatura do finalizador</td></tr><tr><td>Papel do contrato não veio</td><td>O contrato fica sem check. Cobra-se o restante do finalizador, com o código de rastreio</td><td>Lote parado em «Processando»</td></tr><tr><td>Passaram 15 dias sem o documento</td><td>Penaliza manualmente o finalizador por não entrega</td><td>Valor da viagem bloqueado</td></tr><tr><td>Placa ou motorista diferente, com carta de correção ou e-mail do contratante</td><td>Aceita a justificativa e segue a conferência</td><td>Contrato aprovado</td></tr><tr><td>Placa ou motorista diferente, sem justificativa</td><td>Penaliza e registra a observação de divergência</td><td>Valor da viagem bloqueado</td></tr><tr><td>Sem comprovação válida</td><td>Penaliza por não comprovar a descarga</td><td>Valor total do frete descontado</td></tr><tr><td>Cópia (xerox) no lugar do original</td><td>Passível de ajuste</td><td>Desconto, conforme o caso</td></tr><tr><td>Ticket é de outra viagem ou de carregamento</td><td>Não vale como comprovação</td><td>Penalização</td></tr><tr><td>Carga redirecionada</td><td>Vem um novo contrato e recibo junto da documentação anterior. Pesquisa-se onde houve a descarga</td><td>Contrato validado ou travado</td></tr><tr><td>Finalizador regulariza uma penalização</td><td>Entrega o original, a carta de correção ou o e-mail do contratante</td><td>Valor reembolsado</td></tr></table></div>
+<h2>Fase 3: Envio</h2>
+<p>Começa ao registrar a localização e colocar o papel na caixa; termina na coleta ou entrega.</p>
+<figure><pre class="mermaid">flowchart TD
+    A(["Contratos conferidos"]) --&gt; B["Passo 7: Registrar e guardar"]
+    B --&gt; C["Passo 8: Preparar a lista de envio"]
+    C --&gt; D{"Destino"}
+    D -- "Amaggi, LDC, Cargill" --&gt; E["Arquivo .txt"]
+    D -- "ADM" --&gt; F["Planilha por caixa"]
+    D -- "Transportador" --&gt; G["Protocolo"]
+    E --&gt; H["Passo 9: Despachar"]
+    F --&gt; H
+    G --&gt; H
+    H --&gt; I(["Fim da responsabilidade da Strada"])
+    I -.-&gt; X["Exceção: caixas devolvidas"]
+    X -.-&gt; C</pre></figure>
+<h3>7. Registrar e guardar</h3>
+<ul><li><strong>Quem:</strong> expedidor.</li><li><strong>Entrada:</strong> contratos conferidos e seus papéis.</li><li><strong>O que faz:</strong> copia os dados da tela para a planilha de localização, anota o número da caixa e guarda o papel separado por contratante.</li><li><strong>Saída:</strong> planilha atualizada e caixa de arquivo.</li></ul>
+<h3>8. Preparar a lista de envio</h3>
+<ul><li><strong>Quem:</strong> expedidor.</li><li><strong>Entrada:</strong> caixa cheia ou documentos de um transportador.</li><li><strong>O que faz:</strong> monta a lista no formato do destino.</li></ul>
+<div class="t"><table><tr><th>Destino</th><th>Como se monta</th><th>Saída</th></tr><tr><td>Amaggi, LDC e Cargill</td><td>Filtra a planilha pela caixa, copia os contratos para a planilha programada do cliente, passa para o bloco de notas, tira os espaços, salva com o prefixo do cliente e o código da caixa e sobe no site da empresa de guarda</td><td>Arquivo .txt enviado</td></tr><tr><td>ADM (São Paulo)</td><td>Cola os contratos da caixa na planilha, que completa os dados, informa o número da caixa e envia as planilhas compactadas por e-mail</td><td>Uma planilha por caixa</td></tr><tr><td>Transportadores</td><td>Digita contrato por contrato na planilha, que puxa CT-e, valor e empresa; preenche a data, imprime, salva em PDF, manda ao cliente e guarda cópia</td><td>Protocolo</td></tr></table></div>
+<h3>9. Despachar</h3>
+<ul><li><strong>Quem:</strong> expedidor.</li><li><strong>Entrada:</strong> caixa com a lista enviada, ou documentos com o protocolo.</li><li><strong>O que faz:</strong> solicita a coleta das caixas; para transportadores, envia por correio ou entrega em mãos.</li><li><strong>Saída:</strong> documentação fora da central.</li></ul>
+<h3>Exceções do envio</h3>
+<div class="t"><table><tr><th>Exceção</th><th>O que se faz</th><th>Saída</th></tr><tr><td>Lista não bate com o papel da caixa</td><td>O cliente devolve as caixas. A equipe redigita contrato por contrato e corrige</td><td>Caixas reenviadas</td></tr></table></div>
+<h2>Fluxo de apoio: pedido de documento</h2>
+<p>Acontece a qualquer momento, quando o cliente pede um contrato.</p>
+<ul><li><strong>Quem:</strong> conferente.</li><li><strong>Entrada:</strong> número do contrato pedido.</li><li><strong>O que faz:</strong> consulta o status no sistema e localiza o papel conforme a tabela.</li><li><strong>Saída:</strong> localização informada ou documento escaneado enviado por e-mail.</li></ul>
+<div class="t"><table><tr><th>Situação</th><th>Onde está e o que se faz</th></tr><tr><td>«Pendente» ou «Enviado»</td><td>Não chegou. Pede o código de rastreio ao finalizador</td></tr><tr><td>«Recebido», sem check</td><td>Procura na pilha da data, ou confirma que não veio no lote</td></tr><tr><td>Com check, caixa na central</td><td>Acha a caixa pela planilha, procura o papel, escaneia e envia</td></tr><tr><td>Com check, caixa já enviada</td><td>Informa a caixa na guarda de arquivo</td></tr><tr><td>Enviado a transportador</td><td>Informa o protocolo</td></tr></table></div>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,theme:"neutral",flowchart:{useMaxWidth:false}});</script></body></html>

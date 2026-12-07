@@ -188,3 +188,7 @@ mongosh mongodb://readWriteUser:04c3383b-bf17-411a-b7ee-71f9dbea2d37@45.32.131.2
 mongodump --uri="mongodb://readWriteUser:04c3383b-bf17-411a-b7ee-71f9dbea2d37@45.32.131.214:27017"  --out=/backup2
 
 mongodump --uri="mongodb://readWriteUser:04c3383b-bf17-411a-b7ee-71f9dbea2d37@45.32.131.214:27017/clozzy_prod?authSource=admin" --out=/opt --gzip
+
+# GITHUB
+laercio.germano@leany.com.br
+Leany@indro30

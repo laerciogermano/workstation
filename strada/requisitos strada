@@ -1,0 +1,230 @@
+# Strada
+- Sistema de verificacao e analise de arquivos
+
+
+- entender o escopo
+- exemplos de lotes
+- um dos aqruivs nao abriram
+
+- entender o fluxo
+
+Personas
+- Fornecedores
+- Strada
+- Cliente
+
+--------
+- LAÉRCIO GERMANO
+- TECHLEADER
+- AJUDANDO VCES A DESENVOVER 
+- PRAZER PESSOAL A DISPOSICAO PARA GENTE SE AJUDAR
+
+----------------------------
+- Existe um padrao de documento?
+
+- Chegou o correio, os malotes, as caixas
+- Conferência
+
+-----------
+- Evitar digirar cnpj, devemos ter codigo de barra para scanear
+    - quem gera esse codigo de barrras?
+    - ao ler esse codigo de barras, 
+
+
+
+- Continuar aqui com o entendimento do strava
+- iniciaremos com o entendimento e posteriormente a gente faz nossas Perguntas
+- peco ao carlos para anotar as Perguntas
+- podem continuar co  processo de conferencia
+
+## 1. Recebimento
+
+1. fluxo principal
+verifica   se tem capa lote e recibo de quitacao..
+    - Recebe o lote via correios
+    - abre o enveleope
+    - confere se tem todos so documentos 
+    - entra no sistema e registra o recebido dentro da strada
+    Atualmente eles digitam o cnpj, pesquisam a data e dao check 
+    no codigo do lote no botao receber check
+
+
+1.1 fluxo altertantivo envoleope recusado
+    - quando falta alguma coisa, seja capalote ou recibo de quitacao
+    - volta pro envelope e destina de volta
+
+2. fluxo alternativo (n chega o correio)
+    - as vezes nao recebem por correio
+
+### 2. Conferencia
+- entra no codigo do lote
+- tem uma lista
+- clica em conferido no x e muda para processando
+
+
+se recebeu menos do que veio
+- ao dar o recebido, dar recebido em tudo
+
+2.1 
+- copia e joga na planilha do excel
+- tem que colocar o numero da caixa
+    - cada caixa tem um codigo de barras
+    - numero
+- quer mitirar o erro de copia e cola na plailha
+
+
+status: recebido, processando, conferido
+
+confere primeiro depois da baixa no sistema
+
+
+---------------------------
+    Perguntas
+        - digitalizam o documento?
+        - Todos os lotes chegam por correios ou existe algum outro fluxo alternativo?
+        - ao colocar ali em receibdo, quando inicia a conferencia e por quem?
+        - como funciona o processo de conferencia?
+            - em que momento inicia a conferencia depois de ter recebido? Por fila?
+        - existe um padrao para os lotes/contratos?
+        - Podemos ter acesso ao sistema?
+        - o sistema strqda é de vcs? tem alguma api para usarmos?
+
+  - O que acontece quando faltam documentos no lote?
+  ( tem um prazo)
+
+  - se venceu e  ao veio a outra metadae, podemos travar ele, dar uma penalizacao
+    - pode mandar fracionado
+
+
+    - o que acontece quando os valores estao distintos? 
+            - existem ajustes no valor!
+
+
+            -------------------------------
+
+    CONFERENCIA
+
+    - pilhas sao colocadas por datas -> recebe uma data pra identificar que foi recebido
+    - do antigo para o mais novo
+    - Se é verdaeiro
+        - pertence a viagem (origem, se esta condizente)
+        - se está condizenteo o peso
+        - se a nota esta no ticket (acontece das notas estarem)
+            - valida pelo conjunto
+        - analisa peso  e da ajuste
+        - analisa a placa
+
+
+    Recibo de quitacao
+
+      1.  --------------
+        - se o comprovante pertence ou nao (ticket da descarga)
+        - origem da viagem
+        - peso
+        - nota fiscal correta
+        - placa
+        - informacoes do cte
+        - nome do motorista
+        - data
+        - local de chegada
+
+
+    se tiver algo erado, tem carta de quitacao
+    - documento penalizado, nao entrega
+    - registram no sistema?
+        - penalizado no sistema...
+    
+
+    - acontece de vir um ticker e nao ser do contratos
+
+
+
+### 1. Recebimento
+### 2. Conferencia
+
+
+- tem mais algum ponto pro 
+    - os documentos possuem um padrao? vc falou q n tem um padrao, do ticket
+         - cada fornecedora tem um padrao?
+         R. os tickets sao padrao dolocal 
+    - qual seria o fluxo alterntivo quando uma placa esta errada, ou a origem errada...
+    - o que acontece quando as informacoes nao condizem? (qunado n é peso, peso é ajuste, ex, se a placa esrtiver errada?)
+
+
+
+### 3. Envio
+
+- preparar caixa
+    - copia no sistema, joga na planilha
+    - deixa no padrao que é enviado
+    - upload do arquivo
+    - finalizar processo
+
+
+     - achei simples existe algum fluxo alternativo?   
+        - exemplo, se o peso esta errado, a gente muda o custo
+    - hoje os documetnos nao tem digitalizacao entao nao é necessario
+   
+    - depois disso tem algum outro fluxo?
+    - temos acesso ao sistema de voces?
+    - temos acesso ao documento?
+
+    --------
+
+    próxmos assos
+    - analisar os videos entender bem
+    - desenhar esse fluxo e vamos tirar as duvidas com vcs
+    - agenda recorrentes
+    - Desenhar o processo
+
+-----------------
+
+
+- uma planlha pro caixa
+
+- protoclo enviado para as transportadoras
+
+
+- tres formatos
+    - protocolo
+
+
+--------------------------------
+- fui perguntar fazer o levantamento de horas, orcamento e etc
+- como sempre o Amilton ficou fazendo piada, se vao pagar hora extra [ra ele e a porra toda]\
+- ele tem comportamentos piadistas, o tempo todo é piada, n sabe falar sério, ele o Carlos
+- fica falando o tempo todo que a empresa precisa deele, que o emprego de todo mundo precisa dele
+- ele criou uma aura que ele pode falar tudo e todo mundo ficar calado
+- dessa vez eu n fiquei calado, relevo, mas dessa vez eu falei, e falei coisas contundentes
+    - que nenhum programador é substituivel
+    - que ele tem que ficar parando de falar que o tempo
+--------------------------
+
+
+- Bruno
+- Letícia
+
+
+
+--------------
+
+callink
+- entender viabilidade de conexao direta com B2K (Luis)
+- garantir que o RPA VCAS
+- conseguimos contornar para o que o tela unica funconar para sair da operacao
+- iniciar homologacao granja go live granja
+- testar o granja segunda feira pela manha
+    - VAMOS CONSEGUIR COMECAR A HOMOLOGCAO DURANTE CLIENTE?
+    - PRECISAMOS DAR UMA PERSPECTIVA
+- homologacao semana que vem ecorrigir
+-- 
+- fazer o desenvolvimento do granja na semana do dia 30/11 ate 11/dez
+- iniciar o desenvolvimento do ilha hibrida dia 14 de dez eoma a homolgar semana dia 4 de haneiro
+PP
+- fazer o deploy do chat em producao
+- iniciar o dashboard (natan)
+Portugal
+- temos agenda segunda feira 9h da manha
+- liberar homologacao que o carlos liberou
+Strada
+- montar um cronograma

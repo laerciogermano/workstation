@@ -1,0 +1,10 @@
+Vamos as respostas
+Boa noite Mano…..
+Quando você tiver um tempinho, vc responde estas perguntas?
+
+- Quantos itens o museu possui (estimativa)? - Estimativa de 40.000 itens e crescemos cerca de 1% ao ano
+- A biblioteca segue padrão de catalogação (MARC21, Dublin Core, CDD/CDU)? A Biblioteca seguia padrões, mas ela acabou ficando abandonada e hoje, na verdade, precisaria ser recatalogada a partir do ZERO, passando a incluir os livros que também vieram do museu. Na verdade a biblioteca deveria ser tratada como um anexo do museu.
+- Há itens que exigem rastreamento de conservação (umidade, temperatura)? Sim basicamente todos, mas em especial os documentos e tecidos
+- Existe necessidade de empréstimo controlado? Preventivamente sim, mas para se emprestar qualquer item deveria se ter um seguro por peça, que é algo extremamente caro. Temos itens já acervados com valor estimado de 300.000
+- O acesso será interno ou público (consulta online)? A idéia é tour virtual mas não total (para incentivar a visitação) e internamente para poder permitir ao publico interatividade e conhecer detalhes das peças
+- Há requisitos de conformidade (IPHAN, IBRAM, legislação de patrimônio)?Sim existe toda uma tratativa e necessidade de acervamento (Lei 11.904/2009) na qual se gere os dados. O sistema utilizado no Brasil para museus como padrão é o Software TAINACAN

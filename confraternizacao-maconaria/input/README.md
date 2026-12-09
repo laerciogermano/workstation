@@ -22,6 +22,12 @@ Material bruto do cliente (WhatsApp).
 
 Análise (dito + decisões): [`../docs/analise-feedback-2026-11-18.md`](../docs/analise-feedback-2026-11-18.md).
 
+## Respostas museu e biblioteca (2026-12-09)
+
+| Arquivo | Tipo | Papel |
+|---------|------|--------|
+| [`respostas-museu-biblioteca-2026-12-09.txt`](respostas-museu-biblioteca-2026-12-09.txt) | Texto | Respostas sobre acervo (~40 mil itens, +1%/ano), biblioteca como anexo (recatalogação do zero), conservação (umidade/temperatura), empréstimo/seguro (peças até R$ 300k), tour virtual parcial + interatividade local, Lei 11.904/2009 e TAINACAN |
+
 ## Prints (referência LIDE)
 
 | Hora | Tela |

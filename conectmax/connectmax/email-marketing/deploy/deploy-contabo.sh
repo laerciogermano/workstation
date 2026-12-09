@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Publica email-marketing em https://marketing.conectmax.email (Contabo).
-# Uso: HOST=185.250.37.82 SSHPASS='…' ./deploy/deploy-contabo.sh
+# Uso: HOST=77.216.233.161 SSHPASS='…' ./deploy/deploy-contabo.sh
+# Host novo: preparar pacotes, Postgres e /srv/email-marketing/.env antes (ver deploy/README.md).
 set -euo pipefail
 
-HOST="${HOST:-185.250.37.82}"
+HOST="${HOST:-77.216.233.161}"
 REMOTE_DIR=/opt/email-marketing
 ENV_DIR=/srv/email-marketing
 PORT="${PORT:-4000}"

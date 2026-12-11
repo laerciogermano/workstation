@@ -6,10 +6,12 @@
 | https://www.clozzy.chat/ | redireciona para o apex |
 | https://clozzy.laerciogermano.com/ | Site estático (home · wireframes · hi-fi · marca) |
 
-**Host:** Contabo `185.250.37.82`  
-**DNS Hostinger:** zona `clozzy.chat` A `@` → `185.250.37.82` (TTL 300); CNAME `www` → `clozzy.chat` · zona `laerciogermano.com` A `clozzy` → `185.250.37.82`  
-**Cert LE:** `clozzy.laerciogermano.com` (SAN: apex + www)  
+**Host:** Contabo `77.216.233.161`  
+**DNS Hostinger:** zona `clozzy.chat` A `@` → `77.216.233.161` (TTL 300); CNAME `www` → `clozzy.chat` · zona `laerciogermano.com` A `clozzy` → `77.216.233.161`  
+**Cert LE:** `clozzy.laerciogermano.com` · `clozzy.chat` (SAN: www)  
 **Nota:** hPanel só DNS. CDP Germano `:9230` para editar zona.
+
+**Antes → depois (host, 2026-12-10):** `185.250.37.82` sem SSH/HTTP → `77.216.233.161`. DNS A `clozzy` e A `@` de `clozzy.chat` foram para o IP novo. No 77 estão o site estático (`clozzy-proto`) e o certificado de `clozzy.chat` (a SPA/API não foi republicada; o apex responde 404). Rollback: se `185.250.37.82` voltar, A de volta para esse IP; no 77, `rm` os sites `clozzy-proto` e `clozzy-chat` e `nginx -t && systemctl reload nginx`.
 
 **Antes → depois (app em clozzy.chat, 2026-11-30):** apex servia o site estático → SPA em `/opt/clozzy/app` + API `:3010` + MinIO `:9002`. Rollback: tirar `clozzy-app` do nginx, apontar de novo o apex no `clozzy-proto`, `systemctl stop clozzy-api`.
 
@@ -48,5 +50,5 @@ SSHPASS='…' bash deploy/publicar.sh
 ## Rollback
 
 1. App: `systemctl stop clozzy-api`; `rm` site `clozzy-app`; opcional `docker compose -f /opt/clozzy-stack/docker-compose.yml down`  
-2. DNS: hPanel → A `@` de `clozzy.chat` → `2.57.91.91`  
+2. DNS: hPanel → A `@` de `clozzy.chat` e A `clozzy` de `laerciogermano.com` → `185.250.37.82` (só se esse host voltar; antes disso o IP era `2.57.91.91`)  
 3. Site: restaurar nginx antigo e republicar; ou apagar `clozzy-proto` + `/opt/clozzy`

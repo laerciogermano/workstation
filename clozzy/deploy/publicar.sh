@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Publica home + wireframes + prototipo-hifi + apresentacao + prototipo-v2 + marca
-# Uso: SSHPASS='senha Contabo 185' bash deploy/publicar.sh
+# Uso: SSHPASS='senha root do Contabo 77' bash deploy/publicar.sh
 set -euo pipefail
-: "${SSHPASS:?defina SSHPASS com a senha do Contabo 185}"
-HOST="${HOST:-185.250.37.82}"
+: "${SSHPASS:?defina SSHPASS com a senha do Contabo 77}"
+HOST="${HOST:-77.216.233.161}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SITE="$ROOT/docs/site"
 PROTO="$ROOT/docs/prototipo-v2"

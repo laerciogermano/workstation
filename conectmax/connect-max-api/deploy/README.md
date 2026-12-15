@@ -8,17 +8,17 @@
 | Env | `/srv/connect-max-api/.env` |
 | Unit | `connect-max-api` |
 | Porta | `127.0.0.1:4182` |
-| DNS | wildcard `*.laerciogermano.com` → `185.250.37.82` |
+| DNS | A `connect-max-api` → `77.216.233.161` (wildcard `*` ainda em `185.250.37.82`, offline) |
 
 ## Subir / atualizar
 
 ```bash
-HOST=185.250.37.82 SSHPASS='…' API_KEY='…' ./deploy/deploy-contabo.sh
+HOST=77.216.233.161 SSHPASS='…' API_KEY='…' ./deploy/deploy-contabo.sh
 ```
 
 Credenciais do portal: lidas de `~/.config/conectmax-franqueado/credentials.env` se não vierem em env.
 
 Env útil em `/srv/connect-max-api/.env`: `FRANQUIA_ID=9`, `FRANQUIA_NOME=Campinas`, `EXTRACT_LIMIT=50`.
 
-**Antes → depois:** lab local `portal-api` sem auth → Contabo HTTPS + API key; listagens sem teto / `?franquia_id=` livre → só Campinas + teto 50 (sem query). Antes teto 100 → `EXTRACT_LIMIT=50`.  
-**Rollback:** `systemctl stop connect-max-api`; `rm` site nginx `api-conectmax`; `certbot delete --cert-name connect-max-api.laerciogermano.com`; apagar `/opt/connect-max-api` e `/srv/connect-max-api`.
+**Antes → depois (host, 2026-12-15):** `185.250.37.82` sem SSH/HTTP; o wildcard `*` ainda aponta para ele, então `connect-max-api` não abria. Agora A específico `connect-max-api` → `77.216.233.161` (hPanel, zona `laerciogermano.com`) e a API sobe nesse host.  
+**Rollback:** no hPanel, apague o A `connect-max-api` (volta o wildcard morto) ou aponte de novo para `185.250.37.82` se esse host voltar. No 77: `systemctl stop connect-max-api`; `rm` site nginx `api-conectmax`; `certbot delete --cert-name connect-max-api.laerciogermano.com`; apagar `/opt/connect-max-api` e `/srv/connect-max-api`.

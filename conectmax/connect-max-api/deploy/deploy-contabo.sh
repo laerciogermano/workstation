@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Publica Connect Max API em https://connect-max-api.laerciogermano.com (Contabo).
-# Uso: HOST=185.250.37.82 SSHPASS='…' API_KEY='…' ./deploy/deploy-contabo.sh
-# DNS: wildcard A * em laerciogermano.com → Contabo (sem registro extra).
+# Uso: HOST=77.216.233.161 SSHPASS='…' API_KEY='…' ./deploy/deploy-contabo.sh
+# DNS: A connect-max-api em laerciogermano.com → este host.
+# O wildcard * ainda aponta para 185.250.37.82 (offline); o nome específico prevalece.
 set -euo pipefail
 
-HOST="${HOST:-185.250.37.82}"
+HOST="${HOST:-77.216.233.161}"
 REMOTE_DIR=/opt/connect-max-api
 ENV_DIR=/srv/connect-max-api
 DATA_DIR=/var/lib/connect-max-api
@@ -101,12 +102,27 @@ ln -sfn /etc/nginx/sites-available/api-conectmax /etc/nginx/sites-enabled/api-co
 systemctl daemon-reload
 systemctl enable connect-max-api
 systemctl restart connect-max-api
+
+if [[ ! -f /etc/letsencrypt/live/\$PUBLIC_HOST/fullchain.pem ]]; then
+  install -d /var/www/html
+  cat > /etc/nginx/sites-available/api-conectmax <<HTTP
+server {
+  listen 80;
+  listen [::]:80;
+  server_name \$PUBLIC_HOST;
+  location ^~ /.well-known/acme-challenge/ { root /var/www/html; }
+  location / { return 200 'ok'; add_header Content-Type text/plain; }
+}
+HTTP
+  ln -sfn /etc/nginx/sites-available/api-conectmax /etc/nginx/sites-enabled/api-conectmax
+  nginx -t
+  systemctl reload nginx
+  certbot certonly --webroot -w /var/www/html -d "\$PUBLIC_HOST" --non-interactive --agree-tos -m contato@conectmax.email
+  cp /tmp/nginx-api-conectmax.conf /etc/nginx/sites-available/api-conectmax
+fi
+
 nginx -t
 systemctl reload nginx
-
-if ! certbot certificates 2>/dev/null | grep -q "\$PUBLIC_HOST"; then
-  certbot --nginx -d "\$PUBLIC_HOST" --non-interactive --agree-tos -m contato@conectmax.email --redirect || true
-fi
 
 sleep 1
 curl -sS "http://127.0.0.1:\$PORT/health"

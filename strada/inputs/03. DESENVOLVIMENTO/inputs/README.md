@@ -9,6 +9,7 @@ Versões em Markdown dos documentos recebidos do cliente e produzidos pela Leany
 | [Kickoff do DocFlow](2026-10-26-kickoff.md) | 2026-10-26 | Leany | Problema, solução, fronteira do MVP, time, pontos focais, rituais, combinados, cronograma e próximos passos |
 | [Manual de preenchimento do checklist de avaliação de fornecedores](2026-10-09-manual-de-preenchimento-avaliacao-de-fornecedores.md) | 2026-10-09 | Strada (Segurança da Informação) | Como preencher o checklist: regras da planilha, padrão de resposta, guia por seção, exemplos e lista de verificação |
 | [Checklist de avaliação de fornecedores](2026-10-09-checklist-avaliacao-de-fornecedores.md) | 2026-10-09 | Strada (Segurança da Informação) | As 92 perguntas de segurança (IDs 1 a 92) e as 18 de privacidade, extraídas da planilha em branco (versão 2) |
+| [Tela Lançar Ajustes](2026-12-15-tela-lancar-ajustes.md) | 2026-12-15 | Strada | Combo de tipos de ajuste, campos do formulário e linhas de desconto visíveis acima dele |
 
 O checklist não traz data própria; usa a data do manual que o acompanha.
 

@@ -7,9 +7,25 @@
   <style>
     body { margin: 0; }
     .topbar { display: none; }
+    .jump {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      padding: 0.55rem 1rem;
+      background: #fff;
+      border-bottom: 1px solid #dadee7;
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      font-size: 0.85rem;
+    }
+    .jump a { color: #005490; font-weight: 700; text-decoration: none; }
+    .jump a[aria-current="page"] { color: #181818; }
   </style>
 </head>
 <body>
+  <nav class="jump">
+    <a href="/pedidos">Pedidos</a>
+    <a href="/docs" aria-current="page">Docs</a>
+  </nav>
   <div id="swagger-ui"></div>
   <script src="https://unpkg.com/swagger-ui-dist@5.17.14/swagger-ui-bundle.js"></script>
   <script>

@@ -6,10 +6,15 @@ info:
     (`https://franqueado.conectmax.com/`) e expõe GETs de busca em JSON. Isolada em ConnectMax Campinas (franquia 9); teto EXTRACT_LIMIT=50 por resposta (sem query/paginação).
 
     Autenticação de aplicação: `Authorization: Bearer <API_KEY>` ou `X-API-Key`.
-    `/health` é público. Demais rotas exigem a chave.
+    Públicos: `/health`, `/docs`, spec OpenAPI e o HTML de `/dashboard`.
+    Demais rotas JSON exigem a chave.
 
     Dashboard financeiro (funil): `GET /dashboard` — dados via Postgres Contabo
     (`GET /db/*`). GETs sem `/db` batem no portal HTML ao vivo.
+
+    Seção Pedidos: navegador em `GET /pedidos` (`Accept: text/html`) abre a lista.
+    O JSON da mesma rota continua com API key. Rollback: apague `pedidos.html`
+    e o branch `wantsHtml` em `src/index.js`.
   version: 1.0.0
   contact:
     name: Connect Max
@@ -27,6 +32,8 @@ security:
 
 tags:
   - name: meta
+  - name: pedidos
+    description: Lista (portal e Postgres), detalhe com contato e itens da linha.
   - name: financeiro
   - name: comercial
   - name: fiscal
@@ -155,7 +162,7 @@ paths:
 
   /db/pedidos:
     get:
-      tags: [comercial]
+      tags: [pedidos]
       summary: Pedidos (Postgres Contabo)
       operationId: getDbPedidos
       parameters:
@@ -173,6 +180,26 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/PedidosResponse'
+
+  /db/pedido-itens:
+    get:
+      tags: [pedidos]
+      summary: Itens do pedido (Postgres Contabo)
+      operationId: getDbPedidoItens
+      parameters:
+        - name: pedido_id
+          in: query
+          required: true
+          schema: { type: integer }
+      responses:
+        '200':
+          description: Linhas do pedido
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PedidoItensResponse'
+        '400':
+          $ref: '#/components/responses/Error'
 
   /db/notas-fiscais:
     get:
@@ -296,7 +323,7 @@ paths:
 
   /pedidos/{id}:
     get:
-      tags: [comercial]
+      tags: [pedidos]
       summary: Detalhe do pedido (contato + itens)
       description: |
         Cabeçalho/contato: `?page=pedidos_edicao&id_pedido={id}&action=visualizar`.
@@ -392,9 +419,12 @@ paths:
 
   /pedidos:
     get:
-      tags: [comercial]
+      tags: [pedidos]
       summary: Lista pedidos
-      description: Fonte portal `?page=pedidos`
+      description: |
+        Fonte portal `?page=pedidos`.
+        Browser (`Accept` começando com `text/html`) recebe a seção HTML, sem API key.
+        Este JSON continua exigindo a chave.
       operationId: getPedidos
       parameters:
         - $ref: '#/components/parameters/dataInicial'
@@ -819,6 +849,17 @@ components:
         valorExtra: { type: number, nullable: true }
         total: { type: number, nullable: true }
         totalUnidade: { type: number, nullable: true }
+
+    PedidoItensResponse:
+      type: object
+      properties:
+        fonte: { type: string }
+        franquiaId: { type: integer }
+        pedidoId: { type: integer }
+        total: { type: integer }
+        itens:
+          type: array
+          items: { $ref: '#/components/schemas/PedidoItem' }
 
     PedidoDetalhe:
       type: object

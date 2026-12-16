@@ -92,6 +92,15 @@ function sendJson(res, status, body) {
   res.end(JSON.stringify(body, null, 2));
 }
 
+/** Browser (Accept começa com text/html) recebe a seção; clientes JSON ficam no GET. */
+function wantsHtml(req) {
+  const first = String(req.headers.accept || '')
+    .split(',')[0]
+    .trim()
+    .toLowerCase();
+  return first.startsWith('text/html');
+}
+
 function sendRaw(res, status, contentType, body) {
   res.writeHead(status, {
     'Content-Type': contentType,
@@ -288,6 +297,19 @@ const server = createServer(async (req, res) => {
 
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       return sendJson(res, 405, { error: 'method not allowed' });
+    }
+
+    if (path === '/pedidos' && wantsHtml(req)) {
+      const html = await readFile(join(ROOT, 'pedidos.html'), 'utf8');
+      if (req.method === 'HEAD') {
+        res.writeHead(200, {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Cache-Control': 'no-store',
+          ...CORS,
+        });
+        return res.end();
+      }
+      return sendRaw(res, 200, 'text/html; charset=utf-8', html);
     }
 
     const auth = authorize(req, path);

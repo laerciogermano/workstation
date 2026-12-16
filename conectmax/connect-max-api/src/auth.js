@@ -6,6 +6,8 @@ const PUBLIC_PATHS = new Set([
   '/docs',
   '/openapi.json',
   '/openapi.yaml',
+  '/dashboard',
+  '/financeiro',
 ]);
 
 function expectedKey() {

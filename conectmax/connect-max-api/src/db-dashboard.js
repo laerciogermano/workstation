@@ -271,7 +271,9 @@ export async function dbPedidoItens(q) {
   const fid = franquiaId(q);
   const pedidoId = Number(q.pedido_id || q.id_pedido || q.id);
   if (!Number.isFinite(pedidoId) || pedidoId <= 0) {
-    throw new Error('pedido_id obrigatório');
+    const err = new Error('pedido_id obrigatório');
+    err.status = 400;
+    throw err;
   }
   const { rows } = await query(
     `SELECT pedido_id AS "pedidoId", seq, id_produto AS "idProduto", produto, ncm,

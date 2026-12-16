@@ -344,6 +344,7 @@
         <input type="date" id="to" required />
       </label>
       <button type="submit" id="btnLoad">Atualizar</button>
+      <button type="button" class="ghost" id="btnPedidos">Pedidos</button>
       <button type="button" class="ghost" id="btnDocs">/docs</button>
     </form>
   </header>
@@ -702,6 +703,9 @@
       });
       document.getElementById('btnDocs').addEventListener('click', () => {
         window.open('/docs', '_blank');
+      });
+      document.getElementById('btnPedidos').addEventListener('click', () => {
+        window.location.href = '/pedidos';
       });
       renderFunnel();
       try {

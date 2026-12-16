@@ -18,10 +18,12 @@ API publicada que expõe os **GETs de leitura** do [Portal do Franqueado](https:
 | Porta | `127.0.0.1:4182` |
 
 Auth: `Authorization: Bearer <API_KEY>` ou `X-API-Key: <API_KEY>`.  
-Públicos: `/health`, `/docs`, `/openapi.json`, `/openapi.yaml`. Demais rotas exigem chave (no Swagger: **Authorize**).  
+Públicos: `/health`, `/docs`, `/openapi.json`, `/openapi.yaml`, HTML de `/dashboard` e `/financeiro`. Demais rotas exigem chave (no Swagger: **Authorize**).  
+**Antes:** `/dashboard` devolvia 401 (o HTML passava pelo mesmo gate da API). **Rollback:** tire `/dashboard` e `/financeiro` de `PUBLIC_PATHS` em `src/auth.js`.  
 CORS: `Access-Control-Allow-Origin: *` (qualquer domínio).
 
 **Isolamento:** só **ConnectMax Campinas** (`FRANQUIA_ID=9`). Query `franquia_id` / `id_franqueado*` é ignorada; `/db/*` só Campinas; pedido de outra unidade → 403.  
+**Seção Pedidos:** browser em [`/pedidos`](https://connect-max-api.laerciogermano.com/pedidos) (`Accept: text/html`) — lista via `GET /db/pedidos`, itens via `GET /db/pedido-itens`. A chave fica no `sessionStorage` do browser; o JSON `GET /pedidos` não muda. **Rollback:** remover `pedidos.html` e `wantsHtml` em `src/index.js`.  
 **Extração (portal):** a partir da pág. 1 (mais novos), ordenado último→primeiro, teto `EXTRACT_LIMIT` (default **50**) — sem varredura/paginação exposta.
 
 ## Local

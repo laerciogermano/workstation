@@ -3,6 +3,7 @@
 **Produção:** https://connect-max-api.laerciogermano.com · UI Swagger [`/docs`](https://connect-max-api.laerciogermano.com/docs) (auth API key)  
 **Contrato OpenAPI (entradas/saídas):** [`openapi.yaml`](openapi.yaml) · [`openapi.json`](openapi.json)  
 **Dashboard funil:** [`/dashboard`](https://connect-max-api.laerciogermano.com/dashboard) (Orçamento → Pedido → NF → Contas a receber → Atrasados)  
+**Seção Pedidos:** [`/pedidos`](https://connect-max-api.laerciogermano.com/pedidos) no browser (`Accept: text/html`, página pública). JSON da mesma rota segue com API key. Dados da lista: `GET /db/pedidos`; linhas: `GET /db/pedido-itens?pedido_id=`. **Rollback:** apague [`pedidos.html`](pedidos.html) e o branch `wantsHtml` em [`src/index.js`](src/index.js).  
 **Escopo:** só **ConnectMax Campinas** (`franquia_id=9`); teto **50** itens/resposta (`EXTRACT_LIMIT`, sem query)
 
 Fonte viva: `https://franqueado.conectmax.com/franqueado/?page=…` (HTML + sessão `PHPSESSID`).  

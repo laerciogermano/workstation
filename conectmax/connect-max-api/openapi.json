@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "Connect Max API",
-    "description": "API que autentica no Portal do Franqueado\n(`https://franqueado.conectmax.com/`) e expõe GETs de busca em JSON. Isolada em ConnectMax Campinas (franquia 9); teto EXTRACT_LIMIT=50 por resposta (sem query/paginação).\n\nAutenticação de aplicação: `Authorization: Bearer <API_KEY>` ou `X-API-Key`.\n`/health` é público. Demais rotas exigem a chave.\n\nDashboard financeiro (funil): `GET /dashboard` — dados via Postgres Contabo\n(`GET /db/*`). GETs sem `/db` batem no portal HTML ao vivo.\n",
+    "description": "API que autentica no Portal do Franqueado\n(`https://franqueado.conectmax.com/`) e expõe GETs de busca em JSON. Isolada em ConnectMax Campinas (franquia 9); teto EXTRACT_LIMIT=50 por resposta (sem query/paginação).\n\nAutenticação de aplicação: `Authorization: Bearer <API_KEY>` ou `X-API-Key`.\nPúblicos: `/health`, `/docs`, spec OpenAPI e o HTML de `/dashboard`.\nDemais rotas JSON exigem a chave.\n\nDashboard financeiro (funil): `GET /dashboard` — dados via Postgres Contabo\n(`GET /db/*`). GETs sem `/db` batem no portal HTML ao vivo.\n\nSeção Pedidos: navegador em `GET /pedidos` (`Accept: text/html`) abre a lista.\nO JSON da mesma rota continua com API key. Rollback: apague `pedidos.html`\ne o branch `wantsHtml` em `src/index.js`.\n",
     "version": "1.0.0",
     "contact": {
       "name": "Connect Max",
@@ -30,6 +30,10 @@
   "tags": [
     {
       "name": "meta"
+    },
+    {
+      "name": "pedidos",
+      "description": "Lista (portal e Postgres), detalhe com contato e itens da linha."
     },
     {
       "name": "financeiro"
@@ -246,7 +250,7 @@
     "/db/pedidos": {
       "get": {
         "tags": [
-          "comercial"
+          "pedidos"
         ],
         "summary": "Pedidos (Postgres Contabo)",
         "operationId": "getDbPedidos",
@@ -281,6 +285,40 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/db/pedido-itens": {
+      "get": {
+        "tags": [
+          "pedidos"
+        ],
+        "summary": "Itens do pedido (Postgres Contabo)",
+        "operationId": "getDbPedidoItens",
+        "parameters": [
+          {
+            "name": "pedido_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Linhas do pedido",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PedidoItensResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
           }
         }
       }
@@ -509,7 +547,7 @@
     "/pedidos/{id}": {
       "get": {
         "tags": [
-          "comercial"
+          "pedidos"
         ],
         "summary": "Detalhe do pedido (contato + itens)",
         "description": "Cabeçalho/contato: `?page=pedidos_edicao&id_pedido={id}&action=visualizar`.\nItens: `POST /franqueado/ajax/pedidos/produtos.php`.\n",
@@ -664,10 +702,10 @@
     "/pedidos": {
       "get": {
         "tags": [
-          "comercial"
+          "pedidos"
         ],
         "summary": "Lista pedidos",
-        "description": "Fonte portal `?page=pedidos`",
+        "description": "Fonte portal `?page=pedidos`.\nBrowser (`Accept` começando com `text/html`) recebe a seção HTML, sem API key.\nEste JSON continua exigindo a chave.\n",
         "operationId": "getPedidos",
         "parameters": [
           {
@@ -1451,6 +1489,29 @@
           "totalUnidade": {
             "type": "number",
             "nullable": true
+          }
+        }
+      },
+      "PedidoItensResponse": {
+        "type": "object",
+        "properties": {
+          "fonte": {
+            "type": "string"
+          },
+          "franquiaId": {
+            "type": "integer"
+          },
+          "pedidoId": {
+            "type": "integer"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "itens": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PedidoItem"
+            }
           }
         }
       },

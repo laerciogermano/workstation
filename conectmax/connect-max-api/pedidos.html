@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pedidos · ConnectMax Campinas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #181818;
+      --white: #ffffff;
+      --mist: #f3f5f9;
+      --blue: #0070bc;
+      --blue-600: #005490;
+      --blue-100: #e3f0fa;
+      --orange: #ff731d;
+      --stone: #5a6377;
+      --line: #dadee7;
+      --ok: #1f9d6b;
+      --ok-bg: #e8f7f0;
+      --warn: #d97706;
+      --warn-bg: #fef3c7;
+      --err: #d93a40;
+      --err-bg: #fdecec;
+      --radius: 8px;
+      --font: "Plus Jakarta Sans", system-ui, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      color: var(--black);
+      background: var(--mist);
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.5rem;
+      align-items: end;
+      justify-content: space-between;
+      padding: 1.1rem 1.5rem;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+    .brand { display: flex; flex-direction: column; gap: 0.35rem; }
+    .word {
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+    .word .conect { color: var(--blue); }
+    .word .tech { color: var(--black); }
+    h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .sub { margin: 0.15rem 0 0; color: var(--stone); font-size: 0.82rem; }
+    nav { display: flex; gap: 0.85rem; font-size: 0.82rem; font-weight: 700; }
+    nav a { color: var(--blue-600); text-decoration: none; }
+    nav a:hover { color: var(--orange); }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: end; }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+    input, button {
+      font: inherit;
+      height: 36px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: var(--black);
+      padding: 0 0.7rem;
+    }
+    input:focus, button:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+    #key { width: 11rem; font-family: var(--mono); font-size: 0.75rem; }
+    button {
+      background: var(--blue);
+      color: var(--white);
+      border-color: transparent;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.55; cursor: wait; }
+    main { max-width: 1180px; margin: 0 auto; padding: 1.25rem 1.5rem 2.5rem; }
+    .status {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--stone);
+      margin-bottom: 0.9rem;
+    }
+    .status.err { color: var(--err); }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 180px));
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .kpi {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0.85rem 1rem;
+    }
+    .kpi span { display: block; color: var(--stone); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .kpi strong { display: block; margin-top: 0.25rem; font-size: 1.35rem; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      padding: 0.7rem 0.9rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .chip {
+      height: auto;
+      padding: 0.28rem 0.6rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--mist);
+      color: var(--stone);
+      cursor: pointer;
+    }
+    .chip.on { background: var(--blue-100); color: var(--blue-600); border-color: var(--blue); }
+    .table-wrap { overflow: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td {
+      padding: 0.6rem 0.85rem;
+      text-align: left;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    th {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--stone);
+      background: var(--mist);
+      position: sticky;
+      top: 0;
+    }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); font-size: 0.78rem; }
+    tr.order { cursor: pointer; }
+    tr.order:hover td { background: var(--mist); }
+    tr.order.open td { background: var(--blue-100); }
+    .badge {
+      display: inline-block;
+      padding: 0.1rem 0.4rem;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: var(--mist);
+      color: var(--stone);
+    }
+    .badge.ok { background: var(--ok-bg); color: var(--ok); }
+    .badge.warn { background: var(--warn-bg); color: var(--warn); }
+    .badge.danger { background: var(--err-bg); color: var(--err); }
+    tr.detail td {
+      white-space: normal;
+      background: var(--mist);
+      padding: 0.4rem 0.85rem 0.9rem;
+    }
+    .itens { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+    .itens td { white-space: normal; }
+    .empty, .hint { padding: 1.5rem; color: var(--stone); text-align: center; }
+    @media (max-width: 720px) {
+      .kpis { grid-template-columns: 1fr 1fr; }
+      header { align-items: stretch; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="word"><span class="conect">conect</span><span class="tech">max</span></div>
+      <h1>Pedidos</h1>
+      <p class="sub">ConnectMax Campinas</p>
+      <nav>
+        <a href="/docs">Docs</a>
+        <a href="/dashboard">Funil</a>
+      </nav>
+    </div>
+    <form class="filters" id="filters">
+      <label>Chave
+        <input id="key" type="password" autocomplete="off" spellcheck="false" />
+      </label>
+      <label>De
+        <input id="from" type="date" required />
+      </label>
+      <label>Até
+        <input id="to" type="date" required />
+      </label>
+      <label>Busca
+        <input id="q" type="search" placeholder="Cliente ou nº" />
+      </label>
+      <button type="submit" id="btn">Atualizar</button>
+    </form>
+  </header>
+  <main>
+    <p class="status" id="status">Informe a chave da API.</p>
+    <div class="kpis">
+      <div class="kpi"><span>Pedidos</span><strong id="kpiCount">—</strong></div>
+      <div class="kpi"><span>Total</span><strong id="kpiValor">—</strong></div>
+    </div>
+    <section class="panel">
+      <div class="chips" id="chips"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pedido</th>
+              <th>Data</th>
+              <th>Orç.</th>
+              <th>Status</th>
+              <th>Cliente</th>
+              <th>Vendedor</th>
+              <th class="num">Total</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <p class="empty" id="empty" hidden>Nenhum pedido neste filtro.</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const KEY = 'connect-max-api-key';
+    const state = { data: null, status: null, openId: null, itens: {}, loadGen: 0 };
+
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function toInput(d) {
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+    function toBr(iso) {
+      const [y, m, d] = iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+    function money(n) {
+      return (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+    function esc(s) {
+      return String(s ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+    function badge(status) {
+      const s = String(status || '').toLowerCase();
+      if (/reprovado|cancelado|rejeitado/.test(s)) return 'danger';
+      if (/rascunho|análise|analise|aberto/.test(s)) return 'warn';
+      if (/aprovado|faturado/.test(s)) return 'ok';
+      return '';
+    }
+    function setStatus(text, err) {
+      const el = document.getElementById('status');
+      el.textContent = text;
+      el.className = err ? 'status err' : 'status';
+    }
+    function headers() {
+      const key = document.getElementById('key').value.trim();
+      return key ? { 'X-API-Key': key, Accept: 'application/json' } : { Accept: 'application/json' };
+    }
+    function visible() {
+      const items = state.data?.pedidos || [];
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      return items.filter((p) => {
+        if (state.status && String(p.status) !== state.status) return false;
+        if (!q) return true;
+        const blob = `${p.numero || ''} ${p.cliente || ''} ${p.vendedor || ''}`.toLowerCase();
+        return blob.includes(q);
+      });
+    }
+
+    async function loadItens(id) {
+      if (state.itens[id]) return state.itens[id];
+      const res = await fetch(`/db/pedido-itens?pedido_id=${encodeURIComponent(id)}`, {
+        headers: headers(),
+        signal: AbortSignal.timeout(25000),
+      });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+      state.itens[id] = json.itens || [];
+      return state.itens[id];
+    }
+
+    function itensTable(itens, note) {
+      if (note) return `<p class="hint">${esc(note)}</p>`;
+      if (!itens?.length) return `<p class="hint">Sem itens</p>`;
+      const rows = itens.map((it) => `<tr>
+        <td>${esc(it.produto || '—')}</td>
+        <td>${esc(it.ncm || '—')}</td>
+        <td class="num">${esc(it.quantidade ?? '—')}</td>
+        <td class="num">${esc(money(it.valorUnitario))}</td>
+        <td class="num">${it.lucroPercentual == null ? '—' : esc(it.lucroPercentual) + '%'}</td>
+        <td class="num">${esc(money(it.total))}</td>
+      </tr>`).join('');
+      return `<table class="itens">
+        <thead><tr>
+          <th>Produto</th><th>NCM</th><th class="num">Qtd</th>
+          <th class="num">Unitário</th><th class="num">Lucro</th><th class="num">Total</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
+    }
+
+    function render() {
+      const d = state.data;
+      const items = visible();
+      document.getElementById('kpiCount').textContent = d ? String(items.length) : '—';
+      const valor = items.reduce((a, p) => a + (Number(p.total) || 0), 0);
+      document.getElementById('kpiValor').textContent = d ? money(valor) : '—';
+
+      const chips = document.getElementById('chips');
+      const statuses = Object.keys(d?.porStatus || {});
+      chips.innerHTML = d ? [
+        `<button type="button" class="chip ${!state.status ? 'on' : ''}" data-st="">Todos</button>`,
+        ...statuses.map((st) =>
+          `<button type="button" class="chip ${state.status === st ? 'on' : ''}" data-st="${esc(st)}">${esc(st)} (${d.porStatus[st]})</button>`
+        ),
+      ].join('') : '';
+      chips.querySelectorAll('.chip').forEach((c) => {
+        c.addEventListener('click', () => {
+          state.status = c.dataset.st || null;
+          state.openId = null;
+          render();
+        });
+      });
+
+      const tbody = document.getElementById('tbody');
+      const empty = document.getElementById('empty');
+      if (!items.length) {
+        tbody.innerHTML = '';
+        empty.hidden = !d;
+        return;
+      }
+      empty.hidden = true;
+      tbody.innerHTML = items.map((p) => {
+        const id = p.id;
+        const open = state.openId === id;
+        const detail = open
+          ? `<tr class="detail"><td colspan="7">${itensTable(state.itens[id], state.itens[id] ? null : 'Carregando itens…')}</td></tr>`
+          : '';
+        return `<tr class="order ${open ? 'open' : ''}" data-id="${id}">
+          <td>${esc(p.numero ?? id)}</td>
+          <td>${esc(p.data || '—')}</td>
+          <td>${esc(p.orcamento ?? '—')}</td>
+          <td><span class="badge ${badge(p.status)}">${esc(p.status || '—')}</span></td>
+          <td>${esc(p.cliente || '—')}</td>
+          <td>${esc(p.vendedor || '—')}</td>
+          <td class="num">${esc(money(p.total))}</td>
+        </tr>${detail}`;
+      }).join('');
+
+      tbody.querySelectorAll('tr.order').forEach((tr) => {
+        tr.addEventListener('click', async () => {
+          const id = Number(tr.dataset.id);
+          if (state.openId === id) {
+            state.openId = null;
+            render();
+            return;
+          }
+          state.openId = id;
+          render();
+          if (state.itens[id]) return;
+          try {
+            await loadItens(id);
+          } catch (err) {
+            state.itens[id] = [];
+            setStatus(String(err.message || err), true);
+          }
+          if (state.openId === id) render();
+        });
+      });
+    }
+
+    async function load() {
+      const key = document.getElementById('key').value.trim();
+      if (!key) {
+        setStatus('Informe a chave da API.', true);
+        return;
+      }
+      sessionStorage.setItem(KEY, key);
+      const btn = document.getElementById('btn');
+      const gen = ++state.loadGen;
+      btn.disabled = true;
+      state.openId = null;
+      state.itens = {};
+      setStatus('Carregando pedidos…');
+      const qs = new URLSearchParams({
+        data_inicial: toBr(document.getElementById('from').value),
+        data_final: toBr(document.getElementById('to').value),
+      });
+      try {
+        const res = await fetch(`/db/pedidos?${qs}`, {
+          headers: headers(),
+          signal: AbortSignal.timeout(25000),
+        });
+        const json = await res.json().catch(() => ({}));
+        if (gen !== state.loadGen) return;
+        if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
+        state.data = json;
+        state.status = null;
+        const range = `${json.dataInicial || qs.get('data_inicial')} → ${json.dataFinal || qs.get('data_final')}`;
+        setStatus(`${json.franquiaNome || 'Campinas'} · ${json.total ?? 0} pedidos · ${range}`);
+        render();
+      } catch (err) {
+        if (gen !== state.loadGen) return;
+        state.data = null;
+        render();
+        setStatus(String(err.message || err), true);
+      } finally {
+        if (gen === state.loadGen) btn.disabled = false;
+      }
+    }
+
+    document.getElementById('from').value = toInput(new Date(new Date().getFullYear(), 0, 1));
+    document.getElementById('to').value = toInput(new Date());
+    const saved = sessionStorage.getItem(KEY);
+    if (saved) document.getElementById('key').value = saved;
+    document.getElementById('filters').addEventListener('submit', (e) => {
+      e.preventDefault();
+      load();
+    });
+    document.getElementById('q').addEventListener('input', () => {
+      if (state.data) render();
+    });
+    render();
+    if (saved) load();
+  </script>
+</body>
+</html>

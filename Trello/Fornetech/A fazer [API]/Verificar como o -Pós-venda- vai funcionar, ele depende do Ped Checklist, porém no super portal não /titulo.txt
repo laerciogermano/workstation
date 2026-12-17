@@ -1,0 +1,1 @@
+Verificar como o "Pós-venda" vai funcionar, ele depende do Ped Checklist, porém no super portal não da mais para editar o checklist e não tem dados na API.

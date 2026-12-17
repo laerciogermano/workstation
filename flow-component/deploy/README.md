@@ -1,10 +1,10 @@
 # Deploy — FOP (fop.laerciogermano.com · flow-oriented-programming.com)
 
 **URL:** https://flow-oriented-programming.com/ · https://www.flow-oriented-programming.com/ · https://fop.laerciogermano.com/  
-**Host:** Contabo `185.250.37.82` · root `/opt/fop` · nginx site `fop` · `index.html` (= índice AST / landing) · editor oculto em `/flow-novo.html`  
+**Host:** Contabo `77.216.233.161` (desde 2026-12-16) · root `/opt/fop` · nginx site `fop` · `index.html` (= índice AST / landing) · editor oculto em `/flow-novo.html`  
 **DNS Hostinger**
-- zona `flow-oriented-programming.com`: A `@` → `185.250.37.82`; CNAME `www` → `flow-oriented-programming.com`
-- zona `laerciogermano.com`: A `fop` → `185.250.37.82` (também coberto pelo wildcard `*` → `185.250.37.82`)
+- zona `flow-oriented-programming.com`: A `@` → `77.216.233.161`; CNAME `www` → `flow-oriented-programming.com`
+- zona `laerciogermano.com`: A `fop` → `77.216.233.161` (o wildcard `*` ainda aponta `185.250.37.82`)
 **Cert LE:** `fop.laerciogermano.com` (SAN: apex + www)  
 **Tema:** default `eternos-black` no host FOP (localStorage / bolinhas; sem query na URL)  
 **App / PWA:** metas mobile (viewport-fit, apple-web-app, theme-color) + `manifest.webmanifest` + `sw.js` (instalável / “Adicionar à Tela de Início”). Nginx: HSTS, `nosniff`, Referrer-Policy, Permissions-Policy; `index.html`/`fn-svg.js`/`sw.js`/`manifest` com `Cache-Control: no-cache` (mesmo espírito notinhas/rolego). **Antes:** `fn-svg.js` caía no `expires 7d` dos estáticos → HTML novo com `switch` + lib em cache antigo derrubava o `renderAll` no 4.3. **Voltar:** tirar `location = /fn-svg.js` e o `?v=` do script no índice.  
@@ -44,6 +44,8 @@
 **Antes → depois (nomes / explorer):** `+` em `src` criava `newFlow` (função/arquivo ambíguo); títulos livres (“New flow”, espaços). Agora: `src`+ = arquivo; arquivo+ = função lowerCamelCase; unicidade de abstratas na criação; dado≠função no mesmo fluxo; rename de abstrata funde referência. Rollback: handlers `newFlow`/`rename`/`addChild` e o clique `data-exnew`/`data-exadd` no commit anterior.
 
 **Antes → depois (footer mobile):** rodapé uma faixa (legenda + MIT/contato lado a lado, wrap) → ≤980px duas faixas (legenda / meta com borda). Desktop inalterado. Rollback: tirar as 3 regras `.site-foot*` do `@media (max-width:980px)` em `example/flow-novo.html`.
+
+**Antes → depois (migração de host 2026-12-16):** Contabo `185.250.37.82` fora do ar (todas as portas em timeout) → FOP em `77.216.233.161` (`/opt/fop`, nginx `fop`, cert LE novo `fop.laerciogermano.com` + apex + www); Hostinger: A `@` (flow-oriented-programming.com) e A `fop` (laerciogermano.com) → `77.216.233.161`. `publicar.sh`: `HOST` default 77 e checagem `dig` usa `$HOST`. Rollback: voltar os dois A para `185.250.37.82` e `HOST=185.250.37.82 bash deploy/publicar.sh` (exige o 185 no ar).
 
 **Antes → depois (apex 2026-11-20):** apex/`www` caíam no default nginx (HTTP 200 ConnectMax; HTTPS 500 sem SNI) → `server_name` + `certbot --expand` com `flow-oriented-programming.com` + `www` no mesmo site `/opt/fop`. Rollback: tirar os hostnames do `server_name`/cert; A `@` de volta ao parking Hostinger se necessário; `nginx -t && systemctl reload nginx`.
 

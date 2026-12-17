@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Publica example/ em https://fop.laerciogermano.com e https://flow-oriented-programming.com
-# Uso: SSHPASS='senha Contabo 185' bash deploy/publicar.sh
+# Uso: SSHPASS='senha Contabo 77' bash deploy/publicar.sh
 set -euo pipefail
 : "${SSHPASS:?defina SSHPASS com a senha do Contabo 185}"
-HOST="${HOST:-185.250.37.82}"
+HOST="${HOST:-77.216.233.161}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 SRC="$ROOT/example"
 FOP_HOSTS=(fop.laerciogermano.com flow-oriented-programming.com www.flow-oriented-programming.com)
@@ -52,7 +52,7 @@ sshpass -e rsync -az \
   "$TMP_CONF" "root@$HOST:/tmp/nginx-fop.conf"
 rm -f "$TMP_CONF"
 
-sshpass -e ssh -o StrictHostKeyChecking=no "root@$HOST" bash -s <<'REMOTE'
+sshpass -e ssh -o StrictHostKeyChecking=no "root@$HOST" HOST_IP="$HOST" bash -s <<'REMOTE'
 set -euo pipefail
 chown -R www-data:www-data /opt/fop
 install -m 644 /tmp/nginx-fop.conf /etc/nginx/sites-available/fop
@@ -69,8 +69,8 @@ elif ! openssl x509 -in /etc/letsencrypt/live/fop.laerciogermano.com/fullchain.p
   NEED_CERT=1
 fi
 if [[ "$NEED_CERT" -eq 1 ]] \
-  && dig +short fop.laerciogermano.com A | grep -q 185.250.37.82 \
-  && dig +short flow-oriented-programming.com A | grep -q 185.250.37.82; then
+  && dig +short fop.laerciogermano.com A | grep -q "$HOST_IP" \
+  && dig +short flow-oriented-programming.com A | grep -q "$HOST_IP"; then
   certbot --nginx --cert-name fop.laerciogermano.com \
     -d fop.laerciogermano.com \
     -d flow-oriented-programming.com \

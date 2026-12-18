@@ -1,27 +1,21 @@
 # Deploy — plans.laerciogermano.com
 
 **URL:** https://plans.laerciogermano.com/  
-**Host:** Contabo `185.250.37.82` · root `/opt/plans` · nginx site `plans`  
-**DNS:** Hostinger (zona `laerciogermano.com`) · A `plans` → `185.250.37.82`  
+**Host:** Contabo `77.216.233.161` · root `/opt/plans` · nginx site `plans`  
+**DNS:** Hostinger (zona `laerciogermano.com`) · A `plans` → `77.216.233.161` (o wildcard `*` ainda aponta `185.250.37.82`)  
 **Conteúdo:** [`../prototipo/`](../prototipo/)
 
 > Pedido: `plans.lesgerman.com`. `lesgerman.com` / `lesgermano.com` **não** estão na conta Hostinger Germano. Publicado em `plans.laerciogermano.com`. nginx já lista `plans.lesgerman.com` se o domínio for registrado depois.
+
+**Antes → depois (host, 2026-12-17):** `185.250.37.82` sem resposta → protótipo em `77.216.233.161`. `publicar.sh` default `HOST` = 77; sobe nginx `:80` e só instala o conf com `:443` depois do cert. Certbot roda se `dig @8.8.8.8` de `plans.laerciogermano.com` já for esse IP.
+
+**Rollback:** A `plans` de volta para `185.250.37.82` (só se esse host voltar) ou excluir o A (cai no wildcard morto). No 77: `rm /etc/nginx/sites-enabled/plans /etc/nginx/sites-available/plans; rm -rf /opt/plans; nginx -t && systemctl reload nginx`; `certbot delete --cert-name plans.laerciogermano.com`. `HOST=185.250.37.82 bash deploy/publicar.sh` se o 185 voltar.
 
 ## Republicar
 
 ```bash
 SSHPASS='…' bash deploy/publicar.sh
 ```
-
-`nginx-plans.conf` já inclui **:443 + fullchain**. Template só `:80` + reload antes do certbot fazia o HTTPS cair no default (`centralizador`) — certificado/SAN errados.
-
-**Voltar ao bug:** conf só com `listen 80` + reload sem SSL.
-
-## Rollback
-
-1. hPanel → DNS `laerciogermano.com` → excluir A `plans`
-2. Contabo: `rm /etc/nginx/sites-enabled/plans /etc/nginx/sites-available/plans; rm -rf /opt/plans; nginx -t && systemctl reload nginx`
-3. `certbot delete --cert-name plans.laerciogermano.com`
 
 ## Galeria vazia (só hero + Temas)
 

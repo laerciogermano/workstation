@@ -1,0 +1,1 @@
+[https://docs.google.com/spreadsheets/d/1Ze9K9PmEwNg6uLhp64TQhR7QU4RTAd0eHYBCiOpgtcs/edit?gid=1319609535#gid=1319609535](https://docs.google.com/spreadsheets/d/1Ze9K9PmEwNg6uLhp64TQhR7QU4RTAd0eHYBCiOpgtcs/edit?gid=1319609535#gid=1319609535 "smartCard-inline")

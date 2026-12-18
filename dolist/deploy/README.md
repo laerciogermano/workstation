@@ -2,7 +2,7 @@
 
 **Host:** `77.216.233.161` · root `/opt/dolist`  
 **CDP:** Chrome na VPS `:9222` (só localhost) · túnel SSH daqui  
-**Progresso:** público `http://77.216.233.161:8787/` · local via túnel `http://127.0.0.1:8787/`
+**Progresso:** painel mapa `http://77.216.233.161:8787/` (`painel.html`; antigo em `/progresso.html`) · túnel local `http://127.0.0.1:8787/`
 
 ## Subir
 

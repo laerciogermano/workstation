@@ -20,7 +20,7 @@ const MIME = {
 const server = http.createServer((req, res) => {
   const u = new URL(req.url || '/', `http://127.0.0.1:${PORT}`);
   let rel = decodeURIComponent(u.pathname);
-  if (rel === '/') rel = '/progresso.html';
+  if (rel === '/') rel = '/painel.html';
   const file = path.normalize(path.join(ROOT, rel));
   if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) {
     res.writeHead(404); res.end('not found'); return;

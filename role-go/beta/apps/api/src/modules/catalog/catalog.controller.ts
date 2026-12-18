@@ -17,7 +17,7 @@ export class CatalogController {
 
   @Public()
   @Get('event-types')
-  @Header('Cache-Control', 'public, max-age=3600')
+  @Header('Cache-Control', 'no-cache')
   async types(): Promise<EventTypeDto[]> {
     return this.db.select({ slug: eventTypes.slug, label: eventTypes.label, accent: eventTypes.accent }).from(eventTypes).orderBy(asc(eventTypes.sort));
   }
@@ -25,7 +25,7 @@ export class CatalogController {
   /** Busca sem acento (T-06). Cidades live primeiro. */
   @Public()
   @Get('cities')
-  @Header('Cache-Control', 'public, max-age=3600')
+  @Header('Cache-Control', 'no-cache')
   async cities(@ZQuery(CitiesQuery) q: { q?: string }): Promise<CityDto[]> {
     const term = q.q?.trim() ? `%${q.q.trim()}%` : null;
     return rows<CityDto>(

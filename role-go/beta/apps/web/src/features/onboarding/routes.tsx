@@ -85,7 +85,11 @@ function City(): JSX.Element {
   const save = useSavePrefs();
   const nav = useNavigate();
   useEffect(() => {
-    if (!sel && cities?.[0]?.launchStatus === 'live') setSel(cities[0].id);
+    if (!cities?.length) return;
+    if (!sel || !cities.some((c) => c.id === sel)) {
+      const live = cities.find((c) => c.launchStatus === 'live') ?? cities[0];
+      if (live) setSel(live.id);
+    }
   }, [cities, sel]);
   return (
     <Screen foot title="Cidade">

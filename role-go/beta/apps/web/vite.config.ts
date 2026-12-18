@@ -39,7 +39,7 @@ export default defineConfig({
         navigateFallbackDenylist: [/^\/api\//, /^\/e\//, /^\/o\//, /^\/media\//],
         runtimeCaching: [
           { urlPattern: /^\/media\//, handler: 'StaleWhileRevalidate', options: { cacheName: 'media', expiration: { maxEntries: 300 } } },
-          { urlPattern: /\/api\/v1\/catalog\//, handler: 'StaleWhileRevalidate', options: { cacheName: 'catalog' } },
+          { urlPattern: /\/api\/v1\/catalog\//, handler: 'NetworkOnly' },
         ],
       },
     }),

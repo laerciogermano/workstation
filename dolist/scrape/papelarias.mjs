@@ -39,8 +39,10 @@ const stats = {n: 0, lojas: 0, total: 0};
 const logLines = [];
 const workersBusy = {}; // wN -> {cidade, uf, fase, loja, i, n}
 let lastProgWrite = 0;
+const TZ = 'America/Sao_Paulo';
+const horaBR = (d = new Date()) => d.toLocaleTimeString('pt-BR', { timeZone: TZ, hour12: false });
 const log = (...a) => {
-  const line = [new Date().toTimeString().slice(0, 8), ...a].join(' ');
+  const line = [horaBR(), ...a].join(' ');
   console.log(line);
   logLines.push(line); if (logLines.length > 80) logLines.shift();
   // espelha no JSON logo (throttle curto) pra o painel não parecer parado
@@ -230,12 +232,26 @@ let cities = JSON.parse(fs.readFileSync(path.join(ROOT, 'cidades.json'), 'utf8')
 cities = cities.filter(c => !done.has(`${c.nome}|${c.uf}`));
 if (LIMIT) cities = cities.slice(0, LIMIT);
 
-async function doCity(tab, c, onItem) {
+function setBusy(n, patch) {
+  workersBusy[n] = { ...(workersBusy[n] || {}), ...patch, at: new Date().toISOString() };
+}
+
+async function doCity(tab, c, onItem, w) {
+  const tag = `w${w} ${c.nome}-${c.uf}`;
+  setBusy(w, { cidade: c.nome, uf: c.uf, fase: 'maps', loja: '', i: 0, n: 0 });
+  log(`${tag}: abrindo Maps`);
+  writeProgress();
   const url = `https://www.google.com/maps/search/${encodeURIComponent(QUERY + ' ' + c.nome + ' ' + c.uf)}/@${c.lat},${c.lon},13z?hl=pt-BR`;
   await tab.nav(url);
+  setBusy(w, { fase: 'lista' });
+  log(`${tag}: aguardando lista`);
+  writeProgress();
   let ok = false;
   for (let i = 0; i < 20 && !ok; i++) { await sleep(700); ok = await tab.ev(`!!document.querySelector('div[role=feed] a.hfpxzc')`); }
-  if (!ok) return [];
+  if (!ok) { log(`${tag}: lista vazia / sem resultados`); return []; }
+  setBusy(w, { fase: 'scroll' });
+  log(`${tag}: scroll da lista`);
+  writeProgress();
   await tab.ev(SCROLL(+opt('max-results', 60)));
   const items = JSON.parse(await tab.ev(EXTRACT));
   await tab.ev(`document.querySelector('div[role=feed]')?.scrollTo(0,0);window.scrollTo(0,0)`);  // devolve o scroll ao topo
@@ -245,56 +261,68 @@ async function doCity(tab, c, onItem) {
     if (m && km(c.lat, c.lon, +m[1], +m[2]) > RADIUS) continue;
     res.push({cidade: c.nome, uf: c.uf, ...it, lat: m?.[1] || '', lon: m?.[2] || '', email: ''});
   }
+  const comTel = res.filter(r => r.telefone);
+  log(`${tag}: ${res.length} no raio, ${comTel.length} com telefone`);
+  writeProgress();
   if (!NOEMAIL) {
     // o cartão da lista não traz o site: abre a página de cada loja (só as que têm telefone)
-    for (const r of res.filter(r => r.telefone)) {
+    let i = 0;
+    for (const r of comTel) {
+      i++;
+      setBusy(w, { fase: 'email', loja: r.nome, i, n: comTel.length });
+      log(`${tag}: e-mail ${i}/${comTel.length} ${(r.nome || '').slice(0, 40)}`);
+      writeProgress();
       try {
         await tab.nav(r.url);
-        for (let i = 0; i < 12; i++) {
+        for (let j = 0; j < 12; j++) {
           await sleep(500);
           const s = await tab.ev(`(()=>{const a=document.querySelector('a[data-item-id="authority"]');if(a)return a.href;return document.querySelector('h1')&&document.querySelector('button[data-item-id^="phone"],button[data-item-id="address"]')?'-':''})()`);
-          if (s && (s !== '-' || i >= 5)) { r.site = s === '-' ? '' : s; break; }
+          if (s && (s !== '-' || j >= 5)) { r.site = s === '-' ? '' : s; break; }
         }
-      } catch {}
+      } catch (e) { log(`${tag}: site falhou (${e.message})`); }
       r.email = await findEmail(r.site);
+      log(`${tag}: ${(r.nome || '').slice(0, 36)} → ${r.email || (r.site ? 'sem e-mail' : 'sem site')}`);
       await sleep((DELAY + Math.random() * DELAY) * 1000);
       onItem(r);  // salva a loja assim que ela é concluída
+      writeProgress();
     }
   }
   for (const r of res) if (!r.telefone || NOEMAIL) onItem(r);
   return res;
 }
 
-let lastBeat = 0;
-function heartbeat(extra = {}) {
-  if (Date.now() - lastBeat < 20000 && !extra.force) return;
-  lastBeat = Date.now();
-  writeProgress(extra);
-}
-
 async function worker(n, queue, stats) {
   let tab = await newTab();
   while (queue.length) {
     const c = queue.shift();
-    log(`w${n} ${c.nome}-${c.uf}: iniciando`);
-    writeProgress({ busy: { cidade: c.nome, uf: c.uf, w: n, at: new Date().toISOString() } });
+    setBusy(n, { cidade: c.nome, uf: c.uf, fase: 'inicio', loja: '', i: 0, n: 0 });
+    log(`w${n} ${c.nome}-${c.uf}: iniciando (${queue.length} na fila)`);
+    writeProgress();
     for (let tent = 1; tent <= 2; tent++) {
       try {
         const res = await doCity(tab, c, r => {
           fs.appendFileSync(JSONL, JSON.stringify(r) + '\n');
           exportCsv();
-          heartbeat({ busy: { cidade: c.nome, uf: c.uf, w: n, loja: r.nome, at: new Date().toISOString() } });
-        });
+        }, n);
         fs.appendFileSync(DONE, `${c.nome}|${c.uf}\n`);
         stats.n++; stats.lojas += res.length; exportCsv();  // CSV atualizado a cada cidade
         const telEmail = res.filter(r => r.telefone && r.email).length;
         log(`[${stats.n}/${stats.total}] w${n} ${c.nome}-${c.uf}: ${res.length} lojas, ${telEmail} com tel+email`);
-        writeProgress({ last: { cidade: c.nome, uf: c.uf, lojas: res.length, telEmail, at: new Date().toISOString() }, busy: null });
+        delete workersBusy[n];
+        writeProgress({ last: { cidade: c.nome, uf: c.uf, lojas: res.length, telEmail, at: new Date().toISOString() } });
         break;
-      } catch (e) { log(`w${n} ${c.nome}-${c.uf} tentativa ${tent} falhou: ${e.message}`); await sleep(2000); try { await tab.close(); tab = await newTab(); } catch {} }
+      } catch (e) {
+        log(`w${n} ${c.nome}-${c.uf} tentativa ${tent} falhou: ${e.message}`);
+        setBusy(n, { fase: 'retry', loja: e.message.slice(0, 60) });
+        writeProgress();
+        await sleep(2000);
+        try { await tab.close(); tab = await newTab(); } catch {}
+      }
     }
     await sleep(500 + Math.random() * 1000);
   }
+  delete workersBusy[n];
+  writeProgress();
   await tab.close();
 }
 

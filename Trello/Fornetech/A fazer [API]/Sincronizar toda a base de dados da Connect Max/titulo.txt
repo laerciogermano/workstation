@@ -1,0 +1,1 @@
+Sincronizar toda a base de dados da Connect Max

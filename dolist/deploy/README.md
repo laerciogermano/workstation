@@ -4,6 +4,8 @@
 **CDP:** Chrome na VPS `:9222` (só localhost) · túnel SSH daqui  
 **Progresso:** painel mapa `http://77.216.233.161:8787/` (`painel.html`; antigo em `/progresso.html`) · túnel local `http://127.0.0.1:8787/`
 
+Status do badge: `rodando` = update recente; `lento` = scrape up mas cidade longa (e-mail/CDP); `parado` = `running: false`. Heartbeat ~20s por loja.
+
 ## Subir
 
 ```bash

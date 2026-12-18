@@ -37,12 +37,17 @@ const PROG = path.join(OUT, 'progresso.json');
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const stats = {n: 0, lojas: 0, total: 0};
 const logLines = [];
+const workersBusy = {}; // wN -> {cidade, uf, fase, loja, i, n}
+let lastProgWrite = 0;
 const log = (...a) => {
   const line = [new Date().toTimeString().slice(0, 8), ...a].join(' ');
   console.log(line);
-  logLines.push(line); if (logLines.length > 40) logLines.shift();
+  logLines.push(line); if (logLines.length > 80) logLines.shift();
+  // espelha no JSON logo (throttle curto) pra o painel não parecer parado
+  if (Date.now() - lastProgWrite > 1500) writeProgress();
 };
 function writeProgress(extra = {}) {
+  lastProgWrite = Date.now();
   let lojas = 0, comTelefone = 0, comTelEmail = 0;
   try {
     if (fs.existsSync(JSONL)) {
@@ -53,6 +58,9 @@ function writeProgress(extra = {}) {
       comTelEmail = uniq.filter(r => r.telefone && r.email).length;
     }
   } catch {}
+  const workers = Object.entries(workersBusy)
+    .sort((a, b) => +a[0] - +b[0])
+    .map(([w, b]) => ({ w: +w, ...b }));
   const payload = {
     host: process.env.DOLIST_HOST || 'local',
     running: true,
@@ -60,7 +68,8 @@ function writeProgress(extra = {}) {
     done: stats.n || 0,
     lojas, comTelefone, comTelEmail,
     updatedAt: new Date().toISOString(),
-    log: logLines.slice(-25),
+    workers,
+    log: logLines.slice(-60),
     ...extra,
   };
   try { fs.writeFileSync(PROG, JSON.stringify(payload, null, 2)); } catch {}
@@ -256,18 +265,31 @@ async function doCity(tab, c, onItem) {
   return res;
 }
 
+let lastBeat = 0;
+function heartbeat(extra = {}) {
+  if (Date.now() - lastBeat < 20000 && !extra.force) return;
+  lastBeat = Date.now();
+  writeProgress(extra);
+}
+
 async function worker(n, queue, stats) {
   let tab = await newTab();
   while (queue.length) {
     const c = queue.shift();
+    log(`w${n} ${c.nome}-${c.uf}: iniciando`);
+    writeProgress({ busy: { cidade: c.nome, uf: c.uf, w: n, at: new Date().toISOString() } });
     for (let tent = 1; tent <= 2; tent++) {
       try {
-        const res = await doCity(tab, c, r => { fs.appendFileSync(JSONL, JSON.stringify(r) + '\n'); exportCsv(); });
+        const res = await doCity(tab, c, r => {
+          fs.appendFileSync(JSONL, JSON.stringify(r) + '\n');
+          exportCsv();
+          heartbeat({ busy: { cidade: c.nome, uf: c.uf, w: n, loja: r.nome, at: new Date().toISOString() } });
+        });
         fs.appendFileSync(DONE, `${c.nome}|${c.uf}\n`);
         stats.n++; stats.lojas += res.length; exportCsv();  // CSV atualizado a cada cidade
         const telEmail = res.filter(r => r.telefone && r.email).length;
         log(`[${stats.n}/${stats.total}] w${n} ${c.nome}-${c.uf}: ${res.length} lojas, ${telEmail} com tel+email`);
-        writeProgress({ last: { cidade: c.nome, uf: c.uf, lojas: res.length, telEmail, at: new Date().toISOString() } });
+        writeProgress({ last: { cidade: c.nome, uf: c.uf, lojas: res.length, telEmail, at: new Date().toISOString() }, busy: null });
         break;
       } catch (e) { log(`w${n} ${c.nome}-${c.uf} tentativa ${tent} falhou: ${e.message}`); await sleep(2000); try { await tab.close(); tab = await newTab(); } catch {} }
     }

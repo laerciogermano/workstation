@@ -84,8 +84,14 @@ async function tick(){
   const t=pr.total||P.length,d=pr.done||0;
   kc.textContent=d+' / '+t;kl.textContent=fmt(pr.lojas);kt.textContent=fmt(pr.comTelefone);ke.textContent=fmt(pr.comTelEmail);
   document.querySelector('#bar i').style.width=(100*d/t)+'%';pc.textContent=(100*d/t).toFixed(1)+'% · '+(pr.host||'')+' · atualizado '+new Date(pr.updatedAt).toLocaleTimeString('pt-BR');
-  const stale=Date.now()-new Date(pr.updatedAt)>180000;
-  const e=document.getElementById('st');e.className=pr.captcha?'cap':(pr.running&&!stale?'run':'off');e.textContent=pr.captcha?'⚠ captcha':(pr.running&&!stale?'rodando':'parado');
+  const age=Date.now()-new Date(pr.updatedAt);
+  const stale=age>180000;
+  const e=document.getElementById('st');
+  // running+stale = cidade longa (e-mail/CDP), NÃO parado — parado só se running=false
+  if(pr.captcha){e.className='cap';e.textContent='⚠ captcha'}
+  else if(!pr.running){e.className='off';e.textContent='parado'}
+  else if(stale){e.className='cap';e.textContent='lento ('+Math.round(age/60000)+' min)'}
+  else{e.className='run';e.textContent='rodando'}
   const lg=document.getElementById('log');const atEnd=lg.scrollTop+lg.clientHeight>=lg.scrollHeight-20;lg.textContent=(pr.log||[]).join('\n');if(atEnd)lg.scrollTop=lg.scrollHeight;
   msg.style.display='none';
  }catch(e){msg.textContent='Sem progresso.json — abra por http://127.0.0.1:8787/painel.html (node scrape/serve-progresso.mjs)';msg.style.display='block'}

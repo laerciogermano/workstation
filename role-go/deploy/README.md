@@ -1,7 +1,7 @@
 # RoleGo — Deploy (Contabo)
 
-VPS app atual: **`185.250.37.82`** (`vmi3645369`) · DNS A `rolego.com.br` / `www` / `mail` → Contabo · HTTPS Certbot.  
-Legado offline: `144.126.154.90`.
+VPS app atual: **`77.216.233.161`** (`vmi3830837`) · DNS A `rolego.com.br` / `mail` → Contabo · `www` CNAME → apex · HTTPS Certbot.  
+Host anterior offline: `185.250.37.82` (`vmi3645369`). Legado: `144.126.154.90`.
 
 ## Beta monorepo (`rolego.com.br`) — atual
 
@@ -29,23 +29,24 @@ Stack Docker (`api` + `worker` + PostGIS + `web` + Mailpit) a partir de [`../bet
 
 ### DNS Hostinger (`rolego.com.br`) — web + e-mail
 
-Alvo Contabo **`185.250.37.82`** (perfil Chrome Germano `:9230`). Mailcow já tem domínio + DKIM + caixas `germano@` / `jaime.richards@` / `nao-responda@`.
+Alvo Contabo **`77.216.233.161`** (perfil Chrome Germano `:9230`). Mailcow do host antigo (`185…`) tinha domínio + DKIM + caixas `germano@` / `jaime.richards@` / `nao-responda@`; no `77` o Mailcow ainda não tem o domínio `rolego.com.br`.
 
 | Tipo | Nome | Valor |
 |------|------|--------|
-| A | `@` | `185.250.37.82` |
-| A | `www` | `185.250.37.82` |
-| A | `mail` | `185.250.37.82` |
+| A | `@` | `77.216.233.161` |
+| CNAME | `www` | `rolego.com.br` |
+| A | `mail` | `77.216.233.161` |
 | MX | `@` | `mail.rolego.com.br` (prio 10) |
-| TXT | `@` | `v=spf1 mx a:mail.rolego.com.br ip4:185.250.37.82 ~all` |
+| TXT | `@` | `v=spf1 mx a:mail.rolego.com.br ip4:77.216.233.161 ~all` |
 | TXT | `dkim._domainkey` | DKIM Mailcow (`GET /api/v1/get/dkim/rolego.com.br` no host) |
 | TXT | `_dmarc` | `v=DMARC1; p=none; rua=mailto:nao-responda@rolego.com.br` |
 
 **Antes → depois (2026-11-10):** A/`www` apontavam para VPS morta `144…` → Contabo `185…` + Mailcow local + SMTP real.  
-**Rollback DNS:** A/`www`/`mail` + SPF de volta para `144…` (só se o host legado voltar). Rollback Mailcow: apagar domínio/mailboxes `rolego.com.br` na API.  
+**Antes → depois (2026-12-18):** `185.250.37.82` sem resposta → A `@` e A `mail` + SPF `ip4` em `77.216.233.161` (hPanel, CDP Germano `:9230`). `www` continua CNAME do apex. Base restaurada de `dumps/contabo-20261207/postgres-rolego/rolego.dump` (26 usuários). Nginx do container resolve `api` via DNS do Docker (`127.0.0.11`); antes o IP ficava fixo no start e `/api` virava 502 depois de restart. Rollback do proxy: `proxy_pass http://api:3000` sem `resolver`.  
+**Rollback DNS:** A `@`/`mail` e SPF de volta para `185.250.37.82` só se esse host voltar.  
 Após DNS propagar: `certbot --nginx -d rolego.com.br -d www.rolego.com.br` e `certbot --nginx -d mail.rolego.com.br`.
 
-Deploy: `HOST=185.250.37.82 SSHPASS='…' ./role-go/deploy/deploy-beta-vps.sh` (senha em `credenciais.md` § `root@185…`).
+Deploy: `HOST=77.216.233.161 SSHPASS='…' ./role-go/deploy/deploy-beta-vps.sh` (senha em `credenciais.md` § `root@77…`).
 
 ### PWA / viewport (app instalável)
 
@@ -59,9 +60,11 @@ Deploy: `HOST=185.250.37.82 SSHPASS='…' ./role-go/deploy/deploy-beta-vps.sh` (
 ### Subir / atualizar
 
 ```bash
-# senha root Contabo em credenciais.md (§ root@144…)
-./role-go/deploy/deploy-beta-vps.sh
+# senha root Contabo em credenciais.md (§ root@77…)
+HOST=77.216.233.161 ./role-go/deploy/deploy-beta-vps.sh
 ```
+
+Base do dump `dumps/contabo-20261207/postgres-rolego/rolego.dump` (2026-12-07, 26 usuários, 0 eventos) entra depois do compose, com `pg_restore --clean --if-exists --no-owner` no container `db`. O `JWT_KEK` novo não abre as `jwt_keys` do dump — truncar `jwt_keys` para a API gerar par novo. Rollback do conteúdo: `pnpm db:seed` no stack (apaga o dump).
 
 O script: rsync do monorepo → build das imagens → `compose up` → migrate → seed → nginx proxy → smoke HTTPS.
 

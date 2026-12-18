@@ -3,7 +3,8 @@ dist
 .turbo
 *.tsbuildinfo
 .env
-media/
+/media/
+apps/api/media/
 coverage
 playwright-report
 test-results

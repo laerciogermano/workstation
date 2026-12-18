@@ -7,6 +7,7 @@ import {fileURLToPath} from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PORT = +(process.env.PORT || 8787);
+const BIND = process.env.BIND || '127.0.0.1';
 const MIME = {
   '.html': 'text/html; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
@@ -31,4 +32,4 @@ const server = http.createServer((req, res) => {
   });
   fs.createReadStream(file).pipe(res);
 });
-server.listen(PORT, '127.0.0.1', () => console.log(`progresso http://127.0.0.1:${PORT}/`));
+server.listen(PORT, BIND, () => console.log(`progresso http://${BIND}:${PORT}/`));

@@ -25,7 +25,7 @@ if ! pgrep -f 'Xvfb :99' >/dev/null; then
   sleep 1
 fi
 
-nohup env PORT=8787 node scrape/serve-progresso.mjs >/var/log/dolist-progresso.log 2>&1 &
+nohup env PORT=8787 BIND=0.0.0.0 node scrape/serve-progresso.mjs >/var/log/dolist-progresso.log 2>&1 &
 echo $! >/var/run/dolist-progresso.pid
 
 # limpa log novo (progresso já feito fica em resultados/)

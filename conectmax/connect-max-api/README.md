@@ -4,6 +4,7 @@ API publicada que expõe os **GETs de leitura** do [Portal do Franqueado](https:
 
 - **PRD:** [`docs/prd.md`](docs/prd.md)
 - **Mapa GETs:** [`GETS.md`](GETS.md)
+- **Diagrama de classes (tabelas):** [`docs/diagrama-classes.md`](docs/diagrama-classes.md)
 - **OpenAPI:** [`openapi.yaml`](openapi.yaml) · UI `/docs`
 
 ## Produção (Contabo)

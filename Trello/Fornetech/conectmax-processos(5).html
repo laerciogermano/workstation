@@ -272,6 +272,7 @@
   .ven-t thead .c-data,.ven-t thead .c-cliente,.ven-t tfoot .c-data,.ven-t tfoot .c-cliente{z-index:3}
   .ven-t td.c-vend,.ven-t td.c-empresa{text-align:center} .ven-t td.c-oc{max-width:170px;overflow:hidden;text-overflow:ellipsis}
   .ven-t .c-produto{width:340px;min-width:340px;max-width:340px} .ven-t .c-produto div{overflow:hidden;text-overflow:ellipsis}
+  .ven-t tbody tr[data-n] td{cursor:pointer}
   .ven-t td.c-pedido button{all:unset;cursor:pointer;color:var(--azul);font-weight:600} .ven-t td.c-pedido button:hover{text-decoration:underline} .ven-t td.c-pedido button:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
   .ven-t td.c-pedido small{margin-left:6px;padding:1px 6px;border-radius:99px;background:#fff1d6;color:#8a5a00;font-size:10.5px}
   .ven-t .nfv{font-weight:600} .ven-t .neg{color:#c62828} .ven-t .pos{color:#12804f} .ven-t .vz{color:var(--muted)} .ven-t .vz-l{padding:18px;color:var(--muted)}
@@ -1535,8 +1536,13 @@ const ROT_PED={id:"ID no portal",vendedorId:"ID do vendedor",ie:"Inscrição est
 const rotPed=k=>ROT_PED[k]||String(k).replace(/_/g," ").replace(/([a-zà-ú])([A-Z])/g,"$1 $2").toLowerCase().replace(/^./,c=>c.toUpperCase());
 const vazioPed=v=>v==null||v==="";
 const valPed=v=>vazioPed(v)?"—":typeof v==="boolean"?(v?"Sim":"Não"):Array.isArray(v)?(v.map(valPed).join("; ")||"—"):typeof v==="object"?Object.entries(v).map(([k,x])=>`${rotPed(k)}: ${valPed(x)}`).join(" · "):String(v);
+function linhaPedDe(id){
+ const a=API_PED.dados.find(x=>+x.id===+id); if(a) return a;
+ const l=VEN.linhas.find(x=>+x.id===+id||+x.pedido===+id||String(x.num)===String(id));
+ return l?{id:l.id,num:l.num,data:l.data,orc:(l.a&&(l.a.orcamento||l.a.orc))||"",status:l.status,cli:l.cliente,vend:l.vendNome,total:l.valorNf}:{};
+}
 async function abrirPedApi(id){
- const linha=API_PED.dados.find(x=>x.id===id)||{}, vez=pedApiAberto={id};
+ const linha=linhaPedDe(id), vez=pedApiAberto={id};
  $("paT").textContent=`Pedido - Nº ${linha.num||id}`; $("paCorpo").innerHTML="";
  $("paAviso").innerHTML=`<div class="api-aviso">⏳ Buscando as informações do pedido no ${FT.de}…</div>`;
  $("paBotoes").innerHTML=`<button type="button" class="btn sec" onclick="$('dlgPedApi').close()">Fechar</button>`;
@@ -1577,7 +1583,8 @@ function mostrarPedApi(linha,d){
    return `<tr><td><b>${esc(valPed(i.produto))}</b>${mais?`<div style="font-size:11.5px;color:var(--muted);margin-top:2px">${esc(mais)}</div>`:""}<button type="button" class="ver-mais" aria-expanded="true" onclick="verMaisPed(this)">− Ver menos</button></td><td>${esc(valPed(i.ncm))}</td><td class="r">${esc(valPed(i.quantidade))}</td><td class="r">${din(i.valorUnitario)}</td><td class="r">${n(i.lucroPercentual)==null?"—":fmtN(+i.lucroPercentual)}</td><td class="r">${din(i.valorExtra)}</td><td class="r"><b>${brl(totIt(i))}</b> (total)${un==null?"":`<div style="font-size:11.5px;color:var(--muted);margin-top:2px">${brl(un)} (unidade)</div>`}</td></tr>
    <tr class="forns"><td colspan="7"><table class="tb-forn"><thead><tr><th style="width:90px">Quantidade</th><th style="width:130px">Valor de Custo</th><th style="width:140px">Frete Fornecedor</th><th>Nome Fornecedor</th><th style="width:200px">Forma de Pagamento</th></tr></thead><tbody>${fornsPed(i,din)}</tbody></table></td></tr>`}).join("")||`<tr><td colspan="7">A API não enviou itens para este pedido.</td></tr>`}</tbody></table></div>
   <div class="tot-orc"><div></div><div class="linhas">${its.length?`<div><span>T. un:</span><b>${brl(tun)}</b></div><div><span>Subtotal:</span><b>${brl(soma)}</b></div>`:""}${dNum==null?"":`<div><span>Desconto:</span><b>${brl(dNum)}</b></div>`}<div class="final-t"><span>Total:</span><b>${brl(total)}</b></div></div></div>`;
- $("paBotoes").innerHTML=(quem().tipo!=="vend"?`<button type="button" class="btn sec" onclick="$('dlgPedApi').close();irCk(${+(v.numero??v.id)})">${ico("check")}Checklist</button>`:"")+`<button type="button" class="btn sec" onclick="$('dlgPedApi').close()">Fechar</button>`;
+ const nVen=String(v.numero??v.id??linha.num??""), temVen=VEN.linhas.some(x=>x.num===nVen);
+ $("paBotoes").innerHTML=(temVen?`<button type="button" class="btn sec" onclick="$('dlgPedApi').close();abrirVen('${nVen}')">${ico("eye")}Venda</button>`:"")+(quem().tipo!=="vend"?`<button type="button" class="btn sec" onclick="$('dlgPedApi').close();irCk(${+(v.numero??v.id)})">${ico("check")}Checklist</button>`:"")+`<button type="button" class="btn sec" onclick="$('dlgPedApi').close()">Fechar</button>`;
 }
 function linhaPedApi(p){const k=p.ck&&etapa(p.ck),e=k&&ETAPAS[k];return `<div class="oc ped ${foraPed(p.status)?"cancelado":""}"><span class="sel"></span>
   <span style="display:flex;flex-direction:column;gap:4px;align-items:flex-start"><span class="tag" style="background:${corSt(p.status,ST_PED)}">${esc(p.status)}</span>${e?`<span class="tag" title="Etapa no Ped. Checklist" style="background:${e.c};color:${k==="chegada"?"#3a2e00":"#fff"}">${rotulo(p.ck)}</span>`:""}</span>
@@ -2183,7 +2190,7 @@ function renderVen(){
   if(c==="data") return `<td class="c-data" title="${fmtD(l.data)}">${dia(l.data)}</td>`;
   if(c==="cliente") return `<td class="c-cliente" title="${esc(l.cliente)}">${esc(l.cliente)}</td>`;
   if(c==="vend") return `<td class="c-vend" title="${esc(l.vendNome)}">${esc(l.vend)}</td>`;
-  if(c==="pedido") return `<td class="c-pedido"><button type="button" data-n="${esc(l.num)}" title="Ver a venda completa" onclick="abrirVen(this.dataset.n)">${esc(l.num||"—")}</button>${l.v||l.c?"":`<small title="Está em Pedidos, mas ainda sem custos e fora da planilha de vendas">a lançar</small>`}</td>`;
+  if(c==="pedido") return `<td class="c-pedido"><button type="button" data-n="${esc(l.num)}" title="Abrir o pedido" onclick="event.stopPropagation();venAbrirPed(this.closest('tr'))">${esc(l.num||"—")}</button>${l.v||l.c?"":`<small title="Está em Pedidos, mas ainda sem custos e fora da planilha de vendas">a lançar</small>`}</td>`;
   if(c==="produto") return `<td class="c-produto" title="${esc(l.produto.slice(0,600))}"><div>${esc(l.produto)}</div></td>`;
   if(c==="custo"&&l.custoPl) return `<td class="n" title="${esc(`Dos custos do pedido. Na planilha de vendas: ${brl(l.custoPl)}`)}">${brl(l.custo)}*</td>`;
   if(c==="custoTotal"&&l.custoTotal!=null) return `<td class="n" title="${esc([["Custo",l.custo],["Frete de compra",l.freteCompra],["Frete de envio",l.freteTot],["Brinde",l.brinde],["Royalties",l.royalties]].filter(x=>x[1]).map(([r,x])=>`${r}: ${brl(x)}`).join(" + "))}">${brl(l.custoTotal)}</td>`;
@@ -2192,9 +2199,14 @@ function renderVen(){
   if(tp==="d"||tp==="p") return `<td class="n${c==="lucroL"||c==="margemL"?l[c]==null?"":l[c]<0?" neg":" pos":""}${c==="valorNf"?" nfv":""}">${tp==="p"?pctV(l[c]):dinV(l[c])}</td>`;
   return `<td class="c-${c}" title="${esc(l[c]||"—")}">${esc(l[c]||"—")}</td>`};
  const foco=document.activeElement&&document.activeElement.closest&&document.activeElement.closest("#listaVen")&&document.activeElement.dataset.n;
- $("listaVen").innerHTML=L.map(l=>`<tr class="${l.v&&foraPed(l.status)?"canc":""}"${foraPed(l.status)?` title="${esc(l.status)} em Pedidos"`:""}>${VEN_COLS.map(c=>cel(l,c)).join("")}</tr>`).join("")||`<tr><td colspan="${VEN_COLS.length}" class="vz-l">${VEN.lendo?"Buscando…":VEN.quando?"Nenhuma venda encontrada.":""}</td></tr>`;
+ $("listaVen").innerHTML=L.map(l=>`<tr class="${l.v&&foraPed(l.status)?"canc":""}" data-n="${esc(l.num)}" data-id="${+l.id||""}" title="${foraPed(l.status)?esc(l.status)+" em Pedidos — ":""}Abrir o pedido" onclick="venAbrirPed(this)">${VEN_COLS.map(c=>cel(l,c)).join("")}</tr>`).join("")||`<tr><td colspan="${VEN_COLS.length}" class="vz-l">${VEN.lendo?"Buscando…":VEN.quando?"Nenhuma venda encontrada.":""}</td></tr>`;
  $("venRod").innerHTML=L.length?VEN_COLS.map(([c,,,tp])=>c==="data"?`<td class="c-data">Total</td>`:c==="cliente"?`<td class="c-cliente">${L.length} venda(s)</td>`:tp==="d"||tp==="p"?`<td class="n">${tp==="p"?pctV(t[c]):dinV(t[c])}</td>`:"<td></td>").join(""):"";
  if(foco){const b=[...$("listaVen").querySelectorAll("button[data-n]")].find(b=>b.dataset.n===foco); if(b) b.focus({preventScroll:true})}
+}
+function venAbrirPed(tr){
+ if(!tr) return; venExpandir(false);
+ const id=+tr.dataset.id; if(id) return abrirPedApi(id);
+ if(tr.dataset.n) abrirVen(tr.dataset.n);
 }
 function abrirVen(n){
  venExpandir(false);

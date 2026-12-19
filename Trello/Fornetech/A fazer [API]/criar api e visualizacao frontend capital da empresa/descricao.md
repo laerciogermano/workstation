@@ -1,0 +1,1 @@
+isso ;e importante pq sabemos o valor se a empresa parar o quanto conseguios resgatar de capital

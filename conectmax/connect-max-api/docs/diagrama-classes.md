@@ -1,5 +1,7 @@
 # Diagrama de classes — tabelas da API
 
+Mapa das rotas e da base por trás de cada uma: [`relatorio-apis-bases.md`](relatorio-apis-bases.md).
+
 Dados no Postgres usados por `connect-max-api`. Três schemas:
 
 - `portal_franqueado` — réplica do portal (funil + JSON em `recurso`)
@@ -383,6 +385,6 @@ classDiagram
 
 ## Caminho inverso
 
-Apagar este arquivo e o link em [`../README.md`](../README.md). O diagrama antigo só do funil continua em [`../../portal-api/SCHEMA-REPLICA.md`](../../portal-api/SCHEMA-REPLICA.md).
+Apagar este arquivo e o link em [`../README.md`](../README.md). O mapa das rotas fica em [`relatorio-apis-bases.md`](relatorio-apis-bases.md). O diagrama antigo só do funil continua em [`../../portal-api/SCHEMA-REPLICA.md`](../../portal-api/SCHEMA-REPLICA.md).
 
 **Antes (frete):** `GET /vendas` e `/pedidos` não cruzavam `logistica_detalhe`. **Rollback:** tirar `valorFrete` das linhas acima.

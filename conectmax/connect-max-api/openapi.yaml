@@ -249,7 +249,7 @@ paths:
     get:
       tags: [ 'Fornetech · vendas' ]
       summary: Custos do pedido (planilha de comissão)
-      description: Exige `vendas:ler` e escopo `todos`. 404 se o pedido não tem custos lançados.
+      description: Exige `vendas:ler` e escopo `todos`. 404 se o pedido não tem custos lançados. A resposta inclui `valorFrete` da Logística.
       operationId: getPedidoCustos
       responses:
         '200':
@@ -277,7 +277,7 @@ paths:
     get:
       tags: [ 'Fornetech · vendas' ]
       summary: Lista vendas com custo, valor final e margem
-      description: Vendas da planilha Connect Max Campinas (Postgres Fornetech). `totais` vale para o filtro inteiro, não só a página.
+      description: Vendas da planilha Connect Max Campinas (Postgres Fornetech). `totais` vale para o filtro inteiro, não só a página. Cada venda traz `valorFrete` (frete da Logística cruzado pelo nº do pedido).
       operationId: getVendas
       parameters:
         - { name: busca, in: query, description: Trecho de produto, cliente ou número do pedido, schema: { type: string } }
@@ -3479,6 +3479,7 @@ components:
         fonte: { type: string }
         pedido: { type: integer }
         custos: { $ref: '#/components/schemas/PedidoCustos' }
+        valorFrete: { type: number, nullable: true, description: Frete da Logística cruzado pelo nº do pedido }
     VendaTotais:
       type: object
       properties:
@@ -3517,6 +3518,7 @@ components:
         valorNf: { type: number, nullable: true }
         lucro: { type: number, nullable: true, description: valorNf − precoCusto }
         margemPct: { type: number, nullable: true, description: (valorNf / precoCusto − 1) × 100 }
+        valorFrete: { type: number, nullable: true, description: Frete da Logística (logistica_detalhe), cruzado pelo nº do pedido }
         atualizadoEm: { type: string, format: date-time }
     VendaEntrada:
       type: object

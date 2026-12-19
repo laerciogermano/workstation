@@ -10,6 +10,7 @@
 import { query } from './db.js';
 import { pode } from './rbac.js';
 import { vendasPorPedido } from './vendas.js';
+import { valorFreteDoPedido } from './frete-logistica.js';
 
 const S = 'fornetech';
 let pronto = null;
@@ -250,7 +251,11 @@ export async function handleCustos(method, path, principal, lerCorpo) {
   if (principal && (principal.escopo !== 'todos' || !pode(principal, permissao))) {
     throw Object.assign(new Error(`sem permissão: ${permissao}`), { status: 403, expose: true });
   }
-  if (method === 'GET') return lerCustos(pedido);
+  if (method === 'GET') {
+    const out = await lerCustos(pedido);
+    out.valorFrete = await valorFreteDoPedido(pedido);
+    return out;
+  }
   if (method === 'PUT') return gravarCustos(pedido, await lerCorpo());
   throw httpError(405, 'method not allowed');
 }

@@ -1976,16 +1976,16 @@ async function abrirFatApi(id){
 // ===== Vendas: mesma tabela da planilha "Vendas ConectMax Campinas" =====
 // Custos da planilha de comissão: vêm em "custos", dentro de cada pedido de /db/pedidos (null = não lançado). Onde existem, valem sobre os de /vendas.
 // Gravação: só PUT /pedidos/{nº}/custos, pelo botão "Lançar custos" / "Editar custos" da venda.
-// Junta três rotas da Fornetech pelo nº do pedido (sempre /db, seja qual for a escolha em "Buscar em"):
-//   /vendas              custo, OC, NF, empresa, valor da NF e os fretes já lançados na planilha
-//   /db/pedidos          todos os pedidos do período (a API corta em 50; a tela parte as datas até caber); os que ainda não estão em /vendas entram na tabela também
-//   /db/logistica/{nº}   valor do frete (um pedido por consulta)
-//   /pedidos/{nº}/custos quando a venda está na planilha e o pedido não veio em /db/pedidos
+// Junta as rotas da Fornetech pelo nº do pedido (sempre /db, seja qual for a escolha em "Buscar em"):
+//   /vendas              custo, OC, NF, empresa, valor da NF, fretes da planilha e valorFrete já cruzado da Logística
+//   /db/pedidos          todos os pedidos do período (a API corta em 50; a tela parte as datas até caber); cada um traz valorFrete da Logística
+//   /pedidos/{nº}/custos quando a venda está na planilha e o pedido não veio em /db/pedidos (também traz valorFrete)
+// Antes: a tela buscava /db/logistica/{nº} pedido a pedido e unia o frete no navegador. Para voltar: restaurar venPuxarFrete e ignorar valorFrete.
 // Contas da planilha: Coluna 1 = valor da NF − fretes − brinde; Margem % = valor da NF ÷ custo − 1.
 // Na planilha, as três últimas colunas estão com #REF!. Aqui, como na API: Custo Total = custo + frete de compra + frete de envio + brinde + royalties; Lucro L. = valor da NF − Custo Total; Margem L. = Lucro L. ÷ Custo Total.
 // Antes: /db/pedidos lia só os 50 mais novos e a tabela escondia frete de compra, royalties e comissão. Para voltar: venLerPedidos com current_page e VEN_COLS sem essas colunas.
-const VEN={vendas:[],pedidos:[],frete:new Map(),vez:0,lendo:false,quando:0,ini:"",fim:"",erroV:"",erroP:"",fila:[],ativos:0,erroF:"",seguidos:0,campos:new Set(),achouCampo:false,ord:"data",desc:false,linhas:[]};
-const VEN_FRETES=["frete","motoboy","correios","transportadora"], VEN_POR_VEZ=4, VEN_MESES=["jan.","fev.","mar.","abr.","mai.","jun.","jul.","ago.","set.","out.","nov.","dez."];
+const VEN={vendas:[],pedidos:[],vez:0,lendo:false,quando:0,ini:"",fim:"",erroV:"",erroP:"",ord:"data",desc:false,linhas:[]};
+const VEN_FRETES=["frete","motoboy","correios","transportadora"], VEN_MESES=["jan.","fev.","mar.","abr.","mai.","jun.","jul.","ago.","set.","out.","nov.","dez."];
 // chave, título igual ao da planilha, explicação, tipo (t texto, d dinheiro, p porcentagem)
 const VEN_COLS=[["data","Data Pedido","",""],["cliente","Clientes","","t"],["vend","Vendedor","","t"],["pedido","Pedido","",""],["oc","OC","Ordem de compra","t"],["nf","NF","Nota fiscal","t"],["empresa","Empresa","CPS = Campinas, CWB = Curitiba","t"],["produto","Produto","","t"],
  ["custo","Preço Custo","","d"],["col1","Coluna 1","Valor dos produtos, sem o frete","d"],["frete","Frete","Valor do frete na Logística","d"],["motoboy","Motoboy","","d"],["correios","Correios","","d"],["transportadora","Transp.","Transportadora","d"],["brinde","Brinde","","d"],
@@ -1998,17 +1998,6 @@ const venCent=v=>Math.round(v*100)/100;
 function venNum(v){ if(v==null||v===""||typeof v==="boolean") return null; if(typeof v==="number") return Number.isFinite(v)?v:null;
  const s=String(v).replace(/R\$|\s|\u00a0/g,""); if(!/^-?[\d.,]+$/.test(s)||!/\d/.test(s)) return null;
  return /,/.test(s)||/^\-?\d{1,3}(\.\d{3})+$/.test(s)?+s.replace(/\./g,"").replace(",","."):+s }
-// procura o valor do frete na resposta de /logistica/{id}, cujos campos a API não documenta. Não olha histórico, e-mails e anexos.
-function venAcharFrete(r){
- const nomes=["valorfrete","fretevalor","valordofrete","vlrfrete","vlfrete","freteTotal","totalfrete","frete"].map(chavePed), nivel=[r]; let tem=false;
- for(let k=0;k<nivel.length&&k<200;k++){const o=nivel[k], ch=Object.keys(o);
-  for(const n of nomes) for(const c of ch) if(chavePed(c)===n){tem=true; const v=o[c];
-   const x=objPed(v)?venNum(v.valor??v.total??v.preco):Array.isArray(v)?(v.length?v.reduce((s,i)=>s+(venNum(objPed(i)?i.valor??i.total:i)||0),0):null):venNum(v);
-   if(x!=null) return {tem,valor:x} }
-  for(const c of ch) if(!/historico|email|anexo/i.test(chavePed(c))) (Array.isArray(o[c])?o[c]:[o[c]]).forEach(x=>{if(objPed(x)) nivel.push(x)});
- }
- return {tem,valor:null};
-}
 function venPeriodo(){const i=$("fsIni").value,f=$("fsFim").value,h=hoje(),fim=dataOk(f)?f:h; // sem data: do começo do ano até hoje (em janeiro, inclui o ano anterior)
  return {ini:dataOk(i)?i:(+fim.slice(0,4)-(fim.slice(5,7)==="01"?1:0))+"-01-01",fim}}
 async function venLerVendas(ini,fim){const out=[];
@@ -2029,7 +2018,7 @@ async function venLerPedidos(ini,fim){const out=new Map();
 async function venCompletarCustos(vendas,pedidos){
  const tem=new Set(pedidos.map(a=>String(a.numero??a.id)));
  for(const v of vendas){const n=String(v.pedido??""); if(!n||tem.has(n)) continue;
-  try{const r=await apiGet(`/pedidos/${n}/custos`); if(r&&objPed(r.custos)){pedidos.push({id:+n,numero:+n,data:v.dataPedido,cliente:v.cliente,vendedor:v.vendedor,status:"",total:v.valorNf,itens:v.itens,custos:r.custos}); tem.add(n)}}
+  try{const r=await apiGet(`/pedidos/${n}/custos`); if(r&&(objPed(r.custos)||r.valorFrete!=null)){pedidos.push({id:+n,numero:+n,data:v.dataPedido,cliente:v.cliente,vendedor:v.vendedor,status:"",total:v.valorNf,itens:v.itens,custos:r.custos||null,valorFrete:r.valorFrete??v.valorFrete??null}); tem.add(n)}}
   catch(e){if(!/404|não encontrado|não lançado/i.test(e.message)) throw e}}
  return pedidos}
 async function carregarVen(forcar){
@@ -2038,35 +2027,21 @@ async function carregarVen(forcar){
  if(VEN.lendo&&VEN.ini===ini&&VEN.fim===fim) return;
  const vez=++VEN.vez, mudou=VEN.ini!==ini||VEN.fim!==fim;
  if(mudou){VEN.vendas=[];VEN.pedidos=[];VEN.quando=0}
- if(forcar){VEN.frete.clear();VEN.campos.clear();VEN.achouCampo=false}
- Object.assign(VEN,{ini,fim,lendo:true,erroV:"",erroP:"",erroF:"",seguidos:0,fila:[]}); renderVen();
+ Object.assign(VEN,{ini,fim,lendo:true,erroV:"",erroP:""}); renderVen();
  const parte=(prom,campo,erro)=>prom.then(d=>{if(vez===VEN.vez){VEN[campo]=d;renderVen()}},e=>{if(vez===VEN.vez){VEN[erro]=e.message;renderVen()}});
  await Promise.all([parte(venLerVendas(ini,fim),"vendas","erroV"),parte(venLerPedidos(ini,fim),"pedidos","erroP")]);
  if(vez!==VEN.vez) return;
  if(!VEN.erroV&&!VEN.erroP) try{ VEN.pedidos=await venCompletarCustos(VEN.vendas,VEN.pedidos) }catch(e){ VEN.erroP=e.message }
  VEN.lendo=false; if(!VEN.erroV||!VEN.erroP) VEN.quando=Date.now();
- venMontar(); VEN.fila=VEN.linhas.filter(l=>l.pedido&&!VEN.frete.has(l.num)).map(l=>({num:l.num,id:l.id})); renderVen(); venPuxarFrete();
+ renderVen();
 }
-// lê o frete de poucos pedidos por vez e só com a tela aberta; três erros seguidos param a leitura
-function venPuxarFrete(){
- while(VEN.ativos<VEN_POR_VEZ&&VEN.fila.length&&!VEN.erroF&&$("vendas").classList.contains("on")){
-  const it=VEN.fila.shift(), vez=VEN.vez; VEN.ativos++;
-  apiFornetech("/logistica/"+it.id).then(r=>{ if(vez!==VEN.vez) return; VEN.seguidos=0; const a=objPed(r)?venAcharFrete(r):{tem:false,valor:null};
-    if(a.tem) VEN.achouCampo=true; else if(objPed(r)) Object.entries(r).forEach(([k,v])=>{VEN.campos.add(k); if(objPed(v)) Object.keys(v).forEach(x=>VEN.campos.add(k+"."+x))});
-    VEN.frete.set(it.num,a.valor) },
-   e=>{ if(vez!==VEN.vez) return; if(/não encontrado/.test(e.message)){VEN.seguidos=0;VEN.frete.set(it.num,null);return}
-    VEN.fila.push(it); if(++VEN.seguidos>=3) VEN.erroF=e.message })
-  .finally(()=>{VEN.ativos--; venPuxarFrete(); venDepois()});
- }
-}
-let venTmr=0; const venDepois=()=>{ if(!venTmr) venTmr=setTimeout(()=>{venTmr=0;renderVen()},VEN.fila.length||VEN.ativos?700:0) };
 const venSigla=v=>(v||"").trim().charAt(0).toUpperCase();
 // produtos do pedido no mesmo texto da planilha: "3und. CABO | 1und. CAPA"
 const venProd=L=>(Array.isArray(L)?L:[]).map(i=>`${i.quantidade==null?"":(+i.quantidade).toLocaleString("pt-BR",{useGrouping:false})+"und. "}${i.produto||i.descricao||""}`).join(" | ");
 function venMontar(){
  const peds=new Map(VEN.pedidos.map(a=>[String(a.numero??a.id),a])), feitos=new Set(), L=[];
  const linha=(v,a)=>{
-  const c=a&&objPed(a.custos)?a.custos:null, cv=k=>c?venNum(c[k]):null, num=String(v?v.pedido??"":a.numero??a.id), nomeV=(a&&a.vendedor)||(v&&v.vendedor)||"", log=VEN.frete.get(num);
+  const c=a&&objPed(a.custos)?a.custos:null, cv=k=>c?venNum(c[k]):null, num=String(v?v.pedido??"":a.numero??a.id), nomeV=(a&&a.vendedor)||(v&&v.vendedor)||"", log=venNum(v&&v.valorFrete!=null?v.valorFrete:a&&a.valorFrete);
   const pl={}; VEN_FRETES.forEach(k=>pl[k]=v?venNum(v[k])||null:null);
   const l={num,id:a&&a.id!=null?+a.id:+num,pedido:+num||null,v,a,data:dataISO(v?v.dataPedido:a.data),cliente:(v&&v.cliente)||(a&&a.cliente)||"",vend:venSigla((v&&v.vendedor)||nomeV),vendNome:nomeV,c,
    oc:(c&&c.oc)||(v&&v.oc)||"",nf:(c&&c.nf)||(v&&v.nf)||"",empresa:(v&&v.empresa)||"",produto:(v&&v.produto)||(c&&c.produto)||venProd(a&&a.itens),status:(a&&a.status)||"",
@@ -2107,12 +2082,9 @@ function avisoVen(L,t){
  const {ini,fim}=venPeriodo(); if(ini>fim) return av("⚠ A data inicial é maior que a final.","erro");
  if(VEN.erroV) h+=av(`✖ Não foi possível buscar as vendas: ${esc(VEN.erroV)}. <button class="btn sec" onclick="carregarVen()">Tentar de novo</button> <button class="btn sec" onclick="abrirApi()">Conexão</button>`,"erro");
  if(VEN.erroP) h+=av(`✖ Não foi possível buscar os pedidos: ${esc(VEN.erroP)}. A tabela mostra só o que está em vendas. <button class="btn sec" onclick="carregarVen()">Tentar de novo</button>`,"erro");
- const falta=VEN.fila.length+VEN.ativos, tot=VEN.linhas.length;
+ const tot=VEN.linhas.length;
  if(VEN.lendo) h+=av("⏳ Buscando vendas e pedidos no banco da Fornetech…");
- else if(VEN.erroF) h+=av(`✖ A leitura do frete parou: ${esc(VEN.erroF)}. Faltam ${falta} pedido(s), e os totais ainda não incluem o frete deles. <button class="btn sec" onclick="VEN.erroF='';VEN.seguidos=0;venPuxarFrete();renderVen()">Continuar</button>`,"erro");
- else if(falta) h+=av(`⏳ Buscando o frete na Logística: ${tot-falta} de ${tot} pedidos. Os totais mudam até terminar.`);
  else if(VEN.quando) h+=av(`${tot} venda(s) de ${fmtD(VEN.ini)} a ${fmtD(VEN.fim)} · ${VEN.linhas.filter(l=>l.freteTot).length} com frete · lido às ${new Date(VEN.quando).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})} <button class="btn sec" onclick="carregarVen(true)">↻ Atualizar</button>`,"ok");
- if(!falta&&!VEN.lendo&&VEN.campos.size&&!VEN.achouCampo) h+=am(`⚠ A Logística respondeu, mas sem um campo de frete que esta tela reconheça. Campos recebidos: ${esc([...VEN.campos].slice(0,30).join(", "))}.`);
  if(VEN.pedidos.length&&!VEN.pedidos.some(a=>"custos" in a)) h+=am("⚠ A API não enviou os custos dos pedidos para esta chave (precisa de vendas:ler e escopo todos). O custo mostrado é só o da planilha de vendas, sem frete de compra e royalties.");
  if(t.sem&&$("fsSem").value!=="1") h+=am(`⚠ ${t.sem} venda(s) sem preço de custo ficam fora do lucro e das margens. <button class="btn sec" onclick="$('fsSem').value='1';renderVen()">Ver quais</button>`);
  const canc=L.filter(l=>l.v&&foraPed(l.status)).length; if(canc) h+=am(`⚠ ${canc} venda(s) estão canceladas ou reprovadas em Pedidos (riscadas na tabela) e ainda entram nos totais.`);
@@ -2128,7 +2100,7 @@ function renderVen(){
  const L=venFiltrar(), k=VEN.ord, d=VEN.desc?-1:1;
  // vazios sempre no fim; empate: nº do pedido
  L.sort((a,b)=>{const x=a[k],y=b[k],vx=x==null||x==="",vy=y==null||y===""; return vx||vy?(vx-vy)||a.pedido-b.pedido:(typeof x==="number"?x-y:String(x).localeCompare(String(y),"pt-BR",{numeric:true}))*d||(a.pedido-b.pedido)*(k==="data"?d:1)});
- const t=venSomas(L), espera=VEN.lendo||VEN.fila.length||VEN.ativos;
+ const t=venSomas(L);
  $("venAviso").innerHTML=avisoVen(L,t);
  const tem=VEN.linhas.length>0;
  $("vsQtd").textContent=tem?L.length.toLocaleString("pt-BR"):"—"; $("vsNf").textContent=tem?dinV(t.valorNf):"—"; $("vsCusto").textContent=tem?dinV(t.custo):"—"; $("vsFrete").textContent=tem?dinV(t.freteTot):"—"; $("vsCom").textContent=tem?dinV(t.comissao):"—"; $("vsLucro").textContent=tem?dinV(t.lucroL):"—"; $("vsMarg").textContent=pctV(t.margemL);
@@ -2143,7 +2115,6 @@ function renderVen(){
   if(c==="custo"&&l.custoPl) return `<td class="n" title="${esc(`Dos custos do pedido. Na planilha de vendas: ${brl(l.custoPl)}`)}">${brl(l.custo)}*</td>`;
   if(c==="custoTotal"&&l.custoTotal!=null) return `<td class="n" title="${esc([["Custo",l.custo],["Frete de compra",l.freteCompra],["Frete de envio",l.freteTot],["Brinde",l.brinde],["Royalties",l.royalties]].filter(x=>x[1]).map(([r,x])=>`${r}: ${brl(x)}`).join(" + "))}">${brl(l.custoTotal)}</td>`;
   if(c==="custo"&&l.custo==null) return `<td class="n"><span class="ve-sc">Sem custo</span></td>`;
-  if(c==="frete"&&l.frete==null&&!l.freteTot&&l.pedido&&!VEN.frete.has(l.num)&&espera) return `<td class="n vz" title="Buscando na Logística">…</td>`;
   if(c===l.colFrete) return `<td class="n" title="${esc(`Frete: ${l.freteDe}${l.difere?`. Na planilha: ${brl(l.fretePl)}`:""}`)}">${dinV(l[c])}${l.difere?"*":""}</td>`;
   if(tp==="d"||tp==="p") return `<td class="n${c==="lucroL"||c==="margemL"?l[c]==null?"":l[c]<0?" neg":" pos":""}${c==="valorNf"?" nfv":""}">${tp==="p"?pctV(l[c]):dinV(l[c])}</td>`;
   return `<td class="c-${c}" title="${esc(l[c]||"—")}">${esc(l[c]||"—")}</td>`};
@@ -2151,7 +2122,6 @@ function renderVen(){
  $("listaVen").innerHTML=L.map(l=>`<tr class="${l.v&&foraPed(l.status)?"canc":""}"${foraPed(l.status)?` title="${esc(l.status)} em Pedidos"`:""}>${VEN_COLS.map(c=>cel(l,c)).join("")}</tr>`).join("")||`<tr><td colspan="${VEN_COLS.length}" class="vz-l">${VEN.lendo?"Buscando…":VEN.quando?"Nenhuma venda encontrada.":""}</td></tr>`;
  $("venRod").innerHTML=L.length?VEN_COLS.map(([c,,,tp])=>c==="data"?`<td class="c-data">Total</td>`:c==="cliente"?`<td class="c-cliente">${L.length} venda(s)</td>`:tp==="d"||tp==="p"?`<td class="n">${tp==="p"?pctV(t[c]):dinV(t[c])}</td>`:"<td></td>").join(""):"";
  if(foco){const b=[...$("listaVen").querySelectorAll("button[data-n]")].find(b=>b.dataset.n===foco); if(b) b.focus({preventScroll:true})}
- if(aba&&!VEN.lendo) venPuxarFrete();
 }
 function abrirVen(n){
  const l=VEN.linhas.find(x=>x.num===String(n)); if(!l) return; pedApiAberto=null; const v=l.v||{};

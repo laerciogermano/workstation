@@ -2,41 +2,53 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { authorize } from './auth.js';
+import { authorize, isPublicPath } from './auth.js';
+import { decidir } from './rbac.js';
+import {
+  AUTH_ROTAS,
+  PRINCIPAL_CHAVE,
+  ehLogin,
+  ehRotaAuth,
+  handleAuth,
+  principalDoToken,
+} from './usuarios.js';
 import { CATALOG } from './catalog.js';
 import { fetchAjax, fetchPageHtml, fetchPageHtmlPaginated } from './portal.js';
 import { parseFaturasHtml } from './parse-faturas.js';
 import { parseOrcamentosHtml } from './parse-orcamentos.js';
 import { parsePedidosHtml } from './parse-pedidos.js';
 import { parseNotasFiscaisHtml } from './parse-notas.js';
-import {
-  parseFaturamentoExcel,
-  parseFaturamentoHtml,
-} from './parse-faturamento.js';
+import { parseFaturamentoExcel } from './parse-faturamento.js';
 import { parseFluxoPrevistoHtml } from './parse-fluxo.js';
 import { parseChamadosHtml } from './parse-chamados.js';
 import { parseNotificacoesHtml } from './parse-notificacoes.js';
 import { parsePedidoDetalheHtml } from './parse-pedido-detalhe.js';
 import { parsePedidoItensHtml } from './parse-pedido-itens.js';
-import { getContatoCached, setContatoCached } from './contato-cache.js';
 import {
-  assertCampinasPedido,
-  dbAtrasados,
-  dbClientes,
-  dbFaturamentoLinhas,
-  dbFaturas,
-  dbHealth,
-  dbNotasFiscais,
-  dbOrcamentos,
-  dbPedidoItens,
-  dbPedidos,
-  dbVendedores,
-} from './db-dashboard.js';
+  deleteContatoCached,
+  getContatoCached,
+  setContatoCached,
+} from './contato-cache.js';
+import { editarPedido } from './pedido-editar.js';
+import {
+  PORTAL_GETS,
+  camposDoFormulario,
+  handlePortalGet,
+  notaCompleta,
+} from './portal-gets.js';
+import { TRANSACOES_ROTAS, ehRotaTransacoes, handleTransacoes } from './transacoes.js';
+import { ESTOQUE_ROTAS, ehRotaEstoque, handleEstoque } from './estoque.js';
+import { VENDAS_ROTAS, ehRotaVendas, handleVendas } from './vendas.js';
+import { CUSTOS_ROTAS, comCustos, ehRotaCustos, handleCustos } from './pedido-custos.js';
+import { comFreteNosPedidos } from './frete-logistica.js';
+import { getChecklists, patchChecklist } from './checklist.js';
+import * as posVenda from './pos-venda.js';
+import { assertCampinasPedido } from './db-dashboard.js';
+import { DB_GETS, dbSyncedAt, handleDbGet } from './db-portal.js';
 import { EXTRACT_LIMIT, capExtract } from './extract-limit.js';
 import {
   LOCKED_FRANQUIA_ID,
   LOCKED_FRANQUIA_NOME,
-  forcePortalFranquia,
   stripClientFranquia,
 } from './franquia.js';
 
@@ -53,41 +65,47 @@ const IMPLEMENTED = [
   'GET /dashboard',
   'GET /openapi.json',
   'GET /openapi.yaml',
-  'GET /db/health',
-  'GET /db/orcamentos',
-  'GET /db/pedidos',
-  'GET /db/notas-fiscais',
-  'GET /db/faturas',
-  'GET /db/atrasados',
-  'GET /db/vendedores',
-  'GET /db/clientes',
-  'GET /db/pedido-itens',
-  'GET /db/faturamento-linhas',
+  'GET /db',
   'GET /faturas',
   'GET /orcamentos',
   'GET /pedidos',
   'GET /pedidos/:id',
+  'PATCH /pedidos/:id',
   'GET /notas-fiscais',
   'GET /faturamento',
   'GET /fluxo-previsto',
   'GET /chamados',
   'GET /notificacoes',
+  'GET /dashboard/resumo',
+  'GET /checklist',
+  'PATCH /checklist/:pedidoId',
+  'GET /pos-venda/checklist',
+  'GET /pos-venda/checklist/:pedidoId',
+  'PATCH /pos-venda/checklist/:pedidoId',
+  ...PORTAL_GETS,
+  ...DB_GETS,
+  ...ESTOQUE_ROTAS,
+  ...VENDAS_ROTAS,
+  ...CUSTOS_ROTAS,
+  ...TRANSACOES_ROTAS,
+  ...AUTH_ROTAS,
 ];
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Methods': 'GET, HEAD, OPTIONS',
+  'Access-Control-Allow-Methods': 'GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS',
   'Access-Control-Allow-Headers':
     'Authorization, Content-Type, X-API-Key, Accept',
   'Access-Control-Max-Age': '86400',
 };
 
-function sendJson(res, status, body) {
+function sendJson(res, status, body, extra = {}) {
   res.writeHead(status, {
     'Content-Type': 'application/json; charset=utf-8',
     'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff',
     ...CORS,
+    ...extra,
   });
   res.end(JSON.stringify(body, null, 2));
 }
@@ -101,14 +119,56 @@ function wantsHtml(req) {
   return first.startsWith('text/html');
 }
 
-function sendRaw(res, status, contentType, body) {
+function sendRaw(res, status, contentType, body, extra = {}) {
   res.writeHead(status, {
     'Content-Type': contentType,
     'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff',
     ...CORS,
+    ...extra,
   });
   res.end(body);
+}
+
+async function readJsonBody(req, maxBytes = 256 * 1024) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > maxBytes) {
+      throw Object.assign(new Error('body muito grande'), { status: 400 });
+    }
+    chunks.push(chunk);
+  }
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString('utf8'));
+  } catch {
+    throw Object.assign(new Error('JSON inválido'), { status: 400 });
+  }
+}
+
+/** O relatório só responde com id_franqueado na URL (fetchAjax remove esse parâmetro da query). */
+async function fetchFaturamento(range, idVendedor) {
+  const qs = new URLSearchParams({
+    id_franqueado: String(LOCKED_FRANQUIA_ID),
+    page: 'faturamento',
+    data_inicial: range.data_inicial,
+    data_final: range.data_final,
+  });
+  if (idVendedor) qs.set('id_vendedor', idVendedor);
+  const excel = await fetchAjax(`/franqueado/ajax/faturamento/relatorio_excel.php?${qs}`);
+  if (!/Faturamento/.test(excel.body) || !/<table/i.test(excel.body)) {
+    throw new Error('resposta inesperada de faturamento/relatorio_excel.php');
+  }
+  return parseFaturamentoExcel(excel.body);
+}
+
+function mesAtual() {
+  const [ano, mes] = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' })
+    .format(new Date())
+    .split('-');
+  const fim = new Date(Date.UTC(Number(ano), Number(mes), 0)).getUTCDate();
+  return { data_inicial: `01/${mes}/${ano}`, data_final: `${fim}/${mes}/${ano}` };
 }
 
 function parseQuery(url) {
@@ -200,6 +260,7 @@ async function fetchPedidoDetalhe(id, opts = {}) {
     { forceLogin: opts.forceLogin },
   );
   const detalhe = parsePedidoDetalheHtml(html, pedidoId);
+  detalhe.campos = camposDoFormulario(html);
   if (wantItens) {
     detalhe.itens = await fetchPedidoItens(pedidoId, opts);
     detalhe.itensTotal = detalhe.itens.length;
@@ -295,7 +356,24 @@ const server = createServer(async (req, res) => {
       return res.end();
     }
 
-    if (req.method !== 'GET' && req.method !== 'HEAD') {
+    const pedidoEdicaoMatch =
+      req.method === 'PATCH' && path.match(/^\/pedidos\/(\d+)$/);
+    const checklistMatch =
+      req.method === 'PATCH' && path.match(/^\/checklist\/(\d+)$/);
+    const posVendaMatch = path.match(/^\/pos-venda\/checklist\/(\d+)$/);
+    const posVendaPatch = req.method === 'PATCH' && posVendaMatch;
+    if (
+      req.method !== 'GET' &&
+      req.method !== 'HEAD' &&
+      !ehRotaAuth(path) &&
+      !(ehRotaTransacoes(path) && ['POST', 'PATCH', 'PUT', 'DELETE'].includes(req.method)) &&
+      !(ehRotaEstoque(path) && (req.method === 'POST' || req.method === 'PATCH')) &&
+      !(ehRotaVendas(path) && (req.method === 'POST' || req.method === 'PATCH')) &&
+      !(ehRotaCustos(path) && req.method === 'PUT') &&
+      !pedidoEdicaoMatch &&
+      !checklistMatch &&
+      !posVendaPatch
+    ) {
       return sendJson(res, 405, { error: 'method not allowed' });
     }
 
@@ -312,53 +390,141 @@ const server = createServer(async (req, res) => {
       return sendRaw(res, 200, 'text/html; charset=utf-8', html);
     }
 
+    if (ehLogin(req.method, path)) {
+      const remoto = String(req.socket.remoteAddress || '');
+      const doProxy = /^(::1|127\.0\.0\.1|::ffff:127\.0\.0\.1)$/.test(remoto);
+      const ip = String((doProxy && req.headers['x-real-ip']) || remoto);
+      return sendJson(res, 200, await handleAuth(req.method, path, null, () => readJsonBody(req), ip));
+    }
+
+    // Quem chama: chave de aplicação (acesso total de serviço) ou token de login (perfil + escopo).
     const auth = authorize(req, path);
-    if (!auth.ok) {
-      return sendJson(res, auth.status, { error: auth.error });
+    let principal = null;
+    if (auth.ok) {
+      principal = isPublicPath(path) ? null : PRINCIPAL_CHAVE;
+    } else {
+      const bearer = String(req.headers.authorization || '').match(/^Bearer\s+(.+)$/i)?.[1];
+      principal = bearer ? await principalDoToken(bearer.trim()).catch(() => null) : null;
+      if (!principal) return sendJson(res, auth.status, { error: auth.error });
+    }
+    if (principal) {
+      const negado = decidir(principal, req.method, path);
+      if (negado) return sendJson(res, negado.status, { error: negado.error });
+    }
+
+    if (ehRotaAuth(path)) {
+      const out = await handleAuth(req.method, path, principal, () => readJsonBody(req), '');
+      if (!out) return sendJson(res, 404, { error: 'not found', routes: AUTH_ROTAS });
+      return sendJson(res, req.method === 'POST' && /^\/admin\/(usuarios|perfis)$/.test(path) ? 201 : 200, out);
+    }
+
+    if (ehRotaTransacoes(path)) {
+      const out = await handleTransacoes(req.method, path, q, () => readJsonBody(req, 8 * 1024 * 1024));
+      if (!out) return sendJson(res, 404, { error: 'not found', routes: TRANSACOES_ROTAS });
+      return sendJson(res, req.method === 'POST' && /^\/transacoes\/(categorias|regras)$/.test(path) ? 201 : 200, out);
+    }
+
+    if (ehRotaEstoque(path)) {
+      const out = await handleEstoque(req.method, path, q, () => readJsonBody(req));
+      if (!out) return sendJson(res, 404, { error: 'not found', routes: ESTOQUE_ROTAS });
+      return sendJson(res, req.method === 'POST' && path === '/estoque' ? 201 : 200, out);
+    }
+
+    if (ehRotaCustos(path)) {
+      return sendJson(res, 200, await handleCustos(req.method, path, principal, () => readJsonBody(req)));
+    }
+
+    if (ehRotaVendas(path)) {
+      const out = await handleVendas(req.method, path, q, () => readJsonBody(req));
+      if (!out) return sendJson(res, 404, { error: 'not found', routes: VENDAS_ROTAS });
+      return sendJson(res, req.method === 'POST' && path === '/vendas' ? 201 : 200, out);
+    }
+
+    if (pedidoEdicaoMatch) {
+      const campos = await readJsonBody(req);
+      const pedidoId = await assertCampinasPedido(pedidoEdicaoMatch[1]);
+      const dryRun = q.dry_run === '1' || q.dry_run === 'true';
+      try {
+        const result = await editarPedido(pedidoId, campos, { dryRun });
+        const falhou = !dryRun && result.divergentes?.length;
+        return sendJson(res, falhou ? 502 : 200, { pedidoId, ...result });
+      } finally {
+        if (!dryRun) deleteContatoCached(pedidoId);
+      }
+    }
+
+    if (checklistMatch) {
+      return sendJson(res, 200, await patchChecklist(checklistMatch[1], await readJsonBody(req)));
+    }
+
+    if (req.method === 'GET' && path === '/checklist') {
+      return sendJson(res, 200, await getChecklists(q));
+    }
+
+    if (posVendaPatch) {
+      return sendJson(res, 200, await posVenda.atualizar(Number(posVendaMatch[1]), await readJsonBody(req)));
+    }
+    if (req.method === 'GET' && posVendaMatch) {
+      return sendJson(res, 200, await posVenda.detalhar(Number(posVendaMatch[1])));
+    }
+    if (req.method === 'GET' && path === '/pos-venda/checklist') {
+      return sendJson(res, 200, await posVenda.listar(q));
+    }
+
+    if (req.method === 'GET' && path === '/dashboard/resumo') {
+      const mes = mesAtual();
+      const range = {
+        data_inicial: q.data_inicial || q.from || mes.data_inicial,
+        data_final: q.data_final || q.to || mes.data_final,
+      };
+      const { porVendedor, detalhe } = await fetchFaturamento(range);
+      const notas = {};
+      for (const d of detalhe) notas[d.vendedor] = (notas[d.vendedor] || 0) + 1;
+      const total = sumField(porVendedor, 'total');
+      return sendJson(res, 200, {
+        fonte: 'portal franqueado · faturamento',
+        dataInicial: range.data_inicial,
+        dataFinal: range.data_final,
+        faturamento: total,
+        somaDasNotas: sumField(detalhe, 'total'),
+        totalNotas: detalhe.length,
+        ranking: [...porVendedor]
+          .sort((a, b) => (b.total || 0) - (a.total || 0))
+          .map((v, i) => ({
+            posicao: i + 1,
+            vendedor: v.vendedor,
+            faturamento: v.total,
+            notas: notas[v.vendedor] || 0,
+            participacao: total ? Math.round(((v.total || 0) / total) * 10000) / 100 : null,
+          })),
+      });
     }
 
     if (req.method === 'GET' && path === '/health') {
       return sendJson(res, 200, { ok: true, service: SERVICE });
     }
 
-    if (req.method === 'GET' && path === '/db/health') {
-      return sendJson(res, 200, await dbHealth());
-    }
-
-    if (req.method === 'GET' && path === '/db/orcamentos') {
-      return sendJson(res, 200, await dbOrcamentos(q, dateRange(q)));
-    }
-
-    if (req.method === 'GET' && path === '/db/pedidos') {
-      return sendJson(res, 200, await dbPedidos(q, dateRange(q)));
-    }
-
-    if (req.method === 'GET' && path === '/db/notas-fiscais') {
-      return sendJson(res, 200, await dbNotasFiscais(q, dateRange(q)));
-    }
-
-    if (req.method === 'GET' && path === '/db/faturas') {
-      return sendJson(res, 200, await dbFaturas(q, dateRange(q)));
-    }
-
-    if (req.method === 'GET' && path === '/db/atrasados') {
-      return sendJson(res, 200, await dbAtrasados(q, dateRange(q)));
-    }
-
-    if (req.method === 'GET' && path === '/db/vendedores') {
-      return sendJson(res, 200, await dbVendedores(q));
-    }
-
-    if (req.method === 'GET' && path === '/db/clientes') {
-      return sendJson(res, 200, await dbClientes(q));
-    }
-
-    if (req.method === 'GET' && path === '/db/pedido-itens') {
-      return sendJson(res, 200, await dbPedidoItens(q));
-    }
-
-    if (req.method === 'GET' && path === '/db/faturamento-linhas') {
-      return sendJson(res, 200, await dbFaturamentoLinhas(q, dateRange(q)));
+    if (req.method === 'GET' && (path === '/db' || path.startsWith('/db/'))) {
+      const sub = path === '/db' ? '/' : path.slice(3).replace(/\/+$/, '') || '/';
+      if (sub === '/') {
+        return sendJson(res, 200, {
+          ok: true,
+          service: SERVICE,
+          descricao: 'Mesmos contratos das rotas do portal, lidos do Postgres: GET /db/<rota> ≡ GET /<rota>',
+          rotas: DB_GETS,
+        });
+      }
+      const out = await handleDbGet(sub, q, principal);
+      if (!out) return sendJson(res, 404, { error: 'not found', routes: DB_GETS });
+      if (sub === '/pedidos' || /^\/pedidos\/\d+$/.test(sub)) {
+        await comCustos(out, principal);
+        await comFreteNosPedidos(out);
+      }
+      const headers = { 'X-Data-Source': 'postgres' };
+      const syncedAt = await dbSyncedAt().catch(() => null);
+      if (syncedAt) headers['X-Synced-At'] = syncedAt;
+      if (out.raw) return sendRaw(res, 200, out.contentType, out.raw, headers);
+      return sendJson(res, 200, out, headers);
     }
 
     if (req.method === 'GET' && path === '/docs') {
@@ -395,13 +561,21 @@ const server = createServer(async (req, res) => {
     }
 
     if (req.method === 'GET' && path === '/faturas') {
-      const range = dateRange(q);
+      if (q.pedido !== undefined && !/^\d+$/.test(q.pedido)) {
+        return sendJson(res, 400, { error: 'pedido deve ser numérico' });
+      }
+      // Filtro por pedido procura em todo o período, salvo datas explícitas.
+      const range = dateRange(
+        q.pedido ? { data_inicial: '01/01/2020', data_final: '31/12/2035', ...q } : q,
+      );
       const { html } = await fetchPageHtml(
         'contasareceber',
         { ...range, status: q.status_portal || undefined },
         { forceLogin: forceLogin(q) },
       );
-      let items = capExtract(filterStatus(parseFaturasHtml(html), q.status));
+      let todas = filterStatus(parseFaturasHtml(html), q.status);
+      if (q.pedido) todas = todas.filter((f) => f.pedido === Number(q.pedido));
+      let items = capExtract(todas);
       let contatos = undefined;
       if (q.contato === '1' || q.contato === 'true') {
         const enriched = await enrichFaturasComContato(items, {
@@ -429,11 +603,11 @@ const server = createServer(async (req, res) => {
         skipCache: q.refresh === '1' || q.refresh === 'true',
       });
       const { _cache, ...pedido } = detalhe;
-      return sendJson(res, 200, {
+      return sendJson(res, 200, await comFreteNosPedidos(await comCustos({
         fonte: 'portal franqueado · pedidos_edicao',
         cache: Boolean(_cache),
-        pedido,
-      });
+        pedido: { id: Number(pedidoDetalheMatch[1]), ...pedido },
+      }, principal)));
     }
 
     if (req.method === 'GET' && path === '/orcamentos') {
@@ -457,22 +631,26 @@ const server = createServer(async (req, res) => {
     }
 
     if (req.method === 'GET' && path === '/pedidos') {
+      if (q.numero !== undefined && !/^\d+$/.test(q.numero)) {
+        return sendJson(res, 400, { error: 'numero deve ser numérico' });
+      }
       const { range, pagesFetched, items: raw } = await listPaginated(
         'pedidos',
-        q,
-        {},
+        q.numero ? { data_inicial: '01/01/2020', data_final: '31/12/2035', ...q } : q,
+        { id_pedido: q.numero || undefined },
         parsePedidosHtml,
       );
       let items = capExtract(filterStatus(raw, q.status));
+      if (q.numero) items = items.filter((p) => p.id === Number(q.numero));
       let itensMeta = undefined;
-      if (q.itens === '1' || q.itens === 'true') {
+      if (q.itens !== '0' && q.itens !== 'false') {
         const enriched = await enrichPedidosComItens(items, {
           forceLogin: forceLogin(q),
         });
         items = enriched.items;
         itensMeta = enriched.itensMeta;
       }
-      return sendJson(res, 200, {
+      return sendJson(res, 200, await comFreteNosPedidos(await comCustos({
         fonte: 'portal franqueado · pedidos',
         dataInicial: range.data_inicial,
         dataFinal: range.data_final,
@@ -482,7 +660,7 @@ const server = createServer(async (req, res) => {
         porStatus: porStatus(items),
         ...(itensMeta ? { itensMeta } : {}),
         pedidos: items,
-      });
+      }, principal)));
     }
 
     if (req.method === 'GET' && path === '/notas-fiscais') {
@@ -495,7 +673,26 @@ const server = createServer(async (req, res) => {
         },
         parseNotasFiscaisHtml,
       );
-      const items = capExtract(filterStatus(raw, q.status));
+      let items = capExtract(filterStatus(raw, q.status));
+      if (q.detalhes === '1' || q.detalhes === 'true') {
+        const completas = [];
+        // De 4 em 4: cada nota abre a tela e mais uma chamada por produto e por parcela.
+        for (let i = 0; i < items.length; i += 4) {
+          completas.push(
+            ...(await Promise.all(
+              items.slice(i, i + 4).map(async (n) => {
+                try {
+                  return { ...n, detalhe: await notaCompleta(n.id) };
+                } catch (err) {
+                  console.error(err);
+                  return { ...n, detalhe: null, detalheErro: 'não foi possível ler a nota no portal' };
+                }
+              }),
+            )),
+          );
+        }
+        items = completas;
+      }
       return sendJson(res, 200, {
         fonte: 'portal franqueado · notas_fiscais',
         dataInicial: range.data_inicial,
@@ -510,25 +707,8 @@ const server = createServer(async (req, res) => {
 
     if (req.method === 'GET' && path === '/faturamento') {
       const range = dateRange(q);
-      const page = await fetchPageHtml(
-        'faturamento',
-        { ...range, id_vendedor: q.id_vendedor || undefined },
-        { forceLogin: forceLogin(q) },
-      );
-      const porVendedorHtml = parseFaturamentoHtml(page.html);
-      const excel = await fetchAjax(
-        '/franqueado/ajax/faturamento/relatorio_excel.php',
-        forcePortalFranquia({
-          page: 'faturamento',
-          data_inicial: range.data_inicial,
-          data_final: range.data_final,
-          id_vendedor: q.id_vendedor || undefined,
-        }),
-      );
-      const parsed = parseFaturamentoExcel(excel.body);
-      const porVendedor = capExtract(
-        parsed.porVendedor.length ? parsed.porVendedor : porVendedorHtml,
-      );
+      const parsed = await fetchFaturamento(range, q.id_vendedor);
+      const porVendedor = capExtract(parsed.porVendedor);
       const detalhe = capExtract(parsed.detalhe);
       return sendJson(res, 200, {
         fonte: 'portal franqueado · faturamento',
@@ -536,7 +716,7 @@ const server = createServer(async (req, res) => {
         dataFinal: range.data_final,
         totalVendedores: porVendedor.length,
         totalDetalhe: detalhe.length,
-        totalValor: sumField(detalhe, 'total'),
+        totalValor: sumField(parsed.detalhe, 'total'),
         porVendedor,
         detalhe,
       });
@@ -594,12 +774,18 @@ const server = createServer(async (req, res) => {
       });
     }
 
+    if (req.method === 'GET') {
+      const out = await handlePortalGet(path, q);
+      if (out?.raw) return sendRaw(res, 200, out.contentType, out.raw);
+      if (out) return sendJson(res, 200, out);
+    }
+
     sendJson(res, 404, { error: 'not found', routes: IMPLEMENTED });
   } catch (err) {
     console.error(err);
     const status = Number(err?.status) || 500;
-    if (status === 400 || status === 403) {
-      return sendJson(res, status, { error: String(err.message || err) });
+    if (status === 400 || status === 403 || err?.expose) {
+      return sendJson(res, status, { error: String(err.message || err), ...err.body });
     }
     sendJson(res, 500, { error: 'internal error' });
   }

@@ -444,7 +444,7 @@
           "Fornetech · vendas"
         ],
         "summary": "Custos do pedido (planilha de comissão)",
-        "description": "Exige `vendas:ler` e escopo `todos`. 404 se o pedido não tem custos lançados.",
+        "description": "Exige `vendas:ler` e escopo `todos`. 404 se o pedido não tem custos lançados. A resposta inclui `valorFrete` da Logística.",
         "operationId": "getPedidoCustos",
         "responses": {
           "200": {
@@ -496,7 +496,7 @@
           "Fornetech · vendas"
         ],
         "summary": "Lista vendas com custo, valor final e margem",
-        "description": "Vendas da planilha Connect Max Campinas (Postgres Fornetech). `totais` vale para o filtro inteiro, não só a página.",
+        "description": "Vendas da planilha Connect Max Campinas (Postgres Fornetech). `totais` vale para o filtro inteiro, não só a página. Cada venda traz `valorFrete` (frete da Logística cruzado pelo nº do pedido).",
         "operationId": "getVendas",
         "parameters": [
           {
@@ -6258,7 +6258,7 @@
       },
       "PedidoCustos": {
         "type": "object",
-        "description": "Custos das planilhas de vendas e de comissão. Em GET /pedidos, GET /pedidos/:id e GET /db/pedidos… aparece como custos no pedido e em cada itens[] (null se não lançado) para quem tem vendas:ler e escopo todos. Comissão prevalece nos números comuns; campos só da planilha de vendas entram no merge.",
+        "description": "Custos das planilhas de vendas e de comissão. Em `GET /pedidos`, `GET /pedidos/:id` e `GET /db/pedidos…` aparece como `custos` no pedido e em cada `itens[]` (null se não lançado) para quem tem `vendas:ler` e escopo `todos`. Comissão prevalece nos números comuns; campos só da planilha de vendas (empresa, frete, motoboy, correios, transportadora, lucro) entram no merge.",
         "properties": {
           "vendedorComissao": {
             "type": "string",
@@ -6272,30 +6272,6 @@
           },
           "empresa": {
             "type": "string",
-            "nullable": true
-          },
-          "valorProdutos": {
-            "type": "number",
-            "nullable": true
-          },
-          "frete": {
-            "type": "number",
-            "nullable": true
-          },
-          "motoboy": {
-            "type": "number",
-            "nullable": true
-          },
-          "correios": {
-            "type": "number",
-            "nullable": true
-          },
-          "transportadora": {
-            "type": "number",
-            "nullable": true
-          },
-          "lucro": {
-            "type": "number",
             "nullable": true
           },
           "dataPedido": {
@@ -6327,6 +6303,26 @@
             "type": "number",
             "nullable": true
           },
+          "valorProdutos": {
+            "type": "number",
+            "nullable": true
+          },
+          "frete": {
+            "type": "number",
+            "nullable": true
+          },
+          "motoboy": {
+            "type": "number",
+            "nullable": true
+          },
+          "correios": {
+            "type": "number",
+            "nullable": true
+          },
+          "transportadora": {
+            "type": "number",
+            "nullable": true
+          },
           "freteCompra": {
             "type": "number",
             "nullable": true
@@ -6340,6 +6336,10 @@
             "nullable": true
           },
           "valorNf": {
+            "type": "number",
+            "nullable": true
+          },
+          "lucro": {
             "type": "number",
             "nullable": true
           },
@@ -6390,6 +6390,11 @@
           },
           "custos": {
             "$ref": "#/components/schemas/PedidoCustos"
+          },
+          "valorFrete": {
+            "type": "number",
+            "nullable": true,
+            "description": "Frete da Logística cruzado pelo nº do pedido"
           }
         }
       },
@@ -6512,6 +6517,12 @@
             "type": "number",
             "nullable": true,
             "description": "(valorNf / precoCusto − 1) × 100"
+          },
+          "valorFrete": {
+            "type": "number",
+            "nullable": true,
+            "description": "Frete da Logística (logistica_detalhe)",
+            "cruzado pelo nº do pedido": null
           },
           "atualizadoEm": {
             "type": "string",

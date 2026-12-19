@@ -10,8 +10,10 @@
  *
  * Uma linha por pedido. `itens` é extraído do texto "3und. X | 1und. Y" da coluna Produto.
  * lucro = valorNf − precoCusto (a planilha trazia #REF! em Custo Total/Lucro L./Margem L.).
+ * valorFrete = frete da Logística (logistica_detalhe), cruzado pelo nº do pedido.
  */
 import { query } from './db.js';
+import { comFreteNaVenda, comFreteNasVendas } from './frete-logistica.js';
 
 const S = 'fornetech';
 let pronto = null;
@@ -227,7 +229,7 @@ async function listar(q) {
     totalRegistros: t.vendas,
     totais: t,
     total: rows.length,
-    vendas: rows.map(venda),
+    vendas: await comFreteNasVendas(rows.map(venda)),
   };
 }
 
@@ -266,7 +268,8 @@ export async function vendasPorPedido(ids) {
   try {
     await garantirSchema();
     const { rows } = await query(`SELECT ${COLS} FROM ${S}.venda WHERE pedido = ANY($1::bigint[])`, [lista]);
-    for (const r of rows) out.set(Number(r.pedido), venda(r));
+    const vendas = await comFreteNasVendas(rows.map(venda));
+    for (const v of vendas) out.set(Number(v.pedido), v);
   } catch (err) {
     console.error(err);
   }
@@ -284,7 +287,7 @@ async function criar(body) {
        RETURNING ${COLS}`,
       chaves.map((k) => c[k]),
     );
-    return { fonte: 'fornetech · vendas', venda: venda(rows[0]) };
+    return { fonte: 'fornetech · vendas', venda: await comFreteNaVenda(venda(rows[0])) };
   } catch (e) {
     throw duplicado(e);
   }
@@ -301,7 +304,7 @@ async function editar(pedido, body) {
       [pedido, ...chaves.map((k) => c[k])],
     );
     if (!rows[0]) throw httpError(404, 'venda não encontrada');
-    return { fonte: 'fornetech · vendas', venda: venda(rows[0]) };
+    return { fonte: 'fornetech · vendas', venda: await comFreteNaVenda(venda(rows[0])) };
   } catch (e) {
     throw duplicado(e);
   }
@@ -332,7 +335,7 @@ export async function handleVendas(method, path, q, lerCorpo) {
     if (method === 'GET') return resumo(q);
   } else {
     const pedido = Number(alvo);
-    if (method === 'GET') return { fonte: 'fornetech · vendas', venda: venda(await obter(pedido)) };
+    if (method === 'GET') return { fonte: 'fornetech · vendas', venda: await comFreteNaVenda(venda(await obter(pedido))) };
     if (method === 'PATCH') return editar(pedido, await lerCorpo());
   }
   throw httpError(405, 'method not allowed');

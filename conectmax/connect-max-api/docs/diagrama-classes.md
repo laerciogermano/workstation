@@ -364,23 +364,25 @@ classDiagram
 
 | Rota | Tabela |
 |---|---|
-| `GET /db/pedidos` | `portal_franqueado.pedido` |
-| `GET /db/pedidos/:id` | `recurso` (`pedido_detalhe`) |
+| `GET /db/pedidos` | `portal_franqueado.pedido` + `custos` + `valorFrete` de `recurso` (`logistica_detalhe`) |
+| `GET /db/pedidos/:id` | `recurso` (`pedido_detalhe`) + `valorFrete` |
 | `GET /db/orcamentos` | `orcamento` |
 | `GET /db/notas-fiscais` | `nota_fiscal` (+ `nota_fiscal_xml`) |
 | `GET /db/faturas` | `conta_receber` |
 | `GET /db/faturamento` | `faturamento_linha` |
 | `GET /db/chamados` `/db/notificacoes` | `chamado` / `notificacao` |
 | `GET /db/clientes` `/logistica` `/produtos` `/boletos` `/transportadoras` | `recurso` |
-| `GET /vendas` | `fornetech.venda` |
-| `GET /pedidos/:id/custos` | `fornetech.pedido_custo` |
+| `GET /vendas` | `fornetech.venda` + `valorFrete` de `recurso` (`logistica_detalhe`) |
+| `GET /pedidos/:id/custos` | `fornetech.pedido_custo` + `valorFrete` |
 | `GET /estoque` | `estoque_item` + `estoque_movimento` |
 | `GET /transacoes` | `transacao_bancaria` + `transacao_pedido` + `categoria_transacao` |
 | `POST /auth/login` `/admin/*` | `usuario` + `perfil` |
 | `GET /pos-venda/checklist` | `pos_venda.checklist` |
 
-`GET /pedidos` (sem `/db`) lê o HTML do portal, não o Postgres. Custos anexados vêm de `pedido_custo`.
+`GET /pedidos` (sem `/db`) lê o HTML do portal, não o Postgres. Custos anexados vêm de `pedido_custo`. `valorFrete` vem de `recurso` (`logistica_detalhe`), cruzado pelo nº do pedido.
 
 ## Caminho inverso
 
 Apagar este arquivo e o link em [`../README.md`](../README.md). O diagrama antigo só do funil continua em [`../../portal-api/SCHEMA-REPLICA.md`](../../portal-api/SCHEMA-REPLICA.md).
+
+**Antes (frete):** `GET /vendas` e `/pedidos` não cruzavam `logistica_detalhe`. **Rollback:** tirar `valorFrete` das linhas acima.

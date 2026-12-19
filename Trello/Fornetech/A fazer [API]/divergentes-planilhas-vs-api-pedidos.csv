@@ -1,0 +1,22 @@
+﻿pedido;tipos;data_csv;data_xlsx;data_api;status_api;cliente;csv_nf;xlsx_nf;api_total;delta_nf_csv_api;csv_custo;xlsx_custo;delta_custo_csv_xlsx;csv_venda;xlsx_venda;csv_frete;xlsx_frete;detalhe
+14966;csv_fora_api;24-fev.;;;;PROFARMA DISTRIBUIDORA DE PRODUTOS FARMACEUTICOS SA;14896,20;;;;;;;14896,20;;;;pedido fora da franquia
+15276;custo_csv_vazio;23-mar.;23/03/2026;23/03/2026;Faturado;INDUSTRIA DRYKO LTDA;1755,00;1755,00;1755,00;0,00;;1268,59;;1755,00;1592,19;;162,81;"CSV sem custo; XLSX 1268.59"
+15869;nf_csv_diferente_api | nf_xlsx_diferente_api;29-mai.;29/05/2026;29/05/2026;Faturado;VALID SOLUCOES S A;3375,00;3375,00;1775,00;1600,00;2214,62;2214,62;0,00;3375,00;3198,79;;176,21;"CSV NF 3375.0 vs API total 1775.0 (Faturado); XLSX NF 3375.0 vs API total 1775.0"
+16025;custo_csv_diferente_xlsx;17-jun.;17/06/2026;17/06/2026;Faturado;BORBOREMA MINERACAO LTDA;7794,00;7794,00;7794,00;0,00;6077,42;5885,98;191,44;7794,00;7589,00;;205,00;CSV custo 6077.42 vs XLSX 5885.98
+16162;custo_csv_diferente_xlsx;7-jul.;07/07/2026;07/07/2026;Faturado;VALID SOLUCOES S A;2830,00;2830,00;2830,00;0,00;2198,00;2098,00;100,00;2830,00;2756,68;;73,32;CSV custo 2198.0 vs XLSX 2098.0
+16194;custo_csv_vazio;10-jul.;11/06/2026;10/07/2026;Faturado;AUTOMOB PARTICIPACOES S.A.;1349,90;1349,90;1349,90;0,00;;910,01;;1349,90;996,10;;353,80;"CSV sem custo; XLSX 910.01"
+16387;nf_csv_diferente_api | nf_xlsx_diferente_api;4-ago.;04/08/2026;04/08/2026;Faturado;VALID SOLUCOES S A;243,13;243,13;254,13;-11,00;153,99;153,99;0,00;243,13;200,11;;43,02;"CSV NF 243.13 vs API total 254.13 (Faturado); XLSX NF 243.13 vs API total 254.13"
+16394;csv_fora_api;5-ago.;;;;AUTOMOB PARTICIPACOES S.A;329,70;;;;216,00;;;329,70;;;;pedido fora da franquia
+16395;custo_csv_vazio;5-ago.;05/08/2026;05/08/2026;Faturado;BORBOREMA MINERACAO LTDA.;1059,90;1059,90;1059,90;0,00;;771,14;;1059,90;1059,90;;;"CSV sem custo; XLSX 771.14"
+16473;nf_csv_diferente_api | nf_csv_diferente_xlsx | custo_csv_vazio;18-ago.;18/08/2026;18/08/2026;Faturado;BORBOREMA MINERACAO LTDA.;9466,00;4733,00;4733,00;4733,00;;3523,16;;9466,00;4518,61;;214,39;"CSV NF 9466.0 vs API total 4733.0 (Faturado); CSV NF 9466.0 vs XLSX NF 4733.0; CSV sem custo; XLSX 3523.16"
+16650;csv_fora_api;16-set.;;;;VALID SOLUCOES S A;2540,00;;;;;;;2540,00;;;;pedido fora da franquia
+16762;custo_csv_diferente_xlsx;29-set.;29/09/2026;29/09/2026;Faturado;ALURION RECURSOS ESTRATEGICOS LTDA;16991,80;16991,80;16991,80;0,00;10474,54;11098,89;-624,35;16991,80;16991,80;;0,00;CSV custo 10474.54 vs XLSX 11098.89
+16773;faturado_api_ausente_csv;;;30/09/2026;Faturado;PARKER LOG LTDA;;;10094,00;;;;;;;;;"Faturado na API, fora do CSV; também ausente no XLSX"
+16797;custo_csv_vazio;2-out.;02/10/2026;02/10/2026;Faturado;TRANSZERO TRANSPORTADORA DE VEICULOS LTDA;1093,98;1093,98;1093,98;0,00;;786,00;;1093,98;1023,98;;70,00;"CSV sem custo; XLSX 786.0"
+16831;custo_csv_diferente_xlsx;7-out.;07/10/2026;07/10/2026;Faturado;INDUSTRIA DRYKO LTDA;10060,00;10060,00;10060,00;0,00;5728,47;6300,63;-572,16;10060,00;9822,94;;237,06;CSV custo 5728.47 vs XLSX 6300.63
+16911;faturado_api_ausente_csv | xlsx_ausente_csv;;19/10/2026;19/10/2026;Faturado;PRACA SETE CENTRAL DE ATENDIMENTO AO CIDADAO S/A;;525,60;525,60;;;315,00;;;460,58;;65,02;"Faturado na API, fora do CSV; presente no XLSX"
+17220;faturado_api_ausente_csv;;;25/11/2026;Faturado;PRIME GESTAO LTDA;;;17099,81;;;;;;;;;"Faturado na API, fora do CSV; também ausente no XLSX"
+17223;custo_csv_vazio;26-nov.;26/11/2026;26/11/2026;Faturado;VALID SOLUCOES S A;250,00;250,00;250,00;0,00;;152,05;;250,00;206,98;;43,02;"CSV sem custo; XLSX 152.05"
+17226;custo_csv_diferente_xlsx;26-nov.;26/11/2026;26/11/2026;Faturado;PRIME GESTAO LTDA;17099,81;17099,81;17099,81;0,00;12831,86;12727,86;104,00;17099,81;16661,61;;438,20;CSV custo 12831.86 vs XLSX 12727.86
+17399;faturado_api_ausente_csv;;;18/12/2026;Faturado;PRIMEPET DISTRIBUIDORA LTDA.;;;147,96;;;;;;;;;"Faturado na API, fora do CSV; também ausente no XLSX"
+17400;faturado_api_ausente_csv;;;18/12/2026;Faturado;PRIMEPET DISTRIBUIDORA LTDA.;;;147,96;;;;;;;;;"Faturado na API, fora do CSV; também ausente no XLSX"

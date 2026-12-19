@@ -100,7 +100,7 @@ function contatoDe(r) {
 
 const jsonConta = (c) => ({
   conta: c.conta, nome: c.conta_nome, email: c.conta_email, perfil: c.perfil_conta,
-  status: c.status, conectadoEm: !c.conectado_em ? null : (c.conectado_em instanceof Date ? `${c.conectado_em.getUTCFullYear()}-${String(c.conectado_em.getUTCMonth() + 1).padStart(2, '0')}-${String(c.conectado_em.getUTCDate()).padStart(2, '0')}` : String(c.conectado_em).slice(0, 10)),
+  status: c.status, conectadoEm: c.conectado_em ? String(c.conectado_em).slice(0, 10) : null,
   podeMensagem: c.status === 'conectado',
 });
 
@@ -170,7 +170,8 @@ async function contasDe(ids) {
   const map = new Map(ids.map((id) => [Number(id), []]));
   if (!ids.length) return map;
   const { rows } = await query(
-    `SELECT * FROM ${S}.lead_linkedin_conta WHERE lead_id = ANY($1::bigint[]) ORDER BY conta`,
+    `SELECT lead_id, conta, conta_nome, conta_email, perfil_conta, status, conectado_em::text AS conectado_em
+     FROM ${S}.lead_linkedin_conta WHERE lead_id = ANY($1::bigint[]) ORDER BY conta`,
     [ids],
   );
   for (const r of rows) map.get(Number(r.lead_id))?.push(jsonConta(r));

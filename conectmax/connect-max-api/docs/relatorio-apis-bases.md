@@ -17,7 +17,7 @@ Contrato HTTP: [`../openapi.yaml`](../openapi.yaml). Mapa do portal: [`../GETS.m
 | Postgres `pos_venda` | marcações do Ped. Checklist | `PATCH /pos-venda/checklist/:pedidoId` | `GET /pos-venda/checklist*` e status de `/logistica` |
 | Arquivo `checklist.json` | `/var/lib/connect-max-api/` (prod) | `PATCH /checklist/:pedidoId` | `GET /checklist` |
 | Cache em memória | processo da API | contato de pedido (TTL 30 min) | `GET /faturas?contato=1`, `GET /pedidos/:id` |
-| Arquivos estáticos | disco da API | deploy | `/docs`, `/dashboard`, `/financeiro`, `/processos`, HTML de `/pedidos`, OpenAPI |
+| Arquivos estáticos | disco da API | deploy; `PUT /processos` grava `processos.html` | `/docs`, `/dashboard`, `/financeiro`, `/processos`, HTML de `/pedidos`, OpenAPI |
 
 Linha cheia no diagrama = FK. Linha pontilhada = mesmo id de pedido, sem FK.
 
@@ -292,7 +292,7 @@ Tabelas `fornetech` e `pos_venda` nascem no primeiro uso (`src/vendas.js`, `src/
 | `GET /fluxo-previsto` | portal | `src/index.js` |
 | `GET /chamados` `/notificacoes` | portal | `src/index.js` |
 | `GET /clientes` `/:id` `/:id/historico` | portal | `src/portal-gets.js` |
-| `GET /logistica` `/:id` | portal + status de `pos_venda.checklist` | `src/portal-gets.js`, `src/logistica-status.js` |
+| `GET /logistica` `/:id` | portal + status de `pos_venda.checklist` + custos dos itens (`pedido_detalhe`, planilha, `logistica_detalhe`) | `src/portal-gets.js`, `src/logistica-status.js`, `src/logistica-valores.js` |
 | `GET /transportadoras` `/:id` | portal | `src/portal-gets.js` |
 | `GET /produtos` `/:id` | portal | `src/portal-gets.js` |
 | `GET /boletos` `/:id/pdf` | portal | `src/portal-gets.js` |
@@ -320,7 +320,7 @@ Tabelas `fornetech` e `pos_venda` nascem no primeiro uso (`src/vendas.js`, `src/
 | `GET /db/fluxo-previsto` | `recurso` (`fluxo`) |
 | `GET /db/chamados` `/db/notificacoes` | `chamado` / `notificacao` (`payload`) |
 | `GET /db/clientes` `/:id` `/historico` | `recurso` |
-| `GET /db/logistica` `/:id` | `recurso` + status `pos_venda.checklist` |
+| `GET /db/logistica` `/:id` | `recurso` + status `pos_venda.checklist` + custos dos itens; lista vazia na réplica cai no portal ao vivo |
 | `GET /db/transportadoras` `/:id` | `recurso` |
 | `GET /db/produtos` `/:id` | `recurso` (`produto`) |
 | `GET /db/boletos` | `recurso` (`boleto`) |
@@ -349,9 +349,9 @@ Não existem em `/db` (501): PDF de nota/boleto, `/faturamento/excel|pdf`.
 
 ### Sem base de negócio
 
-`GET /health`, `/`, `/catalog`, `/docs`, `/openapi.json`, `/openapi.yaml`, `/dashboard`, `/financeiro`, `/processos`, HTML de `/pedidos`.
+`GET /health`, `/`, `/catalog`, `/docs`, `/openapi.json`, `/openapi.yaml`, `/dashboard`, `/financeiro`, `/processos`, HTML de `/pedidos`. `PUT /processos` grava o HTML da tela (API key).
 
-Auth: `API_KEY` (serviço) ou Bearer do login. Públicos: `/health`, `/docs`, OpenAPI, HTML de `/dashboard`, `/financeiro` e `/processos`. Escopo `proprio` só lê `/db` filtrado pelo vendedor da conta.
+Auth: `API_KEY` (serviço) ou Bearer do login. Públicos: `/health`, `/docs`, OpenAPI, HTML de `/dashboard`, `/financeiro` e `GET /processos`. `PUT /processos` exige chave. Escopo `proprio` só lê `/db` filtrado pelo vendedor da conta.
 
 ## Caminho inverso
 

@@ -39,6 +39,11 @@
   .topo-logo{width:240px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 18px;height:100%}
   .topo-logo img{height:26px;width:auto;display:block;margin-right:12px}
   .topo-dir{margin-left:auto;display:flex;align-items:center;gap:6px;padding-right:22px}
+  .tb-acao{height:34px;padding:0 12px;border:1px solid #d5dce6;border-radius:5px;background:#fff;color:var(--navy);font:600 12.5px Inter,sans-serif;cursor:pointer;white-space:nowrap}
+  .tb-acao:hover{border-color:var(--azul);color:var(--azul)}
+  .tb-acao.pri{background:var(--azul);border-color:var(--azul);color:#fff}
+  .tb-acao.pri:hover{background:var(--azul-esc);border-color:var(--azul-esc);color:#fff}
+  .tb-acao:disabled{opacity:.5;cursor:default}
   .tb-btn{width:38px;height:38px;border:0;border-radius:10px;background:transparent;cursor:pointer;color:var(--navy);
     display:flex;align-items:center;justify-content:center;position:relative;transition:background .15s}
   .tb-btn:hover{background:#eef3f9}
@@ -173,7 +178,7 @@
   .oc.ped .acoes .btn{padding:5px 10px;font-size:12px;text-align:left;width:100%}
   .oc.cancelado > span:not(.acoes):not(.sel){opacity:.55}
   #dlgPedApi input{background:#f4f7fb;color:var(--txt)}
-  #dlgPedApi .it-rol{overflow-x:auto}
+  #dlgPedApi .it-rol{overflow-x:auto;cursor:grab}
   #dlgPedApi .it-orc td{padding:9px 8px;font-size:13px;vertical-align:top}
   #dlgPedApi .it-orc .r{text-align:right;white-space:nowrap}
   #dlgPedApi textarea{width:100%;min-height:64px;resize:vertical;background:#f4f7fb;color:var(--txt);font:inherit;font-size:13px;border:1px solid var(--borda);border-radius:6px;padding:8px 10px}
@@ -246,12 +251,20 @@
   /* vendas: mesmas colunas da planilha, com cabeçalho, total e as duas primeiras colunas fixos */
   .nf-kpis.ve-k b{font-size:18px;white-space:nowrap}
   .ve-sc{color:#b45309;font-size:11.5px}
-  .ven-rol{overflow:auto;max-height:calc(100vh - 96px);background:#fff;border:1px solid var(--borda);border-radius:12px}
+  .ven-rol{overflow:auto;max-height:calc(100vh - 96px);background:#fff;border:1px solid var(--borda);border-radius:12px;cursor:grab}
+  .ven-rol.puxando,.ven-rol.puxando *,.it-rol.puxando,.it-rol.puxando *,.grid-ped.ck.puxando,.grid-ped.ck.puxando *,.detail.puxando,.detail.puxando *,.tab-puxa.puxando,.tab-puxa.puxando *{cursor:grabbing!important;user-select:none}
+  .ven-rol a,.ven-rol td button,.it-rol a,.detail a,.detail button,.grid-ped.ck button,.tab-puxa button,.tab-puxa input{cursor:pointer}
+  .ven-t thead button{cursor:grab}
+  body.ven-cheia{overflow:hidden}
+  #vendas.ven-cheia{display:flex!important;flex-direction:column;position:fixed;inset:0;z-index:160;background:var(--bg);padding:12px 16px 16px;overflow:hidden}
+  #vendas.ven-cheia .busca,#vendas.ven-cheia .nf-kpis,#vendas.ven-cheia #venAviso{display:none}
+  #vendas.ven-cheia .pg-h{margin-bottom:10px;flex:none}
+  #vendas.ven-cheia .ven-rol{flex:1;max-height:none;min-height:0}
   .ven-t{border-collapse:separate;border-spacing:0;font-size:12.5px;font-variant-numeric:tabular-nums;width:max-content;min-width:100%}
   .ven-t th,.ven-t td{border-right:1px solid #e3e9f2;border-bottom:1px solid #e3e9f2;padding:6px 10px;white-space:nowrap;background:#fff;text-align:left}
   .ven-t .n{text-align:right}
   .ven-t thead th{position:sticky;top:0;z-index:2;background:#e6edf6;padding:0}
-  .ven-t thead button{all:unset;box-sizing:border-box;display:block;width:100%;padding:9px 10px;font-weight:700;font-size:12px;text-transform:none;letter-spacing:0;white-space:nowrap;color:var(--navy);cursor:pointer;text-align:inherit}
+  .ven-t thead button{all:unset;box-sizing:border-box;display:block;width:100%;padding:9px 10px;font-weight:700;font-size:12px;text-transform:none;letter-spacing:0;white-space:nowrap;color:var(--navy);cursor:grab;text-align:inherit}
   .ven-t thead button:hover{background:#d8e3f1} .ven-t thead button:focus-visible{outline:2px solid var(--azul);outline-offset:-2px} .ven-t thead i{font-style:normal;font-size:9px;margin-left:5px}
   .ven-t tfoot td{position:sticky;bottom:0;z-index:2;background:#e6edf6;font-weight:700;color:var(--navy);border-top:2px solid #c3d0e2}
   .ven-t .c-data{position:sticky;left:0;z-index:1;width:108px;min-width:108px;max-width:108px}
@@ -434,11 +447,12 @@
   /* ===== Responsivo: a tela se ajusta à largura da janela, sem rolagem lateral ===== */
   main{min-width:0}
   .grid-ped,.list{max-width:100%}
-  .detail{overflow-x:auto}
+  .detail{overflow-x:auto;cursor:grab}
   .kb{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));overflow-x:visible}
   .orders{grid-template-columns:repeat(auto-fill,minmax(min(460px,100%),1fr))}
   .row .cli,.row>span{min-width:0}
-  .grid-ped.ck{overflow-x:auto}
+  .grid-ped.ck{overflow-x:auto;cursor:grab}
+  .tab-puxa{cursor:grab}
   .ck-in{min-width:1180px}
   .fonte{display:flex;align-items:center;gap:8px;margin-right:8px;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
   .fonte select{width:auto;min-width:0;margin:0;padding:7px 10px;font:inherit;font-size:13px;color:var(--navy);background:#fff;border:1px solid var(--borda);border-radius:8px;cursor:pointer}
@@ -583,6 +597,14 @@
   .lgk-d{font-size:12px;color:var(--txt)}
   .lgk-cli{font-size:12px;font-weight:500;color:var(--navy);text-transform:uppercase;line-height:1.35}
   .lgk-v{font-size:12px;color:var(--muted)}
+  .lgk-vals{width:100%;text-align:left;margin-top:4px;border-top:1px solid #e9edf3;padding-top:6px}
+  .lgk-vals div{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;line-height:1.45;color:var(--muted)}
+  .lgk-vals b{color:var(--navy);font-weight:600;white-space:nowrap}
+  .lgk-vals .tot{margin-top:3px;padding-top:3px;border-top:1px dashed #d5dce6;color:var(--navy);font-weight:600}
+  .lgk-its{width:100%;text-align:left;display:flex;flex-direction:column;gap:5px;margin-top:4px}
+  .lgk-it{font-size:11px;line-height:1.35;color:var(--txt)}
+  .lgk-it b{display:block;color:var(--navy);font-weight:600}
+  .lgk-it small{display:block;color:var(--muted);font-size:10.5px}
   .lgk-ac{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:6px}
   .lgk-ac button{display:inline-flex;align-items:center;gap:5px;border:1px solid #d5dce6;background:#fff;border-radius:4px;padding:3px 8px;font-size:11px;color:#24324a;cursor:pointer}
   .lgk-ac button:hover{border-color:var(--azul);color:var(--azul)}
@@ -616,6 +638,9 @@
   <div class="topo-dir">
     <label class="fonte" title="De qual API as telas buscam as informações">Buscar em
       <select id="fonteApi" onchange="trocarFonte(this.value)"><option value="fornetech">Fornetech</option><option value="conectmax">ConectMax</option></select></label>
+    <button type="button" class="tb-acao" id="btnExportHtml" onclick="exportarHtml()" title="Baixar o HTML desta tela">Exportar HTML</button>
+    <button type="button" class="tb-acao pri" id="btnDeployHtml" onclick="abrirDeploy()" title="Publicar um HTML nesta tela">Deploy</button>
+    <input type="file" id="arqDeploy" accept=".html,text/html" hidden>
     <button type="button" class="tb-btn" id="btnApi" onclick="abrirApi()" title="Conexão com a API (endereço e chave)">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></button>
     <button type="button" class="tb-btn" id="btnTela" onclick="telaCheia()" title="Tela cheia">
@@ -895,7 +920,7 @@
 </section>
 
 <section id="vendas" class="tab">
-  <div class="pg-h"><h2>Vendas</h2></div>
+  <div class="pg-h"><h2>Vendas</h2><button type="button" class="btn sec" id="venExp" onclick="venExpandir()">Expandir</button></div>
   <div class="busca"><div class="busca-t">Busca</div>
   <div class="filtros">
     <label style="grid-column:span 2">Cliente, produto, nº do pedido, OC ou NF<input id="fsBusca" oninput="renderVen()"></label>
@@ -1004,6 +1029,21 @@
  <div class="bar"><label>Pedidos desde <input id="ceIni" type="date"></label> <button type="button" class="btn sec" id="ceLer" onclick="ceLer()">1. Conferir</button> <button type="button" class="btn" id="ceOk" onclick="ceEnviar()" disabled>2. Gravar na API</button> <span id="ceMsg" role="status" style="font-size:13px"></span></div>
  <div id="ceLista"></div>
  <div style="text-align:right;margin-top:12px"><button type="button" class="btn sec" onclick="CE.parar=true;$('dlgEnvioCk').close()">Fechar</button></div>
+</dialog>
+<dialog id="dlgDeploy" style="width:520px">
+  <form onsubmit="event.preventDefault();confirmarDeploy()">
+    <h2 style="font-size:20px">Deploy da tela</h2>
+    <p style="font-size:12.5px;color:var(--muted);margin:-6px 0 14px">Publica o HTML em <b>/processos</b>. A versão anterior fica em backup no servidor.</p>
+    <div class="f-grid" style="grid-template-columns:1fr">
+      <label>Arquivo HTML<input id="dpNome" readonly placeholder="nenhum arquivo"></label>
+    </div>
+    <div id="dpMsg" style="font-size:12.5px;margin-top:10px;min-height:18px"></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+      <button type="button" class="btn sec" onclick="$('dlgDeploy').close()">Fechar</button>
+      <button type="button" class="btn sec" onclick="$('arqDeploy').click()">Escolher arquivo</button>
+      <button class="btn" id="dpOk" disabled>Publicar</button>
+    </div>
+  </form>
 </dialog>
 <dialog id="dlgApi" style="width:560px">
   <form onsubmit="event.preventDefault();testarApi(true)">
@@ -1376,7 +1416,8 @@ const CFG_VIVO={
   servidor:()=>{const v=id=>$(id).value.trim(),d=id=>dataOk($(id).value)?isoBR($(id).value):"";
    return {nota:v("flNota"),cliente:v("flCli"),ordemdecompra:v("flOC"),valor:v("flVal"),pedido:v("flNum").replace(/\D/g,""),cep:v("flCep"),id_vendedor:$("flVend").value,data_inicial:d("flIni"),data_final:d("flFim")}},
   locais:[],
-  map:a=>({num:String(a.pedido??""),nota:a.nota??"",st:stLogApi(a.status),data:dataISO(a.data),cli:a.cliente||"",valor:a.valor==null||a.valor===""?null:+a.valor}),
+  map:a=>({num:String(a.pedido??""),nota:a.nota??"",st:stLogApi(a.status),data:dataISO(a.data),cli:a.cliente||"",valor:a.valor==null||a.valor===""?null:+a.valor,
+   valorFrete:a.valorFrete==null||a.valorFrete===""?null:+a.valorFrete,custoProdutos:a.custoProdutos??null,freteFornecedor:a.freteFornecedor??null,brinde:a.brinde??null,royalties:a.royalties??null,custoTotal:a.custoTotal??null,itens:Array.isArray(a.itens)?a.itens:[],custos:a.custos||null}),
   render:()=>renderLog(),filtra:()=>true},
 };
 const LOTE_API=50; // máximo de registros que a API devolve por resposta
@@ -1863,7 +1904,7 @@ function ceResumo(x){
 }
 function ceMostrar(){
  const L=CE.lista, s=L.filter(x=>x.sel&&x.st!=="ok").length;
- $("ceLista").innerHTML=CE.avisos.map(a=>`<div class="api-aviso erro">⚠ ${esc(a)}</div>`).join("")+(L.length?`<p style="margin:8px 0">Faltam na API marcações de <b>${L.length}</b> pedido(s). Desmarque os que não devem ir.</p><div style="max-height:46vh;overflow:auto"><table><tr><th><input type="checkbox" aria-label="Todos" ${L.every(x=>x.sel)?"checked":""} ${CE.rodando?"disabled":""} onchange="CE.lista.forEach(x=>x.sel=this.checked);ceMostrar()"></th><th>Pedido</th><th>Cliente</th><th>O que será marcado</th><th>De onde vem</th><th>Situação</th></tr>${L.map((x,i)=>`<tr><td><input type="checkbox" aria-label="Pedido ${x.id}" ${x.sel?"checked":""} ${CE.rodando||x.st==="ok"?"disabled":""} onchange="CE.lista[${i}].sel=this.checked;ceMostrar()"></td><td><b>${x.id}</b></td><td>${esc(x.cli)}</td><td title="${esc(x.it.map(m=>m.nome).join("\n"))}">${esc(ceResumo(x))}${x.deduz?`<div class="atraso">Boleto entra junto porque o pedido já consta como enviado</div>`:""}</td><td>${esc(x.orig.join(", "))}</td><td>${x.st==="ok"?"✓ Gravado":x.st==="..."?"⏳":x.st?`<span class="alert">${esc(x.st)}</span>`:"—"}</td></tr>`).join("")}</table></div>`:`<p>✓ Nada a enviar: a API já tem todas as marcações encontradas.</p>`);
+ $("ceLista").innerHTML=CE.avisos.map(a=>`<div class="api-aviso erro">⚠ ${esc(a)}</div>`).join("")+(L.length?`<p style="margin:8px 0">Faltam na API marcações de <b>${L.length}</b> pedido(s). Desmarque os que não devem ir.</p><div class="tab-puxa" style="max-height:46vh;overflow:auto"><table><tr><th><input type="checkbox" aria-label="Todos" ${L.every(x=>x.sel)?"checked":""} ${CE.rodando?"disabled":""} onchange="CE.lista.forEach(x=>x.sel=this.checked);ceMostrar()"></th><th>Pedido</th><th>Cliente</th><th>O que será marcado</th><th>De onde vem</th><th>Situação</th></tr>${L.map((x,i)=>`<tr><td><input type="checkbox" aria-label="Pedido ${x.id}" ${x.sel?"checked":""} ${CE.rodando||x.st==="ok"?"disabled":""} onchange="CE.lista[${i}].sel=this.checked;ceMostrar()"></td><td><b>${x.id}</b></td><td>${esc(x.cli)}</td><td title="${esc(x.it.map(m=>m.nome).join("\n"))}">${esc(ceResumo(x))}${x.deduz?`<div class="atraso">Boleto entra junto porque o pedido já consta como enviado</div>`:""}</td><td>${esc(x.orig.join(", "))}</td><td>${x.st==="ok"?"✓ Gravado":x.st==="..."?"⏳":x.st?`<span class="alert">${esc(x.st)}</span>`:"—"}</td></tr>`).join("")}</table></div>`:`<p>✓ Nada a enviar: a API já tem todas as marcações encontradas.</p>`);
  $("ceOk").disabled=CE.rodando||!s; $("ceOk").textContent=s?`Gravar ${s} pedido(s) na API`:"Gravar na API";
 }
 async function ceEnviar(){
@@ -2072,6 +2113,38 @@ function venFiltrar(){
 }
 function venOrdenar(k){ if(VEN.ord===k) VEN.desc=!VEN.desc; else{VEN.ord=k;VEN.desc=false} renderVen() }
 function limparFiltVen(){const tinha=$("fsIni").value||$("fsFim").value;["fsBusca","fsVend","fsEmp","fsSem","fsIni","fsFim"].forEach(id=>$(id).value="");tinha?carregarVen():renderVen()}
+function venExpandir(on){
+ const sec=$("vendas"), ligar=on==null?!sec.classList.contains("ven-cheia"):!!on;
+ sec.classList.toggle("ven-cheia",ligar); document.body.classList.toggle("ven-cheia",ligar);
+ const b=$("venExp"); if(b){b.textContent=ligar?"Recolher":"Expandir"; b.title=ligar?"Voltar ao tamanho normal":"Ver a tabela inteira"}
+}
+const PUXA_SEL=".ven-rol,.it-rol,.grid-ped.ck,.detail,.tab-puxa";
+function ligarPuxar(){
+ if(document.documentElement.dataset.puxar) return; document.documentElement.dataset.puxar="1";
+ let el=null, p=null, moved=false;
+ const ignora=e=>e.target.closest("a,input,select,textarea,label,td button,.btn,.acoes button,.stp .dot");
+ document.addEventListener("pointerdown",e=>{
+  el=e.target.closest(PUXA_SEL);
+  if(!el||e.button!==0||ignora(e)){el=null;return}
+  if(el.scrollWidth<=el.clientWidth+1&&el.scrollHeight<=el.clientHeight+1){el=null;return}
+  p={id:e.pointerId,x:e.clientX,y:e.clientY,sl:el.scrollLeft,st:el.scrollTop}; moved=false;
+ });
+ document.addEventListener("pointermove",e=>{
+  if(!el||!p||e.pointerId!==p.id) return;
+  const dx=e.clientX-p.x, dy=e.clientY-p.y;
+  if(!moved&&dx*dx+dy*dy<16) return;
+  if(!moved){moved=true; el.classList.add("puxando"); try{el.setPointerCapture(p.id)}catch(err){}}
+  el.scrollLeft=p.sl-dx; el.scrollTop=p.st-dy;
+ });
+ const solta=e=>{
+  if(!p||(e.pointerId!=null&&e.pointerId!==p.id)) return;
+  if(moved&&el){const box=el, block=ev=>{ev.preventDefault();ev.stopPropagation();box.removeEventListener("click",block,true)}; box.addEventListener("click",block,true); box.classList.remove("puxando")}
+  else if(el) el.classList.remove("puxando");
+  el=null; p=null;
+ };
+ document.addEventListener("pointerup",solta); document.addEventListener("pointercancel",solta);
+}
+addEventListener("keydown",e=>{if(e.key==="Escape"&&$("vendas")&&$("vendas").classList.contains("ven-cheia")) venExpandir(false)});
 function venSomas(L){const S=k=>venCent(L.reduce((s,l)=>s+(l[k]||0),0)), c=L.filter(l=>l.custo!=null&&l.valorNf!=null), C=k=>venCent(c.reduce((s,l)=>s+(l[k]||0),0)), t={};
  ["custo","col1",...VEN_FRETES,"brinde","freteCompra","royalties","valorNf","custoTotal","lucroL","freteTot","comissao"].forEach(k=>t[k]=S(k));
  // margens só com as vendas que têm custo, para a NF de uma venda sem custo não virar lucro
@@ -2124,6 +2197,7 @@ function renderVen(){
  if(foco){const b=[...$("listaVen").querySelectorAll("button[data-n]")].find(b=>b.dataset.n===foco); if(b) b.focus({preventScroll:true})}
 }
 function abrirVen(n){
+ venExpandir(false);
  const l=VEN.linhas.find(x=>x.num===String(n)); if(!l) return; pedApiAberto=null; const v=l.v||{};
  const campo=(rot,t,larg=1)=>`<label${larg>1?` style="grid-column:span ${larg}"`:""}>${esc(rot)}<input readonly value="${esc(t==null||t===""?"—":t)}"></label>`;
  const itens=Array.isArray(v.itens)&&v.itens.length?v.itens.map(x=>({q:x.quantidade,d:x.descricao})):(l.a&&Array.isArray(l.a.itens)?l.a.itens:[]).map(x=>({q:x.quantidade,d:x.produto}));
@@ -2351,9 +2425,51 @@ function linhasLog(){
  if(!["flNota","flOC","flVal","flCep"].some(v)){
   const cli=v("flCli").toLowerCase(), num=v("flNum").replace(/\D/g,""), ven=$("flVend").value&&$("flVend").selectedOptions[0].text, i=v("flIni"), f=v("flFim");
   ckTodos().forEach(c=>{const n=String(c.pedidoId), d=dataISO(c.data); if(vistos.has(n)||(cli&&!(c.cliente||"").toLowerCase().includes(cli))||(num&&!n.includes(num))||(ven&&!vendIgual(c.vendedor,ven))||(i&&d<i)||(f&&d>f)) return;
-   out.push({num:n,nota:"",st:stLogCk(c),data:d,cli:c.cliente||"",valor:null,ck:c})}) }
- return out;
+   out.push({num:n,nota:"",st:stLogCk(c),data:d,cli:c.cliente||"",valor:null,valorFrete:null,custoProdutos:null,freteFornecedor:null,custoTotal:null,itens:[],ck:c})}) }
+ return out.map(p=>{const x=LOGC.ped.get(p.num); return x?{...p,...x,ck:p.ck,st:p.st,nota:p.nota||p.nota,cli:p.cli||x.cli,data:p.data}:p});
 }
+const dinLog=v=>v==null||v===""||!Number.isFinite(+v)?"—":brl(+v);
+const LOGC={ped:new Map(),lendo:false};
+function mapaCustoPed(d){
+ const n=x=>x==null||x===""||!Number.isFinite(+x)?null:+x, r2=v=>Math.round(v*100)/100;
+ const itens=(Array.isArray(d.itens)?d.itens:[]).map(i=>{
+  const forns=(i.fornecedores||[]).filter(f=>f&&(f.fornecedor||f.formaPagamento||n(f.quantidade)||n(f.valorCusto)||n(f.freteFornecedor)));
+  const cs=forns.map(f=>n(f.valorCusto)).filter(x=>x!=null), fs=forns.map(f=>n(f.freteFornecedor)).filter(x=>x!=null);
+  const custo=cs.length?r2(cs.reduce((a,b)=>a+b,0)):null, frete=fs.length?r2(fs.reduce((a,b)=>a+b,0)):null, qtd=n(i.quantidade);
+  return {produto:textoPed(i.produto||""),quantidade:qtd,valorUnitario:n(i.valorUnitario),total:n(i.total),custo,custoUnitario:custo!=null&&qtd?r2(custo/qtd):null,freteFornecedor:frete,
+   fornecedores:forns.map(f=>({fornecedor:f.fornecedor||null,quantidade:n(f.quantidade),valorCusto:n(f.valorCusto),freteFornecedor:n(f.freteFornecedor),formaPagamento:f.formaPagamento||null}))}});
+ const c=d.custos&&typeof d.custos==="object"?d.custos:null;
+ const comC=itens.filter(i=>i.custo!=null), comF=itens.filter(i=>i.freteFornecedor!=null);
+ const custoProdutos=comC.length?r2(comC.reduce((s,i)=>s+i.custo,0)):n(c&&c.precoCusto);
+ const freteFornecedor=comF.length?r2(comF.reduce((s,i)=>s+i.freteFornecedor,0)):n(c&&c.freteCompra);
+ const valorFrete=n(d.valorFrete)??n(c&&c.freteEnvio), brinde=n(c&&c.brinde), royalties=n(c&&c.royalties);
+ const partes=[custoProdutos,freteFornecedor,valorFrete,brinde,royalties], somaIt=itens.reduce((s,i)=>s+(i.total||0),0);
+ return {valor:n(d.total)??n(c&&c.valorNf)??(itens.length?r2(somaIt):null),valorFrete,custoProdutos,freteFornecedor,brinde,royalties,custoTotal:partes.some(x=>x!=null)?r2(partes.reduce((s,x)=>s+(x||0),0)):null,itens,custos:c};
+}
+async function completarLog(){
+ if(!apiKey()||LOGC.lendo) return;
+ const faltam=[...new Set(linhasLog().filter(p=>/^\d+$/.test(p.num)&&p.valor==null&&!(p.itens||[]).length).map(p=>p.num))].filter(n=>!LOGC.ped.has(n));
+ if(!faltam.length) return;
+ LOGC.lendo=true; const lote=faltam.slice(0,12);
+ await Promise.all(lote.map(async n=>{try{const r=await apiFornetech("/pedidos/"+n), d=r&&(r.pedido||r); LOGC.ped.set(n,d&&typeof d==="object"?mapaCustoPed(d):null)}catch(e){LOGC.ped.set(n,null)}}));
+ LOGC.lendo=false; renderLog(); if(faltam.length>lote.length) completarLog();
+}
+function itensLog(p){return (Array.isArray(p.itens)?p.itens:[]).map(i=>{
+ const q=i.quantidade==null?"":(+i.quantidade).toLocaleString("pt-BR")+"× ";
+ const unit=i.custoUnitario==null?"":` · ${brl(+i.custoUnitario)} un.`;
+ const forn=(i.fornecedores||[]).filter(f=>f&&(f.fornecedor||f.valorCusto!=null)).map(f=>`${textoPed(f.fornecedor||"Fornecedor")}: ${dinLog(f.valorCusto)}${f.freteFornecedor?` + frete ${brl(+f.freteFornecedor)}`:""}${f.quantidade!=null?` (${(+f.quantidade).toLocaleString("pt-BR")} un.)`:""}`).join(" · ");
+ return `<div class="lgk-it"><span>${esc(q+textoPed(i.produto||"—"))}</span><b>Custo ${i.custo==null?"não lançado":brl(+i.custo)}${unit}</b>${i.total==null?"":`<small>Venda ${brl(+i.total)}${i.valorUnitario==null?"":` · ${brl(+i.valorUnitario)} un.`}</small>`}${forn?`<small>${esc(forn)}</small>`:""}</div>`}).join("")}
+function valoresLog(p){
+ if(p.valor==null&&p.custoProdutos==null&&p.valorFrete==null&&!(p.itens||[]).length) return "";
+ return `<div class="lgk-vals">
+  <div><span>Venda</span><b>${dinLog(p.valor)}</b></div>
+  <div><span>Custo dos produtos</span><b>${dinLog(p.custoProdutos)}</b></div>
+  <div><span>Frete de compra</span><b>${dinLog(p.freteFornecedor)}</b></div>
+  <div><span>Frete de envio</span><b>${dinLog(p.valorFrete)}</b></div>
+  ${p.brinde?`<div><span>Brinde</span><b>${brl(+p.brinde)}</b></div>`:""}
+  ${p.royalties?`<div><span>Royalties</span><b>${brl(+p.royalties)}</b></div>`:""}
+  <div class="tot"><span>Custo total</span><b>${dinLog(p.custoTotal)}</b></div>
+ </div>${(p.itens||[]).length?`<div class="lgk-its">${itensLog(p)}</div>`:""}`}
 function cardLogApi(p){const n=/^\d+$/.test(p.num)?+p.num:null, nota=/^\d+$/.test(p.nota)?+p.nota:null, c=p.ck;
  return `<div class="lgk-card">
     <div class="lgk-st fixo" title="${c?`Vem do Ped. Checklist (${esc(c.etapaLabel||(CK_ET[c.etapa]||["",c.etapa])[1])}). Para mudar, marque lá.`:"Status no Portal do Franqueado"}">${esc(p.st||"Sem status")}</div>
@@ -2361,10 +2477,10 @@ function cardLogApi(p){const n=/^\d+$/.test(p.num)?+p.num:null, nota=/^\d+$/.tes
     ${nota?`<button class="lgk-nf tem" title="Abrir o PDF no Portal do Franqueado (ID da nota: ${nota})" onclick="abrirLinkApi({pdf:'/franqueado/ajax/notas_fiscais/pdf.php?id_nota=${nota}'},'pdf')">Nota fiscal (PDF)</button>`:`<span class="lgk-v">${c&&ckCp(c,3).feito?"Nota fiscal emitida":"Sem nota fiscal"}</span>`}
     <div class="lgk-d">${fmtD(p.data)||"—"} · Pedido Nº ${esc(p.num||"—")}</div>
     <div class="lgk-cli">${esc(p.cli||"—")}</div>
-    ${p.valor==null?"":`<div class="lgk-v">${brl(p.valor)}</div>`}
+    ${valoresLog(p)}
     ${n==null?"":`<div class="lgk-ac">
      <button title="Imprimir etiqueta" onclick="abrirEtiqueta(${n})">${ico("tag")}Etiqueta</button>
-     <button title="Rastreio, frete, e-mails, anexos, observação e histórico (só consulta)" onclick="abrirLogApi(${n})">${ico("eye")}Dados do portal</button>
+     <button title="Custos, rastreio, frete, e-mails, anexos, observação e histórico" onclick="abrirLogApi(${n})">${ico("eye")}Dados do portal</button>
      ${c&&quem().tipo!=="vend"?`<button title="Abrir no Ped. Checklist" onclick="irCk(${n})">${ico("check")}Checklist</button>`:""}
     </div>`}</div>`}
 function atualizarLog(){carregarVivo("log",true);ckTudo(true);renderLog()}
@@ -2385,19 +2501,20 @@ function renderLog(){
  const s=VIVO.log, i=$("flIni").value, f=$("flFim").value;
  $("logAviso").innerHTML=avisoLog()+(dataOk(i)&&dataOk(f)&&i>f?`<div class="api-aviso erro">⚠ A data inicial é maior que a final.</div>`:"");
  optSel("flSt","Todos",LOG_K.map(x=>`<option>${x}</option>`).join(""));
- const fs=$("flSt").value, st=p=>p.st, val=p=>p.valor||0;
+ const fs=$("flSt").value, st=p=>p.st, val=p=>p.valor||0, cst=p=>p.custoTotal||0;
  // antes da 1ª leitura do checklist o quadro espera, para não mostrar por um instante o status antigo do portal
  const espera=!!apiKey()&&!CKT.lido&&!CKT.erro;
  const lista=(espera?[]:linhasLog()).filter(p=>!fs||st(p)===fs).sort((a,b)=>(b.data||"").localeCompare(a.data||"")||(+b.num||0)-(+a.num||0));
  const cols=[...LOG_K,...new Set(lista.map(st).filter(k=>!LOG_K.includes(k)))];
  const rol={}; document.querySelectorAll("#logGrupos .lgk-body").forEach(e=>rol[e.dataset.k]=e.scrollTop);
- $("logGrupos").innerHTML=`<div class="lgk">`+cols.map(k=>{const ps=lista.filter(p=>st(p)===k), lim=logMostra[k]||LOG_LOTE, sem=ps.filter(p=>p.valor==null).length;
+ $("logGrupos").innerHTML=`<div class="lgk">`+cols.map(k=>{const ps=lista.filter(p=>st(p)===k), lim=logMostra[k]||LOG_LOTE, sem=ps.filter(p=>p.valor==null).length, semC=ps.filter(p=>p.custoTotal==null).length;
   return `<div class="lgk-col" style="--c:${ST_LOG[k]||"#64748b"}">
-   <div class="lgk-h"><b>${esc(k||"Sem status")}</b><span class="q" title="Pedidos nesta coluna">${ps.length}</span><small title="Soma dos valores já carregados${sem?` (${sem} pedido(s) ainda sem valor)`:""}">${brl(ps.reduce((t,p)=>t+val(p),0))}</small></div>
+   <div class="lgk-h"><b>${esc(k||"Sem status")}</b><span class="q" title="Pedidos nesta coluna">${ps.length}</span><small title="Custo total · venda${sem?` · ${sem} sem venda`:""}${semC?` · ${semC} sem custo`:""}">${brl(ps.reduce((t,p)=>t+cst(p),0))} · ${brl(ps.reduce((t,p)=>t+val(p),0))}</small></div>
    <div class="lgk-body" data-k="${esc(k)}">${ps.slice(0,lim).map(cardLogApi).join("")||`<div class="lgk-vazio">${espera||s.carregando?"Buscando…":"Nenhum pedido"}</div>`}${ps.length>lim?`<button type="button" class="btn sec" data-k="${esc(k)}" onclick="logMostra[this.dataset.k]=${lim+LOG_LOTE};renderLog()">Mostrar mais (${ps.length-lim})</button>`:""}</div></div>`}).join("")+`</div>`;
  document.querySelectorAll("#logGrupos .lgk-body").forEach(e=>{if(rol[e.dataset.k]) e.scrollTop=rol[e.dataset.k]});
  const mais=!!apiKey()&&!s.fim&&!!s.dados.length; $("logMais").hidden=!mais;
  $("logMais").innerHTML=mais?`<button type="button" class="btn sec" title="Traz do portal mais notas, valores e pedidos antigos" ${s.carregando?"disabled":""} onclick="maisVivo('log')">${s.carregando?"Buscando…":"Carregar mais do portal (notas, valores e pedidos antigos)"}</button>`:"";
+ if(aberta) completarLog();
 }
 const renderLogAberta=()=>{if($("logistica").classList.contains("on")) renderLog()};
 setInterval(()=>{if(!document.hidden&&$("logistica").classList.contains("on")&&!CKP.salvando.size) ckTudo()},65e3); // com a tela aberta, acompanha o checklist
@@ -2431,7 +2548,10 @@ async function abrirLogApi(id){
  $("dlgPedApi").showModal();
  try{ const r=await apiGet("/logistica/"+id); if(pedApiAberto!==vez) return;
   if(!objPed(r)) throw new Error("a API respondeu em um formato inesperado");
-  $("paCorpo").innerHTML=corpoLog(r);
+  const lista=VIVO.log.dados.find(x=>x.num===String(id)), somaIt=(r.itens||[]).reduce((s,i)=>s+(+i.total||0),0);
+  const vals={valor:r.valor??(lista&&lista.valor)??(somaIt||null),custoProdutos:r.custoProdutos,freteFornecedor:r.freteFornecedor,valorFrete:r.valorFrete,brinde:r.brinde,royalties:r.royalties,custoTotal:r.custoTotal,itens:r.itens};
+  const bloco=valoresLog(vals), resto={...r}; ["itens","custos","custoProdutos","freteFornecedor","custoTotal","brinde","royalties","valor"].forEach(k=>delete resto[k]);
+  $("paCorpo").innerHTML=(bloco?`<div class="f-sec">Quanto custou</div>${bloco}`:"")+corpoLog(resto);
   $("paAviso").innerHTML=`<div class="api-aviso">Informações do ${FT.de}, só para consulta nesta tela.</div>` }
  catch(e){ if(pedApiAberto!==vez) return;
   $("paAviso").innerHTML=`<div class="api-aviso erro">✖ Não foi possível buscar a logística: ${esc(e.message)}. <button type="button" class="btn sec" onclick="$('dlgPedApi').close();abrirLogApi(${+id})">Tentar de novo</button></div>` }
@@ -2536,6 +2656,54 @@ const ihAdd=(iso,d)=>{const t=new Date(iso+"T12:00:00");t.setDate(t.getDate()+d)
 const ihDias=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
 
 function abrirApi(){ $("apUrl").value=apiBase(); $("apKey").value=apiKey(); $("apMsg").textContent=""; $("dlgApi").showModal() }
+async function htmlPublicado(){
+ const urls=[];
+ if(location.protocol!=="file:") urls.push(location.origin+"/processos");
+ urls.push(apiBase()+"/processos");
+ let ultimo="";
+ for(const u of urls){
+  try{ const r=await fetch(u,{cache:"no-store"}); if(!r.ok){ ultimo="a API respondeu "+r.status; continue } const t=await r.text(); if(/<html[\s>]/i.test(t)) return t; ultimo="a resposta não é HTML" }
+  catch(e){ ultimo="não foi possível falar com a API" }
+ }
+ throw new Error(ultimo||"não foi possível ler o HTML");
+}
+async function exportarHtml(){
+ const b=$("btnExportHtml"); b.disabled=true;
+ try{
+  const html=await htmlPublicado();
+  const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([html],{type:"text/html;charset=utf-8"}));
+  a.download="conectmax-processos.html"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+ }catch(e){ alert("Não foi possível exportar o HTML: "+e.message) }
+ b.disabled=false;
+}
+let DEPLOY_HTML="";
+function abrirDeploy(){
+ if(!apiKey()){ abrirApi(); $("apMsg").textContent="Cole a chave da API para publicar o HTML."; return }
+ DEPLOY_HTML=""; $("dpNome").value=""; $("dpMsg").textContent=""; $("dpOk").disabled=true; $("dlgDeploy").showModal(); $("arqDeploy").click();
+}
+$("arqDeploy").onchange=async()=>{
+ const f=$("arqDeploy").files&&$("arqDeploy").files[0]; $("arqDeploy").value="";
+ if(!f) return;
+ $("dpNome").value=f.name; $("dpMsg").textContent="Lendo…"; $("dpOk").disabled=true;
+ try{
+  const t=await f.text();
+  if(!/<html[\s>]/i.test(t)||!/<\/html>/i.test(t)) throw new Error("o arquivo precisa ser um HTML completo");
+  DEPLOY_HTML=t; $("dpMsg").textContent=f.name+" · "+Math.round(t.length/1024)+" KB"; $("dpOk").disabled=false;
+ }catch(e){ DEPLOY_HTML=""; $("dpMsg").textContent="✖ "+e.message }
+};
+async function confirmarDeploy(){
+ if(!DEPLOY_HTML) return $("dpMsg").textContent="Escolha o arquivo HTML.";
+ if(!apiKey()) return abrirApi();
+ $("dpOk").disabled=true; $("dpMsg").textContent="Publicando…";
+ try{
+  const r=await fetch(apiBase()+"/processos",{method:"PUT",headers:{"X-API-Key":apiKey(),"Content-Type":"text/html; charset=utf-8"},body:DEPLOY_HTML});
+  const j=await r.json().catch(()=>({}));
+  if(r.status===401) throw new Error("chave da API inválida");
+  if(!r.ok) throw new Error(j.error||("a API respondeu "+r.status));
+  $("dpMsg").textContent="✔ Publicado. Recarregando…";
+  setTimeout(()=>location.reload(),700);
+ }catch(e){ $("dpMsg").textContent="✖ "+e.message; $("dpOk").disabled=false }
+}
 async function testarApi(salvar){
  const base=$("apUrl").value.trim().replace(/\/+$/,"")||API_URL_PADRAO, key=$("apKey").value.trim();
  if(!key) return $("apMsg").textContent="Cole a chave da API.";
@@ -2595,10 +2763,12 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
  if(b.dataset.p){$("constr-t").textContent=b.dataset.p;$("construcao").classList.add("on")}
  else $(b.dataset.t).classList.add("on");
  // telas ao vivo: busca de novo na API toda vez que a tela é aberta
+ if(b.dataset.t!=="vendas") venExpandir(false);
  if(b.dataset.t==="orcamentos") carregarVivo("orc",true); if(b.dataset.t==="notas") carregarVivo("nf",true); if(b.dataset.t==="Contas a receber") carregarVivo("fat",true); if(b.dataset.t==="Boletos") carregarVivo("bol",true); if(b.dataset.t==="vendas") carregarVen(true); if(b.dataset.t==="logistica") atualizarLog(); if(b.dataset.t==="Clientes") carregarVivo("cli",true); if(b.dataset.t==="listaPed"){carregarVivo('ped',true); if(!CKP.lido) ckLer()} if(b.dataset.t==="pedidos") ckLer(); if(b.dataset.t==="transp") trLer(); if(b.dataset.t==="chamados") chLer(); if(/^(vendedores|funcionarios)$/.test(b.dataset.t)) carregarBase(true); if(b.dataset.t==="painel") ckTudo(true); if(b.dataset.t==="dashboard"){DSH.erro="";DSH.lido=0;dashLer()}});
 addEventListener("load",()=>{carregarBase();ckTudo()});
 setInterval(()=>{if(!document.hidden&&!CKP.salvando.size) ckTudo()},5*60e3);
 document.querySelectorAll("nav button").forEach(b=>{if(!b.title)b.title=b.innerText.trim()});
+ligarPuxar();
 render();
 // ?tela=dashboard abre direto nessa tela; &telao=1 esconde o menu e o topo (TV da sala de Reunião do Escritório Virtual)
 $("fonteApi").value=FONTE;

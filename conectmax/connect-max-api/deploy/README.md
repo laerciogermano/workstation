@@ -18,6 +18,8 @@ HOST=77.216.233.161 SSHPASS='…' API_KEY='…' ./deploy/deploy-contabo.sh
 
 Só código + tela `/processos` (sem `.env`/nginx): `./deploy/atualizar-backend.sh`.
 
+Só o HTML da tela, depois que `PUT /processos` já estiver no ar: na própria [`/processos`](https://connect-max-api.laerciogermano.com/processos), **Exportar HTML** baixa o arquivo e **Deploy** publica outro (chave da API). Backup em `/opt/connect-max-api/.processos-backups/`. **Antes:** qualquer mudança na tela ia no `atualizar-backend.sh`. **Rollback:** copiar o backup para `/opt/connect-max-api/processos.html`.
+
 Credenciais do portal: lidas de `~/.config/conectmax-franqueado/credentials.env` se não vierem em env.
 
 Env útil em `/srv/connect-max-api/.env`: `FRANQUIA_ID=9`, `FRANQUIA_NOME=Campinas`, `EXTRACT_LIMIT=50`.

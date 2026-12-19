@@ -16,7 +16,11 @@ function expectedKey() {
   return key.trim();
 }
 
-export const isPublicPath = (path) => PUBLIC_PATHS.has(path);
+const metodoPublico = (method) => method === 'GET' || method === 'HEAD';
+
+/** HTML/docs públicos só em GET/HEAD. PUT /processos exige chave. */
+export const isPublicPath = (path, method = 'GET') =>
+  PUBLIC_PATHS.has(path) && metodoPublico(method);
 
 export function extractKey(req) {
   const h = req.headers || {};
@@ -41,7 +45,7 @@ function safeEqual(a, b) {
  * @returns {{ ok: true } | { ok: false, status: number, error: string }}
  */
 export function authorize(req, path) {
-  if (PUBLIC_PATHS.has(path)) return { ok: true };
+  if (isPublicPath(path, req.method)) return { ok: true };
   const expected = expectedKey();
   if (!expected) {
     return { ok: false, status: 503, error: 'API_KEY não configurada' };

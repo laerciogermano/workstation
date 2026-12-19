@@ -1,5 +1,10 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
+import {
+  PROCESSOS_HTML_MAX,
+  gravarProcessosHtml,
+  validarHtmlProcessos,
+} from './processos-html.js';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { authorize, isPublicPath } from './auth.js';
@@ -41,6 +46,7 @@ import { ESTOQUE_ROTAS, ehRotaEstoque, handleEstoque } from './estoque.js';
 import { VENDAS_ROTAS, ehRotaVendas, handleVendas } from './vendas.js';
 import { CUSTOS_ROTAS, comCustos, ehRotaCustos, handleCustos } from './pedido-custos.js';
 import { comFreteNosPedidos } from './frete-logistica.js';
+import { comValoresNaLogistica } from './logistica-valores.js';
 import { getChecklists, patchChecklist } from './checklist.js';
 import * as posVenda from './pos-venda.js';
 import { assertCampinasPedido } from './db-dashboard.js';
@@ -64,6 +70,7 @@ const IMPLEMENTED = [
   'GET /docs',
   'GET /dashboard',
   'GET /processos',
+  'PUT /processos',
   'GET /openapi.json',
   'GET /openapi.yaml',
   'GET /db',
@@ -146,6 +153,19 @@ async function readJsonBody(req, maxBytes = 256 * 1024) {
   } catch {
     throw Object.assign(new Error('JSON inválido'), { status: 400 });
   }
+}
+
+async function readTextBody(req, maxBytes = PROCESSOS_HTML_MAX) {
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size > maxBytes) {
+      throw Object.assign(new Error('body muito grande'), { status: 400 });
+    }
+    chunks.push(chunk);
+  }
+  return Buffer.concat(chunks).toString('utf8');
 }
 
 /** O relatório só responde com id_franqueado na URL (fetchAjax remove esse parâmetro da query). */
@@ -371,6 +391,7 @@ const server = createServer(async (req, res) => {
       !(ehRotaEstoque(path) && (req.method === 'POST' || req.method === 'PATCH')) &&
       !(ehRotaVendas(path) && (req.method === 'POST' || req.method === 'PATCH')) &&
       !(ehRotaCustos(path) && req.method === 'PUT') &&
+      !(req.method === 'PUT' && path === '/processos') &&
       !pedidoEdicaoMatch &&
       !checklistMatch &&
       !posVendaPatch
@@ -402,7 +423,7 @@ const server = createServer(async (req, res) => {
     const auth = authorize(req, path);
     let principal = null;
     if (auth.ok) {
-      principal = isPublicPath(path) ? null : PRINCIPAL_CHAVE;
+      principal = isPublicPath(path, req.method) ? null : PRINCIPAL_CHAVE;
     } else {
       const bearer = String(req.headers.authorization || '').match(/^Bearer\s+(.+)$/i)?.[1];
       principal = bearer ? await principalDoToken(bearer.trim()).catch(() => null) : null;
@@ -521,6 +542,9 @@ const server = createServer(async (req, res) => {
         await comCustos(out, principal);
         await comFreteNosPedidos(out);
       }
+      if (sub === '/logistica' || /^\/logistica\/\d+$/.test(sub)) {
+        await comValoresNaLogistica(out, principal);
+      }
       const headers = { 'X-Data-Source': 'postgres' };
       const syncedAt = await dbSyncedAt().catch(() => null);
       if (syncedAt) headers['X-Synced-At'] = syncedAt;
@@ -541,6 +565,11 @@ const server = createServer(async (req, res) => {
     if (req.method === 'GET' && path === '/processos') {
       const html = await readFile(join(ROOT, 'processos.html'), 'utf8');
       return sendRaw(res, 200, 'text/html; charset=utf-8', html);
+    }
+
+    if (req.method === 'PUT' && path === '/processos') {
+      const html = validarHtmlProcessos(await readTextBody(req));
+      return sendJson(res, 200, await gravarProcessosHtml(ROOT, html));
     }
 
     if (req.method === 'GET' && path === '/openapi.json') {
@@ -784,7 +813,12 @@ const server = createServer(async (req, res) => {
     if (req.method === 'GET') {
       const out = await handlePortalGet(path, q);
       if (out?.raw) return sendRaw(res, 200, out.contentType, out.raw);
-      if (out) return sendJson(res, 200, out);
+      if (out) {
+        if (path === '/logistica' || /^\/logistica\/\d+$/.test(path)) {
+          await comValoresNaLogistica(out, principal);
+        }
+        return sendJson(res, 200, out);
+      }
     }
 
     sendJson(res, 404, { error: 'not found', routes: IMPLEMENTED });

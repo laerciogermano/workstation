@@ -6,7 +6,8 @@ info:
     (`https://franqueado.conectmax.com/`) e expõe GETs de busca em JSON. Isolada em ConnectMax Campinas (franquia 9); teto EXTRACT_LIMIT=50 por resposta (sem query/paginação).
 
     Autenticação de aplicação: `Authorization: Bearer <API_KEY>` ou `X-API-Key`.
-    Públicos: `/health`, `/docs`, spec OpenAPI e o HTML de `/dashboard`, `/financeiro` e `/processos`.
+    Públicos: `/health`, `/docs`, spec OpenAPI e o HTML de `/dashboard`, `/financeiro` e `GET /processos`.
+    `PUT /processos` grava o HTML da tela e exige a chave.
     Demais rotas JSON exigem a chave.
 
     Dashboard financeiro (funil): `GET /dashboard` — dados via Postgres Contabo
@@ -90,6 +91,50 @@ paths:
               example:
                 ok: true
                 service: connect-max-api
+
+  /processos:
+    get:
+      tags:
+        - Geral
+      summary: Tela Fornetech (HTML)
+      operationId: getProcessos
+      security: []
+      responses:
+        '200':
+          description: HTML de processos.html
+          content:
+            text/html:
+              schema:
+                type: string
+    put:
+      tags:
+        - Geral
+      summary: Publica o HTML da tela /processos
+      operationId: putProcessos
+      requestBody:
+        required: true
+        content:
+          text/html:
+            schema:
+              type: string
+      responses:
+        '200':
+          description: HTML gravado; o GET seguinte já serve o arquivo novo
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+                  bytes:
+                    type: integer
+                  backup:
+                    type: string
+        '400':
+          description: HTML inválido ou maior que 2 MB
+        '401':
+          description: Sem API key
 
   /docs:
     get:
@@ -1633,6 +1678,9 @@ paths:
         recebido = `Entregue`. O filtro `logistica` vale para esse status. Cada pedido traz `statusPortal`
         (o do cartão), `etapa` e `statusFonte` (`checklist`, ou `portal` se o pedido ainda não está no
         checklist). Ninguém altera status por esta rota: marque no `/pos-venda/checklist`.
+        Cada pedido também traz `itens[]` com o custo de cada produto e os totais
+        `custoProdutos`, `freteFornecedor`, `valorFrete` e `custoTotal`.
+        Se a réplica não tiver cartões `tipo=logistica`, a lista é lida no portal ao vivo.
       operationId: getLogisticaPortalDb
       parameters:
         - name: pagina
@@ -2006,7 +2054,8 @@ paths:
         "404":
           description: Não encontrado nesta franquia
       description: "Mesmo contrato de `GET /logistica/{id}`, lido do Postgres (sem ir
-        ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`."
+        ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`. Inclui o custo
+        de cada item e os totais do pedido."
   /db/transportadoras/{id}:
     get:
       tags:
@@ -2733,6 +2782,10 @@ paths:
         recebido = `Entregue`. O filtro `logistica` vale para esse status. Cada pedido traz `statusPortal`
         (o do cartão), `etapa` e `statusFonte` (`checklist`, ou `portal` se o pedido ainda não está no
         checklist). Ninguém altera status por esta rota: marque no `/pos-venda/checklist`.
+        Cada pedido também traz `itens[]` (`produto`, `quantidade`, `custo`, `custoUnitario`,
+        `freteFornecedor`, `fornecedores[]` com `valorCusto`), `custoProdutos`, `freteFornecedor`,
+        `valorFrete`, `brinde`, `royalties` e `custoTotal`. `valor` continua sendo a venda.
+        **Antes:** a lista só tinha `valor`, sem custo por item.
       operationId: getLogisticaPortal
       parameters:
         - { name: pagina, in: query, schema: { type: integer } }
@@ -2760,6 +2813,9 @@ paths:
         - Conect · logistica
       summary: "Rastreio, frete, e-mails, observação, anexos e histórico do pedido
         ({id} = id do pedido)"
+      description: |
+        Além do rastreio e do `valorFrete`, devolve `itens[]` com o custo de cada produto
+        e os totais `custoProdutos`, `freteFornecedor` e `custoTotal`.
       operationId: getLogisticaByIdPortal
       parameters:
         - { name: id, in: path, required: true, schema: { type: integer } }

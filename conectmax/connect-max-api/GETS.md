@@ -3,7 +3,7 @@
 **Produção:** https://connect-max-api.laerciogermano.com · UI Swagger [`/docs`](https://connect-max-api.laerciogermano.com/docs) (auth API key)  
 **Contrato OpenAPI (entradas/saídas):** [`openapi.yaml`](openapi.yaml) · [`openapi.json`](openapi.json)  
 **Dashboard funil:** [`/dashboard`](https://connect-max-api.laerciogermano.com/dashboard) (Orçamento → Pedido → NF → Contas a receber → Atrasados)  
-**Tela Fornetech:** [`/processos`](https://connect-max-api.laerciogermano.com/processos) (HTML público; dados com API key). **Antes:** só arquivo local. **Rollback:** apagar `processos.html` e a rota `/processos`.  
+**Tela Fornetech:** [`/processos`](https://connect-max-api.laerciogermano.com/processos) (HTML público; dados com API key). Botões **Exportar HTML** e **Deploy** na própria tela: o GET baixa o arquivo; `PUT /processos` (API key) publica um HTML novo, com backup em `.processos-backups/`. **Antes:** só arquivo local; publicar exigia o script de deploy. **Rollback:** apagar `processos.html`, a rota `/processos` e `PUT /processos`.  
 **Seção Pedidos:** [`/pedidos`](https://connect-max-api.laerciogermano.com/pedidos) no browser (`Accept: text/html`, página pública). JSON da mesma rota segue com API key. Lista: `GET /db/pedidos`. Ao abrir um pedido, itens e `fornecedores[]` vêm de `GET /pedidos/:id`. **Rollback da página:** apague [`pedidos.html`](pedidos.html) e o branch `wantsHtml` em [`src/index.js`](src/index.js).  
 **Escopo:** só **ConnectMax Campinas** (`franquia_id=9`); teto **50** itens/resposta (`EXTRACT_LIMIT`, sem query)
 
@@ -40,8 +40,8 @@ Mapeado no portal em 16/12/2026 (CDP germano, conta com menu completo). Código:
 | Orçamento | `page=orcamentos_edicao` + `ajax/orcamentos/produtos.php` (POST, leitura) | `GET /orcamentos/:id` | — |
 | Orçamento histórico | `page=orcamento_historico` | `GET /orcamentos/:id/historico` | — |
 | Pedido | `page=pedidos_edicao` | `GET /pedidos/:id` (formulário completo em `pedido.campos`) | — |
-| Logística | `page=logistica` | `GET /logistica` | `pagina`, `pedido`, `nota`, `cliente`, `ordemdecompra`, `valor`, `logistica`, `cep`, `codigo_rastreio`, `id_vendedor`, `data_inicial`, `data_final` |
-| Logística do pedido | `ajax/logistica/{rastreio,frete,emails,observacao,anexos,historico}.php` (POST, só renderizam o modal) | `GET /logistica/:idPedido` | — |
+| Logística | `page=logistica` | `GET /logistica` | `pagina`, `pedido`, `nota`, `cliente`, `ordemdecompra`, `valor`, `logistica`, `cep`, `codigo_rastreio`, `id_vendedor`, `data_inicial`, `data_final`. Cada pedido traz `itens[]` (custo de cada produto), `custoProdutos`, `freteFornecedor`, `valorFrete`, `custoTotal`. **Antes:** só `valor` da venda. |
+| Logística do pedido | `ajax/logistica/{rastreio,frete,emails,observacao,anexos,historico}.php` (POST, só renderizam o modal) | `GET /logistica/:idPedido` | mesmos custos do pedido |
 | Transportadoras | `page=transportadoras` | `GET /transportadoras` | — |
 | Transportadora | `page=transportadoras_edicao` | `GET /transportadoras/:id` | — |
 | Produtos | `page=produtos` | `GET /produtos` | `pagina`, `nome`, `codigo` |

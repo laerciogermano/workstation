@@ -100,7 +100,7 @@ function contatoDe(r) {
 
 const jsonConta = (c) => ({
   conta: c.conta, nome: c.conta_nome, email: c.conta_email, perfil: c.perfil_conta,
-  status: c.status, conectadoEm: c.conectado_em ? String(c.conectado_em).slice(0, 10) : null,
+  status: c.status, conectadoEm: c.conectado_em ? (c.conectado_em instanceof Date ? c.conectado_em.toISOString().slice(0, 10) : String(c.conectado_em).slice(0, 10)) : null,
   podeMensagem: c.status === 'conectado',
 });
 

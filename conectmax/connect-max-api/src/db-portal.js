@@ -16,6 +16,7 @@ import { query } from './db.js';
 import { EXTRACT_LIMIT, capExtract } from './extract-limit.js';
 import { lockedFranquiaId } from './franquia.js';
 import { comStatusDoChecklist, comStatusDoChecklistDetalhe, contarPorStatus } from './logistica-status.js';
+import { listarLogistica } from './portal-gets.js';
 import { dbHealth, parseBrDate } from './db-dashboard.js';
 
 const T = 'portal_franqueado';
@@ -557,6 +558,10 @@ async function listaClientes(fid, q) {
 
 async function listaLogistica(fid, q) {
   const rows = await recursos(fid, 'logistica');
+  // Sem cartões sincronizados o quadro da Fornetech vinha vazio (total 0) e a tela
+  // perdia nota, valor e cliente. Enquanto a réplica não tiver `tipo=logistica`,
+  // lê o portal ao vivo (mesmo contrato). Caminho inverso: apagar este if.
+  if (!rows.length) return listarLogistica(q);
   const range = q.data_inicial || q.data_final ? dateRange(q, PERIODO_TODO) : null;
   const meus = await pedidosDoDono(fid);
   const pedidos = rows

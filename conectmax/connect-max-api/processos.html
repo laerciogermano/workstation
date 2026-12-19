@@ -153,6 +153,21 @@
   .fat-t{font-size:13px;font-weight:600;letter-spacing:1.5px;color:var(--ciano)}
   .fat-v{font-size:40px;font-weight:800;margin:6px 0 4px}
   .fat-s{font-size:11.5px;color:#9fb6d6}
+  .funil-f{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:0 0 14px}
+  .funil-f label{font-size:11px;font-weight:600;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+  .funil-f input{border:1px solid #d5deea;border-radius:6px;padding:7px 10px;font:inherit}
+  .funil{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:22px}
+  .fn{background:#fff;border-radius:6px;padding:12px 14px;box-shadow:0 1px 3px #06183114;border-top:3px solid var(--c);min-width:0}
+  .fn .n{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+  .fn b{display:block;font-size:26px;font-weight:800;color:var(--c);line-height:1.15;margin:4px 0 2px}
+  .fn .v{font-size:12px;color:var(--txt);font-weight:600}
+  .fn .c{font-size:11px;color:var(--muted);margin-top:4px}
+  .fn .st{margin-top:8px;font-size:11px;color:var(--muted);line-height:1.45}
+  .fn .st div{display:flex;justify-content:space-between;gap:8px}
+  .fn .st b{display:inline;font-size:11px;font-weight:700;color:var(--txt);margin:0}
+  .fn .bar{height:4px;background:#eef2f8;border-radius:2px;margin-top:8px;overflow:hidden}
+  .fn .bar i{display:block;height:100%;background:var(--c)}
+  .fn.atr{background:#fff6f6}
   .rank{max-width:620px}
   .rk{display:grid;grid-template-columns:50px 1fr 160px;gap:10px;align-items:center;padding:12px 18px;border-bottom:1px solid #eef2f8;font-size:14px}
   .rk-h{background:#f3f7fc;font-size:10.5px;font-weight:600;color:var(--muted);text-transform:uppercase}
@@ -273,6 +288,7 @@
   .ven-t td.c-vend,.ven-t td.c-empresa{text-align:center} .ven-t td.c-oc{max-width:170px;overflow:hidden;text-overflow:ellipsis}
   .ven-t .c-produto{width:340px;min-width:340px;max-width:340px} .ven-t .c-produto div{overflow:hidden;text-overflow:ellipsis}
   .ven-t tbody tr[data-n] td{cursor:pointer}
+  .ven-t .lk{all:unset;cursor:pointer;color:var(--azul);font-weight:600;margin-right:6px} .ven-t .lk:hover{text-decoration:underline}
   .ven-t td.c-pedido button{all:unset;cursor:pointer;color:var(--azul);font-weight:600} .ven-t td.c-pedido button:hover{text-decoration:underline} .ven-t td.c-pedido button:focus-visible{outline:2px solid var(--azul);outline-offset:2px}
   .ven-t td.c-pedido small{margin-left:6px;padding:1px 6px;border-radius:99px;background:#fff1d6;color:#8a5a00;font-size:10.5px}
   .ven-t .nfv{font-weight:600} .ven-t .neg{color:#c62828} .ven-t .pos{color:#12804f} .ven-t .vz{color:var(--muted)} .ven-t .vz-l{padding:18px;color:var(--muted)}
@@ -371,6 +387,34 @@
   .row .dt{font-size:12px;color:var(--muted)}
   .row .dt.alert{color:#c62828}
   .detail{padding:16px 22px 18px 48px;background:#fafcff;border-bottom:1px solid #e3eaf4;border-left:4px solid var(--c)}
+  /* Capital, Cartões, Dashboard financeiro, Leads, Kanban */
+  .fx-h{font-size:14px;margin:18px 0 8px;color:var(--navy)} .fx-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
+  .fx-2>div{min-width:0} #capital .fx-2{grid-template-columns:1fr}
+  :is(#capital,#cartoes,#leads,#kanban,#transacoes,#dashFin) .acoes-busca{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap} :is(#capital,#cartoes,#leads,#kanban,#transacoes,#dashFin) .acoes-busca .btn{white-space:nowrap}
+  .fx-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0 0 14px}
+  .fx-cd{background:#fff;border-radius:12px;padding:12px 14px;box-shadow:0 2px 6px #0a1f4412;cursor:pointer;border:2px solid transparent} .fx-cd.on{border-color:var(--azul)} .fx-cd b{display:block;font-size:13px} .fx-cd small{color:var(--muted);display:block;margin-top:2px}
+  .fx-bar{height:8px;border-radius:4px;background:#e3e9f2;margin:8px 0 4px;overflow:hidden} .fx-bar i{display:block;height:100%;background:#1f7fc4} .fx-bar i.alto{background:#c62828}
+  .fx-graf{overflow-x:auto;background:#fff;border-radius:12px;padding:14px 16px 8px;box-shadow:0 2px 6px #0a1f4412;min-height:150px}
+  .fx-bars{display:flex;align-items:flex-end;gap:10px}
+  .fx-g{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:46px} .fx-g .bs{display:flex;align-items:flex-end;gap:3px;height:120px} .fx-g .bs i{display:block;width:14px;border-radius:3px 3px 0 0;min-height:2px} .fx-g small{font-size:10.5px;color:var(--muted);white-space:nowrap}
+  #dfFatGraf .fx-g{min-width:58px} #dfFatGraf .fx-g b.vl{font-size:10px;font-weight:700;color:var(--navy);white-space:nowrap;line-height:1.1} #dfFatGraf .fx-g b.vl.neg{color:#c62828}
+  #dfTudo .fx-g,#dfTudoQtd .fx-g{min-width:78px} #dfTudo .bs i,#dfTudoQtd .bs i{width:10px}
+  .fn-g{display:grid;grid-template-columns:132px minmax(0,1fr) 64px 128px;gap:10px;align-items:center;margin:0 0 8px;font-size:12.5px}
+  .fn-g .fn-n{color:var(--navy);font-weight:600}
+  .fn-g .fn-b{height:18px;background:#eef2f8;border-radius:3px;overflow:hidden}
+  .fn-g .fn-b i{display:block;height:100%}
+  .fn-g b{text-align:right;color:var(--navy);font-variant-numeric:tabular-nums}
+  .fn-g small{text-align:right;color:var(--muted);white-space:nowrap}
+  @media (max-width:700px){.fn-g{grid-template-columns:1fr auto;gap:4px 10px}.fn-g .fn-b{grid-column:1/-1}}
+  .fx-leg{display:flex;gap:14px;font-size:12px;color:var(--muted);margin:6px 0} .fx-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+  .fx-cat{display:grid;grid-template-columns:minmax(120px,1.2fr) 3fr 90px;gap:8px;align-items:center;font-size:12.5px;margin-bottom:6px} .fx-cat .fx-bar{margin:0}
+  .ico{all:unset;cursor:pointer;color:var(--azul);font-weight:600;margin-right:8px;font-size:12.5px} .ico:hover{text-decoration:underline} .ico:disabled{opacity:.3;cursor:default} .ven-t select.st{padding:3px 6px;font-size:12px}
+  .fx-board{display:flex;gap:12px;align-items:flex-start;overflow-x:auto;padding-bottom:10px}
+  .fx-col{background:#e6edf6;border-radius:12px;min-width:270px;width:270px;padding:10px;flex:none} .fx-col.sobre{outline:2px dashed var(--azul)}
+  .fx-col h4{margin:0 0 8px;font-size:13px;display:flex;align-items:center;gap:6px} .fx-col h4 i{width:10px;height:10px;border-radius:50%;display:inline-block} .fx-col h4 span{margin-left:auto;font-weight:500;color:var(--muted);font-size:12px} .fx-col h4 span.cheio{color:#c62828;font-weight:700}
+  .fx-k{background:#fff;border-radius:8px;padding:9px 10px;margin-bottom:8px;box-shadow:0 1px 3px #0a1f4422;cursor:grab;font-size:13px} .fx-k.arrasta{opacity:.4} .fx-k b{display:block;margin-bottom:4px} .fx-k p{margin:0 0 6px;color:var(--muted);font-size:12px;white-space:pre-wrap;max-height:3.6em;overflow:hidden}
+  .fx-tag{display:inline-block;background:#dde7f3;color:var(--navy2);border-radius:10px;padding:1px 8px;font-size:11px;margin:0 4px 4px 0} .fx-meta{font-size:11.5px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap} .fx-meta .atr{color:#c62828;font-weight:700}
+  #dlgFx textarea{width:100%;min-height:80px;padding:7px 9px;border:1px solid #c5d2e3;border-radius:8px;font:inherit;font-size:13px;margin-top:4px;box-sizing:border-box}
   .tab{display:none}.tab.on{display:block}
   h2{margin:0 0 14px;font-weight:800;font-size:24px;text-transform:uppercase;color:var(--navy2)}
   h2::after{content:"";display:block;width:70px;height:4px;background:var(--ciano);border-radius:2px;margin-top:6px}
@@ -685,10 +729,20 @@
 
     <div class="sec-t">Financeiro</div>
     <button data-t="vendas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></span><span class="lb">Vendas</span></button>
+    <button data-t="transacoes"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="lb">Transações</span></button>
+    <button data-t="capital"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v2H3V7z"/><path d="M5 9v9M10 9v9M14 9v9M19 9v9"/><path d="M3 21h18"/></svg></span><span class="lb">Capital</span></button>
+    <button data-t="cartoes"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span><span class="lb">Cartões</span></button>
+    <button data-t="dashFin"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span class="lb">Dashboard financeiro</span></button>
     <button data-t="Contas a receber"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span class="lb">Contas a receber</span></button>
     <button data-p="Bancos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 10h16M6 10v8M10 10v8M14 10v8M18 10v8M12 3l9 5H3z"/></svg></span><span class="lb">Bancos</span></button>
     <button data-p="Faturamento"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span><span class="lb">Faturamento</span></button>
     <button data-t="Boletos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg></span><span class="lb">Boletos</span></button>
+
+    <div class="sec-t">Comercial</div>
+    <button data-t="leads"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="lb">Leads</span></button>
+
+    <div class="sec-t">Gestão</div>
+    <button data-t="kanban"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="18" rx="1"/><rect x="11" y="3" width="6" height="12" rx="1"/><path d="M19 3h2v8h-2z"/></svg></span><span class="lb">Kanban</span></button>
 
     <div class="sec-t">Fornecedores</div>
     <button data-p="Fornecedores"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg></span><span class="lb">Fornecedores</span></button>
@@ -729,6 +783,14 @@
 
 <section id="dashboard" class="tab">
   <h2>Dashboard</h2>
+  <div class="funil-f">
+    <label>De <input type="date" id="fnDe"></label>
+    <label>Até <input type="date" id="fnAte"></label>
+    <button type="button" class="btn" onclick="funilLer(true)">Atualizar</button>
+    <button type="button" class="btn sec" onclick="$('fnDe').value='';$('fnAte').value='';funilLer(true)">Todo o período</button>
+  </div>
+  <div id="funilAviso"></div>
+  <div id="funil" class="funil"></div>
   <div class="dash-grid"><div>
   <div class="fat-card">
     <div class="fat-t">MEU FATURAMENTO - <span id="mesAno"></span></div>
@@ -946,6 +1008,160 @@
     <table class="ven-t"><thead><tr id="venCab"></tr></thead><tbody id="listaVen"></tbody><tfoot><tr id="venRod"></tr></tfoot></table>
   </div>
 </section>
+
+<section id="transacoes" class="tab">
+  <div class="pg-h"><h2>Transações</h2></div>
+  <div class="busca"><div class="busca-t">Busca</div>
+  <div class="filtros">
+    <label style="grid-column:span 2">Descrição ou contraparte<input id="txBusca" oninput="txAgenda()"></label>
+    <label>Categoria<select id="txCat" onchange="carregarTx()"><option value="">Todas</option></select></label>
+    <label>Sentido<select id="txSent" onchange="carregarTx()"><option value="">Entradas e saídas</option><option value="entrada">Só entradas</option><option value="saida">Só saídas</option></select></label>
+    <label>Situação<select id="txSit" onchange="carregarTx()"><option value="">Todas</option><option value="sem_categoria">Sem categoria</option><option value="sem_pedido">Sem pedido vinculado</option></select></label>
+    <label>Data inicial<input id="txIni" type="date" onchange="carregarTx()"></label>
+    <label>Data final<input id="txFim" type="date" onchange="carregarTx()"></label>
+    <div class="acoes-busca"><button class="btn sec" onclick="limparTx()">Limpar filtros</button></div>
+  </div></div>
+  <div id="txAviso"></div>
+  <div class="nf-kpis ve-k">
+    <div style="--c:#37474f"><span>Transações</span><b id="txQtd">—</b></div>
+    <div style="--c:#16a36a"><span>Entradas</span><b id="txEnt">—</b></div>
+    <div style="--c:#c62828"><span>Saídas</span><b id="txSai">—</b></div>
+    <div style="--c:#1f7fc4"><span>Saldo do período</span><b id="txSaldo">—</b></div>
+  </div>
+  <div class="ven-rol" tabindex="0" role="region" aria-label="Tabela de transações">
+    <table class="ven-t"><thead><tr><th><button type="button" style="cursor:default">Data</button></th><th><button type="button" style="cursor:default">Descrição</button></th><th><button type="button" style="cursor:default">Categoria</button></th><th><button type="button" style="cursor:default">Grupo</button></th><th class="n"><button type="button" style="cursor:default;text-align:right">Valor</button></th><th class="n"><button type="button" style="cursor:default;text-align:right">Saldo</button></th><th><button type="button" style="cursor:default">Pedidos</button></th><th><button type="button" style="cursor:default">Conta</button></th></tr></thead><tbody id="listaTx"></tbody></table>
+  </div>
+  <div id="pagTx" class="paginas" hidden></div>
+</section>
+
+<section id="capital" class="tab">
+  <div class="pg-h"><h2>Capital da empresa</h2></div>
+  <div class="busca"><div class="busca-t">Mês do balanço</div>
+  <div class="filtros">
+    <label>Mês<select id="capMes" onchange="carregarCap(this.value)"></select></label>
+    <div class="acoes-busca"><button class="btn" onclick="capNovo('ativo')">+ Ativo</button> <button class="btn" onclick="capNovo('passivo')">+ Passivo</button> <button class="btn sec" onclick="capCopiar()">Novo mês a partir do anterior</button></div>
+  </div></div>
+  <div id="capAviso"></div>
+  <div class="nf-kpis ve-k">
+    <div style="--c:#1f7fc4"><span>Ativos (o que a empresa tem)</span><b id="capAt">—</b></div>
+    <div style="--c:#c62828"><span>Passivos (o que deve)</span><b id="capPa">—</b></div>
+    <div style="--c:#37474f"><span>Capital (ativos − passivos)</span><b id="capCa">—</b></div>
+    <div style="--c:#16a36a"><span title="Se a empresa parasse hoje: o que dá para recuperar dos ativos menos o que se deve">Capital resgatável se parar</span><b id="capRe">—</b></div>
+  </div>
+  <div class="fx-2">
+    <div><h3 class="fx-h">Ativos</h3><div class="ven-rol" tabindex="0"><table class="ven-t"><thead><tr><th><button type="button" style="cursor:default">Categoria</button></th><th><button type="button" style="cursor:default">Descrição</button></th><th class="n"><button type="button" style="cursor:default;text-align:right">Valor</button></th><th class="n"><button type="button" style="cursor:default;text-align:right" title="Quanto se espera resgatar">Recuperável</button></th><th></th></tr></thead><tbody id="capAtivos"></tbody></table></div></div>
+    <div><h3 class="fx-h">Passivos</h3><div class="ven-rol" tabindex="0"><table class="ven-t"><thead><tr><th><button type="button" style="cursor:default">Categoria</button></th><th><button type="button" style="cursor:default">Descrição</button></th><th class="n"><button type="button" style="cursor:default;text-align:right">Valor</button></th><th></th></tr></thead><tbody id="capPassivos"></tbody></table></div></div>
+  </div>
+  <h3 class="fx-h">Capital mês a mês</h3>
+  <div id="capGraf" class="fx-graf"></div>
+</section>
+
+<section id="cartoes" class="tab">
+  <div class="pg-h"><h2>Cartões</h2></div>
+  <div class="busca"><div class="busca-t">Busca</div>
+  <div class="filtros">
+    <label>Mês<select id="carMes" onchange="carregarCar()"></select></label>
+    <label>Cartão<select id="carCartao" onchange="carregarCar()"><option value="">Todos</option></select></label>
+    <label>Conferência<select id="carConf" onchange="carregarCar()"><option value="">Todos</option><option value="0">A conferir</option><option value="1">Conferidos</option></select></label>
+    <label style="grid-column:span 2">Produto ou pedido<input id="carBusca" oninput="clearTimeout(CAR.t);CAR.t=setTimeout(carregarCar,350)"></label>
+    <div class="acoes-busca"><button class="btn" onclick="carNovo()">+ Lançamento</button> <button class="btn sec" onclick="carNovoCartao()">+ Cartão</button></div>
+  </div></div>
+  <div id="carAviso"></div>
+  <div class="nf-kpis ve-k">
+    <div style="--c:#c62828"><span>Utilizado no mês</span><b id="carUt">—</b></div>
+    <div style="--c:#1f7fc4"><span>Limite total</span><b id="carLi">—</b></div>
+    <div style="--c:#16a36a"><span>Disponível</span><b id="carDi">—</b></div>
+    <div style="--c:#ef6c00"><span>A conferir</span><b id="carCo">—</b></div>
+  </div>
+  <div id="carCards" class="fx-cards"></div>
+  <div class="ven-rol" tabindex="0" role="region" aria-label="Lançamentos do cartão">
+    <table class="ven-t"><thead><tr><th><button type="button" style="cursor:default">Data</button></th><th><button type="button" style="cursor:default">Cartão</button></th><th><button type="button" style="cursor:default">Pedido</button></th><th><button type="button" style="cursor:default">Produto</button></th><th class="n"><button type="button" style="cursor:default;text-align:right">Valor</button></th><th><button type="button" style="cursor:default">Conferido</button></th><th></th></tr></thead><tbody id="carLanc"></tbody></table>
+  </div>
+  <div id="pagCar" class="paginas" hidden></div>
+  <h3 class="fx-h">Gasto por mês</h3>
+  <div id="carGraf" class="fx-graf"></div>
+</section>
+
+<section id="dashFin" class="tab">
+  <div class="pg-h"><h2>Dashboard financeiro</h2></div>
+  <div class="busca"><div class="busca-t">Período (transações do banco)</div>
+  <div class="filtros">
+    <label>Data inicial<input id="dfIni" type="date" onchange="carregarDf()"></label>
+    <label>Data final<input id="dfFim" type="date" onchange="carregarDf()"></label>
+    <div class="acoes-busca"><button class="btn sec" onclick="$('dfIni').value=$('dfFim').value='';carregarDf()">Todo o período</button> <button class="btn sec" onclick="carregarDf()">↻ Atualizar</button></div>
+  </div></div>
+  <div id="dfAviso"></div>
+  <div class="nf-kpis ve-k">
+    <div style="--c:#16a36a"><span>Receitas</span><b id="dfRec">—</b></div>
+    <div style="--c:#ef6c00"><span>Custos fixos</span><b id="dfFix">—</b></div>
+    <div style="--c:#c62828"><span>Custos variáveis</span><b id="dfVar">—</b></div>
+    <div style="--c:#37474f"><span>Resultado operacional</span><b id="dfRes">—</b></div>
+    <div style="--c:#1f7fc4"><span>Capital (último balanço)</span><b id="dfCap">—</b></div>
+    <div style="--c:#7b3fd6"><span>Capital resgatável</span><b id="dfCapR">—</b></div>
+    <div style="--c:#5d4037"><span>Cartões no mês</span><b id="dfCar">—</b></div>
+    <div style="--c:#5b3fc4"><span>Faturamento</span><b id="dfFat">—</b></div>
+  </div>
+  <h3 class="fx-h">Faturamento, entradas, saídas, orçamentos e pedidos</h3>
+  <div id="dfTudo" class="fx-graf"></div>
+  <div id="dfTudoQtd" class="fx-graf" style="margin-top:10px"></div>
+  <div class="ven-rol" tabindex="0" style="max-height:360px;margin-top:10px"><table class="ven-t"><thead><tr><th>Mês</th><th class="n">Orçamentos</th><th class="n">Pedidos</th><th class="n">Faturamento</th><th class="n">Entradas</th><th class="n">Saídas</th></tr></thead><tbody id="dfTudoTab"></tbody></table></div>
+  <h3 class="fx-h">Funil comercial</h3>
+  <div id="dfFunil" class="fx-graf"></div>
+  <h3 class="fx-h">Faturamento por mês</h3>
+  <div id="dfFatGraf" class="fx-graf"></div>
+  <div class="ven-rol" tabindex="0" style="max-height:360px;margin-top:10px"><table class="ven-t"><thead><tr><th>Ano</th><th>Mês</th><th class="n">Notas</th><th class="n">Faturamento</th></tr></thead><tbody id="dfFatTab"></tbody></table></div>
+  <h3 class="fx-h">Receitas × custos por mês</h3>
+  <div id="dfMeses" class="fx-graf"></div>
+  <div class="fx-2">
+    <div><h3 class="fx-h">Onde o dinheiro sai (por categoria)</h3><div id="dfCats"></div></div>
+    <div><h3 class="fx-h">Capital × cartões por mês</h3><div id="dfCapGraf" class="fx-graf"></div></div>
+  </div>
+</section>
+
+<section id="leads" class="tab">
+  <div class="pg-h"><h2>Leads</h2></div>
+  <div class="busca"><div class="busca-t">Busca</div>
+  <div class="filtros">
+    <label style="grid-column:span 2">Nome, empresa, e-mail, telefone ou LinkedIn<input id="ldBusca" oninput="clearTimeout(LD.t);LD.t=setTimeout(carregarLd,350)"></label>
+    <label>Status<select id="ldStatus" onchange="carregarLd()"><option value="">Todos</option></select></label>
+    <label>Contato<select id="ldTem" onchange="carregarLd()"><option value="">Qualquer</option><option value="email">Com e-mail</option><option value="telefone">Com telefone</option><option value="ambos">Com os dois</option><option value="linkedin">Com LinkedIn</option><option value="mensagem">Pode mandar mensagem</option></select></label>
+    <label>Conta LinkedIn<select id="ldConta" onchange="carregarLd()"><option value="">Todas</option></select></label>
+    <div class="acoes-busca"><button class="btn" onclick="ldNovo()">+ Lead</button> <button class="btn sec" onclick="$('ldArq').click()">Importar CSV</button><input id="ldArq" type="file" accept=".csv,text/csv,.txt" hidden onchange="ldImportar(this)"></div>
+  </div></div>
+  <div id="ldAviso"></div>
+  <div class="nf-kpis ve-k">
+    <div style="--c:#37474f"><span>Leads</span><b id="ldQtd">—</b></div>
+    <div style="--c:#1f7fc4"><span>Com e-mail</span><b id="ldEm">—</b></div>
+    <div style="--c:#16a36a"><span>Com telefone</span><b id="ldTe">—</b></div>
+    <div style="--c:#0a66c2"><span>Com LinkedIn</span><b id="ldLi">—</b></div>
+    <div style="--c:#7b3fd6"><span>Pode mensagem</span><b id="ldMsg">—</b></div>
+  </div>
+  <div class="ven-rol" tabindex="0" role="region" aria-label="Tabela de leads">
+    <table class="ven-t"><thead><tr><th><button type="button" style="cursor:default">Nome</button></th><th><button type="button" style="cursor:default">Empresa</button></th><th><button type="button" style="cursor:default">Cargo</button></th><th><button type="button" style="cursor:default">Telefone</button></th><th><button type="button" style="cursor:default">E-mail</button></th><th><button type="button" style="cursor:default">LinkedIn</button></th><th><button type="button" style="cursor:default">Contas</button></th><th><button type="button" style="cursor:default">Origem</button></th><th><button type="button" style="cursor:default">Status</button></th><th></th></tr></thead><tbody id="listaLd"></tbody></table>
+  </div>
+  <div id="pagLd" class="paginas" hidden></div>
+</section>
+
+<section id="kanban" class="tab">
+  <div class="pg-h"><h2>Kanban</h2></div>
+  <div class="busca"><div class="busca-t">Filtros</div>
+  <div class="filtros">
+    <label style="grid-column:span 2">Buscar no título ou descrição<input id="kbBusca" oninput="clearTimeout(KB.t);KB.t=setTimeout(carregarKb,350)"></label>
+    <label>Tag<select id="kbTag" onchange="carregarKb()"><option value="">Todas</option></select></label>
+    <label>Responsável<select id="kbResp" onchange="carregarKb()"><option value="">Todos</option></select></label>
+    <label style="display:flex;align-items:center;gap:6px;align-self:end"><input id="kbAtr" type="checkbox" style="width:auto;margin:0" onchange="carregarKb()"> Só atrasados</label>
+    <div class="acoes-busca"><button class="btn" onclick="kbCard()">+ Card</button> <button class="btn sec" onclick="kbColunas()">Configurar colunas</button> <button class="btn sec" onclick="$('kbBusca').value=$('kbTag').value=$('kbResp').value='';$('kbAtr').checked=false;carregarKb()">Limpar</button></div>
+  </div></div>
+  <div id="kbAviso"></div>
+  <div id="kbQuadro" class="fx-board"></div>
+</section>
+
+<dialog id="dlgFx"><form method="dialog" onsubmit="return false">
+  <h3 id="fxT" style="margin:0 0 14px"></h3>
+  <div id="fxC"></div>
+  <div id="fxErr" style="color:#c62828;font-size:12.5px;margin:6px 0;min-height:16px"></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button type="button" class="btn sec" id="fxEx" style="margin-right:auto;color:#c62828" hidden>Excluir</button><button type="button" class="btn sec" onclick="$('dlgFx').close()">Cancelar</button><button type="button" class="btn" id="fxOk">Salvar</button></div>
+</form></dialog>
 
 <section id="Contas a receber" class="tab">
   <div class="pg-h"><h2>Contas a receber</h2></div>
@@ -1221,10 +1437,25 @@ function renderCal(){
   (PROMO_MES[m+1]?`<div class="cal-mes">🛍️ <b>Mês todo:</b> ${esc(PROMO_MES[m+1])}</div>`:"")+
   (doMes.length?doMes.map(lin).join(""):`<div style="color:var(--muted)">Nenhum feriado ou data promocional neste mês.</div>`);
 }
+const FN_COR={orcamentos:"#1f7fc4",pedidos:"#0c2550",notas:"#7b3fd6",boletos:"#ef6c00",faturas:"#1a5fa8",quitadas:"#16a36a",atrasados:"#e53935"};
+function renderFunil(){
+ const F=FUN.d, el=$("funil"), av=$("funilAviso");
+ av.innerHTML=!apiKey()?`<div class="api-aviso">🔌 Esta tela funciona só com a API. Configure a chave. <button class="btn" onclick="abrirApi()">Configurar</button></div>`:FUN.erro?`<div class="api-aviso erro">✖ Não foi possível ler o funil: ${esc(FUN.erro)}. <button class="btn sec" onclick="funilLer(true)">Tentar de novo</button></div>`:FUN.lendo&&!FUN.lido?`<div class="api-aviso">⏳ Buscando o funil…</div>`:F?`<div class="api-aviso ok">${esc(F.dataInicial||"")} a ${esc(F.dataFinal||"")}${F.faturamento?` · faturamento ${esc(F.faturamento.totalTexto||brl(F.faturamento.totalValor))} · ${+F.faturamento.totalNotas||0} nota(s)`:""} <button class="btn sec" onclick="funilLer(true)">↻ Atualizar</button></div>`:"";
+ if(!F||!Array.isArray(F.etapas)){ el.innerHTML=""; return }
+ const max=Math.max(1,...F.etapas.map(e=>+e.total||0));
+ el.innerHTML=F.etapas.map(e=>{
+  const st=Object.entries(e.porStatus||{}).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,n])=>`<div><span>${esc(k)}</span><b>${n}</b></div>`).join("");
+  const conv=e.conversao==null?"":`${String(e.conversao).replace(".",",")}% da etapa anterior`;
+  const w=Math.round(((+e.total||0)/max)*100);
+  return `<div class="fn${e.id==="atrasados"?" atr":""}" style="--c:${FN_COR[e.id]||"#1f7fc4"}"><div class="n">${esc(e.nome)}</div><b>${(+e.total||0).toLocaleString("pt-BR")}</b><div class="v">${esc(e.totalTexto||brl(e.totalValor))}</div>${conv?`<div class="c">${conv}</div>`:""}<div class="bar"><i style="width:${w}%"></i></div>${st?`<div class="st">${st}</div>`:""}</div>`;
+ }).join("");
+}
 function renderDash(){
  renderCal();
  const d=new Date(); $("mesAno").textContent=String(d.getMonth()+1).padStart(2,"0")+"/"+d.getFullYear();
  if($("dashboard").classList.contains("on")&&!DSH.erro) dashLer();
+ if($("dashboard").classList.contains("on")&&!FUN.erro) funilLer();
+ renderFunil();
  const D=DSH.d; $("fatValor").textContent=D?brl(D.faturamento):"R$ —";
  $("fatNota").innerHTML=!apiKey()?"Configure a chave da API para ver os valores":DSH.erro?`✖ Não foi possível ler: ${esc(DSH.erro)} <button class="btn sec" onclick="DSH.erro='';DSH.lido=0;dashLer()">Tentar de novo</button>`:D?`De ${esc(D.dataInicial||"")} a ${esc(D.dataFinal||"")}${D.totalNotas!=null?` · ${+D.totalNotas} nota(s)`:""}`:"⏳ Buscando…";
  const med=["🥇","🥈","🥉"];
@@ -1660,7 +1891,7 @@ const CK_ET={sem_itens:["novo","Sem itens"],aguardando_compra:["compra","Aguarda
 const CK_CAMPO={3:"nfEmitida",4:"boletoEmitido",5:"enviado",6:"recebido"}; // círculos 3 a 6; os dois primeiros saem dos itens
 const CKP={ped:new Map(),ordem:[],total:null,porEtapa:{},vend:new Set(),pos:0,fim:false,lendo:false,lido:0,erro:"",portal:null,vez:0,msg:new Map(),salvando:new Map(),busca:0,toque:false,deve:false};
 const apiPatch=(path,corpo)=>apiGravar("PATCH",path,corpo);
-const API_GRAVA={PATCH:/^\/(pos-venda\/checklist|admin\/usuarios)\/\d+$/,PUT:/^\/pedidos\/\d+\/custos$/,POST:/^\/admin\/usuarios$/}; // únicas rotas em que o portal grava
+const API_GRAVA={PATCH:/^\/(pos-venda\/checklist|admin\/usuarios|capital\/itens|cartoes\/lancamentos|cartoes|leads|kanban\/cards|kanban\/colunas)\/\d+$/,PUT:/^\/(pedidos\/\d+\/custos|cartoes\/faturas)$/,POST:/^\/(admin\/usuarios|capital|capital\/\d{4}-\d{2}\/copiar|cartoes|cartoes\/lancamentos|leads|leads\/importar|kanban\/cards|kanban\/colunas)$/,DELETE:/^\/(capital\/itens|cartoes\/lancamentos|leads|kanban\/cards|kanban\/colunas)\/\d+$/}; // únicas rotas em que o portal grava
 async function apiGravar(metodo,path,corpo){
  if(!API_GRAVA[metodo]||!API_GRAVA[metodo].test(path)) throw new Error("gravação DESLIGADA para esta rota");
  const key=apiKey(); if(!key) throw new Error("a chave da API não foi configurada");
@@ -1934,7 +2165,7 @@ async function ceGravar(x){
 }
 // ===== Telas que mostram etapas: também só pela API =====
 // "O que está parado" e o sino leem todos os pedidos de /pos-venda/checklist; o Dashboard lê /dashboard/resumo.
-const CKT={ids:[],lido:0,lendo:false,erro:""}, DSH={d:null,lendo:false,lido:0,erro:""};
+const CKT={ids:[],lido:0,lendo:false,erro:""}, DSH={d:null,lendo:false,lido:0,erro:""}, FUN={d:null,lendo:false,lido:0,erro:""};
 async function ckTudo(forcar){
  if(!apiKey()||CKT.lendo||(!forcar&&Date.now()-CKT.lido<60e3)) return;
  CKT.lendo=true; CKT.erro=""; renderPainel();
@@ -1969,6 +2200,15 @@ async function dashLer(){
  if(!apiKey()||DSH.lendo||Date.now()-DSH.lido<60e3) return; DSH.lendo=true; DSH.erro="";
  try{const r=await apiGet("/dashboard/resumo"); if(!r||!Array.isArray(r.ranking)) throw new Error("a API respondeu em um formato inesperado"); DSH.d=r; DSH.lido=Date.now()}catch(e){DSH.erro=e.message}
  DSH.lendo=false; renderDash();
+}
+async function funilLer(forcar){
+ if(!apiKey()||FUN.lendo||(!forcar&&Date.now()-FUN.lido<60e3)) return; FUN.lendo=true; FUN.erro=""; renderFunil();
+ try{
+  const p={}; if($("fnDe").value) p.data_inicial=isoBR($("fnDe").value); if($("fnAte").value) p.data_final=isoBR($("fnAte").value);
+  const r=await apiGet("/db/dashboard/funil",p); if(!r||!Array.isArray(r.etapas)) throw new Error("a API respondeu em um formato inesperado");
+  FUN.d=r; FUN.lido=Date.now();
+ }catch(e){FUN.erro=e.message}
+ FUN.lendo=false; renderFunil();
 }
 // ===== Contas a receber (GET /faturas e /faturas/{id}) =====
 const ST_FAT={"Aberta":"#1f7fc4","Próxima ao vencimento":"#ef6c00","Vencida":"#e53935","Quitada":"#16a36a","Estornada":"#5b6577","Falta arquivo":"#8e24aa"};
@@ -2636,9 +2876,9 @@ const vendMatch=n=>String(n||"").trim();
 const vendIgual=(a,b)=>{const x=vendMatch(a).toLowerCase(), y=vendMatch(b).toLowerCase(); return x===y||(!!x&&x.split(/\s+/)[0]===y.split(/\s+/)[0])};
 // Rotas ligadas. Para ligar outra tela, inclua a rota dela aqui.
 // /pedidos, /pedidos/{id}, /orcamentos, /notas-fiscais, /clientes e /clientes/{id} leem o Portal do Franqueado ao vivo; /catalog só serve para testar a chave.
-const API_LIBERADAS=new Set(["/catalog","/pedidos","/orcamentos","/notas-fiscais","/clientes","/faturas","/boletos","/logistica","/pos-venda/checklist","/dashboard/resumo","/vendas","/chamados","/transportadoras","/auth/me","/admin/vendedores","/admin/usuarios","/admin/perfis"]);
+const API_LIBERADAS=new Set(["/catalog","/pedidos","/orcamentos","/notas-fiscais","/clientes","/faturas","/boletos","/logistica","/pos-venda/checklist","/dashboard/resumo","/vendas","/transacoes","/transacoes/categorias","/transacoes/custos","/capital","/cartoes","/cartoes/resumo","/cartoes/meses","/cartoes/lancamentos","/leads","/leads/resumo","/kanban","/chamados","/transportadoras","/auth/me","/admin/vendedores","/admin/usuarios","/admin/perfis","/db/faturamento/meses","/db/dashboard/funil","/db/dashboard/meses"]);
 async function apiGet(path,params={},key=apiKey(),base=apiBase(),fonte=FONTE){
- if(!API_LIBERADAS.has(path)&&!/^\/(pedidos|clientes|faturas|logistica|transportadoras|pos-venda\/checklist)\/\d+$/.test(path)&&!/^\/pedidos\/\d+\/custos$/.test(path)) throw new Error("conexão DESLIGADA para esta consulta");
+ if(!API_LIBERADAS.has(path)&&!/^\/(pedidos|clientes|faturas|logistica|transportadoras|pos-venda\/checklist)\/\d+$/.test(path)&&!/^\/pedidos\/\d+\/custos$/.test(path)&&!/^\/capital\/\d{4}-\d{2}$/.test(path)) throw new Error("conexão DESLIGADA para esta consulta");
  if(!key) throw new Error("a chave da API não foi configurada");
  const rota=rotaFonte(path,fonte), q=new URLSearchParams(params).toString();
  let r; try{ r=await fetch(base+rota+(q?"?"+q:""),{headers:{"X-API-Key":key,"Accept":"application/json"}}) }
@@ -2764,6 +3004,297 @@ function render(){
 }
 
 
+// ===== Transações: extrato bancário (Inter) de GET /transacoes, com categoria e pedidos vinculados =====
+// Antes: o extrato só existia em CSV (extratos/inter). Para voltar: tirar o botão do menu, #transacoes, este bloco e "/transacoes" de API_LIBERADAS.
+const TX={dados:null,erro:"",lendo:false,vez:0,pag:1,cats:null,t:0};
+const TX_GRUPOS={receita:"Receita",custo_pedido:"Custo do pedido",operacional:"Operacional",financeiro:"Financeiro",transferencia:"Transferência",ajuste:"Ajuste",outros:"Outros"};
+function txAgenda(){clearTimeout(TX.t);TX.t=setTimeout(carregarTx,350)}
+function limparTx(){["txBusca","txCat","txSent","txSit","txIni","txFim"].forEach(id=>$(id).value="");carregarTx()}
+async function txCategorias(){
+ if(TX.cats) return; const r=await apiFornetech("/transacoes/categorias"); TX.cats=Array.isArray(r&&r.categorias)?r.categorias:[];
+ $("txCat").innerHTML='<option value="">Todas</option>'+TX.cats.map(c=>`<option value="${+c.id}">${esc(c.nome)}</option>`).join("")}
+async function carregarTx(pag){
+ TX.pag=typeof pag==="number"?pag:1;
+ if(!apiKey()){TX.dados=null;return renderTx()}
+ const vez=++TX.vez; TX.lendo=true;TX.erro="";renderTx();
+ const p={limite:100,pagina:TX.pag}, ini=$("txIni").value, fim=$("txFim").value, sit=$("txSit").value;
+ if(dataOk(ini)) p.data_inicial=ini; if(dataOk(fim)) p.data_final=fim;
+ if($("txBusca").value.trim()) p.busca=$("txBusca").value.trim();
+ if($("txCat").value) p.categoria=$("txCat").value; if($("txSent").value) p.sentido=$("txSent").value;
+ if(sit==="sem_categoria") p.sem_categoria="1"; if(sit==="sem_pedido") p.sem_pedido="1";
+ try{await txCategorias(); const r=await apiFornetech("/transacoes",p); if(!r||!Array.isArray(r.transacoes)) throw new Error("a API respondeu em um formato inesperado"); if(vez===TX.vez) TX.dados=r}
+ catch(e){if(vez===TX.vez) TX.erro=e.message}
+ if(vez===TX.vez){TX.lendo=false;renderTx()}
+}
+function renderTx(){
+ if(!$("transacoes").classList.contains("on")) return;
+ const d=TX.dados, tem=!!d, cor=v=>v<0?" neg":v>0?" pos":"";
+ let av="";
+ if(!apiKey()) av='<div class="api-aviso">🔌 Para listar as transações, configure a chave. <button class="btn" onclick="abrirApi()">Configurar</button></div>';
+ else if(TX.erro) av=`<div class="api-aviso erro">✖ Não foi possível buscar as transações: ${esc(TX.erro)}. <button class="btn sec" onclick="carregarTx(TX.pag)">Tentar de novo</button> <button class="btn sec" onclick="abrirApi()">Conexão</button></div>`;
+ else if(TX.lendo) av='<div class="api-aviso">⏳ Buscando transações no banco da Fornetech…</div>';
+ else if(d) av=`<div class="api-aviso ok">${d.totalRegistros.toLocaleString("pt-BR")} transação(ões) · <button class="btn sec" onclick="carregarTx(TX.pag)">↻ Atualizar</button></div>`;
+ $("txAviso").innerHTML=av;
+ $("txQtd").textContent=tem?d.totalRegistros.toLocaleString("pt-BR"):"—";
+ $("txEnt").textContent=tem?dinV(d.totalEntradas):"—"; $("txSai").textContent=tem?dinV(d.totalSaidas):"—"; $("txSaldo").textContent=tem?dinV(d.saldoPeriodo):"—";
+ const L=tem?d.transacoes:[];
+ $("listaTx").innerHTML=L.length?L.map(t=>{
+  const c=t.categoria, ped=t.pedidos.map(p=>`<button type="button" class="lk" onclick="abrirPedApi(${p.pedidoId})" title="Abrir o pedido">${p.pedidoId}</button>`).join(" ");
+  const sem=t.semPedido?'<span class="ve-sc" title="Categoria de pedido, sem pedido vinculado">Sem pedido</span>':"";
+  return `<tr><td>${fmtD(t.data)}</td><td title="${esc(t.descricao)}" style="max-width:460px;overflow:hidden;text-overflow:ellipsis">${esc(t.descricao)}</td><td>${c?esc(c.nome):'<span class="ve-sc">Sem categoria</span>'}</td><td>${c?esc(TX_GRUPOS[c.grupo]||c.grupo):"—"}</td><td class="n nfv${cor(t.valor)}">${dinV(t.valor)}</td><td class="n">${dinV(t.saldo)}</td><td>${ped||sem||"—"}</td><td>${esc(t.conta||"")}</td></tr>`}).join("")
+  :`<tr><td colspan="8" class="vz-l">${TX.lendo?"Carregando…":tem?"Nenhuma transação com esses filtros.":"—"}</td></tr>`;
+ const pg=$("pagTx"), n=tem?d.totalPaginas:1;
+ pg.hidden=n<=1; if(n>1) pg.innerHTML=`<span>Página ${d.pagina} de ${n}</span><span class="nums"><button class="btn sec" ${d.pagina<=1?"disabled":""} onclick="carregarTx(${d.pagina-1})">← Anterior</button><button class="btn sec" ${d.pagina>=n?"disabled":""} onclick="carregarTx(${d.pagina+1})">Próxima →</button></span>`;
+}
+// ===== Capital, Cartões, Dashboard financeiro, Leads e Kanban (módulos próprios da Fornetech no banco) =====
+// Antes: balanço, cartões e leads viviam em planilhas e o kanban não existia. Para voltar: tirar os botões do menu, as seções
+// #capital #cartoes #dashFin #leads #kanban, o #dlgFx, o CSS "fx-" e este bloco; remover as rotas de API_LIBERADAS / API_GRAVA.
+const FX_MESES=["jan.","fev.","mar.","abr.","mai.","jun.","jul.","ago.","set.","out.","nov.","dez."];
+const fxM=m=>m?FX_MESES[+m.slice(5,7)-1]+"/"+m.slice(2,4):"";
+const fxB=v=>v==null?"—":brl(+v);
+const fxCor=v=>v==null||v===0?"":v<0?" neg":" pos";
+function fxAviso(id,{erro,lendo,sem,ok}){
+ $(id).innerHTML=!apiKey()?'<div class="api-aviso">🔌 Configure a chave da API para ver estes dados. <button class="btn" onclick="abrirApi()">Configurar</button></div>'
+  :erro?`<div class="api-aviso erro">✖ ${esc(erro)}</div>`:lendo?'<div class="api-aviso">⏳ Carregando…</div>':ok?`<div class="api-aviso ok">${ok}</div>`:"";}
+async function fxGravar(m,p,c){try{return await apiGravar(m,p,c)}catch(e){$("fxErr").textContent=e.message;throw e}}
+// formulário genérico. campos: [chave, rótulo, tipo(t texto|n número|d data|m mês|s lista|a texto longo|c caixa), valor, opções [[valor,rótulo]]]
+function fxForm(titulo,campos,salvar,excluir){
+ $("fxT").textContent=titulo; $("fxErr").textContent="";
+ $("fxC").innerHTML=campos.map(([k,rot,tp,v,op])=>{
+  const val=esc(v==null?"":v), a=`data-k="${k}"`;
+  if(tp==="s") return `<label>${esc(rot)}<select ${a}>${op.map(([x,l])=>`<option value="${esc(x)}"${String(x)===String(v)?" selected":""}>${esc(l)}</option>`).join("")}</select></label>`;
+  if(tp==="a") return `<label>${esc(rot)}<textarea ${a}>${val}</textarea></label>`;
+  if(tp==="c") return `<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" ${a}${v?" checked":""} style="width:auto;margin:0"> ${esc(rot)}</label>`;
+  return `<label>${esc(rot)}<input ${a} type="${tp==="n"?"text":tp==="d"?"date":tp==="m"?"month":"text"}" value="${val}"${tp==="n"?' inputmode="decimal"':""}></label>`}).join("");
+ $("fxOk").onclick=async()=>{const o={}; $("fxC").querySelectorAll("[data-k]").forEach(e=>o[e.dataset.k]=e.type==="checkbox"?e.checked:e.value);
+  $("fxOk").disabled=true; try{await salvar(o); $("dlgFx").close()}catch(e){$("fxErr").textContent=$("fxErr").textContent||e.message} finally{$("fxOk").disabled=false}};
+ $("fxEx").hidden=!excluir; $("fxEx").onclick=async()=>{if(!confirm("Excluir? Isso não pode ser desfeito.")) return; try{await excluir(); $("dlgFx").close()}catch(e){$("fxErr").textContent=e.message}};
+ $("dlgFx").showModal()}
+// barras: grupos [{rot, v:[{n,cor,t}]}] — valores negativos aparecem em vermelho
+const fxK=v=>{if(v==null) return "—"; const n=+v,a=Math.abs(n); const s=a>=1e6?(a/1e6).toLocaleString("pt-BR",{maximumFractionDigits:1})+" mi":a>=1000?(a/1000).toLocaleString("pt-BR",{maximumFractionDigits:0})+" mil":a.toLocaleString("pt-BR",{maximumFractionDigits:0}); return (n<0?"−":"")+s};
+function fxBarras(grupos,leg,valores,fmt){
+ const mx=Math.max(1,...grupos.flatMap(g=>g.v.map(x=>Math.abs(x.n||0)))), f=fmt||fxB;
+ return (leg?`<div class="fx-leg">${leg.map(([c,t])=>`<span><i style="background:${c}"></i>${esc(t)}</span>`).join("")}</div>`:"")+'<div class="fx-bars">'+grupos.map(g=>`<div class="fx-g">${valores?`<b class="vl${(g.v[0]&&g.v[0].n)<0?" neg":""}" title="${f(g.v[0]&&g.v[0].n)}">${fxK(g.v[0]&&g.v[0].n)}</b>`:""}<div class="bs">${g.v.map(x=>`<i style="height:${Math.max(2,Math.abs(x.n||0)/mx*100)}%;background:${x.n<0?"#c62828":x.cor}" title="${esc(x.t)}: ${f(x.n)}"></i>`).join("")}</div><small>${esc(g.rot)}</small></div>`).join("")+'</div>'}
+const fxNum=v=>v===""||v==null?null:v;
+
+// ---------- Capital ----------
+const CAP={serie:[],mes:"",dados:null,erro:"",lendo:false};
+async function carregarCap(mes){
+ if(!apiKey()) return renderCap();
+ CAP.lendo=true;CAP.erro="";renderCap();
+ try{const s=await apiFornetech("/capital"); CAP.serie=s.meses||[];
+  CAP.mes=mes||CAP.mes||(CAP.serie.length?CAP.serie[CAP.serie.length-1].mes:hoje().slice(0,7));
+  CAP.dados=await apiFornetech("/capital/"+CAP.mes)}catch(e){CAP.erro=e.message}
+ CAP.lendo=false;renderCap()}
+function renderCap(){
+ if(!$("capital").classList.contains("on")) return;
+ const d=CAP.dados, ms=[...new Set([...CAP.serie.map(x=>x.mes),CAP.mes].filter(Boolean))].sort();
+ $("capMes").innerHTML=ms.map(m=>`<option value="${m}"${m===CAP.mes?" selected":""}>${fxM(m)}</option>`).join("");
+ fxAviso("capAviso",{erro:CAP.erro,lendo:CAP.lendo,ok:d&&!d.ativosItens.length&&!d.passivosItens.length?"Mês sem itens. Use + Ativo, + Passivo ou “Novo mês a partir do anterior”.":""});
+ $("capAt").textContent=d?fxB(d.ativos):"—"; $("capPa").textContent=d?fxB(d.passivos):"—"; $("capCa").textContent=d?fxB(d.capital):"—"; $("capRe").textContent=d?fxB(d.capitalResgatavel):"—";
+ const lin=(i,at)=>`<tr><td>${esc(i.categoria)}</td><td title="${esc(i.observacao||"")}">${esc(i.descricao||"—")}${i.observacao?" ⓘ":""}</td><td class="n">${fxB(i.valor)}</td>${at?`<td class="n">${fxB(i.recuperavel)}</td>`:""}<td><button class="ico" onclick="capEditar(${i.id})">Editar</button></td></tr>`;
+ $("capAtivos").innerHTML=d&&d.ativosItens.length?d.ativosItens.map(i=>lin(i,1)).join("")+`<tr><td colspan="2"><b>Total</b></td><td class="n"><b>${fxB(d.ativos)}</b></td><td class="n"><b>${fxB(d.recuperavel)}</b></td><td></td></tr>`:'<tr><td colspan="5" class="vz-l">—</td></tr>';
+ $("capPassivos").innerHTML=d&&d.passivosItens.length?d.passivosItens.map(i=>lin(i,0)).join("")+`<tr><td colspan="2"><b>Total</b></td><td class="n"><b>${fxB(d.passivos)}</b></td><td></td></tr>`:'<tr><td colspan="4" class="vz-l">—</td></tr>';
+ $("capGraf").innerHTML=fxBarras(CAP.serie.map(x=>({rot:fxM(x.mes),v:[{n:x.capital,cor:"#1f7fc4",t:"Capital"},{n:x.capitalResgatavel,cor:"#16a36a",t:"Resgatável"}]})),[["#1f7fc4","Capital (ativos − passivos)"],["#16a36a","Capital resgatável"]]);
+}
+function capItem(i,lado){
+ fxForm(i?"Editar item":`Novo ${lado}`,[["categoria","Categoria","t",i&&i.categoria],["descricao","Descrição","t",i&&i.descricao],["valor","Valor (R$)","n",i&&i.valor],
+  ...(lado==="ativo"?[["recuperavel","Recuperável (R$): quanto dá para resgatar; vazio = o valor todo","n",i&&i.recuperavel]]:[]),["observacao","Observação","a",i&&i.observacao]],
+  async o=>{const c={categoria:o.categoria,descricao:o.descricao,valor:o.valor,observacao:o.observacao}; if(lado==="ativo") c.recuperavel=fxNum(o.recuperavel);
+   if(i) await fxGravar("PATCH","/capital/itens/"+i.id,c); else await fxGravar("POST","/capital",{...c,mes:CAP.mes,lado}); carregarCap()},
+  i?async()=>{await apiGravar("DELETE","/capital/itens/"+i.id); carregarCap()}:null)}
+const capNovo=lado=>capItem(null,lado);
+function capEditar(id){const i=[...CAP.dados.ativosItens,...CAP.dados.passivosItens].find(x=>x.id===id); if(i) capItem(i,i.lado)}
+function capCopiar(){
+ const ant=CAP.serie.map(x=>x.mes).filter(m=>m<CAP.mes).pop();
+ fxForm("Copiar itens para "+fxM(CAP.mes),[["de","Copiar do mês","m",ant||""]],async o=>{await fxGravar("POST",`/capital/${CAP.mes}/copiar`,{de:o.de}); carregarCap()})}
+
+// ---------- Cartões ----------
+const CAR={resumo:null,lanc:null,cartoes:[],meses:[],mes:"",erro:"",lendo:false,t:0,pag:1};
+async function carregarCar(pag){
+ CAR.pag=typeof pag==="number"?pag:1;
+ if(!apiKey()) return renderCar();
+ CAR.lendo=true;CAR.erro="";CAR.mes=$("carMes").value||CAR.mes||hoje().slice(0,7);renderCar();
+ try{const [ms,cs]=await Promise.all([apiFornetech("/cartoes/meses"),apiFornetech("/cartoes")]); CAR.meses=ms.meses||[]; CAR.cartoes=cs.cartoes||[];
+  if(!$("carMes").value&&CAR.meses.length&&!CAR.meses.some(x=>x.mes===CAR.mes)) CAR.mes=CAR.meses[CAR.meses.length-1].mes;
+  const p={mes:CAR.mes,limite:100,pagina:CAR.pag}; if($("carCartao").value) p.cartao=$("carCartao").value; if($("carConf").value) p.conferido=$("carConf").value; if($("carBusca").value.trim()) p.busca=$("carBusca").value.trim();
+  [CAR.resumo,CAR.lanc]=await Promise.all([apiFornetech("/cartoes/resumo",{mes:CAR.mes}),apiFornetech("/cartoes/lancamentos",p)])}catch(e){CAR.erro=e.message}
+ CAR.lendo=false;renderCar()}
+function renderCar(){
+ if(!$("cartoes").classList.contains("on")) return;
+ const r=CAR.resumo, ms=[...new Set([...CAR.meses.map(x=>x.mes),CAR.mes].filter(Boolean))].sort();
+ $("carMes").innerHTML=ms.map(m=>`<option value="${m}"${m===CAR.mes?" selected":""}>${fxM(m)}</option>`).join("");
+ const sel=$("carCartao").value; $("carCartao").innerHTML='<option value="">Todos</option>'+CAR.cartoes.map(c=>`<option value="${c.id}"${String(c.id)===sel?" selected":""}>${esc(c.nome)}</option>`).join("");
+ fxAviso("carAviso",{erro:CAR.erro,lendo:CAR.lendo});
+ $("carUt").textContent=r?fxB(r.totalUtilizado):"—"; $("carLi").textContent=r?fxB(r.totalLimite):"—"; $("carDi").textContent=r?fxB(r.totalDisponivel):"—"; $("carCo").textContent=r?fxB(r.totalAConferir):"—";
+ $("carCards").innerHTML=r?r.cartoes.map(c=>{const pc=c.limiteTotal?Math.min(100,Math.max(0,c.utilizado/c.limiteTotal*100)):0;
+  return `<div class="fx-cd${String(c.id)===$("carCartao").value?" on":""}" onclick="$('carCartao').value=${c.id};carregarCar()" title="Filtrar por este cartão"><b>${esc(c.nome)}</b>
+   <div class="fx-bar"><i class="${pc>=100?"alto":""}" style="width:${pc}%"></i></div><b>${fxB(c.utilizado)}</b> <small style="display:inline">de ${fxB(c.limiteTotal)}</small>
+   <small>Disponível ${fxB(c.disponivel)} · ${c.vencimento?"vence "+fmtD(c.vencimento):"sem vencimento"} · ${c.lancamentos} lançamento(s)</small>
+   <small><button class="ico" onclick="event.stopPropagation();carFatura(${c.id})">Vencimento e limite</button></small></div>`}).join(""):"";
+ const L=CAR.lanc?CAR.lanc.lancamentos:[];
+ $("carLanc").innerHTML=L.length?L.map(l=>`<tr><td>${fmtD(l.data)||"—"}</td><td>${esc(l.cartao||"")}</td><td>${esc(l.pedido||"—")}</td><td title="${esc(l.produto||"")}" style="max-width:420px;overflow:hidden;text-overflow:ellipsis">${esc(l.produto||"—")}</td><td class="n nfv${fxCor(l.valor)}">${fxB(l.valor)}</td><td><input type="checkbox" ${l.conferido?"checked":""} onchange="carConf(${l.id},this.checked)" title="Marcar como conferido com a fatura"></td><td><button class="ico" onclick="carEditar(${l.id})">Editar</button></td></tr>`).join("")
+  :`<tr><td colspan="7" class="vz-l">${CAR.lendo?"Carregando…":"Nenhum lançamento neste filtro."}</td></tr>`;
+ const t=CAR.lanc?CAR.lanc.totalPaginas:1; $("pagCar").hidden=t<=1; if(t>1) $("pagCar").innerHTML=`<span>Página ${CAR.lanc.pagina} de ${t}</span><span class="nums"><button class="btn sec" ${CAR.lanc.pagina<=1?"disabled":""} onclick="carregarCar(${CAR.lanc.pagina-1})">← Anterior</button><button class="btn sec" ${CAR.lanc.pagina>=t?"disabled":""} onclick="carregarCar(${CAR.lanc.pagina+1})">Próxima →</button></span>`;
+ $("carGraf").innerHTML=fxBarras(CAR.meses.map(x=>({rot:fxM(x.mes),v:[{n:x.total,cor:"#ef6c00",t:"Gasto"}]})));
+}
+async function carConf(id,v){try{await apiGravar("PATCH","/cartoes/lancamentos/"+id,{conferido:v}); const r=await apiFornetech("/cartoes/resumo",{mes:CAR.mes}); CAR.resumo=r; renderCar()}catch(e){alert(e.message); carregarCar(CAR.pag)}}
+const carOpc=()=>CAR.cartoes.filter(c=>c.ativo).map(c=>[c.id,c.nome]);
+function carLanc(l){
+ fxForm(l?"Editar lançamento":"Novo lançamento",[["cartaoId","Cartão","s",l?l.cartaoId:$("carCartao").value||(carOpc()[0]||[])[0],carOpc()],["data","Data","d",l&&l.data||hoje()],["pedido","Pedido","t",l&&l.pedido],["produto","Produto","a",l&&l.produto],["valor","Valor (R$; negativo = reembolso)","n",l&&l.valor],["mes","Mês da fatura","m",l?l.mes:CAR.mes],["conferido","Conferido com a fatura","c",l&&l.conferido]],
+  async o=>{const c={cartaoId:+o.cartaoId,data:o.data||null,pedido:o.pedido,produto:o.produto,valor:o.valor,mes:o.mes,conferido:o.conferido};
+   if(l) await fxGravar("PATCH","/cartoes/lancamentos/"+l.id,c); else await fxGravar("POST","/cartoes/lancamentos",c); carregarCar(CAR.pag)},
+  l?async()=>{await apiGravar("DELETE","/cartoes/lancamentos/"+l.id); carregarCar(CAR.pag)}:null)}
+const carNovo=()=>carLanc(null);
+const carEditar=id=>{const l=CAR.lanc.lancamentos.find(x=>x.id===id); if(l) carLanc(l)};
+function carNovoCartao(){fxForm("Novo cartão",[["nome","Nome (ex.: 6509 (LAERCIO))","t",""],["titular","Titular","t",""],["limiteTotal","Limite total (R$)","n",""]],async o=>{await fxGravar("POST","/cartoes",{nome:o.nome,titular:o.titular,limiteTotal:fxNum(o.limiteTotal)}); CAR.cartoes=[]; carregarCar()})}
+function carFatura(id){const c=CAR.resumo.cartoes.find(x=>x.id===id);
+ fxForm(`${c.nome} — ${fxM(CAR.mes)}`,[["vencimento","Vencimento","d",c.vencimento],["limiteTotal","Limite total neste mês (R$)","n",c.limiteTotal]],async o=>{await fxGravar("PUT","/cartoes/faturas",{cartaoId:id,mes:CAR.mes,vencimento:o.vencimento||null,limiteTotal:fxNum(o.limiteTotal)}); carregarCar(CAR.pag)})}
+
+// ---------- Dashboard financeiro ----------
+const DF={custos:null,fat:null,funil:null,meses:null,cap:[],car:[],resumoCar:null,erro:"",lendo:false};
+const DF_FN={orcamentos:"#1f7fc4",pedidos:"#0c2550",notas:"#7b3fd6",boletos:"#ef6c00",faturas:"#1a5fa8",quitadas:"#16a36a",atrasados:"#e53935"};
+function fxFunil(etapas){
+ const mx=Math.max(1,...etapas.map(e=>+e.total||0));
+ return etapas.map(e=>{
+  const n=+e.total||0, w=Math.max(2,n/mx*100), cor=DF_FN[e.id]||"#1f7fc4";
+  return `<div class="fn-g" title="${esc(e.nome)}: ${n.toLocaleString("pt-BR")} · ${esc(e.totalTexto||fxB(e.totalValor))}"><span class="fn-n">${esc(e.nome)}</span><div class="fn-b"><i style="width:${w}%;background:${cor}"></i></div><b>${n.toLocaleString("pt-BR")}</b><small>${esc(e.totalTexto||fxB(e.totalValor))}</small></div>`;
+ }).join("");
+}
+async function carregarDf(){
+ if(!apiKey()) return renderDf();
+ DF.lendo=true;DF.erro="";renderDf();
+ const p={}; if(dataOk($("dfIni").value)) p.data_inicial=$("dfIni").value; if(dataOk($("dfFim").value)) p.data_final=$("dfFim").value;
+ const pf={}; if(p.data_inicial) pf.data_inicial=isoBR(p.data_inicial); if(p.data_final) pf.data_final=isoBR(p.data_final);
+ try{const [c,fat,funil,meses,cap,car]=await Promise.all([apiFornetech("/transacoes/custos",p),apiGet("/db/faturamento/meses",pf),apiGet("/db/dashboard/funil",pf),apiGet("/db/dashboard/meses",pf),apiFornetech("/capital"),apiFornetech("/cartoes/meses")]);
+  DF.custos=c; DF.fat=fat; DF.funil=funil; DF.meses=meses; DF.cap=cap.meses||[]; DF.car=car.meses||[];
+  DF.resumoCar=await apiFornetech("/cartoes/resumo",{mes:hoje().slice(0,7)})}catch(e){DF.erro=e.message}
+ DF.lendo=false;renderDf()}
+function renderDf(){
+ if(!$("dashFin").classList.contains("on")) return;
+ const c=DF.custos, fat=DF.fat, cap=DF.cap[DF.cap.length-1], fm=fat&&fat.meses||[], fn=DF.funil&&DF.funil.etapas||[];
+ const cx=c&&c.porMes||[], dm=DF.meses&&DF.meses.meses||[];
+ const mesesTudo=[...new Set([...dm.map(x=>x.mes),...cx.map(x=>x.mes),...fm.map(x=>x.mes)])].sort();
+ const linhaMes=m=>{const d=dm.find(x=>x.mes===m)||{}, k=cx.find(x=>x.mes===m)||{}, f=fm.find(x=>x.mes===m)||{};
+  return {mes:m,orcamentos:+d.orcamentos||0,pedidos:+d.pedidos||0,faturamento:f.total??d.faturamento??0,entradas:+k.entradas||0,saidas:+k.saidas||0,pedidosValor:+d.pedidosValor||0}};
+ const tudo=mesesTudo.map(linhaMes);
+ fxAviso("dfAviso",{erro:DF.erro,lendo:DF.lendo,ok:c&&c.semCategoria.lancamentos?`⚠ ${c.semCategoria.lancamentos} transação(ões) sem categoria (${fxB(c.semCategoria.valor)}) ficam fora dos números. Categorize em Transações.`:""});
+ $("dfRec").textContent=c?fxB(c.receitas):"—"; $("dfFix").textContent=c?fxB(c.custosFixos):"—"; $("dfVar").textContent=c?fxB(c.custosVariaveis):"—"; $("dfRes").textContent=c?fxB(c.resultadoOperacional):"—";
+ $("dfCap").textContent=cap?fxB(cap.capital):"—"; $("dfCapR").textContent=cap?fxB(cap.capitalResgatavel):"—"; $("dfCar").textContent=DF.resumoCar?fxB(DF.resumoCar.totalUtilizado):"—";
+ $("dfFat").textContent=fat?fxB(fat.totalValor):"—";
+ $("dfTudo").innerHTML=tudo.length?fxBarras(tudo.map(m=>({rot:fxM(m.mes),v:[
+  {n:m.faturamento,cor:"#5b3fc4",t:"Faturamento"},
+  {n:m.entradas,cor:"#16a36a",t:"Entradas"},
+  {n:m.saidas,cor:"#c62828",t:"Saídas"},
+  {n:m.pedidosValor,cor:"#0c2550",t:"Pedidos"}
+ ]})),[["#5b3fc4","Faturamento"],["#16a36a","Entradas"],["#c62828","Saídas"],["#0c2550","Pedidos (R$)"]]):"";
+ $("dfTudoQtd").innerHTML=tudo.length?fxBarras(tudo.map(m=>({rot:fxM(m.mes),v:[
+  {n:m.orcamentos,cor:"#1f7fc4",t:"Orçamentos"},
+  {n:m.pedidos,cor:"#0c2550",t:"Pedidos"}
+ ]})),[["#1f7fc4","Orçamentos (qtde)"],["#0c2550","Pedidos (qtde)"]],false,n=>(+n||0).toLocaleString("pt-BR")):"";
+ $("dfTudoTab").innerHTML=tudo.length?tudo.map(m=>`<tr><td>${fxM(m.mes)}</td><td class="n">${m.orcamentos.toLocaleString("pt-BR")}</td><td class="n">${m.pedidos.toLocaleString("pt-BR")}</td><td class="n">${fxB(m.faturamento)}</td><td class="n">${fxB(m.entradas)}</td><td class="n">${fxB(m.saidas)}</td></tr>`).join(""):'<tr><td colspan="6">—</td></tr>';
+ $("dfFunil").innerHTML=fn.length?fxFunil(fn):"";
+ $("dfFatGraf").innerHTML=fm.length?fxBarras(fm.map(m=>({rot:fxM(m.mes),v:[{n:m.total,cor:"#5b3fc4",t:"Faturamento"}]})),[["#5b3fc4","Faturamento"]],true):"";
+ $("dfFatTab").innerHTML=fm.length?fm.map(m=>`<tr><td>${m.mes.slice(0,4)}</td><td>${fxM(m.mes)}</td><td class="n">${m.notas}</td><td class="n">${fxB(m.total)}</td></tr>`).join("")+`<tr><td colspan="2"><b>Total</b></td><td class="n"><b>${fat.totalNotas}</b></td><td class="n"><b>${fxB(fat.totalValor)}</b></td></tr>`:'<tr><td colspan="4">—</td></tr>';
+ $("dfMeses").innerHTML=c?fxBarras(c.porMes.map(m=>({rot:fxM(m.mes),v:[{n:m.receitas,cor:"#16a36a",t:"Receitas"},{n:m.custosFixos,cor:"#ef6c00",t:"Custos fixos"},{n:m.custosVariaveis,cor:"#c62828",t:"Custos variáveis"}]})),[["#16a36a","Receitas"],["#ef6c00","Custos fixos"],["#c62828","Custos variáveis"]]):"";
+ const cats=c?c.porCategoria.filter(x=>x.saidas>0).slice(0,12):[], mx=Math.max(1,...cats.map(x=>x.saidas));
+ $("dfCats").innerHTML=cats.length?cats.map(x=>`<div class="fx-cat"><span title="${esc(x.categoria)}">${esc(x.categoria)}</span><div class="fx-bar"><i style="width:${x.saidas/mx*100}%;background:${x.custo==="fixo"?"#ef6c00":"#1f7fc4"}"></i></div><b>${fxB(x.saidas)}</b></div>`).join("")+'<div class="fx-leg"><span><i style="background:#ef6c00"></i>fixo</span><span><i style="background:#1f7fc4"></i>variável / outros</span></div>':'<small style="color:var(--muted)">Sem saídas categorizadas no período.</small>';
+ const ms=[...new Set([...DF.cap.map(x=>x.mes),...DF.car.map(x=>x.mes)])].sort().filter(m=>DF.cap.some(x=>x.mes===m)||m<=hoje().slice(0,7));
+ $("dfCapGraf").innerHTML=fxBarras(ms.map(m=>({rot:fxM(m),v:[{n:(DF.cap.find(x=>x.mes===m)||{}).capitalResgatavel??null,cor:"#16a36a",t:"Capital resgatável"},{n:(DF.car.find(x=>x.mes===m)||{}).total??null,cor:"#ef6c00",t:"Cartões"}]})),[["#16a36a","Capital resgatável"],["#ef6c00","Gasto em cartões"]]);
+}
+
+// ---------- Leads ----------
+const LD={dados:null,resumo:null,erro:"",lendo:false,t:0,pag:1};
+const LD_ST=[["novo","Novo"],["contatado","Contatado"],["respondeu","Respondeu"],["reuniao","Reunião"],["ganho","Ganho"],["perdido","Perdido"]];
+async function carregarLd(pag){
+ LD.pag=typeof pag==="number"?pag:1;
+ if(!apiKey()) return renderLd();
+ LD.lendo=true;LD.erro="";renderLd();
+ const p={limite:100,pagina:LD.pag}; if($("ldBusca").value.trim()) p.busca=$("ldBusca").value.trim(); if($("ldStatus").value) p.status=$("ldStatus").value; if($("ldTem").value) p.tem=$("ldTem").value; if($("ldConta").value) p.conta=$("ldConta").value;
+ try{[LD.dados,LD.resumo]=await Promise.all([apiFornetech("/leads",p),apiFornetech("/leads/resumo")])}catch(e){LD.erro=e.message}
+ LD.lendo=false;renderLd()}
+function renderLd(){
+ if(!$("leads").classList.contains("on")) return;
+  const d=LD.dados, r=LD.resumo;
+ if(!$("ldStatus").options[1]) $("ldStatus").innerHTML='<option value="">Todos</option>'+LD_ST.map(([v,l])=>`<option value="${v}">${l}</option>`).join("");
+ if(r&&r.porConta){const atual=$("ldConta").value; $("ldConta").innerHTML='<option value="">Todas</option>'+r.porConta.map(c=>`<option value="${esc(c.conta)}"${c.conta===atual?" selected":""}>${esc(c.nome||c.conta)} (${c.conectados})</option>`).join("")}
+ fxAviso("ldAviso",{erro:LD.erro,lendo:LD.lendo,ok:d?`${d.totalRegistros.toLocaleString("pt-BR")} lead(s) neste filtro · <button class="btn sec" onclick="carregarLd(LD.pag)">↻ Atualizar</button>`:""});
+ $("ldQtd").textContent=r?r.total.toLocaleString("pt-BR"):"—"; $("ldEm").textContent=r?(r.porContato||[]).filter(x=>String(x.nome).includes("email")).reduce((s,x)=>s+x.n,0).toLocaleString("pt-BR"):"—"; $("ldTe").textContent=r?(r.porContato||[]).filter(x=>String(x.nome).includes("telefone")).reduce((s,x)=>s+x.n,0).toLocaleString("pt-BR"):"—"; $("ldLi").textContent=r?(r.comLinkedin||0).toLocaleString("pt-BR"):"—"; $("ldMsg").textContent=r?(r.podeMensagem||0).toLocaleString("pt-BR"):"—";
+ const L=d?d.leads:[];
+ $("listaLd").innerHTML=L.length?L.map(l=>`<tr><td>${esc(l.nome||"—")}</td><td>${esc(l.empresa||"—")}</td><td>${esc(l.cargo||"—")}</td><td>${l.telefone?`<a href="https://wa.me/${esc(l.telefone)}" target="_blank" rel="noopener">${esc(l.telefone)}</a>`:"—"}</td><td>${l.email?`<a href="mailto:${esc(l.email)}">${esc(l.email)}</a>`:"—"}</td><td>${l.linkedin?`<a href="${esc(l.linkedin)}" target="_blank" rel="noopener">perfil</a>`:"—"}</td><td>${(l.contas||[]).filter(c=>c.podeMensagem).map(c=>esc(c.nome||c.conta)).join(", ")||"—"}</td><td>${esc(l.origem||"—")}</td><td><select class="st" onchange="ldStatus(${l.id},this.value)">${LD_ST.map(([v,t])=>`<option value="${v}"${v===l.status?" selected":""}>${t}</option>`).join("")}</select></td><td><button class="ico" onclick="ldEditar(${l.id})">Editar</button></td></tr>`).join("")
+  :`<tr><td colspan="10" class="vz-l">${LD.lendo?"Carregando…":"Nenhum lead neste filtro."}</td></tr>`;
+ const t=d?d.totalPaginas:1; $("pagLd").hidden=t<=1; if(t>1) $("pagLd").innerHTML=`<span>Página ${d.pagina} de ${t}</span><span class="nums"><button class="btn sec" ${d.pagina<=1?"disabled":""} onclick="carregarLd(${d.pagina-1})">← Anterior</button><button class="btn sec" ${d.pagina>=t?"disabled":""} onclick="carregarLd(${d.pagina+1})">Próxima →</button></span>`;
+}
+async function ldStatus(id,v){try{await apiGravar("PATCH","/leads/"+id,{status:v})}catch(e){alert(e.message); carregarLd(LD.pag)}}
+function ldForm(l){
+ fxForm(l?"Editar lead":"Novo lead",[["nome","Nome","t",l&&l.nome],["empresa","Empresa","t",l&&l.empresa],["cargo","Cargo","t",l&&l.cargo],["telefone","Telefone (com DDD)","t",l&&l.telefone],["email","E-mail","t",l&&l.email],["linkedin","LinkedIn","t",l&&l.linkedin],["origem","Origem","t",l&&l.origem],["status","Status","s",l?l.status:"novo",LD_ST],["observacao","Observação","a",l&&l.observacao]],
+  async o=>{if(!o.telefone.trim()&&!o.email.trim()&&!o.linkedin.trim()){$("fxErr").textContent="Informe telefone, e-mail ou LinkedIn."; throw new Error("x")}
+   if(l) await fxGravar("PATCH","/leads/"+l.id,o); else await fxGravar("POST","/leads",o); carregarLd(LD.pag)},
+  l?async()=>{await apiGravar("DELETE","/leads/"+l.id); carregarLd(LD.pag)}:null)}
+const ldNovo=()=>ldForm(null);
+const ldEditar=id=>{const l=LD.dados.leads.find(x=>x.id===id); if(l) ldForm(l)};
+async function ldImportar(inp){
+ const f=inp.files[0]; inp.value=""; if(!f) return;
+ $("ldAviso").innerHTML='<div class="api-aviso">⏳ Enviando '+esc(f.name)+'…</div>';
+ try{const r=await apiGravar("POST","/leads/importar",{csv:await f.text(),origem:f.name.replace(/\.[^.]+$/,"")});
+  await carregarLd(); $("ldAviso").innerHTML=`<div class="api-aviso ok">Importação de ${esc(f.name)}: ${r.novos} novo(s), ${r.atualizados} completado(s), ${r.ignorados} ignorado(s).${r.totalErros?` Primeiros problemas: ${esc(r.erros.slice(0,5).map(e=>`linha ${e.linha}: ${e.motivo}`).join("; "))}`:""} Colunas aceitas: nome, empresa, cargo, telefone (ou celular/whatsapp), email, linkedin (ou URL), origem, status, conta.</div>`}
+ catch(e){$("ldAviso").innerHTML=`<div class="api-aviso erro">✖ ${esc(e.message)}</div>`}}
+
+// ---------- Kanban ----------
+const KB={q:null,erro:"",lendo:false,t:0,arrasta:0};
+async function carregarKb(){
+ if(!apiKey()) return renderKb();
+ KB.lendo=true;KB.erro="";renderKb();
+ const p={}; if($("kbBusca").value.trim()) p.busca=$("kbBusca").value.trim(); if($("kbTag").value) p.tag=$("kbTag").value; if($("kbResp").value) p.responsavel=$("kbResp").value; if($("kbAtr").checked) p.atrasados="1";
+ try{KB.q=await apiFornetech("/kanban",p)}catch(e){KB.erro=e.message}
+ KB.lendo=false;renderKb()}
+function renderKb(){
+ if(!$("kanban").classList.contains("on")) return;
+ const q=KB.q; fxAviso("kbAviso",{erro:KB.erro,lendo:KB.lendo&&!q});
+ if(q){const t=$("kbTag").value, r=$("kbResp").value;
+  $("kbTag").innerHTML='<option value="">Todas</option>'+q.tags.map(x=>`<option value="${esc(x.tag)}"${x.tag===t?" selected":""}>${esc(x.tag)} (${x.n})</option>`).join("");
+  $("kbResp").innerHTML='<option value="">Todos</option>'+q.responsaveis.map(x=>`<option${x===r?" selected":""}>${esc(x)}</option>`).join("")}
+ const hj=hoje();
+ $("kbQuadro").innerHTML=q?q.colunas.map(c=>`<div class="fx-col" data-c="${c.id}" ondragover="event.preventDefault();this.classList.add('sobre')" ondragleave="this.classList.remove('sobre')" ondrop="kbSolta(event,${c.id})">
+  <h4><i style="background:${esc(c.cor)}"></i>${esc(c.nome)}${c.concluida?" ✓":""}<span class="${c.limite&&c.totalCards>=c.limite?"cheio":""}" title="${c.limite?"Limite de "+c.limite+" cards":""}">${c.totalCards}${c.limite?"/"+c.limite:""}</span></h4>
+  ${c.cards.map(k=>`<div class="fx-k" draggable="true" data-k="${k.id}" ondragstart="KB.arrasta=${k.id};this.classList.add('arrasta')" ondragend="this.classList.remove('arrasta')" ondragover="event.preventDefault()" ondrop="kbSolta(event,${c.id},${k.id})" onclick="kbCard(${k.id})">
+   <b>${esc(k.titulo)}</b>${k.descricao?`<p>${esc(k.descricao)}</p>`:""}${k.tags.map(t=>`<span class="fx-tag">${esc(t)}</span>`).join("")}
+   <div class="fx-meta">${k.responsavel?`<span>👤 ${esc(k.responsavel)}</span>`:""}${k.prazo?`<span class="${k.prazo<hj&&!c.concluida?"atr":""}">📅 ${fmtD(k.prazo)}</span>`:""}</div></div>`).join("")}
+  <button class="btn sec" style="width:100%;justify-content:center;font-size:12px" onclick="kbCard(null,${c.id})">+ Card</button></div>`).join(""):"";
+}
+async function kbSolta(ev,colunaId,antesDe){
+ ev.preventDefault(); ev.stopPropagation(); document.querySelectorAll(".fx-col.sobre").forEach(e=>e.classList.remove("sobre"));
+ const id=KB.arrasta; KB.arrasta=0; if(!id||id===antesDe) return;
+ const col=KB.q.colunas.find(c=>c.id===colunaId), outros=col.cards.filter(k=>k.id!==id); let pos=antesDe?outros.findIndex(k=>k.id===antesDe):outros.length; if(pos<0) pos=outros.length;
+ try{await apiGravar("PATCH","/kanban/cards/"+id,{colunaId,posicao:pos})}catch(e){alert(e.message)}
+ carregarKb()}
+function kbCard(id,colunaId){
+ const k=id?KB.q.colunas.flatMap(c=>c.cards).find(x=>x.id===id):null, cols=KB.q.colunas.map(c=>[c.id,c.nome]);
+ fxForm(k?"Editar card":"Novo card",[["titulo","Título","t",k&&k.titulo],["descricao","Descrição","a",k&&k.descricao],["colunaId","Coluna","s",k?k.colunaId:colunaId||cols[0][0],cols],["tags","Tags (separadas por vírgula)","t",k?k.tags.join(", "):""],["responsavel","Responsável","t",k&&k.responsavel],["prazo","Prazo","d",k&&k.prazo]],
+  async o=>{const c={titulo:o.titulo,descricao:o.descricao,colunaId:+o.colunaId,tags:o.tags.split(",").map(t=>t.trim()).filter(Boolean),responsavel:o.responsavel,prazo:o.prazo||null};
+   if(k) await fxGravar("PATCH","/kanban/cards/"+k.id,c); else await fxGravar("POST","/kanban/cards",c); carregarKb()},
+  k?async()=>{await apiGravar("DELETE","/kanban/cards/"+k.id); carregarKb()}:null)}
+// configuração das colunas: nome, cor, limite, "concluída", ordem, excluir
+function kbColunas(){
+ const cs=KB.q.colunas;
+ $("fxT").textContent="Configurar colunas"; $("fxErr").textContent=""; $("fxEx").hidden=true;
+ $("fxC").innerHTML=`<div style="display:grid;grid-template-columns:1fr 44px 56px 30px auto;gap:6px;align-items:center;font-size:12px">
+  <b>Nome</b><b>Cor</b><b title="Máximo de cards">Limite</b><b title="Coluna de pronto: card não conta como atrasado">✓</b><b></b>
+  ${cs.map((c,i)=>`<input data-id="${c.id}" data-f="nome" value="${esc(c.nome)}"><input data-id="${c.id}" data-f="cor" type="color" value="${esc(c.cor)}" style="padding:0;height:30px"><input data-id="${c.id}" data-f="limite" value="${c.limite||""}" inputmode="numeric" placeholder="—"><input data-id="${c.id}" data-f="concluida" type="checkbox"${c.concluida?" checked":""} style="width:auto">
+   <span style="white-space:nowrap"><button type="button" class="ico" onclick="kbMover(${c.id},${i-1})"${i?"":" disabled"}>◀</button><button type="button" class="ico" onclick="kbMover(${c.id},${i+1})"${i<cs.length-1?"":" disabled"}>▶</button><button type="button" class="ico" style="color:#c62828" onclick="kbExcluirCol(${c.id})">✕</button></span>`).join("")}
+  </div><div style="margin-top:12px"><button type="button" class="btn sec" onclick="kbNovaCol()">+ Nova coluna</button></div>`;
+ $("fxOk").onclick=async()=>{try{for(const c of cs){const g=f=>$("fxC").querySelector(`[data-id="${c.id}"][data-f="${f}"]`), lim=g("limite").value.trim();
+   const novo={nome:g("nome").value.trim(),cor:g("cor").value,limite:lim?+lim:null,concluida:g("concluida").checked};
+   if(novo.nome!==c.nome||novo.cor!==c.cor||novo.limite!==c.limite||novo.concluida!==c.concluida) await fxGravar("PATCH","/kanban/colunas/"+c.id,novo)}
+  $("dlgFx").close(); carregarKb()}catch(e){}};
+ $("dlgFx").showModal()}
+async function kbMover(id,pos){try{await apiGravar("PATCH","/kanban/colunas/"+id,{posicao:pos}); await carregarKb(); kbColunas()}catch(e){$("fxErr").textContent=e.message}}
+async function kbNovaCol(){const n=prompt("Nome da nova coluna:"); if(!n||!n.trim()) return; try{await apiGravar("POST","/kanban/colunas",{nome:n.trim()}); await carregarKb(); kbColunas()}catch(e){$("fxErr").textContent=e.message}}
+async function kbExcluirCol(id){
+ const c=KB.q.colunas.find(x=>x.id===id); let dest="";
+ if(c.totalCards){const outras=KB.q.colunas.filter(x=>x.id!==id); const n=prompt(`A coluna “${c.nome}” tem ${c.totalCards} card(s). Para qual coluna movê-los? Digite o nome:\n${outras.map(x=>x.nome).join(" · ")}`); if(!n) return; const d=outras.find(x=>x.nome.toLowerCase()===n.trim().toLowerCase()); if(!d) return alert("Coluna não encontrada."); dest="?mover_para="+d.id}
+ else if(!confirm(`Excluir a coluna “${c.nome}”?`)) return;
+ try{await apiGravar("DELETE","/kanban/colunas/"+id+dest); await carregarKb(); kbColunas()}catch(e){$("fxErr").textContent=e.message}}
 $("dias").oninput=render;
 // de onde vêm os dados de cada tela
 const ORIGEM={painel:1,pedidos:1,dashboard:1,orcamentos:1,listaPed:1,notas:1,Clientes:1,"Contas a receber":1,Boletos:1,logistica:1,vendas:1,transp:1,vendedores:1,funcionarios:1,chamados:1};
@@ -2776,7 +3307,7 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
  else $(b.dataset.t).classList.add("on");
  // telas ao vivo: busca de novo na API toda vez que a tela é aberta
  if(b.dataset.t!=="vendas") venExpandir(false);
- if(b.dataset.t==="orcamentos") carregarVivo("orc",true); if(b.dataset.t==="notas") carregarVivo("nf",true); if(b.dataset.t==="Contas a receber") carregarVivo("fat",true); if(b.dataset.t==="Boletos") carregarVivo("bol",true); if(b.dataset.t==="vendas") carregarVen(true); if(b.dataset.t==="logistica") atualizarLog(); if(b.dataset.t==="Clientes") carregarVivo("cli",true); if(b.dataset.t==="listaPed"){carregarVivo('ped',true); if(!CKP.lido) ckLer()} if(b.dataset.t==="pedidos") ckLer(); if(b.dataset.t==="transp") trLer(); if(b.dataset.t==="chamados") chLer(); if(/^(vendedores|funcionarios)$/.test(b.dataset.t)) carregarBase(true); if(b.dataset.t==="painel") ckTudo(true); if(b.dataset.t==="dashboard"){DSH.erro="";DSH.lido=0;dashLer()}});
+ if(b.dataset.t==="orcamentos") carregarVivo("orc",true); if(b.dataset.t==="notas") carregarVivo("nf",true); if(b.dataset.t==="Contas a receber") carregarVivo("fat",true); if(b.dataset.t==="Boletos") carregarVivo("bol",true); if(b.dataset.t==="vendas") carregarVen(true); if(b.dataset.t==="transacoes") carregarTx(); if(b.dataset.t==="capital") carregarCap(); if(b.dataset.t==="cartoes") carregarCar(); if(b.dataset.t==="dashFin") carregarDf(); if(b.dataset.t==="leads") carregarLd(); if(b.dataset.t==="kanban") carregarKb(); if(b.dataset.t==="logistica") atualizarLog(); if(b.dataset.t==="Clientes") carregarVivo("cli",true); if(b.dataset.t==="listaPed"){carregarVivo('ped',true); if(!CKP.lido) ckLer()} if(b.dataset.t==="pedidos") ckLer(); if(b.dataset.t==="transp") trLer(); if(b.dataset.t==="chamados") chLer(); if(/^(vendedores|funcionarios)$/.test(b.dataset.t)) carregarBase(true); if(b.dataset.t==="painel") ckTudo(true); if(b.dataset.t==="dashboard"){DSH.erro="";DSH.lido=0;FUN.erro="";FUN.lido=0;dashLer();funilLer(true)}});
 addEventListener("load",()=>{carregarBase();ckTudo()});
 setInterval(()=>{if(!document.hidden&&!CKP.salvando.size) ckTudo()},5*60e3);
 document.querySelectorAll("nav button").forEach(b=>{if(!b.title)b.title=b.innerText.trim()});
@@ -2786,7 +3317,7 @@ render();
 $("fonteApi").value=FONTE;
 {const q=new URLSearchParams(location.search); let volta=""; try{volta=sessionStorage.getItem("conectmax_tela")||"";sessionStorage.removeItem("conectmax_tela")}catch(e){}
  const b=[...document.querySelectorAll("nav button[data-t]")].find(b=>b.dataset.t===(volta||q.get("tela"))&&b.style.display!=="none");
- if(q.get("telao")){document.body.classList.add("telao");setInterval(()=>{DSH.erro="";DSH.lido=0;dashLer();mudarMesCal(0)},5*60e3)}
+ if(q.get("telao")){document.body.classList.add("telao");setInterval(()=>{DSH.erro="";DSH.lido=0;FUN.erro="";FUN.lido=0;dashLer();funilLer(true);mudarMesCal(0)},5*60e3)}
  if(b) b.click()}
 </script>
 <script>

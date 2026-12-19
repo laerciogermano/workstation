@@ -29,30 +29,119 @@
   ],
   "tags": [
     {
-      "name": "meta"
+      "name": "acesso",
+      "description": "Saúde, documentação, catálogo, checklist e pós-venda."
     },
     {
-      "name": "pedidos",
-      "description": "Lista (portal e Postgres), detalhe com contato e itens da linha."
+      "name": "admin"
     },
     {
-      "name": "financeiro"
+      "name": "checklist"
     },
     {
-      "name": "comercial"
+      "name": "Geral"
     },
     {
-      "name": "fiscal"
+      "name": "pos-venda"
     },
     {
-      "name": "suporte"
+      "name": "Conect · boletos",
+      "description": "Lê o Portal do Franqueado ao vivo (sessão Campinas). Mutações só onde indicado (PATCH)."
+    },
+    {
+      "name": "Conect · clientes"
+    },
+    {
+      "name": "Conect · comercial"
+    },
+    {
+      "name": "Conect · faturas"
+    },
+    {
+      "name": "Conect · financeiro"
+    },
+    {
+      "name": "Conect · fiscal"
+    },
+    {
+      "name": "Conect · logistica"
+    },
+    {
+      "name": "Conect · notas-fiscais"
+    },
+    {
+      "name": "Conect · orcamentos"
+    },
+    {
+      "name": "Conect · pedidos"
+    },
+    {
+      "name": "Conect · produtos"
+    },
+    {
+      "name": "Conect · suporte"
+    },
+    {
+      "name": "Conect · transportadoras"
+    },
+    {
+      "name": "Fornetech · boletos",
+      "description": "Nosso banco (Postgres Contabo): `/db/<rota>` devolve o mesmo contrato da rota Conect de mesmo nome."
+    },
+    {
+      "name": "Fornetech · clientes"
+    },
+    {
+      "name": "Fornetech · comercial"
+    },
+    {
+      "name": "Fornetech · estoque"
+    },
+    {
+      "name": "Fornetech · vendas"
+    },
+    {
+      "name": "Fornetech · faturas"
+    },
+    {
+      "name": "Fornetech · financeiro"
+    },
+    {
+      "name": "Fornetech · fiscal"
+    },
+    {
+      "name": "Fornetech · logistica"
+    },
+    {
+      "name": "Fornetech · notas-fiscais"
+    },
+    {
+      "name": "Fornetech · orcamentos"
+    },
+    {
+      "name": "Fornetech · pedidos"
+    },
+    {
+      "name": "Fornetech · produtos"
+    },
+    {
+      "name": "Fornetech · saúde"
+    },
+    {
+      "name": "Fornetech · suporte"
+    },
+    {
+      "name": "Fornetech · transacoes"
+    },
+    {
+      "name": "Fornetech · transportadoras"
     }
   ],
   "paths": {
     "/health": {
       "get": {
         "tags": [
-          "meta"
+          "Geral"
         ],
         "summary": "Liveness",
         "operationId": "getHealth",
@@ -78,7 +167,7 @@
     "/docs": {
       "get": {
         "tags": [
-          "meta"
+          "Geral"
         ],
         "summary": "UI Swagger",
         "operationId": "getDocs",
@@ -100,7 +189,7 @@
     "/openapi.json": {
       "get": {
         "tags": [
-          "meta"
+          "Geral"
         ],
         "summary": "Spec OpenAPI (JSON)",
         "operationId": "getOpenApiJson",
@@ -122,7 +211,7 @@
     "/openapi.yaml": {
       "get": {
         "tags": [
-          "meta"
+          "Geral"
         ],
         "summary": "Spec OpenAPI (YAML)",
         "operationId": "getOpenApiYaml",
@@ -144,7 +233,7 @@
     "/catalog": {
       "get": {
         "tags": [
-          "meta"
+          "Geral"
         ],
         "summary": "Catálogo de GETs do portal + status da API",
         "operationId": "getCatalog",
@@ -165,7 +254,7 @@
     "/": {
       "get": {
         "tags": [
-          "meta"
+          "Geral"
         ],
         "summary": "Alias de /catalog",
         "operationId": "getRoot",
@@ -183,10 +272,1799 @@
         }
       }
     },
+    "/estoque": {
+      "get": {
+        "tags": [
+          "Fornetech · estoque"
+        ],
+        "summary": "Lista o estoque",
+        "description": "Estoque próprio da Fornetech (Postgres). Sem teto de EXTRACT_LIMIT; pagine com `pagina` e `limite`.",
+        "operationId": "getEstoque",
+        "parameters": [
+          {
+            "name": "busca",
+            "in": "query",
+            "description": "Trecho do nome do produto",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sem_custo",
+            "in": "query",
+            "description": "1 = só itens sem custo unitário",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1",
+                "true"
+              ]
+            }
+          },
+          {
+            "name": "com_estoque",
+            "in": "query",
+            "description": "1 = só itens com saldo > 0",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1",
+                "true"
+              ]
+            }
+          },
+          {
+            "name": "ativo",
+            "in": "query",
+            "description": "Padrão: só ativos",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "true",
+                "false",
+                "todos"
+              ]
+            }
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500,
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Itens e totais",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fonte": {
+                      "type": "string"
+                    },
+                    "pagina": {
+                      "type": "integer"
+                    },
+                    "totalPaginas": {
+                      "type": "integer"
+                    },
+                    "totalRegistros": {
+                      "type": "integer"
+                    },
+                    "totalQuantidade": {
+                      "type": "number"
+                    },
+                    "totalCusto": {
+                      "type": "number"
+                    },
+                    "semCusto": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "itens": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/EstoqueItem"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Fornetech · estoque"
+        ],
+        "summary": "Cria item de estoque",
+        "description": "Com `quantidade` > 0 grava também a entrada \"saldo inicial\". Nome repetido (sem diferenciar caixa) dá 409.",
+        "operationId": "postEstoque",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstoqueItemEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Item criado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstoqueItemResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/pedidos/{id}/custos": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Fornetech · vendas"
+        ],
+        "summary": "Custos do pedido (planilha de comissão)",
+        "description": "Exige `vendas:ler` e escopo `todos`. 404 se o pedido não tem custos lançados.",
+        "operationId": "getPedidoCustos",
+        "responses": {
+          "200": {
+            "description": "Custos",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PedidoCustosResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "tags": [
+          "Fornetech · vendas"
+        ],
+        "summary": "Cria ou atualiza os custos do pedido",
+        "description": "Exige `vendas:editar`. Só os campos enviados mudam. `royalties` entra só por aqui.",
+        "operationId": "putPedidoCustos",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PedidoCustos"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Gravado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PedidoCustosResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/vendas": {
+      "get": {
+        "tags": [
+          "Fornetech · vendas"
+        ],
+        "summary": "Lista vendas com custo, valor final e margem",
+        "description": "Vendas da planilha Connect Max Campinas (Postgres Fornetech). `totais` vale para o filtro inteiro, não só a página.",
+        "operationId": "getVendas",
+        "parameters": [
+          {
+            "name": "busca",
+            "in": "query",
+            "description": "Trecho de produto",
+            "cliente ou número do pedido": null,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "vendedor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "empresa",
+            "in": "query",
+            "description": "CWB ou CPS",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mes",
+            "in": "query",
+            "description": "aaaa-mm",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "de",
+            "in": "query",
+            "description": "aaaa-mm-dd",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ate",
+            "in": "query",
+            "description": "aaaa-mm-dd",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sem_custo",
+            "in": "query",
+            "description": "1 = só vendas sem preço de custo",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1",
+                "true"
+              ]
+            }
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1
+            }
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 500,
+              "default": 100
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Vendas",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fonte": {
+                      "type": "string"
+                    },
+                    "pagina": {
+                      "type": "integer"
+                    },
+                    "totalPaginas": {
+                      "type": "integer"
+                    },
+                    "totalRegistros": {
+                      "type": "integer"
+                    },
+                    "totais": {
+                      "$ref": "#/components/schemas/VendaTotais"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "vendas": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Venda"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Fornetech · vendas"
+        ],
+        "summary": "Cria venda",
+        "description": "Exige `pedido`, `dataPedido` e `produto`. 409 se o pedido já existe.",
+        "operationId": "postVendas",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VendaEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Criada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VendaResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/vendas/resumo": {
+      "get": {
+        "tags": [
+          "Fornetech · vendas"
+        ],
+        "summary": "Totais de vendas por mês e por vendedor",
+        "description": "Aceita os mesmos filtros de `GET /vendas`.",
+        "operationId": "getVendasResumo",
+        "responses": {
+          "200": {
+            "description": "Resumo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/vendas/{pedido}": {
+      "parameters": [
+        {
+          "name": "pedido",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Fornetech · vendas"
+        ],
+        "summary": "Venda pelo número do pedido",
+        "operationId": "getVendaByPedido",
+        "responses": {
+          "200": {
+            "description": "Venda",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VendaResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Fornetech · vendas"
+        ],
+        "summary": "Edita venda",
+        "operationId": "patchVendaByPedido",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VendaEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Atualizada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VendaResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estoque/resumo": {
+      "get": {
+        "tags": [
+          "Fornetech · estoque"
+        ],
+        "summary": "Totais do estoque ativo",
+        "operationId": "getEstoqueResumo",
+        "responses": {
+          "200": {
+            "description": "Totais",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fonte": {
+                      "type": "string"
+                    },
+                    "itens": {
+                      "type": "integer"
+                    },
+                    "comEstoque": {
+                      "type": "integer"
+                    },
+                    "semCusto": {
+                      "type": "integer"
+                    },
+                    "unidades": {
+                      "type": "number"
+                    },
+                    "custoTotal": {
+                      "type": "number"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/estoque/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Fornetech · estoque"
+        ],
+        "summary": "Item de estoque",
+        "operationId": "getEstoqueById",
+        "responses": {
+          "200": {
+            "description": "Item",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstoqueItemResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Fornetech · estoque"
+        ],
+        "summary": "Edita o cadastro do item",
+        "description": "Não altera `quantidade` (use movimentos). Campos: produto, custoUnitario, margem, dataEntrada, dataUltimaSaida, observacoes, linkAnuncio, ativo.",
+        "operationId": "patchEstoqueById",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstoqueItemEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Item atualizado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstoqueItemResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/estoque/{id}/movimentos": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Fornetech · estoque"
+        ],
+        "summary": "Histórico de movimentos (últimos 500)",
+        "operationId": "getEstoqueMovimentos",
+        "responses": {
+          "200": {
+            "description": "Movimentos, do mais novo ao mais antigo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "fonte": {
+                      "type": "string"
+                    },
+                    "itemId": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "movimentos": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "integer"
+                          },
+                          "tipo": {
+                            "type": "string",
+                            "enum": [
+                              "entrada",
+                              "saida",
+                              "ajuste"
+                            ]
+                          },
+                          "quantidade": {
+                            "type": "number"
+                          },
+                          "saldoDepois": {
+                            "type": "number"
+                          },
+                          "custoUnitario": {
+                            "type": "number",
+                            "nullable": true
+                          },
+                          "motivo": {
+                            "type": "string",
+                            "nullable": true
+                          },
+                          "pedidoId": {
+                            "type": "integer",
+                            "nullable": true
+                          },
+                          "criadoEm": {
+                            "type": "string",
+                            "format": "date-time"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Fornetech · estoque"
+        ],
+        "summary": "Entrada, saída ou ajuste de saldo",
+        "description": "`entrada` soma ao saldo (com `custoUnitario`, recalcula o custo médio ponderado e atualiza `dataEntrada`);\n`saida` subtrai (409 se passar do saldo; atualiza `dataUltimaSaida`); `ajuste` define o saldo absoluto.\n",
+        "operationId": "postEstoqueMovimento",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "tipo",
+                  "quantidade"
+                ],
+                "properties": {
+                  "tipo": {
+                    "type": "string",
+                    "enum": [
+                      "entrada",
+                      "saida",
+                      "ajuste"
+                    ]
+                  },
+                  "quantidade": {
+                    "type": "number"
+                  },
+                  "custoUnitario": {
+                    "type": "number",
+                    "description": "Só em entrada"
+                  },
+                  "motivo": {
+                    "type": "string"
+                  },
+                  "pedidoId": {
+                    "type": "integer",
+                    "description": "Pedido que originou a saída"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Item com o novo saldo",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstoqueItemResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": [
+          "acesso"
+        ],
+        "summary": "Login (devolve token Bearer de 12 h)",
+        "description": "Público. 5 erros seguidos por email+IP bloqueiam por 1 minuto. Use o token no header `Authorization: Bearer <token>`; a chave de aplicação continua valendo como acesso total de serviço.",
+        "operationId": "postAuthLogin",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "email",
+                  "senha"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string"
+                  },
+                  "senha": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Token e dados da conta",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "token": {
+                      "type": "string"
+                    },
+                    "tipo": {
+                      "type": "string",
+                      "example": "Bearer"
+                    },
+                    "expiraEmSegundos": {
+                      "type": "integer"
+                    },
+                    "usuario": {
+                      "$ref": "#/components/schemas/UsuarioLogado"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "tags": [
+          "acesso"
+        ],
+        "summary": "Quem sou eu (perfil, escopo e permissões)",
+        "operationId": "getAuthMe",
+        "responses": {
+          "200": {
+            "description": "Conta autenticada",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "usuario": {
+                      "$ref": "#/components/schemas/UsuarioLogado"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/senha": {
+      "post": {
+        "tags": [
+          "acesso"
+        ],
+        "summary": "Troca a própria senha",
+        "operationId": "postAuthSenha",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "senhaAtual",
+                  "novaSenha"
+                ],
+                "properties": {
+                  "senhaAtual": {
+                    "type": "string"
+                  },
+                  "novaSenha": {
+                    "type": "string",
+                    "minLength": 8
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Senha trocada"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/permissoes": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Catálogo de permissões que um perfil pode receber",
+        "description": "Exige `perfis:admin`.",
+        "operationId": "getAdminPermissoes",
+        "responses": {
+          "200": {
+            "description": "Lista de { id, descricao }"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/vendedores": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Vendedores do funil, para vincular a uma conta",
+        "description": "Exige `usuarios:admin`. O nome escolhido aqui é o filtro das vendas de quem tem perfil de escopo `proprio`.",
+        "operationId": "getAdminVendedores",
+        "responses": {
+          "200": {
+            "description": "Lista de { portalId, nome }"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/perfis": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Lista perfis (personas) com permissões e nº de usuários",
+        "description": "Exige `perfis:admin`. Padrões — admin, gerente, vendedor, financeiro, logistica, compras — são só o ponto de partida.",
+        "operationId": "getAdminPerfis",
+        "responses": {
+          "200": {
+            "description": "Perfis"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Cria perfil",
+        "operationId": "postAdminPerfis",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PerfilEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Perfil criado"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/perfis/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "patch": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Edita nome, descrição, escopo ou permissões (vale na hora para quem usa o perfil)",
+        "description": "O perfil `admin` não pode ser alterado.",
+        "operationId": "patchAdminPerfil",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PerfilEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Perfil atualizado"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Apaga perfil sem usuários",
+        "operationId": "deleteAdminPerfil",
+        "responses": {
+          "200": {
+            "description": "Apagado"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/usuarios": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Lista contas",
+        "description": "Exige `usuarios:admin`.",
+        "operationId": "getAdminUsuarios",
+        "responses": {
+          "200": {
+            "description": "Contas"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Cria conta",
+        "description": "Perfil de escopo `proprio` exige `vendedor` (nome vindo de GET /admin/vendedores).",
+        "operationId": "postAdminUsuarios",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "nome",
+                  "email",
+                  "senha",
+                  "perfilId"
+                ],
+                "properties": {
+                  "nome": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "senha": {
+                    "type": "string",
+                    "minLength": 8
+                  },
+                  "perfilId": {
+                    "type": "integer"
+                  },
+                  "vendedor": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Conta criada"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/usuarios/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "patch": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Edita conta (nome, email, perfilId, vendedor, ativo, senha)",
+        "description": "Não deixa o sistema sem admin ativo nem desativar a própria conta.",
+        "operationId": "patchAdminUsuario",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "nome": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string"
+                  },
+                  "perfilId": {
+                    "type": "integer"
+                  },
+                  "vendedor": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "ativo": {
+                    "type": "boolean"
+                  },
+                  "senha": {
+                    "type": "string",
+                    "minLength": 8
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Conta atualizada"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/transacoes/importar": {
+      "post": {
+        "tags": [
+          "Fornetech · transacoes"
+        ],
+        "summary": "Importa extrato bancário (idempotente)",
+        "description": "`csv` = texto do extrato CSV do Inter (`;`), ou `transacoes` = lista `{ data, descricao, valor, saldo? }`\n(valor negativo = saída). Reenviar o mesmo extrato não duplica. Cada linha é categorizada pelas regras\n(`/transacoes/regras`); o que não casa fica sem categoria. Corpo até 8 MB, 20000 linhas.\n",
+        "operationId": "postTransacoesImportar",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "conta"
+                ],
+                "properties": {
+                  "conta": {
+                    "type": "string",
+                    "example": "471395897"
+                  },
+                  "csv": {
+                    "type": "string"
+                  },
+                  "transacoes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "data",
+                        "descricao",
+                        "valor"
+                      ],
+                      "properties": {
+                        "data": {
+                          "type": "string",
+                          "description": "aaaa-mm-dd ou dd/mm/aaaa"
+                        },
+                        "descricao": {
+                          "type": "string"
+                        },
+                        "valor": {
+                          "type": "number"
+                        },
+                        "saldo": {
+                          "type": "number",
+                          "nullable": true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "{ recebidas, novas, jaExistiam, semCategoria, periodo }"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/transacoes": {
+      "get": {
+        "tags": [
+          "Fornetech · transacoes"
+        ],
+        "summary": "Lista transações bancárias",
+        "operationId": "getTransacoes",
+        "parameters": [
+          {
+            "name": "data_inicial",
+            "in": "query",
+            "description": "aaaa-mm-dd ou dd/mm/aaaa",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_final",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "conta",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "categoria",
+            "in": "query",
+            "description": "id da categoria",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "grupo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "receita",
+                "custo_pedido",
+                "operacional",
+                "financeiro",
+                "transferencia",
+                "ajuste",
+                "outros"
+              ]
+            }
+          },
+          {
+            "name": "custo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "fixo",
+                "variavel"
+              ]
+            }
+          },
+          {
+            "name": "sentido",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "entrada",
+                "saida"
+              ]
+            }
+          },
+          {
+            "name": "busca",
+            "in": "query",
+            "description": "Trecho da descrição",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "sem_categoria",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          },
+          {
+            "name": "sem_pedido",
+            "in": "query",
+            "description": "1 = categorias que se ligam a pedido (frete, compra…) ainda sem pedido",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          },
+          {
+            "name": "pedido",
+            "in": "query",
+            "description": "Só transações vinculadas a este pedido",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pagina",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 100,
+              "maximum": 500
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Transações e totais do filtro",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "totalRegistros": {
+                      "type": "integer"
+                    },
+                    "totalEntradas": {
+                      "type": "number"
+                    },
+                    "totalSaidas": {
+                      "type": "number"
+                    },
+                    "saldoPeriodo": {
+                      "type": "number"
+                    },
+                    "transacoes": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Transacao"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/transacoes/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Fornetech · transacoes"
+        ],
+        "summary": "Uma transação com categoria e pedidos vinculados",
+        "operationId": "getTransacao",
+        "responses": {
+          "200": {
+            "description": "Transação",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "transacao": {
+                      "$ref": "#/components/schemas/Transacao"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "Fornetech · transacoes"
+        ],
+        "summary": "Define a categoria (manual, nunca sobrescrita por regra) e observação",
+        "description": "`categoriaId: null` limpa. Trocar para categoria que não se liga a pedido remove os vínculos.",
+        "operationId": "patchTransacao",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "categoriaId": {
+                    "type": "integer",
+                    "nullable": true
+                  },
+                  "observacao": {
+                    "type": "string",
+                    "nullable": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Transação atualizada"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/transacoes/{id}/pedidos": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "put": {
+        "tags": [
+          "Fornetech · transacoes"
+        ],
+        "summary": "Vincula a transação a pedidos (substitui os vínculos)",
+        "description": "Uma transação pode cobrir vários pedidos (informe `valor` de cada um) e um pedido pode ter várias transações.\nCom um só pedido, `valor` é o da transação inteira. A soma não pode passar do valor da transação.\nA categoria precisa ser das que se ligam a pedido (Receita de pedidos, Frete, Compra de produto…). Lista vazia remove.\n",
+        "operationId": "putTransacaoPedidos",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "pedidos"
+                ],
+                "properties": {
+                  "pedidos": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "pedidoId"
+                      ],
+                      "properties": {
+                        "pedidoId": {
+                          "type": "integer"
+                        },
+                        "valor": {
+                          "type": "number"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Transação com os vínculos"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/transacoes/{id}/sugestoes": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Fornetech · transacoes"
+        ],
+        "summary": "Pedidos prováveis para a transação",
+        "description": "Casa por valor igual ao total do pedido, valor igual a uma fatura do pedido e cliente parecido com a contraparte.",
+        "operationId": "getTransacaoSugestoes",
+        "responses": {
+          "200": {
+            "description": "Sugestões ordenadas por nº de motivos"
+          }
+        }
+      }
+    },
+    "/transacoes/pedidos/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "Fornetech · transacoes"
+        ],
+        "summary": "O que o banco mostra de um pedido (recebido, custos por categoria, margem real)",
+        "description": "`margemRealizada` = recebido − custos vinculados; considera só a parte de cada transação alocada ao pedido.",
+        "operationId": "getTransacoesDoPedido",
+        "responses": {
+          "200": {
+            "description": "Pedido",
+            "totais e transações": null
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/transacoes/custos": {
+      "get": {
+        "tags": [
+          "Fornetech · transacoes"
+        ],
+        "summary": "Custos fixos × variáveis, por categoria e por mês",
+        "description": "Ignora categorias fora do resultado (sócios, intercompany, câmbio). Aceita os mesmos filtros de período e conta de `/transacoes`.",
+        "operationId": "getTransacoesCustos",
+        "parameters": [
+          {
+            "name": "data_inicial",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_final",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "conta",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "{ receitas, custosFixos, custosVariaveis, resultadoOperacional, semCategoria, porCategoria, porMes }"
+          }
+        }
+      }
+    },
+    "/transacoes/categorias": {
+      "get": {
+        "tags": [
+          "Fornetech · transacoes"
+        ],
+        "summary": "Categorias (grupo, fixo/variável, se entra no resultado, se liga a pedido)",
+        "operationId": "getTransacoesCategorias",
+        "responses": {
+          "200": {
+            "description": "Categorias"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Fornetech · transacoes"
+        ],
+        "summary": "Cria categoria",
+        "operationId": "postTransacoesCategorias",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoriaTransacaoEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Criada"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/transacoes/categorias/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "patch": {
+        "tags": [
+          "Fornetech · transacoes"
+        ],
+        "summary": "Edita categoria (por exemplo, marcar como custo fixo)",
+        "operationId": "patchTransacoesCategoria",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoriaTransacaoEntrada"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Atualizada"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/transacoes/regras": {
+      "get": {
+        "tags": [
+          "Fornetech · transacoes"
+        ],
+        "summary": "Regras de categorização automática (trecho da descrição → categoria)",
+        "operationId": "getTransacoesRegras",
+        "responses": {
+          "200": {
+            "description": "Regras por prioridade"
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "Fornetech · transacoes"
+        ],
+        "summary": "Cria regra",
+        "description": "`padrao` é buscado, sem diferenciar caixa, na descrição. Vale a de menor `prioridade`. Use /transacoes/recategorizar para aplicar às já importadas.",
+        "operationId": "postTransacoesRegras",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "padrao",
+                  "categoriaId"
+                ],
+                "properties": {
+                  "padrao": {
+                    "type": "string",
+                    "example": "IMOBILIARIA"
+                  },
+                  "sentido": {
+                    "type": "string",
+                    "enum": [
+                      "entrada",
+                      "saida"
+                    ],
+                    "nullable": true
+                  },
+                  "categoriaId": {
+                    "type": "integer"
+                  },
+                  "prioridade": {
+                    "type": "integer",
+                    "default": 50
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Criada"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/transacoes/regras/{id}": {
+      "parameters": [
+        {
+          "name": "id",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "delete": {
+        "tags": [
+          "Fornetech · transacoes"
+        ],
+        "summary": "Apaga regra",
+        "operationId": "deleteTransacoesRegra",
+        "responses": {
+          "200": {
+            "description": "Apagada"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/transacoes/recategorizar": {
+      "post": {
+        "tags": [
+          "Fornetech · transacoes"
+        ],
+        "summary": "Reaplica as regras",
+        "description": "Por padrão só às sem categoria; `todas:true` refaz também as categorizadas por regra. Nunca mexe nas definidas manualmente.",
+        "operationId": "postTransacoesRecategorizar",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "todas": {
+                    "type": "boolean",
+                    "default": false
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "{ analisadas, categorizadas }"
+          }
+        }
+      }
+    },
     "/db/health": {
       "get": {
         "tags": [
-          "meta"
+          "Fornetech · saúde"
         ],
         "summary": "Estado da réplica Postgres (Contabo)",
         "operationId": "getDbHealth",
@@ -204,14 +2082,64 @@
         }
       }
     },
+    "/db/dashboard/resumo": {
+      "get": {
+        "tags": [
+          "Fornetech · financeiro"
+        ],
+        "summary": "Faturamento e ranking de vendedores — do Postgres",
+        "description": "Mesmo contrato de `GET /dashboard/resumo`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`.\n\nFonte: relatório de faturamento do portal. Sem datas, usa o mês atual.\n`faturamento` é a soma por vendedor (o Total que o portal mostra);\n`somaDasNotas` soma as notas listadas, incluindo as negativas. Os dois podem divergir.\n",
+        "operationId": "getDashboardResumoDb",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/dataInicial"
+          },
+          {
+            "$ref": "#/components/parameters/dataFinal"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "example": {
+                  "dataInicial": "01/12/2026",
+                  "dataFinal": "31/12/2026",
+                  "faturamento": 79217.95,
+                  "somaDasNotas": 76042.95,
+                  "totalNotas": 18,
+                  "ranking": [
+                    {
+                      "posicao": 1,
+                      "vendedor": "Olívia",
+                      "faturamento": 59353.6,
+                      "notas": 10,
+                      "participacao": 74.92
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        }
+      }
+    },
     "/db/orcamentos": {
       "get": {
         "tags": [
-          "comercial"
+          "Fornetech · comercial"
         ],
-        "summary": "Orçamentos (Postgres Contabo)",
-        "description": "Mesmo shape de `/orcamentos` · tabela `portal_franqueado.orcamentos`",
-        "operationId": "getDbOrcamentos",
+        "summary": "Lista orçamentos — do Postgres",
+        "description": "Mesmo contrato de `GET /orcamentos`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`.\n\nFonte portal `?page=orcamentos`",
+        "operationId": "getOrcamentosDb",
         "parameters": [
           {
             "$ref": "#/components/parameters/dataInicial"
@@ -229,20 +2157,68 @@
             "name": "status",
             "in": "query",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "Em aberto",
+                "Aprovado",
+                "Reprovado",
+                "Contra proposta",
+                "Cancelado",
+                "Enviado"
+              ]
             }
+          },
+          {
+            "$ref": "#/components/parameters/idVendedor"
+          },
+          {
+            "$ref": "#/components/parameters/currentPage"
+          },
+          {
+            "$ref": "#/components/parameters/all"
+          },
+          {
+            "$ref": "#/components/parameters/refresh"
           }
         ],
         "responses": {
           "200": {
-            "description": "Lista",
+            "description": "Lista de orçamentos",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/OrcamentosResponse"
+                },
+                "example": {
+                  "fonte": "portal franqueado · orcamentos",
+                  "dataInicial": "01/11/2026",
+                  "dataFinal": "06/11/2026",
+                  "pagesFetched": 1,
+                  "total": 23,
+                  "totalValor": 109473.08,
+                  "porStatus": {
+                    "Em aberto": 12,
+                    "Enviado": 10,
+                    "Aprovado": 1
+                  },
+                  "orcamentos": [
+                    {
+                      "id": 65690,
+                      "numero": 3612,
+                      "data": "05/11/2026",
+                      "status": "Em aberto",
+                      "cliente": "INSTITUTO CYRELA",
+                      "vendedor": "Bruno Toyo",
+                      "total": 57773.82,
+                      "totalTexto": "R$ 57.773,82"
+                    }
+                  ]
                 }
               }
             }
+          },
+          "500": {
+            "$ref": "#/components/responses/Error"
           }
         }
       }
@@ -250,10 +2226,11 @@
     "/db/pedidos": {
       "get": {
         "tags": [
-          "pedidos"
+          "Fornetech · pedidos"
         ],
-        "summary": "Pedidos (Postgres Contabo)",
-        "operationId": "getDbPedidos",
+        "summary": "Lista pedidos — do Postgres",
+        "description": "Mesmo contrato de `GET /pedidos`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`.\n\nFonte portal `?page=pedidos`.\nBrowser (`Accept` começando com `text/html`) recebe a seção HTML, sem API key.\nEste JSON continua exigindo a chave.\n",
+        "operationId": "getPedidosDb",
         "parameters": [
           {
             "$ref": "#/components/parameters/dataInicial"
@@ -271,53 +2248,83 @@
             "name": "status",
             "in": "query",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "enum": [
+                "Rascunho",
+                "Em análise",
+                "Aprovado",
+                "Reprovado",
+                "Cancelado",
+                "Faturado"
+              ]
             }
+          },
+          {
+            "$ref": "#/components/parameters/idVendedor"
+          },
+          {
+            "$ref": "#/components/parameters/currentPage"
+          },
+          {
+            "$ref": "#/components/parameters/all"
+          },
+          {
+            "name": "itens",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1",
+                "true",
+                "false"
+              ]
+            },
+            "description": "Padrão = todos os produtos de cada pedido (`itens`, `itensTotal`). `0` ou `false` devolve só o cabeçalho, mais rápido."
+          },
+          {
+            "name": "numero",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Número do pedido (ex. 17338). Sem datas, procura em todo o período."
+          },
+          {
+            "$ref": "#/components/parameters/refresh"
           }
         ],
         "responses": {
           "200": {
-            "description": "Lista",
+            "description": "Lista de pedidos",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PedidosResponse"
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/db/pedido-itens": {
-      "get": {
-        "tags": [
-          "pedidos"
-        ],
-        "summary": "Itens do pedido (Postgres Contabo)",
-        "operationId": "getDbPedidoItens",
-        "parameters": [
-          {
-            "name": "pedido_id",
-            "in": "query",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Linhas do pedido",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PedidoItensResponse"
+                },
+                "example": {
+                  "fonte": "portal franqueado · pedidos",
+                  "pagesFetched": 1,
+                  "total": 2,
+                  "totalValor": 9699,
+                  "pedidos": [
+                    {
+                      "id": 17050,
+                      "numero": 17050,
+                      "data": "05/11/2026",
+                      "orcamento": 3589,
+                      "status": "Aprovado",
+                      "cliente": "INDUSTRIA DRYKO LTDA",
+                      "vendedor": "Olívia",
+                      "total": 6599,
+                      "totalTexto": "R$ 6.599,00"
+                    }
+                  ]
                 }
               }
             }
           },
-          "400": {
+          "500": {
             "$ref": "#/components/responses/Error"
           }
         }
@@ -326,10 +2333,11 @@
     "/db/notas-fiscais": {
       "get": {
         "tags": [
-          "fiscal"
+          "Fornetech · fiscal"
         ],
-        "summary": "Notas fiscais (Postgres Contabo)",
-        "operationId": "getDbNotasFiscais",
+        "summary": "Lista notas fiscais — do Postgres",
+        "description": "Mesmo contrato de `GET /notas-fiscais`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`.\n\nFonte portal `?page=notas_fiscais`",
+        "operationId": "getNotasFiscaisDb",
         "parameters": [
           {
             "$ref": "#/components/parameters/dataInicial"
@@ -348,19 +2356,88 @@
             "in": "query",
             "schema": {
               "type": "string"
+            },
+            "description": "Ex. Enviado (filtro local); portal usa aguardando/cancelado/rejeitado/enviado via status_portal"
+          },
+          {
+            "name": "tipo",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "manual",
+                "pedido"
+              ]
             }
+          },
+          {
+            "name": "uf",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "example": "SP"
+            }
+          },
+          {
+            "name": "detalhes",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1",
+                "true",
+                "false"
+              ]
+            },
+            "description": "1 = cada nota ganha `detalhe` com os campos da nota, `produtos` (CFOP, NCM, CEST, valores) e `parcelas`. Lento: cerca de 1 s por nota."
+          },
+          {
+            "$ref": "#/components/parameters/idVendedor"
+          },
+          {
+            "$ref": "#/components/parameters/currentPage"
+          },
+          {
+            "$ref": "#/components/parameters/all"
+          },
+          {
+            "$ref": "#/components/parameters/refresh"
           }
         ],
         "responses": {
           "200": {
-            "description": "Lista",
+            "description": "Lista de NFs",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/NotasFiscaisResponse"
+                },
+                "example": {
+                  "fonte": "portal franqueado · notas_fiscais",
+                  "total": 4,
+                  "totalValor": 6474.4,
+                  "notasFiscais": [
+                    {
+                      "id": 17529,
+                      "status": "Enviado",
+                      "tipo": null,
+                      "numero": 333,
+                      "cliente": "VALID SOLUCOES S A",
+                      "data": "04/11/2026 às 14:45:39",
+                      "transportadora": "AGENCIA DE CORREIO",
+                      "total": 344.4,
+                      "totalTexto": "R$ 344,40",
+                      "pdf": "/franqueado/ajax/notas_fiscais/pdf.php?id_nota=17529",
+                      "xml": "/franqueado/ajax/notas_fiscais/xml.php?id_nota=17529"
+                    }
+                  ]
                 }
               }
             }
+          },
+          "500": {
+            "$ref": "#/components/responses/Error"
           }
         }
       }
@@ -368,10 +2445,11 @@
     "/db/faturas": {
       "get": {
         "tags": [
-          "financeiro"
+          "Fornetech · financeiro"
         ],
-        "summary": "Contas a receber (Postgres Contabo)",
-        "operationId": "getDbFaturas",
+        "summary": "Lista faturas (contas a receber) — do Postgres",
+        "description": "Mesmo contrato de `GET /faturas`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`.\n\nFonte portal `?page=contasareceber`",
+        "operationId": "getFaturasDb",
         "parameters": [
           {
             "$ref": "#/components/parameters/dataInicial"
@@ -389,57 +2467,1246 @@
             "name": "status",
             "in": "query",
             "schema": {
+              "type": "string",
+              "enum": [
+                "Aberta",
+                "Quitada",
+                "Vencida",
+                "Próxima ao vencimento",
+                "Estornada",
+                "Falta arquivo"
+              ]
+            },
+            "description": "Filtro local no JSON"
+          },
+          {
+            "name": "status_portal",
+            "in": "query",
+            "schema": {
               "type": "string"
-            }
+            },
+            "description": "Filtro enviado ao portal"
+          },
+          {
+            "name": "contato",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1",
+                "true",
+                "false"
+              ]
+            },
+            "description": "1 = enriquece cada fatura com email/telefone/whatsapp via GET pedido (cache)"
+          },
+          {
+            "name": "pedido",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Só as faturas desse pedido. Sem datas, procura em todo o período."
+          },
+          {
+            "$ref": "#/components/parameters/refresh"
           }
         ],
         "responses": {
           "200": {
-            "description": "Lista",
+            "description": "Lista de faturas",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/FaturasResponse"
+                },
+                "example": {
+                  "fonte": "portal franqueado · contasareceber",
+                  "dataInicial": "01/11/2026",
+                  "dataFinal": "06/11/2026",
+                  "total": 10,
+                  "totalValor": 21198.5,
+                  "porStatus": {
+                    "Quitada": 7,
+                    "Vencida": 3
+                  },
+                  "faturas": [
+                    {
+                      "id": 20897,
+                      "status": "Quitada",
+                      "vencimento": "02/11/2026",
+                      "titulo": "Fatura 3 da nota fiscal nº 288",
+                      "faturaN": 3,
+                      "nfNumero": 288,
+                      "idNota": 17158,
+                      "pedido": 16620,
+                      "cliente": "INDUSTRIA DRYKO LTDA",
+                      "cnpj": "03.081.895/0005-58",
+                      "descricao": null,
+                      "valor": 89,
+                      "valorTexto": "R$ 89,00"
+                    }
+                  ]
                 }
               }
             }
+          },
+          "500": {
+            "$ref": "#/components/responses/Error"
           }
         }
       }
     },
-    "/db/atrasados": {
+    "/db/faturamento": {
       "get": {
         "tags": [
-          "financeiro"
+          "Fornetech · financeiro"
         ],
-        "summary": "Faturas vencidas (Postgres Contabo)",
-        "operationId": "getDbAtrasados",
+        "summary": "Faturamento (totais por vendedor + detalhe) — do Postgres",
+        "description": "Mesmo contrato de `GET /faturamento`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`.\n\nHTML `?page=faturamento` + Excel\n`/franqueado/ajax/faturamento/relatorio_excel.php`\n",
+        "operationId": "getFaturamentoDb",
         "parameters": [
           {
             "$ref": "#/components/parameters/dataInicial"
           },
           {
             "$ref": "#/components/parameters/dataFinal"
+          },
+          {
+            "$ref": "#/components/parameters/from"
+          },
+          {
+            "$ref": "#/components/parameters/to"
+          },
+          {
+            "$ref": "#/components/parameters/idVendedor"
+          },
+          {
+            "$ref": "#/components/parameters/refresh"
           }
         ],
         "responses": {
           "200": {
-            "description": "Lista",
+            "description": "Totais e detalhe",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/FaturasResponse"
+                  "$ref": "#/components/schemas/FaturamentoResponse"
+                },
+                "example": {
+                  "fonte": "portal franqueado · faturamento",
+                  "totalVendedores": 7,
+                  "totalDetalhe": 4,
+                  "totalValor": 6474.4,
+                  "porVendedor": [
+                    {
+                      "vendedor": "Olívia",
+                      "total": 605794.37,
+                      "totalTexto": "R$ 605.794,37"
+                    }
+                  ],
+                  "detalhe": [
+                    {
+                      "vendedor": "Olívia",
+                      "nota": 330,
+                      "pedido": 16968,
+                      "data": "03/11/2026 12:44",
+                      "total": 3780,
+                      "totalTexto": "R$ 3.780,00"
+                    }
+                  ]
                 }
               }
             }
+          },
+          "500": {
+            "$ref": "#/components/responses/Error"
           }
         }
+      }
+    },
+    "/db/faturamento/vendedores": {
+      "get": {
+        "tags": [
+          "Fornetech · financeiro"
+        ],
+        "summary": "Vendedores disponíveis no filtro de faturamento — do Postgres",
+        "operationId": "getFaturamentoVendedoresPortalDb",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        },
+        "description": "Mesmo contrato de `GET /faturamento/vendedores`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`."
+      }
+    },
+    "/db/fluxo-previsto": {
+      "get": {
+        "tags": [
+          "Fornetech · financeiro"
+        ],
+        "summary": "Fluxo previsto × real (gráfico) — do Postgres",
+        "description": "Mesmo contrato de `GET /fluxo-previsto`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`.\n\nFonte portal `?page=fluxo_previsto`",
+        "operationId": "getFluxoPrevistoDb",
+        "parameters": [
+          {
+            "name": "data",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}$",
+              "example": "2026-11"
+            },
+            "description": "Mês de referência (YYYY-MM)"
+          },
+          {
+            "name": "mes",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}$"
+            },
+            "description": "Alias de data"
+          },
+          {
+            "$ref": "#/components/parameters/refresh"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Séries mensais",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FluxoPrevistoResponse"
+                },
+                "example": {
+                  "fonte": "portal franqueado · fluxo_previsto",
+                  "dataRef": "2026-11",
+                  "labels": [
+                    "Janeiro",
+                    "Fevereiro",
+                    "Março"
+                  ],
+                  "series": [
+                    {
+                      "label": "Faturamento previsto",
+                      "data": [
+                        438336.28,
+                        649692.75,
+                        null
+                      ]
+                    },
+                    {
+                      "label": "Faturamento real",
+                      "data": [
+                        512988.78,
+                        570006.75,
+                        null
+                      ]
+                    }
+                  ],
+                  "meses": [
+                    {
+                      "mes": "Janeiro",
+                      "indice": 1,
+                      "faturamento_previsto": 438336.28,
+                      "faturamento_real": 512988.78
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/db/chamados": {
+      "get": {
+        "tags": [
+          "Fornetech · suporte"
+        ],
+        "summary": "Lista chamados — do Postgres",
+        "description": "Mesmo contrato de `GET /chamados`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`.\n\nFonte portal `?page=chamados`",
+        "operationId": "getChamadosDb",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/dataInicial"
+          },
+          {
+            "$ref": "#/components/parameters/dataFinal"
+          },
+          {
+            "$ref": "#/components/parameters/from"
+          },
+          {
+            "$ref": "#/components/parameters/to"
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "iniciado",
+                "em andamento",
+                "finalizado"
+              ]
+            }
+          },
+          {
+            "$ref": "#/components/parameters/refresh"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista (pode ser vazia)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChamadosResponse"
+                },
+                "example": {
+                  "fonte": "portal franqueado · chamados",
+                  "total": 0,
+                  "porStatus": {},
+                  "chamados": []
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/db/notificacoes": {
+      "get": {
+        "tags": [
+          "Fornetech · suporte"
+        ],
+        "summary": "Lista notificações — do Postgres",
+        "description": "Mesmo contrato de `GET /notificacoes`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`.\n\nFonte portal `?page=notificacoes`",
+        "operationId": "getNotificacoesDb",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/dataInicial"
+          },
+          {
+            "$ref": "#/components/parameters/dataFinal"
+          },
+          {
+            "$ref": "#/components/parameters/from"
+          },
+          {
+            "$ref": "#/components/parameters/to"
+          },
+          {
+            "$ref": "#/components/parameters/refresh"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista (pode ser vazia)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NotificacoesResponse"
+                },
+                "example": {
+                  "fonte": "portal franqueado · notificacoes",
+                  "total": 0,
+                  "notificacoes": []
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/db/clientes": {
+      "get": {
+        "tags": [
+          "Fornetech · clientes"
+        ],
+        "summary": "Lista de clientes — do Postgres",
+        "operationId": "getClientesPortalDb",
+        "parameters": [
+          {
+            "name": "pagina",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "razao_social",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "nome_fantasia",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cnpj_cpf",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "grupo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ordenar",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id_vendedor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_inicial",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_final",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        },
+        "description": "Mesmo contrato de `GET /clientes`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`."
+      }
+    },
+    "/db/logistica": {
+      "get": {
+        "tags": [
+          "Fornetech · logistica"
+        ],
+        "summary": "Pedidos no quadro de logística — do Postgres",
+        "description": "Mesmo contrato de `GET /logistica`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`.\n\nResposta: `{ fonte, pagina, totalPaginas, totalRegistros, porStatus, pedidos }`.\nCada item de `pedidos`: `pedido` (número), `nota` (id da nota ou null), `status`,\n`data` (DD/MM/AAAA ou null), `cliente` (ou null), `valor` (número ou null).\n`porStatus` conta todos os pedidos do quadro, não só a página.\nValores de `status`: `Aguardando material`, `Em separação`, `Faturado`, `Enviado`, `Entregue`,\nou null se o cartão não tiver status marcado.\n**O status vem do Ped. Checklist, não do portal:** aguardando compra/chegada = `Aguardando material`;\ntudo chegou, falta NF = `Em separação`; NF emitida = `Faturado`; enviado ao cliente = `Enviado`;\nrecebido = `Entregue`. O filtro `logistica` vale para esse status. Cada pedido traz `statusPortal`\n(o do cartão), `etapa` e `statusFonte` (`checklist`, ou `portal` se o pedido ainda não está no\nchecklist). Ninguém altera status por esta rota: marque no `/pos-venda/checklist`.\n",
+        "operationId": "getLogisticaPortalDb",
+        "parameters": [
+          {
+            "name": "pagina",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pedido",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "nota",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cliente",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ordemdecompra",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "valor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "logistica",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cep",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "codigo_rastreio",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id_vendedor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_inicial",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_final",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        }
+      }
+    },
+    "/db/transportadoras": {
+      "get": {
+        "tags": [
+          "Fornetech · transportadoras"
+        ],
+        "summary": "Lista de transportadoras — do Postgres",
+        "operationId": "getTransportadorasPortalDb",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        },
+        "description": "Mesmo contrato de `GET /transportadoras`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`."
+      }
+    },
+    "/db/produtos": {
+      "get": {
+        "tags": [
+          "Fornetech · produtos"
+        ],
+        "summary": "Lista de produtos — do Postgres",
+        "operationId": "getProdutosPortalDb",
+        "parameters": [
+          {
+            "name": "pagina",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "nome",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "codigo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "com_ncm",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1",
+                "true",
+                "false"
+              ]
+            },
+            "description": "1 = só produtos com NCM, 0 = só sem. O portal não filtra: a API varre a partir de `pagina` (até 30 páginas) e devolve `proximaPagina` para continuar (null = fim)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        },
+        "description": "Mesmo contrato de `GET /produtos`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`."
+      }
+    },
+    "/db/boletos": {
+      "get": {
+        "tags": [
+          "Fornetech · boletos"
+        ],
+        "summary": "Lista boletos — do Postgres",
+        "description": "Mesmo contrato de `GET /boletos`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`.\n\nFonte portal `?page=boletos`. 50 por página, mais novos primeiro.",
+        "operationId": "getBoletosPortalDb",
+        "parameters": [
+          {
+            "name": "pagina",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A receber",
+                "Recebido",
+                "Atrasado",
+                "Cancelado"
+              ]
+            }
+          },
+          {
+            "name": "nome",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cnpj_cpf",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id_pedido",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "nota",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "valor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_inicial",
+            "in": "query",
+            "description": "dd/mm/aaaa",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_final",
+            "in": "query",
+            "description": "dd/mm/aaaa",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        }
+      }
+    },
+    "/db/pedidos/{id}": {
+      "get": {
+        "tags": [
+          "Fornetech · pedidos"
+        ],
+        "summary": "Detalhe do pedido (contato + itens) — do Postgres",
+        "description": "Mesmo contrato de `GET /pedidos/{id}`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`.\n\nCabeçalho/contato: `?page=pedidos_edicao&id_pedido={id}&action=visualizar`.\nItens: `POST /franqueado/ajax/pedidos/produtos.php`.\n",
+        "operationId": "getPedidoByIdDb",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "example": 17050
+          },
+          {
+            "$ref": "#/components/parameters/refresh"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Detalhe com contato e itens",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PedidoDetalheResponse"
+                },
+                "example": {
+                  "fonte": "portal franqueado · pedidos_edicao",
+                  "cache": false,
+                  "pedido": {
+                    "id": 17050,
+                    "status": "Aprovado",
+                    "cliente": "INDUSTRIA DRYKO LTDA",
+                    "email": "Wesley.araujo@dryko.com.br",
+                    "telefone": "(11) 98503.5628",
+                    "whatsapp": "11985035628",
+                    "itensTotal": 3,
+                    "itens": [
+                      {
+                        "idProduto": 36154,
+                        "produto": "UBIQUITI USW-24-POE-BR UNIFI SWITCH 24P GIGABIT 2P SFP 95W",
+                        "ncm": "85176234",
+                        "quantidade": 1,
+                        "valorUnitario": 2600,
+                        "lucroPercentual": 28,
+                        "valorExtra": 272,
+                        "total": 3600
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/db/orcamentos/{id}": {
+      "get": {
+        "tags": [
+          "Fornetech · orcamentos"
+        ],
+        "summary": "Detalhe do orçamento, com itens — do Postgres",
+        "operationId": "getOrcamentosByIdPortalDb",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        },
+        "description": "Mesmo contrato de `GET /orcamentos/{id}`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`."
+      }
+    },
+    "/db/orcamentos/{id}/historico": {
+      "get": {
+        "tags": [
+          "Fornetech · orcamentos"
+        ],
+        "summary": "Histórico de edições do orçamento — do Postgres",
+        "operationId": "getOrcamentosByIdHistoricoPortalDb",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        },
+        "description": "Mesmo contrato de `GET /orcamentos/{id}/historico`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`."
+      }
+    },
+    "/db/clientes/{id}": {
+      "get": {
+        "tags": [
+          "Fornetech · clientes"
+        ],
+        "summary": "Cadastro do cliente — do Postgres",
+        "operationId": "getClientesByIdPortalDb",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        },
+        "description": "Mesmo contrato de `GET /clientes/{id}`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`."
+      }
+    },
+    "/db/clientes/{id}/historico": {
+      "get": {
+        "tags": [
+          "Fornetech · clientes"
+        ],
+        "summary": "Histórico do cliente (compras, valores) — do Postgres",
+        "operationId": "getClientesByIdHistoricoPortalDb",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "data_inicial",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_final",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        },
+        "description": "Mesmo contrato de `GET /clientes/{id}/historico`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`."
+      }
+    },
+    "/db/logistica/{id}": {
+      "get": {
+        "tags": [
+          "Fornetech · logistica"
+        ],
+        "summary": "Rastreio, frete, e-mails, observação, anexos e histórico do pedido ({id} = id do pedido) — do Postgres",
+        "operationId": "getLogisticaByIdPortalDb",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        },
+        "description": "Mesmo contrato de `GET /logistica/{id}`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`."
+      }
+    },
+    "/db/transportadoras/{id}": {
+      "get": {
+        "tags": [
+          "Fornetech · transportadoras"
+        ],
+        "summary": "Cadastro da transportadora — do Postgres",
+        "operationId": "getTransportadorasByIdPortalDb",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        },
+        "description": "Mesmo contrato de `GET /transportadoras/{id}`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`."
+      }
+    },
+    "/db/produtos/{id}": {
+      "get": {
+        "tags": [
+          "Fornetech · produtos"
+        ],
+        "summary": "Produto (nome, NCM) — do Postgres",
+        "operationId": "getProdutosByIdPortalDb",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        },
+        "description": "Mesmo contrato de `GET /produtos/{id}`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`."
+      }
+    },
+    "/db/notas-fiscais/{id}": {
+      "get": {
+        "tags": [
+          "Fornetech · notas-fiscais"
+        ],
+        "summary": "Detalhe da nota fiscal (destinatário, produtos, impostos) — do Postgres",
+        "operationId": "getNotasFiscaisByIdPortalDb",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        },
+        "description": "Mesmo contrato de `GET /notas-fiscais/{id}`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`."
+      }
+    },
+    "/db/notas-fiscais/{id}/xml": {
+      "get": {
+        "tags": [
+          "Fornetech · notas-fiscais"
+        ],
+        "summary": "XML da NF-e — do Postgres",
+        "operationId": "getNotasFiscaisByIdXmlPortalDb",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        },
+        "description": "Mesmo contrato de `GET /notas-fiscais/{id}/xml`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`."
+      }
+    },
+    "/db/faturas/{id}": {
+      "get": {
+        "tags": [
+          "Fornetech · faturas"
+        ],
+        "summary": "Detalhe do título em contas a receber — do Postgres",
+        "operationId": "getFaturasByIdPortalDb",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        },
+        "description": "Mesmo contrato de `GET /faturas/{id}`, lido do Postgres (sem ir ao portal). Headers `X-Data-Source: postgres` e `X-Synced-At`."
       }
     },
     "/faturas": {
       "get": {
         "tags": [
-          "financeiro"
+          "Conect · financeiro"
         ],
         "summary": "Lista faturas (contas a receber)",
         "description": "Fonte portal `?page=contasareceber`",
@@ -496,6 +3763,14 @@
             "description": "1 = enriquece cada fatura com email/telefone/whatsapp via GET pedido (cache)"
           },
           {
+            "name": "pedido",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Só as faturas desse pedido. Sem datas, procura em todo o período."
+          },
+          {
             "$ref": "#/components/parameters/refresh"
           }
         ],
@@ -545,9 +3820,72 @@
       }
     },
     "/pedidos/{id}": {
+      "patch": {
+        "tags": [
+          "Conect · pedidos"
+        ],
+        "summary": "Editar pedido (salvar, sem enviar)",
+        "description": "Remonta o formulário de `pedidos_edicao`, troca só os campos recebidos e chama\n`POST /franqueado/ajax/pedidos/salvar.php` com `enviar=0`. Depois relê o pedido para confirmar.\nCampos: data, id_vendedor, ie, isento_ie, contribuinte_icms, email, telefone, cep, endereco,\nnumero, complemento, bairro, cidade, estado, prazo_entrega, forma_pagamento, pagamento, frete,\nfrete_valor, local_entrega, numero_nota, vencimento, data_entrega, recebido_por, observacao,\nobservacao_interna, ordemdecompra, desconto, desconto_tipo.\n",
+        "operationId": "patchPedidoById",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "dry_run",
+            "in": "query",
+            "description": "1 = devolve o diff e não salva",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": true
+              },
+              "example": {
+                "prazo_entrega": "25 DIAS ÚTEIS"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Salvo, ou diff no dry run"
+          },
+          "400": {
+            "description": "Campo não editável ou valor inválido"
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "403": {
+            "description": "Pedido de outra franquia"
+          },
+          "409": {
+            "description": "Pedido travado ou não editável no portal"
+          },
+          "502": {
+            "description": "Portal não persistiu a alteração"
+          }
+        }
+      },
       "get": {
         "tags": [
-          "pedidos"
+          "Conect · pedidos"
         ],
         "summary": "Detalhe do pedido (contato + itens)",
         "description": "Cabeçalho/contato: `?page=pedidos_edicao&id_pedido={id}&action=visualizar`.\nItens: `POST /franqueado/ajax/pedidos/produtos.php`.\n",
@@ -611,7 +3949,7 @@
     "/orcamentos": {
       "get": {
         "tags": [
-          "comercial"
+          "Conect · comercial"
         ],
         "summary": "Lista orçamentos",
         "description": "Fonte portal `?page=orcamentos`",
@@ -702,7 +4040,7 @@
     "/pedidos": {
       "get": {
         "tags": [
-          "pedidos"
+          "Conect · pedidos"
         ],
         "summary": "Lista pedidos",
         "description": "Fonte portal `?page=pedidos`.\nBrowser (`Accept` começando com `text/html`) recebe a seção HTML, sem API key.\nEste JSON continua exigindo a chave.\n",
@@ -756,7 +4094,15 @@
                 "false"
               ]
             },
-            "description": "1 = inclui linhas de produto (POST produtos.php) por pedido"
+            "description": "Padrão = todos os produtos de cada pedido (`itens`, `itensTotal`). `0` ou `false` devolve só o cabeçalho, mais rápido."
+          },
+          {
+            "name": "numero",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Número do pedido (ex. 17338). Sem datas, procura em todo o período."
           },
           {
             "$ref": "#/components/parameters/refresh"
@@ -801,7 +4147,7 @@
     "/notas-fiscais": {
       "get": {
         "tags": [
-          "fiscal"
+          "Conect · fiscal"
         ],
         "summary": "Lista notas fiscais",
         "description": "Fonte portal `?page=notas_fiscais`",
@@ -845,6 +4191,20 @@
               "type": "string",
               "example": "SP"
             }
+          },
+          {
+            "name": "detalhes",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1",
+                "true",
+                "false"
+              ]
+            },
+            "description": "1 = cada nota ganha `detalhe` com os campos da nota, `produtos` (CFOP, NCM, CEST, valores) e `parcelas`. Lento: cerca de 1 s por nota."
           },
           {
             "$ref": "#/components/parameters/idVendedor"
@@ -899,7 +4259,7 @@
     "/faturamento": {
       "get": {
         "tags": [
-          "financeiro"
+          "Conect · financeiro"
         ],
         "summary": "Faturamento (totais por vendedor + detalhe)",
         "description": "HTML `?page=faturamento` + Excel\n`/franqueado/ajax/faturamento/relatorio_excel.php`\n",
@@ -967,7 +4327,7 @@
     "/fluxo-previsto": {
       "get": {
         "tags": [
-          "financeiro"
+          "Conect · financeiro"
         ],
         "summary": "Fluxo previsto × real (gráfico)",
         "description": "Fonte portal `?page=fluxo_previsto`",
@@ -1051,7 +4411,7 @@
     "/chamados": {
       "get": {
         "tags": [
-          "suporte"
+          "Conect · suporte"
         ],
         "summary": "Lista chamados",
         "description": "Fonte portal `?page=chamados`",
@@ -1111,7 +4471,7 @@
     "/notificacoes": {
       "get": {
         "tags": [
-          "suporte"
+          "Conect · suporte"
         ],
         "summary": "Lista notificações",
         "description": "Fonte portal `?page=notificacoes`",
@@ -1151,6 +4511,1440 @@
           },
           "500": {
             "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/clientes": {
+      "get": {
+        "tags": [
+          "Conect · clientes"
+        ],
+        "summary": "Lista de clientes",
+        "operationId": "getClientesPortal",
+        "parameters": [
+          {
+            "name": "pagina",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "razao_social",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "nome_fantasia",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cnpj_cpf",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "grupo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ordenar",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id_vendedor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_inicial",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_final",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        }
+      }
+    },
+    "/clientes/{id}": {
+      "get": {
+        "tags": [
+          "Conect · clientes"
+        ],
+        "summary": "Cadastro do cliente",
+        "operationId": "getClientesByIdPortal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        }
+      }
+    },
+    "/clientes/{id}/historico": {
+      "get": {
+        "tags": [
+          "Conect · clientes"
+        ],
+        "summary": "Histórico do cliente (compras, valores)",
+        "operationId": "getClientesByIdHistoricoPortal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "data_inicial",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_final",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        }
+      }
+    },
+    "/orcamentos/{id}": {
+      "get": {
+        "tags": [
+          "Conect · orcamentos"
+        ],
+        "summary": "Detalhe do orçamento, com itens",
+        "operationId": "getOrcamentosByIdPortal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        }
+      }
+    },
+    "/orcamentos/{id}/historico": {
+      "get": {
+        "tags": [
+          "Conect · orcamentos"
+        ],
+        "summary": "Histórico de edições do orçamento",
+        "operationId": "getOrcamentosByIdHistoricoPortal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        }
+      }
+    },
+    "/logistica": {
+      "get": {
+        "tags": [
+          "Conect · logistica"
+        ],
+        "summary": "Pedidos no quadro de logística",
+        "description": "Resposta: `{ fonte, pagina, totalPaginas, totalRegistros, porStatus, pedidos }`.\nCada item de `pedidos`: `pedido` (número), `nota` (id da nota ou null), `status`,\n`data` (DD/MM/AAAA ou null), `cliente` (ou null), `valor` (número ou null).\n`porStatus` conta todos os pedidos do quadro, não só a página.\nValores de `status`: `Aguardando material`, `Em separação`, `Faturado`, `Enviado`, `Entregue`,\nou null se o cartão não tiver status marcado.\n**O status vem do Ped. Checklist, não do portal:** aguardando compra/chegada = `Aguardando material`;\ntudo chegou, falta NF = `Em separação`; NF emitida = `Faturado`; enviado ao cliente = `Enviado`;\nrecebido = `Entregue`. O filtro `logistica` vale para esse status. Cada pedido traz `statusPortal`\n(o do cartão), `etapa` e `statusFonte` (`checklist`, ou `portal` se o pedido ainda não está no\nchecklist). Ninguém altera status por esta rota: marque no `/pos-venda/checklist`.\n",
+        "operationId": "getLogisticaPortal",
+        "parameters": [
+          {
+            "name": "pagina",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "pedido",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "nota",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cliente",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "ordemdecompra",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "valor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "logistica",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cep",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "codigo_rastreio",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id_vendedor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_inicial",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_final",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        }
+      }
+    },
+    "/logistica/{id}": {
+      "get": {
+        "tags": [
+          "Conect · logistica"
+        ],
+        "summary": "Rastreio, frete, e-mails, observação, anexos e histórico do pedido ({id} = id do pedido)",
+        "operationId": "getLogisticaByIdPortal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        }
+      }
+    },
+    "/transportadoras": {
+      "get": {
+        "tags": [
+          "Conect · transportadoras"
+        ],
+        "summary": "Lista de transportadoras",
+        "operationId": "getTransportadorasPortal",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        }
+      }
+    },
+    "/transportadoras/{id}": {
+      "get": {
+        "tags": [
+          "Conect · transportadoras"
+        ],
+        "summary": "Cadastro da transportadora",
+        "operationId": "getTransportadorasByIdPortal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        }
+      }
+    },
+    "/produtos": {
+      "get": {
+        "tags": [
+          "Conect · produtos"
+        ],
+        "summary": "Lista de produtos",
+        "operationId": "getProdutosPortal",
+        "parameters": [
+          {
+            "name": "pagina",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "nome",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "codigo",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "com_ncm",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1",
+                "true",
+                "false"
+              ]
+            },
+            "description": "1 = só produtos com NCM, 0 = só sem. O portal não filtra: a API varre a partir de `pagina` (até 30 páginas) e devolve `proximaPagina` para continuar (null = fim)."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        }
+      }
+    },
+    "/produtos/{id}": {
+      "get": {
+        "tags": [
+          "Conect · produtos"
+        ],
+        "summary": "Produto (nome, NCM)",
+        "operationId": "getProdutosByIdPortal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        }
+      }
+    },
+    "/notas-fiscais/{id}": {
+      "get": {
+        "tags": [
+          "Conect · notas-fiscais"
+        ],
+        "summary": "Detalhe da nota fiscal (destinatário, produtos, impostos)",
+        "operationId": "getNotasFiscaisByIdPortal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        }
+      }
+    },
+    "/notas-fiscais/{id}/pdf": {
+      "get": {
+        "tags": [
+          "Conect · notas-fiscais"
+        ],
+        "summary": "DANFE em PDF",
+        "operationId": "getNotasFiscaisByIdPdfPortal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        }
+      }
+    },
+    "/notas-fiscais/{id}/xml": {
+      "get": {
+        "tags": [
+          "Conect · notas-fiscais"
+        ],
+        "summary": "XML da NF-e",
+        "operationId": "getNotasFiscaisByIdXmlPortal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/xml": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        }
+      }
+    },
+    "/faturas/{id}": {
+      "get": {
+        "tags": [
+          "Conect · faturas"
+        ],
+        "summary": "Detalhe do título em contas a receber",
+        "operationId": "getFaturasByIdPortal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        }
+      }
+    },
+    "/boletos": {
+      "get": {
+        "tags": [
+          "Conect · boletos"
+        ],
+        "summary": "Lista boletos",
+        "description": "Fonte portal `?page=boletos`. 50 por página, mais novos primeiro.",
+        "operationId": "getBoletosPortal",
+        "parameters": [
+          {
+            "name": "pagina",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "status",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "A receber",
+                "Recebido",
+                "Atrasado",
+                "Cancelado"
+              ]
+            }
+          },
+          {
+            "name": "nome",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cnpj_cpf",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id_pedido",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "nota",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "valor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_inicial",
+            "in": "query",
+            "description": "dd/mm/aaaa",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_final",
+            "in": "query",
+            "description": "dd/mm/aaaa",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        }
+      }
+    },
+    "/boletos/{id}/pdf": {
+      "get": {
+        "tags": [
+          "Conect · boletos"
+        ],
+        "summary": "Boleto em PDF",
+        "operationId": "getBoletosByIdPdfPortal",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Não encontrado nesta franquia"
+          }
+        }
+      }
+    },
+    "/faturamento/vendedores": {
+      "get": {
+        "tags": [
+          "Conect · financeiro"
+        ],
+        "summary": "Vendedores disponíveis no filtro de faturamento",
+        "operationId": "getFaturamentoVendedoresPortal",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        }
+      }
+    },
+    "/faturamento/excel": {
+      "get": {
+        "tags": [
+          "Conect · financeiro"
+        ],
+        "summary": "Relatório de faturamento em Excel",
+        "operationId": "getFaturamentoExcelPortal",
+        "parameters": [
+          {
+            "name": "data_inicial",
+            "in": "query",
+            "description": "dd/mm/aaaa",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_final",
+            "in": "query",
+            "description": "dd/mm/aaaa",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id_vendedor",
+            "in": "query",
+            "description": "id de /faturamento/vendedores",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/vnd.ms-excel": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Data ou vendedor inválido"
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        }
+      }
+    },
+    "/faturamento/pdf": {
+      "get": {
+        "tags": [
+          "Conect · financeiro"
+        ],
+        "summary": "Relatório de faturamento em PDF",
+        "operationId": "getFaturamentoPdfPortal",
+        "parameters": [
+          {
+            "name": "data_inicial",
+            "in": "query",
+            "description": "dd/mm/aaaa",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "data_final",
+            "in": "query",
+            "description": "dd/mm/aaaa",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id_vendedor",
+            "in": "query",
+            "description": "id de /faturamento/vendedores",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Data ou vendedor inválido"
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        }
+      }
+    },
+    "/dashboard/resumo": {
+      "get": {
+        "tags": [
+          "Conect · financeiro"
+        ],
+        "summary": "Faturamento e ranking de vendedores",
+        "description": "Fonte: relatório de faturamento do portal. Sem datas, usa o mês atual.\n`faturamento` é a soma por vendedor (o Total que o portal mostra);\n`somaDasNotas` soma as notas listadas, incluindo as negativas. Os dois podem divergir.\n",
+        "operationId": "getDashboardResumo",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/dataInicial"
+          },
+          {
+            "$ref": "#/components/parameters/dataFinal"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "example": {
+                  "dataInicial": "01/12/2026",
+                  "dataFinal": "31/12/2026",
+                  "faturamento": 79217.95,
+                  "somaDasNotas": 76042.95,
+                  "totalNotas": 18,
+                  "ranking": [
+                    {
+                      "posicao": 1,
+                      "vendedor": "Olívia",
+                      "faturamento": 59353.6,
+                      "notas": 10,
+                      "participacao": 74.92
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        }
+      }
+    },
+    "/checklist": {
+      "get": {
+        "tags": [
+          "checklist"
+        ],
+        "summary": "Marcações do Ped. Checklist",
+        "operationId": "getChecklist",
+        "parameters": [
+          {
+            "name": "pedidos",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "17348,17349"
+            },
+            "description": "Até 50 ids, separados por vírgula. Pedido sem marcações volta com versao 0."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                },
+                "example": {
+                  "total": 1,
+                  "checklists": [
+                    {
+                      "pedidoId": 17348,
+                      "versao": 2,
+                      "atualizadoEm": "2026-12-16T17:09:28.352Z",
+                      "nfEmitida": true,
+                      "itens": {
+                        "36943": {
+                          "comprado": true,
+                          "chegou": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Lista de ids inválida"
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        }
+      }
+    },
+    "/checklist/{pedidoId}": {
+      "patch": {
+        "tags": [
+          "checklist"
+        ],
+        "summary": "Grava marcações do pedido e dos itens",
+        "description": "Grava só os campos enviados; `null` apaga o campo. `versao` é obrigatória e é a última lida\n(0 se não há marcações). Se outra pessoa gravou antes, responde 409 com o estado em `atual`.\nCampos do pedido: nfEmitida, boletoEmitido, enviado, recebido, pago (booleanos),\nprevisaoEntregaCliente, previsaoPagamento (AAAA-MM-DD), observacao.\nCampos do item: comprado, chegou (booleanos), previsaoEntrega, dataChegada (AAAA-MM-DD), observacao.\n`itens` aceita `{ \"<idProduto>\": {...} }` ou `[ { \"idProduto\": 36943, ... } ]`.\n",
+        "operationId": "patchChecklist",
+        "parameters": [
+          {
+            "name": "pedidoId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "versao"
+                ],
+                "additionalProperties": true
+              },
+              "example": {
+                "versao": 0,
+                "nfEmitida": true,
+                "itens": {
+                  "36943": {
+                    "comprado": true,
+                    "previsaoEntrega": "2026-12-22"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Estado gravado, com a nova versao"
+          },
+          "400": {
+            "description": "Campo ou valor inválido"
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "409": {
+            "description": "versao desatualizada; o estado atual vem em `atual`"
+          }
+        }
+      }
+    },
+    "/pos-venda/checklist": {
+      "get": {
+        "tags": [
+          "pos-venda"
+        ],
+        "summary": "Tela Ped. Checklist: pedidos do portal + marcações do nosso banco",
+        "description": "Pedido novo no portal aparece sozinho (sincroniza no máximo 1x por minuto; `refresh=1` força).\nSe o portal falhar, responde com o que está no banco e `portal.ok: false`.\n\nEtapas: sem_itens, aguardando_compra, aguardando_chegada, emitir_nf, emitir_boleto,\nenviar_cliente, aguardando_cliente, concluido.\n",
+        "operationId": "listarPosVendaChecklist",
+        "parameters": [
+          {
+            "name": "etapa",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "sem_itens",
+                "aguardando_compra",
+                "aguardando_chegada",
+                "emitir_nf",
+                "emitir_boleto",
+                "enviar_cliente",
+                "aguardando_cliente",
+                "concluido"
+              ]
+            }
+          },
+          {
+            "name": "vendedor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Nome do vendedor"
+          },
+          {
+            "name": "busca",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "description": "Parte do cliente ou do número do pedido"
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 50,
+              "minimum": 1,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0
+            }
+          },
+          {
+            "name": "refresh",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "1"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "portal, total, porEtapa e pedidos (cada um no formato de PosVendaChecklist)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "portal": {
+                      "type": "object",
+                      "additionalProperties": true
+                    },
+                    "total": {
+                      "type": "integer"
+                    },
+                    "limite": {
+                      "type": "integer"
+                    },
+                    "offset": {
+                      "type": "integer"
+                    },
+                    "porEtapa": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "integer"
+                      }
+                    },
+                    "pedidos": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/PosVendaChecklist"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Filtro inválido"
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          }
+        }
+      }
+    },
+    "/pos-venda/checklist/{pedidoId}": {
+      "parameters": [
+        {
+          "name": "pedidoId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "integer"
+          }
+        }
+      ],
+      "get": {
+        "tags": [
+          "pos-venda"
+        ],
+        "summary": "Checklist de um pedido, com itens lidos do portal na hora",
+        "operationId": "detalharPosVendaChecklist",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PosVendaChecklist"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Pedido não existe em Campinas"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "pos-venda"
+        ],
+        "summary": "Marca ou desmarca etapas, itens, previsões e observações",
+        "description": "Envie só o que muda, mais a `versao` lida. Regras:\n\n1. `itens[].comprado` libera `itens[].previsaoEntrega` e `itens[].chegou`.\n2. `nfEmitida` só quando **todos** os itens do pedido chegaram.\n3. `boletoEmitido` só depois de `nfEmitida`.\n4. `enviado` só depois de `boletoEmitido`; libera `previsaoEntregaCliente`.\n5. `recebido` só depois de `enviado`; conclui o pedido. Não há previsão de pagamento.\n\nDesmarcar é na ordem inversa. Desmarcar `comprado` ou `enviado` apaga a previsão correspondente.\nNF e boleto são manuais por enquanto; a integração futura usa o mesmo PATCH.\n",
+        "operationId": "atualizarPosVendaChecklist",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "versao"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "versao": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "nfEmitida": {
+                    "type": "boolean"
+                  },
+                  "boletoEmitido": {
+                    "type": "boolean"
+                  },
+                  "enviado": {
+                    "type": "boolean"
+                  },
+                  "recebido": {
+                    "type": "boolean"
+                  },
+                  "previsaoEntregaCliente": {
+                    "type": "string",
+                    "format": "date",
+                    "nullable": true
+                  },
+                  "observacao": {
+                    "type": "string",
+                    "maxLength": 5000,
+                    "nullable": true
+                  },
+                  "itens": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "idProduto"
+                      ],
+                      "additionalProperties": false,
+                      "properties": {
+                        "idProduto": {
+                          "type": "integer"
+                        },
+                        "comprado": {
+                          "type": "boolean"
+                        },
+                        "chegou": {
+                          "type": "boolean"
+                        },
+                        "previsaoEntrega": {
+                          "type": "string",
+                          "format": "date",
+                          "nullable": true
+                        },
+                        "observacao": {
+                          "type": "string",
+                          "maxLength": 5000,
+                          "nullable": true
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "example": {
+                "versao": 0,
+                "itens": [
+                  {
+                    "idProduto": 36943,
+                    "comprado": true,
+                    "previsaoEntrega": "2026-12-22"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Checklist atualizado, com a nova versao",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PosVendaChecklist"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Campo, valor ou item inválido"
+          },
+          "401": {
+            "description": "API key ausente ou inválida"
+          },
+          "404": {
+            "description": "Pedido não existe em Campinas"
+          },
+          "409": {
+            "description": "versao desatualizada; o estado atual vem em `atual`"
+          },
+          "422": {
+            "description": "Etapa ainda não liberada; `error` explica e `campo` aponta o campo"
+          },
+          "502": {
+            "description": "Portal fora do ar; nada foi gravado"
           }
         }
       }
@@ -1266,6 +6060,805 @@
       }
     },
     "schemas": {
+      "Transacao": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "conta": {
+            "type": "string"
+          },
+          "data": {
+            "type": "string",
+            "format": "date"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "contraparte": {
+            "type": "string",
+            "nullable": true
+          },
+          "valor": {
+            "type": "number",
+            "description": "Positivo = entrada",
+            "negativo = saída": null
+          },
+          "sentido": {
+            "type": "string",
+            "enum": [
+              "entrada",
+              "saida"
+            ]
+          },
+          "saldo": {
+            "type": "number",
+            "nullable": true
+          },
+          "categoria": {
+            "type": "object",
+            "nullable": true,
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "nome": {
+                "type": "string"
+              },
+              "grupo": {
+                "type": "string"
+              },
+              "custo": {
+                "type": "string",
+                "enum": [
+                  "fixo",
+                  "variavel"
+                ],
+                "nullable": true
+              },
+              "origem": {
+                "type": "string",
+                "enum": [
+                  "regra",
+                  "manual"
+                ]
+              }
+            }
+          },
+          "observacao": {
+            "type": "string",
+            "nullable": true
+          },
+          "pedidos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pedidoId": {
+                  "type": "integer"
+                },
+                "valor": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "valorAlocado": {
+            "type": "number"
+          },
+          "semPedido": {
+            "type": "boolean",
+            "description": "Categoria liga a pedido e ainda não há vínculo"
+          }
+        }
+      },
+      "CategoriaTransacaoEntrada": {
+        "type": "object",
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "grupo": {
+            "type": "string",
+            "enum": [
+              "receita",
+              "custo_pedido",
+              "operacional",
+              "financeiro",
+              "transferencia",
+              "ajuste",
+              "outros"
+            ]
+          },
+          "custo": {
+            "type": "string",
+            "enum": [
+              "fixo",
+              "variavel"
+            ],
+            "nullable": true
+          },
+          "noResultado": {
+            "type": "boolean",
+            "description": "false = fora do resultado (sócios, intercompany)"
+          },
+          "vinculavelPedido": {
+            "type": "boolean"
+          }
+        }
+      },
+      "UsuarioLogado": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "nome": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "nullable": true
+          },
+          "perfil": {
+            "type": "string"
+          },
+          "escopo": {
+            "type": "string",
+            "enum": [
+              "todos",
+              "proprio"
+            ]
+          },
+          "vendedor": {
+            "type": "string",
+            "nullable": true
+          },
+          "permissoes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "PerfilEntrada": {
+        "type": "object",
+        "required": [
+          "nome",
+          "escopo",
+          "permissoes"
+        ],
+        "properties": {
+          "nome": {
+            "type": "string"
+          },
+          "descricao": {
+            "type": "string",
+            "nullable": true
+          },
+          "escopo": {
+            "type": "string",
+            "enum": [
+              "todos",
+              "proprio"
+            ],
+            "description": "proprio = só as vendas do vendedor vinculado, só por rotas /db"
+          },
+          "permissoes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "example": "orcamentos:ler"
+            }
+          }
+        }
+      },
+      "PedidoCustos": {
+        "type": "object",
+        "description": "Custos das planilhas de vendas e de comissão. Em GET /pedidos, GET /pedidos/:id e GET /db/pedidos… aparece como custos no pedido e em cada itens[] (null se não lançado) para quem tem vendas:ler e escopo todos. Comissão prevalece nos números comuns; campos só da planilha de vendas entram no merge.",
+        "properties": {
+          "vendedorComissao": {
+            "type": "string",
+            "nullable": true,
+            "description": "Seção da planilha (OLIVIA, ABW, GABI, JAPA…)"
+          },
+          "vendedorPlanilha": {
+            "type": "string",
+            "nullable": true,
+            "description": "Letra do vendedor na planilha de vendas"
+          },
+          "empresa": {
+            "type": "string",
+            "nullable": true
+          },
+          "valorProdutos": {
+            "type": "number",
+            "nullable": true
+          },
+          "frete": {
+            "type": "number",
+            "nullable": true
+          },
+          "motoboy": {
+            "type": "number",
+            "nullable": true
+          },
+          "correios": {
+            "type": "number",
+            "nullable": true
+          },
+          "transportadora": {
+            "type": "number",
+            "nullable": true
+          },
+          "lucro": {
+            "type": "number",
+            "nullable": true
+          },
+          "dataPedido": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "cliente": {
+            "type": "string",
+            "nullable": true
+          },
+          "oc": {
+            "type": "string",
+            "nullable": true
+          },
+          "nf": {
+            "type": "string",
+            "nullable": true
+          },
+          "produto": {
+            "type": "string",
+            "nullable": true
+          },
+          "precoCusto": {
+            "type": "number",
+            "nullable": true
+          },
+          "precoVenda": {
+            "type": "number",
+            "nullable": true
+          },
+          "freteCompra": {
+            "type": "number",
+            "nullable": true
+          },
+          "freteEnvio": {
+            "type": "number",
+            "nullable": true
+          },
+          "brinde": {
+            "type": "number",
+            "nullable": true
+          },
+          "valorNf": {
+            "type": "number",
+            "nullable": true
+          },
+          "margemPct": {
+            "type": "number",
+            "nullable": true,
+            "description": "preço de venda / preço de custo − 1",
+            "em %": null
+          },
+          "comissaoPct": {
+            "type": "number",
+            "nullable": true
+          },
+          "comissao": {
+            "type": "number",
+            "nullable": true
+          },
+          "comissaoStatus": {
+            "type": "string",
+            "nullable": true,
+            "enum": [
+              "ok",
+              "abaixo_margem"
+            ]
+          },
+          "royalties": {
+            "type": "number",
+            "nullable": true
+          },
+          "custoTotal": {
+            "type": "number",
+            "description": "Só leitura: custo + frete de compra + frete de envio + brinde + royalties"
+          },
+          "fonte": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "PedidoCustosResponse": {
+        "type": "object",
+        "properties": {
+          "fonte": {
+            "type": "string"
+          },
+          "pedido": {
+            "type": "integer"
+          },
+          "custos": {
+            "$ref": "#/components/schemas/PedidoCustos"
+          }
+        }
+      },
+      "VendaTotais": {
+        "type": "object",
+        "properties": {
+          "vendas": {
+            "type": "integer"
+          },
+          "semCusto": {
+            "type": "integer"
+          },
+          "totalCusto": {
+            "type": "number"
+          },
+          "totalNf": {
+            "type": "number"
+          },
+          "totalLucro": {
+            "type": "number",
+            "description": "Soma de valorNf − precoCusto"
+          },
+          "margemPct": {
+            "type": "number",
+            "nullable": true,
+            "description": "totalLucro / totalCusto"
+          }
+        }
+      },
+      "Venda": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "pedido": {
+            "type": "integer"
+          },
+          "dataPedido": {
+            "type": "string",
+            "format": "date"
+          },
+          "cliente": {
+            "type": "string",
+            "nullable": true
+          },
+          "vendedor": {
+            "type": "string",
+            "nullable": true
+          },
+          "oc": {
+            "type": "string",
+            "nullable": true
+          },
+          "nf": {
+            "type": "string",
+            "nullable": true
+          },
+          "empresa": {
+            "type": "string",
+            "nullable": true
+          },
+          "produto": {
+            "type": "string"
+          },
+          "itens": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "quantidade": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "descricao": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "precoCusto": {
+            "type": "number",
+            "nullable": true
+          },
+          "valorProdutos": {
+            "type": "number",
+            "nullable": true,
+            "description": "Valor final dos produtos (sem frete)"
+          },
+          "frete": {
+            "type": "number",
+            "nullable": true
+          },
+          "motoboy": {
+            "type": "number",
+            "nullable": true
+          },
+          "correios": {
+            "type": "number",
+            "nullable": true
+          },
+          "transportadora": {
+            "type": "number",
+            "nullable": true
+          },
+          "brinde": {
+            "type": "number",
+            "nullable": true
+          },
+          "valorNf": {
+            "type": "number",
+            "nullable": true
+          },
+          "lucro": {
+            "type": "number",
+            "nullable": true,
+            "description": "valorNf − precoCusto"
+          },
+          "margemPct": {
+            "type": "number",
+            "nullable": true,
+            "description": "(valorNf / precoCusto − 1) × 100"
+          },
+          "atualizadoEm": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "VendaEntrada": {
+        "type": "object",
+        "properties": {
+          "pedido": {
+            "type": "integer"
+          },
+          "dataPedido": {
+            "type": "string",
+            "description": "aaaa-mm-dd ou dd/mm/aaaa"
+          },
+          "cliente": {
+            "type": "string"
+          },
+          "vendedor": {
+            "type": "string"
+          },
+          "oc": {
+            "type": "string"
+          },
+          "nf": {
+            "type": "string"
+          },
+          "empresa": {
+            "type": "string"
+          },
+          "produto": {
+            "type": "string",
+            "description": "Ex.: '3und. CABO | 1und. CAPA'"
+          },
+          "precoCusto": {
+            "type": "number",
+            "nullable": true
+          },
+          "valorProdutos": {
+            "type": "number",
+            "nullable": true
+          },
+          "frete": {
+            "type": "number",
+            "nullable": true
+          },
+          "motoboy": {
+            "type": "number",
+            "nullable": true
+          },
+          "correios": {
+            "type": "number",
+            "nullable": true
+          },
+          "transportadora": {
+            "type": "number",
+            "nullable": true
+          },
+          "brinde": {
+            "type": "number",
+            "nullable": true
+          },
+          "valorNf": {
+            "type": "number",
+            "nullable": true
+          },
+          "margemPct": {
+            "type": "number",
+            "nullable": true,
+            "description": "Calculada na criação se omitida"
+          }
+        }
+      },
+      "VendaResponse": {
+        "type": "object",
+        "properties": {
+          "fonte": {
+            "type": "string"
+          },
+          "venda": {
+            "$ref": "#/components/schemas/Venda"
+          }
+        }
+      },
+      "EstoqueItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "produto": {
+            "type": "string"
+          },
+          "quantidade": {
+            "type": "number"
+          },
+          "custoUnitario": {
+            "type": "number",
+            "nullable": true
+          },
+          "custoTotal": {
+            "type": "number",
+            "nullable": true,
+            "description": "quantidade × custoUnitario"
+          },
+          "margem": {
+            "type": "number",
+            "nullable": true,
+            "description": "Percentual"
+          },
+          "dataEntrada": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "dataUltimaSaida": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "observacoes": {
+            "type": "string",
+            "nullable": true
+          },
+          "linkAnuncio": {
+            "type": "string",
+            "nullable": true
+          },
+          "ativo": {
+            "type": "boolean"
+          },
+          "atualizadoEm": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "EstoqueItemEntrada": {
+        "type": "object",
+        "properties": {
+          "produto": {
+            "type": "string"
+          },
+          "quantidade": {
+            "type": "number",
+            "description": "Só na criação"
+          },
+          "custoUnitario": {
+            "type": "number",
+            "nullable": true
+          },
+          "margem": {
+            "type": "number",
+            "nullable": true
+          },
+          "dataEntrada": {
+            "type": "string",
+            "description": "aaaa-mm-dd ou dd/mm/aaaa",
+            "nullable": true
+          },
+          "dataUltimaSaida": {
+            "type": "string",
+            "nullable": true
+          },
+          "observacoes": {
+            "type": "string",
+            "nullable": true
+          },
+          "linkAnuncio": {
+            "type": "string",
+            "nullable": true
+          },
+          "ativo": {
+            "type": "boolean"
+          }
+        }
+      },
+      "EstoqueItemResponse": {
+        "type": "object",
+        "properties": {
+          "fonte": {
+            "type": "string"
+          },
+          "item": {
+            "$ref": "#/components/schemas/EstoqueItem"
+          }
+        }
+      },
+      "PosVendaChecklist": {
+        "type": "object",
+        "properties": {
+          "pedidoId": {
+            "type": "integer"
+          },
+          "versao": {
+            "type": "integer"
+          },
+          "data": {
+            "type": "string",
+            "nullable": true,
+            "description": "DD/MM/AAAA, do portal"
+          },
+          "cliente": {
+            "type": "string",
+            "nullable": true
+          },
+          "vendedor": {
+            "type": "string",
+            "nullable": true
+          },
+          "valor": {
+            "type": "number",
+            "nullable": true
+          },
+          "orcamento": {
+            "type": "integer",
+            "nullable": true
+          },
+          "statusPortal": {
+            "type": "string",
+            "nullable": true
+          },
+          "etapa": {
+            "type": "string"
+          },
+          "etapaLabel": {
+            "type": "string"
+          },
+          "progresso": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "itensResumo": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer"
+              },
+              "comprados": {
+                "type": "integer"
+              },
+              "chegaram": {
+                "type": "integer"
+              }
+            }
+          },
+          "checkpoints": {
+            "type": "array",
+            "description": "Os 6 círculos da tela, já com feito/liberado",
+            "items": {
+              "type": "object",
+              "properties": {
+                "numero": {
+                  "type": "integer"
+                },
+                "chave": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "feito": {
+                  "type": "boolean"
+                },
+                "liberado": {
+                  "type": "boolean"
+                },
+                "feitoEm": {
+                  "type": "string",
+                  "format": "date-time",
+                  "nullable": true
+                },
+                "previsaoEntrega": {
+                  "type": "string",
+                  "format": "date",
+                  "nullable": true,
+                  "description": "Só no checkpoint 5"
+                }
+              }
+            }
+          },
+          "observacao": {
+            "type": "string",
+            "nullable": true
+          },
+          "atualizadoEm": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "diasParado": {
+            "type": "integer"
+          },
+          "itens": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "idProduto": {
+                  "type": "integer"
+                },
+                "produto": {
+                  "type": "string"
+                },
+                "quantidade": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "comprado": {
+                  "type": "boolean"
+                },
+                "compradoEm": {
+                  "type": "string",
+                  "format": "date-time",
+                  "nullable": true
+                },
+                "previsaoLiberada": {
+                  "type": "boolean"
+                },
+                "previsaoEntrega": {
+                  "type": "string",
+                  "format": "date",
+                  "nullable": true
+                },
+                "chegou": {
+                  "type": "boolean"
+                },
+                "chegouEm": {
+                  "type": "string",
+                  "format": "date-time",
+                  "nullable": true
+                },
+                "chegouLiberado": {
+                  "type": "boolean"
+                },
+                "observacao": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
+          }
+        }
+      },
       "HealthResponse": {
         "type": "object",
         "required": [
@@ -1489,6 +7082,38 @@
           "totalUnidade": {
             "type": "number",
             "nullable": true
+          },
+          "fornecedores": {
+            "type": "array",
+            "description": "Linhas do \"Ver mais\" do produto (só nas rotas que leem o portal)",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "quantidade": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "valorCusto": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "freteFornecedor": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "fornecedor": {
+                  "type": "string",
+                  "nullable": true
+                },
+                "formaPagamento": {
+                  "type": "string",
+                  "nullable": true
+                }
+              }
+            }
           }
         }
       },
@@ -1682,6 +7307,14 @@
           },
           "totalTexto": {
             "type": "string",
+            "nullable": true
+          },
+          "custos": {
+            "$ref": "#/components/schemas/PedidoCustos",
+            "nullable": true
+          },
+          "venda": {
+            "$ref": "#/components/schemas/Venda",
             "nullable": true
           }
         }
@@ -2041,5 +7674,56 @@
         }
       }
     }
-  }
+  },
+  "x-tagGroups": [
+    {
+      "name": "Geral",
+      "tags": [
+        "acesso",
+        "admin",
+        "checklist",
+        "Geral",
+        "pos-venda"
+      ]
+    },
+    {
+      "name": "Conect",
+      "tags": [
+        "Conect · boletos",
+        "Conect · clientes",
+        "Conect · comercial",
+        "Conect · faturas",
+        "Conect · financeiro",
+        "Conect · fiscal",
+        "Conect · logistica",
+        "Conect · notas-fiscais",
+        "Conect · orcamentos",
+        "Conect · pedidos",
+        "Conect · produtos",
+        "Conect · suporte",
+        "Conect · transportadoras"
+      ]
+    },
+    {
+      "name": "Fornetech",
+      "tags": [
+        "Fornetech · boletos",
+        "Fornetech · clientes",
+        "Fornetech · comercial",
+        "Fornetech · estoque",
+        "Fornetech · faturas",
+        "Fornetech · financeiro",
+        "Fornetech · fiscal",
+        "Fornetech · logistica",
+        "Fornetech · notas-fiscais",
+        "Fornetech · orcamentos",
+        "Fornetech · pedidos",
+        "Fornetech · produtos",
+        "Fornetech · saúde",
+        "Fornetech · suporte",
+        "Fornetech · transacoes",
+        "Fornetech · transportadoras"
+      ]
+    }
+  ]
 }

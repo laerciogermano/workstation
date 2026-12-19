@@ -186,6 +186,17 @@
     }
     .itens { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
     .itens td { white-space: normal; }
+    .forn {
+      width: auto;
+      margin: 0.15rem 0 0.7rem 1.2rem;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      font-size: 0.78rem;
+    }
+    .forn th, .forn td { padding: 0.35rem 0.6rem; }
+    tr.forn-row td { padding-top: 0; border-bottom: 1px solid var(--line); background: var(--white); }
+    tr.forn-row .hint { padding: 0.35rem 0.2rem 0.6rem; text-align: left; margin: 0; }
     .empty, .hint { padding: 1.5rem; color: var(--stone); text-align: center; }
     @media (max-width: 720px) {
       .kpis { grid-template-columns: 1fr 1fr; }
@@ -249,7 +260,7 @@
   </main>
   <script>
     const KEY = 'connect-max-api-key';
-    const state = { data: null, status: null, openId: null, itens: {}, loadGen: 0 };
+    const state = { data: null, status: null, openId: null, itens: {}, custos: {}, loadGen: 0 };
 
     function pad(n) { return String(n).padStart(2, '0'); }
     function toInput(d) {
@@ -260,7 +271,8 @@
       return `${d}/${m}/${y}`;
     }
     function money(n) {
-      return (Number(n) || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+      if (n == null || n === '') return '—';
+      return Number(n).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
     }
     function esc(s) {
       return String(s ?? '')
@@ -298,14 +310,58 @@
 
     async function loadItens(id) {
       if (state.itens[id]) return state.itens[id];
-      const res = await fetch(`/db/pedido-itens?pedido_id=${encodeURIComponent(id)}`, {
+      const res = await fetch(`/pedidos/${encodeURIComponent(id)}`, {
         headers: headers(),
-        signal: AbortSignal.timeout(25000),
+        signal: AbortSignal.timeout(60000),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
-      state.itens[id] = json.itens || [];
+      state.itens[id] = json.pedido?.itens || [];
+      if (json.pedido?.custos) state.custos[id] = json.pedido.custos;
       return state.itens[id];
+    }
+
+    function custosTable(c) {
+      if (!c) return `<p class="hint">Sem custos lançados</p>`;
+      const pct = (v) => (v == null ? '—' : `${esc(v)}%`);
+      return `<table class="itens">
+        <thead><tr>
+          <th class="num">Custo</th><th class="num">Venda</th><th class="num">Frete envio</th>
+          <th class="num">NF</th><th class="num">Lucro</th><th class="num">Margem</th>
+          <th class="num">Comissão</th><th>Fonte</th>
+        </tr></thead>
+        <tbody><tr>
+          <td class="num">${esc(money(c.precoCusto))}</td>
+          <td class="num">${esc(money(c.precoVenda ?? c.valorProdutos))}</td>
+          <td class="num">${esc(money(c.freteEnvio))}</td>
+          <td class="num">${esc(money(c.valorNf))}</td>
+          <td class="num">${esc(money(c.lucro))}</td>
+          <td class="num">${pct(c.margemPct)}</td>
+          <td class="num">${c.comissao == null ? '—' : esc(money(c.comissao))}</td>
+          <td>${esc(c.fonte || '—')}</td>
+        </tr></tbody>
+      </table>`;
+    }
+
+    function fornecedoresTable(list) {
+      if (!list?.length) return `<p class="hint">Sem linhas de fornecedor</p>`;
+      const rows = list.map((f) => `<tr>
+        <td class="num">${esc(f.quantidade ?? '—')}</td>
+        <td class="num">${esc(money(f.valorCusto))}</td>
+        <td class="num">${esc(money(f.freteFornecedor))}</td>
+        <td>${esc(f.fornecedor || '—')}</td>
+        <td>${esc(f.formaPagamento || '—')}</td>
+      </tr>`).join('');
+      return `<table class="forn">
+        <thead><tr>
+          <th class="num">Quantidade</th>
+          <th class="num">Valor de custo</th>
+          <th class="num">Frete fornecedor</th>
+          <th>Fornecedor</th>
+          <th>Pagamento</th>
+        </tr></thead>
+        <tbody>${rows}</tbody>
+      </table>`;
     }
 
     function itensTable(itens, note) {
@@ -318,11 +374,15 @@
         <td class="num">${esc(money(it.valorUnitario))}</td>
         <td class="num">${it.lucroPercentual == null ? '—' : esc(it.lucroPercentual) + '%'}</td>
         <td class="num">${esc(money(it.total))}</td>
-      </tr>`).join('');
+        <td class="num">${esc(money(it.custos?.precoCusto))}</td>
+        <td class="num">${esc(money(it.custos?.valorNf))}</td>
+      </tr>
+      <tr class="forn-row"><td colspan="8">${fornecedoresTable(it.fornecedores)}</td></tr>`).join('');
       return `<table class="itens">
         <thead><tr>
           <th>Produto</th><th>NCM</th><th class="num">Qtd</th>
           <th class="num">Unitário</th><th class="num">Lucro</th><th class="num">Total</th>
+          <th class="num">Custo pedido</th><th class="num">NF pedido</th>
         </tr></thead>
         <tbody>${rows}</tbody>
       </table>`;
@@ -362,8 +422,9 @@
       tbody.innerHTML = items.map((p) => {
         const id = p.id;
         const open = state.openId === id;
+        const custos = state.custos[id] ?? p.custos;
         const detail = open
-          ? `<tr class="detail"><td colspan="7">${itensTable(state.itens[id], state.itens[id] ? null : 'Carregando itens…')}</td></tr>`
+          ? `<tr class="detail"><td colspan="7">${custosTable(custos)}${itensTable(state.itens[id], state.itens[id] ? null : 'Carregando itens…')}</td></tr>`
           : '';
         return `<tr class="order ${open ? 'open' : ''}" data-id="${id}">
           <td>${esc(p.numero ?? id)}</td>
@@ -410,6 +471,7 @@
       btn.disabled = true;
       state.openId = null;
       state.itens = {};
+      state.custos = {};
       setStatus('Carregando pedidos…');
       const qs = new URLSearchParams({
         data_inicial: toBr(document.getElementById('from').value),

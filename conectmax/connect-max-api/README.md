@@ -24,8 +24,52 @@ Públicos: `/health`, `/docs`, `/openapi.json`, `/openapi.yaml`, HTML de `/dashb
 CORS: `Access-Control-Allow-Origin: *` (qualquer domínio).
 
 **Isolamento:** só **ConnectMax Campinas** (`FRANQUIA_ID=9`). Query `franquia_id` / `id_franqueado*` é ignorada; `/db/*` só Campinas; pedido de outra unidade → 403.  
-**Seção Pedidos:** browser em [`/pedidos`](https://connect-max-api.laerciogermano.com/pedidos) (`Accept: text/html`) — lista via `GET /db/pedidos`, itens via `GET /db/pedido-itens`. A chave fica no `sessionStorage` do browser; o JSON `GET /pedidos` não muda. **Rollback:** remover `pedidos.html` e `wantsHtml` em `src/index.js`.  
+**Seção Pedidos:** browser em [`/pedidos`](https://connect-max-api.laerciogermano.com/pedidos) (`Accept: text/html`) — lista via `GET /db/pedidos`; ao abrir um pedido, itens e linhas de fornecedor via `GET /pedidos/:id` (portal). A chave fica no `sessionStorage` do browser; o JSON `GET /pedidos` não muda. **Rollback da página:** remover `pedidos.html` e `wantsHtml` em `src/index.js`.  
+**GETs de cadastros e logística:** `/clientes`, `/logistica`, `/transportadoras`, `/produtos` e detalhes por id (orçamento, nota com PDF/XML, fatura). Lista em [`GETS.md`](GETS.md). **Rollback:** remover `handlePortalGet` e `PORTAL_GETS` de `src/index.js` e apagar `src/portal-gets.js`.  
+**Boletos:** `GET /boletos` (filtros do portal + `pagina`) e `GET /boletos/:id/pdf`, só leitura, em `src/portal-gets.js`. No portal, `?page=boletos&excluir[]=ID` apaga registro: não repassar query livre. **Rollback:** remover as duas entradas `/boletos` de `ROTAS`.  
+**Relatórios de faturamento:** `GET /faturamento/vendedores`, `/faturamento/excel` e `/faturamento/pdf` (`data_inicial`, `data_final`, `id_vendedor`), em `src/portal-gets.js`. Os arquivos vêm inteiros do portal, sem o teto `EXTRACT_LIMIT`. **Rollback:** remover as três entradas `/faturamento/*` de `ROTAS`.  
+**Itens:** `GET /pedidos/:id` e `GET /pedidos?itens=1` trazem `itens[].fornecedores[]` (linhas do "Ver mais": quantidade, custo, frete, fornecedor, forma de pagamento).  
+**Edição:** `PATCH /pedidos/:id` com JSON dos campos a mudar, ex. `{"telefone":"(19) 99999.9999"}`; `?dry_run=1` devolve o diff sem salvar. Remonta o formulário do portal e chama `ajax/pedidos/salvar.php` sempre com `enviar=0` (nunca envia o pedido). Pedido travado no portal → 409. Campos aceitos: `CAMPOS_EDITAVEIS` em `src/pedido-editar.js`. **Rollback:** remover a rota PATCH em `src/index.js`.  
+**Checklist:** `GET /checklist` e `PATCH /checklist/:pedidoId` guardam as marcações em `/var/lib/connect-max-api/checklist.json` (o portal não tem esses campos; o arquivo fica fora de `/opt`, então o deploy não o apaga). `idProduto` é o id da linha do item no pedido: único (conferido em 50 pedidos / 82 itens) e reenviado ao portal na edição. **Rollback:** remover as duas rotas em `src/index.js` e apagar `src/checklist.js`.  
+**Pós-venda (Ped. Checklist):** `GET /pos-venda/checklist`, `GET` e `PATCH /pos-venda/checklist/:pedidoId`. Pedido e itens vêm do portal; marcações ficam no Postgres, schema `pos_venda` (criado sozinho no primeiro uso). Travas das etapas em `src/pos-venda-regras.js`. O `/checklist` acima continua igual; suas marcações são copiadas para o banco quando o pedido entra no `pos_venda`, sem sincronia depois disso. **Rollback:** remover as três rotas em `src/index.js` e apagar `src/pos-venda*.js`; `DROP SCHEMA pos_venda CASCADE` só se quiser descartar as marcações.  
+**Faturamento:** **Antes:** `/faturamento` chamava o relatório sem `id_franqueado` (o `fetchAjax` removia o parâmetro) e não recebia os dados. **Depois:** o parâmetro vai na URL; `/dashboard/resumo` usa a mesma leitura.  
 **Extração (portal):** a partir da pág. 1 (mais novos), ordenado último→primeiro, teto `EXTRACT_LIMIT` (default **50**) — sem varredura/paginação exposta.
+
+## `/db` — mesmos contratos, lidos do Postgres
+
+`GET /db/<rota>` devolve o mesmo JSON de `GET /<rota>` (mesmos filtros, `fonte` e campos), sem ir ao portal. Vale para as listagens (`/orcamentos`, `/pedidos`, `/notas-fiscais`, `/faturas`, `/faturamento`, `/fluxo-previsto`, `/chamados`, `/notificacoes`, `/clientes`, `/logistica`, `/transportadoras`, `/produtos`, `/boletos`, `/faturamento/vendedores`) e para os detalhes (`/pedidos/:id`, `/orcamentos/:id[/historico]`, `/clientes/:id[/historico]`, `/logistica/:id`, `/transportadoras/:id`, `/produtos/:id`, `/notas-fiscais/:id[/xml]`, `/faturas/:id`). `GET /db` lista as rotas. Headers extras: `X-Data-Source: postgres`, `X-Synced-At`.
+
+- Código: [`src/db-portal.js`](src/db-portal.js). Funil vem das tabelas normalizadas; o resto, do JSON do portal em `portal_franqueado.recurso` ([`sql/schema-recurso.sql`](sql/schema-recurso.sql)).
+- Não existem em `/db`: PDF de nota/boleto e relatórios `/faturamento/excel|pdf` (501). Filtros que só o portal aplica (cep, rastreio, ordem de compra) são ignorados.
+- Removidas as rotas só-banco `/db/atrasados` (use `/db/faturas?status=Vencida`), `/db/vendedores`, `/db/pedido-itens` e `/db/faturamento-linhas`; `/db/health` fica. Antes, `/db/clientes` devolvia `{clientes:[{id,cnpj,nome,email…}]}`; agora tem o contrato de `/clientes`. `/db/orcamentos|pedidos|notas-fiscais|faturas` perderam `franquiaId/franquiaNome/syncedAt` e ganharam `pagesFetched`.
+- Sincronização só do que falta: `node scripts/sync-faltantes.mjs --dry-run` e depois sem a flag (ver cabeçalho do script; antes rode `portal-api/scripts/sync-campinas-postgres.mjs --franquia=9 --delta`).
+- **Caminho inverso:** apagar `src/db-portal.js`, `scripts/sync-faltantes.mjs`, `sql/schema-recurso.sql`, o bloco `/db` em `src/index.js` e `DROP TABLE portal_franqueado.recurso`; os handlers antigos continuam em `src/db-dashboard.js` (`git checkout` do `index.js` restaura as rotas).
+
+## `/vendas` — vendas com custo, valor final e margem (Fornetech)
+
+Trello #18. Dados próprios no Postgres (`fornetech.venda`, criada sozinha no primeiro uso), uma linha por pedido da planilha "Vendas ConectMax Campinas". Código: [`src/vendas.js`](src/vendas.js). Rotas: `GET/POST /vendas`, `GET /vendas/resumo` (totais por mês e por vendedor), `GET/PATCH /vendas/:pedido`. Filtros do GET: `busca`, `vendedor`, `empresa`, `mes=aaaa-mm`, `de`, `ate`, `sem_custo=1`, `pagina`, `limite`. Campos: pedido, dataPedido, cliente, vendedor, oc, nf, empresa, produto, itens (`quantidade` + `descricao`), precoCusto, valorProdutos, frete, motoboy, correios, transportadora, brinde, valorNf, margemPct, e `lucro` (valorNf − precoCusto, calculado). As colunas Custo Total / LUCRO L. / MARGEM L. da planilha vieram `#REF!` e foram descartadas. Carga: `node scripts/importar-vendas.mjs "<csv>" [--ano 2026] [--dry-run]` (idempotente; repete atualiza). Permissões `vendas:ler` / `vendas:editar`. Histórico: `node scripts/importar-vendas-2025.mjs "<xlsx>" [--dry-run]` lê a aba `2025` do XLSX do card (nov/2024 a jan/2026; 333 vendas, parcelas repetidas do mesmo pedido unidas, não sobrescreve pedido existente; margem recalculada). **Custos em `/pedidos`:** `node scripts/importar-custos-vendas.mjs "<csv>" [--dry-run] [--sobrescrever]` copia custo, valor de produtos, frete (frete+motoboy+correios+transp.), brinde, valor da NF e margem da mesma planilha para `fornetech.pedido_custo`, que vira o `custos` de cada pedido; pedido que já tem custos (planilha de comissão) só recebe os campos vazios. Grava pela API (`API_URL`+`API_KEY`) ou direto no banco. **Caminho inverso:** apagar `src/vendas.js`, o bloco `/vendas` em `src/index.js` e `DROP TABLE fornetech.venda`.
+
+## `/estoque` — estoque Fornetech
+
+Dados próprios no Postgres (`fornetech.estoque_item` e `fornetech.estoque_movimento`, criados sozinhos no primeiro uso). Código: [`src/estoque.js`](src/estoque.js). Rotas: `GET/POST /estoque`, `GET /estoque/resumo`, `GET/PATCH /estoque/:id`, `GET/POST /estoque/:id/movimentos` (entrada, saída, ajuste; custo médio ponderado; saída acima do saldo dá 409). Carga inicial da planilha do Trello: `node scripts/importar-estoque.mjs "<csv>" [--dry-run]` (idempotente). **Caminho inverso:** apagar `src/estoque.js`, o bloco `/estoque` em `src/index.js` e `DROP SCHEMA fornetech CASCADE`.
+
+## Contas, perfis e permissões
+
+Cada pessoa tem conta (`POST /auth/login` → token Bearer de 12 h) e um **perfil** (persona) com uma lista de permissões (`orcamentos:ler`, `estoque:editar`, `usuarios:admin`…) e um **escopo**: `todos` (franquia inteira, inclusive as rotas ao vivo do portal) ou `proprio` (só as vendas do vendedor vinculado à conta, só pelas rotas `/db`, que filtram orçamentos, pedidos, faturas, notas, faturamento, clientes, logística e boletos por vendedor; id de outro vendedor responde 404). O admin cria e edita perfis e contas por `/admin/*`; mudar um perfil vale na hora, sem novo login. Perfis iniciais: admin (fixo), gerente, vendedor, financeiro, logistica, compras.
+
+- Código: [`src/rbac.js`](src/rbac.js) (catálogo, perfis iniciais, permissão por rota), [`src/usuarios.js`](src/usuarios.js) (contas, login, admin), filtros de vendedor em [`src/db-portal.js`](src/db-portal.js).
+- A `API_KEY` segue como acesso total de serviço (dashboard, deploy). O token é assinado com `AUTH_SECRET` (ou, se ausente, com a `API_KEY`).
+- Primeira conta: `ADMIN_SENHA='…' node scripts/criar-admin.mjs "Nome" email` (cria o schema e os perfis iniciais). Contas de perfil `proprio` exigem `vendedor` (nome de `GET /admin/vendedores`) e dependem do funil sincronizado.
+- **Caminho inverso:** remover `src/rbac.js`, `src/usuarios.js`, o bloco de auth em `src/index.js`, o `AsyncLocalStorage`/`dono()` em `src/db-portal.js` e `DROP TABLE fornetech.usuario, fornetech.perfil`.
+
+## `/transacoes` — extrato bancário ligado aos pedidos
+
+Cada lançamento do banco vira uma transação categorizada (Frete, Compra de produto, Receita de pedidos, Aluguel, Combustível…) e pode ser vinculada a um ou mais pedidos, com o valor de cada parte. Com isso `GET /transacoes/pedidos/:id` mostra o que entrou e saiu por pedido e a margem realizada, e `GET /transacoes/custos` separa custo fixo × variável por categoria e por mês (sócios, intercompany e câmbio ficam fora do resultado). Código: [`src/transacoes.js`](src/transacoes.js); tabelas `fornetech.transacao_bancaria`, `transacao_pedido`, `categoria_transacao`, `regra_categoria` (criadas no primeiro uso, com categorias e regras iniciais).
+
+- Importar: `POST /transacoes/importar` (CSV do Inter ou lista JSON; reenviar não duplica) ou `DB_HOST=… DB_PASSWORD=… node scripts/importar-extratos.mjs 471395897 ../extratos/inter`.
+- A categorização é por regra (trecho da descrição); o que não casa fica sem categoria (`GET /transacoes?sem_categoria=1`). Categoria definida à mão nunca é sobrescrita. Crie regras em `/transacoes/regras` e aplique com `POST /transacoes/recategorizar`.
+- Permissões `transacoes:ler` e `transacoes:editar` (perfis gerente e financeiro; só escopo `todos`). Os perfis iniciais só são gravados na primeira criação do schema: em banco que já tem perfis, conceda as permissões novas em `PATCH /admin/perfis/:id`.
+- **Caminho inverso:** apagar `src/transacoes.js`, o bloco `/transacoes` em `src/index.js` e `DROP TABLE fornetech.transacao_pedido, fornetech.transacao_bancaria, fornetech.regra_categoria, fornetech.categoria_transacao`.
 
 ## Local
 
@@ -41,6 +85,12 @@ npm start              # http://127.0.0.1:4182
 HOST=77.216.233.161 SSHPASS='…' API_KEY='…' ./deploy/deploy-contabo.sh
 ```
 
+Só código do backend, sem mexer em `.env`, nginx ou telas (faz backup e volta sozinho se o health falhar):
+
+```bash
+./deploy/atualizar-backend.sh   # pede a senha root
+```
+
 ## Caminho inverso
 
 - Host atual: `77.216.233.161` + A `connect-max-api` na zona `laerciogermano.com`. Antes (2026-12-15): wildcard `*` → `185.250.37.82` (offline). Rollback DNS: apagar esse A no hPanel
@@ -49,3 +99,11 @@ HOST=77.216.233.161 SSHPASS='…' API_KEY='…' ./deploy/deploy-contabo.sh
 - Apagar código/env: `rm -rf /opt/connect-max-api /srv/connect-max-api`
 - Antes (sem teto / multi-franquia no `/db`): sem `EXTRACT_LIMIT` e `franquiaId(q)` aceitava `?franquia_id=` — voltar ao commit anterior ou remover `src/franquia.js` + `capExtract`
 - Lab anterior sem auth: [`../portal-api/README.md`](../portal-api/README.md)
+
+**Logística:** `GET /logistica`, `/logistica/:id` e `/db/logistica…` mostram o `status` do Ped. Checklist (`src/logistica-status.js`; aguardando compra/chegada → Aguardando material, tudo chegou → Em separação, NF emitida → Faturado, enviado → Enviado, recebido → Entregue). O status do portal fica em `statusPortal`; pedido fora do checklist mantém o do portal (`statusFonte: portal`). Rastreio, valor do frete, e-mails, observação e anexos continuam vindo do portal. **Caminho inverso:** apagar `src/logistica-status.js` e as chamadas `comStatusDoChecklist*` em `src/portal-gets.js` e `src/db-portal.js`.
+
+**Sincronização contínua:** `node scripts/sync-loop.mjs [--intervalo=60] [--janela=7] [--completo-cada=N] [--uma-vez] [--so=normalizado|faltantes]`. Cada ciclo é incremental: lê o pedido mais recente no banco, volta `--janela` dias e busca no portal só de lá em diante (`sync-campinas-postgres.mjs --incremental`), depois completa o que falta (`sync-faltantes.mjs`). Exige a carga completa feita uma vez. Serviço: `deploy/sync-loop.service`.
+
+**`/db/pedidos?numero=`:** o filtro por número passa a valer antes do teto `EXTRACT_LIMIT`. **Antes:** o teto cortava os 50 mais novos e o pedido antigo sumia (`total: 0`). **Rollback:** voltar o `if (q.numero)` para depois de `capExtract` em `listaPedidos` (`src/db-portal.js`).
+
+**Custos nos pedidos:** `GET /pedidos`, `/pedidos/:id`, `/db/pedidos` e `/db/pedidos/:id` trazem `custos` no pedido e em cada `itens[]` (planilha de vendas + comissão: custo, venda, fretes, NF, margem, lucro, comissão, `royalties`, `custoTotal`) e `venda` (linha completa de `fornetech.venda`), ou `null` se o pedido não está nas planilhas. Comissão prevalece nos números comuns. Só aparece para quem tem `vendas:ler` e escopo `todos`. `GET`/`PUT /pedidos/:id/custos` leem e gravam (`vendas:ler`/`vendas:editar`). Tabela `fornetech.pedido_custo`; cargas: `node scripts/importar-custos-vendas.mjs "<csv vendas>"` e `node scripts/importar-custos-comissao.mjs "<csv comissão>"` (idempotente; API ou banco). Código: `src/pedido-custos.js`. **Antes:** `custos` vinha só da comissão e só no pedido. **Caminho inverso:** apagar `src/pedido-custos.js`, os usos de `comCustos`/`handleCustos` em `src/index.js` e `DROP TABLE fornetech.pedido_custo`.

@@ -49,8 +49,14 @@ Mapeado no portal em 16/12/2026 (CDP germano, conta com menu completo). Código:
 | Nota fiscal | `page=notas_fiscais_edicao` | `GET /notas-fiscais/:id` | — |
 | DANFE / XML | `ajax/notas_fiscais/pdf.php`, `xml.php` | `GET /notas-fiscais/:id/pdf`, `/xml` | — |
 | Conta a receber | `page=contasareceber_edicao&id_conta=` | `GET /faturas/:id` | — |
+| Contas a pagar | `page=contasapagar` | `GET /contas-a-pagar` | `data_inicial`, `data_final`, `status`, `valor`, `titulo`, `id_categoria`, `categoria` |
+| Conta a pagar | `page=contasapagar_edicao&id_conta=` | `GET /contas-a-pagar/:id` | — |
+| Royalties | `page=contasapagar` + categoria `ROYALTIES` | `GET /royalties` | mesmos de contas a pagar, sem `categoria` |
+| Royalty | `page=contasapagar_edicao&id_conta=` | `GET /royalties/:id` | — |
 
 Detalhe por id só responde se o registro é de Campinas (aparece na listagem da sessão ou o formulário traz `id_franqueado=9`); produtos são catálogo, sem essa checagem.
+
+**Royalties no portal (19/12/2026):** o pedido, a NF e o faturamento **não** trazem royalties. O valor está em **Contas a pagar**, categoria `ROYALTIES` (`id_categoria=24` nesta sessão). Três títulos, todos quitados: 05/08/2025 R$ 7.261,82 (`ROY REF JUN`); 05/09/2025 R$ 2.246,72; 06/10/2025 R$ 1.057,04. Em 2026 a lista vem vazia. A linha `ROYALTIES` do fluxo previsto existe, sem valor lançado nos meses vistos. `GET /royalties` lê esses títulos. **Antes:** a API não lia `page=contasapagar`. **Rollback:** remover `/contas-a-pagar*` e `/royalties*` de `src/portal-gets.js` e apagar `src/parse-contas-pagar.js`.
 
 **Cuidado:** `ajax/orcamentos/duplicar.php` e `ajax/pedidos/duplicar.php` são links GET no portal, mas **criam** orçamento/pedido. Não incluir em crawler nem em rota de leitura. `ajax/logistica/etiqueta.php` não foi mapeado.
 

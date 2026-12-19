@@ -190,6 +190,8 @@ export const CATALOG = {
     { page: 'orcamento_historico', params: ['id_orcamento'] },
     { page: 'pedidos_edicao', params: ['id_pedido', 'action'] },
     { page: 'contasareceber_edicao', params: ['id_conta'] },
+    { page: 'contasapagar', params: ['data_inicial', 'data_final', 'id_categoria'] },
+    { page: 'contasapagar_edicao', params: ['id_conta'] },
     { page: 'chamados_edicao', params: [] },
     { page: 'ajax/boletos/boleto.php', params: ['id_boleto'] },
   ],

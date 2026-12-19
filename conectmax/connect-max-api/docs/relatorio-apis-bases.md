@@ -287,6 +287,8 @@ Tabelas `fornetech` e `pos_venda` nascem no primeiro uso (`src/vendas.js`, `src/
 | `GET /notas-fiscais/:id` `/pdf` `/xml` | portal | `src/portal-gets.js` |
 | `GET /faturas` | portal; `contato=1` usa cache de pedido | `src/index.js` |
 | `GET /faturas/:id` | portal | `src/portal-gets.js` |
+| `GET /contas-a-pagar` `/:id` | portal `page=contasapagar` | `src/portal-gets.js`, `src/parse-contas-pagar.js` |
+| `GET /royalties` `/:id` | portal contas a pagar, categoria `ROYALTIES` | idem |
 | `GET /faturamento` `/vendedores` `/excel` `/pdf` | portal | `src/index.js`, `src/portal-gets.js` |
 | `GET /dashboard/resumo` | portal faturamento | `src/index.js` |
 | `GET /fluxo-previsto` | portal | `src/index.js` |

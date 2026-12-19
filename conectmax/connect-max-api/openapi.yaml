@@ -2570,6 +2570,103 @@ paths:
         '500':
           $ref: '#/components/responses/Error'
 
+  /royalties:
+    get:
+      tags:
+        - Conect · financeiro
+      summary: Royalties da franquia (contas a pagar)
+      description: |
+        Fonte portal `?page=contasapagar` filtrado na categoria `ROYALTIES`.
+        O pedido e a NF não trazem royalties. Em 2026 a lista pode vir vazia.
+        Exige `contas-a-pagar:ler`.
+      operationId: getRoyalties
+      parameters:
+        - $ref: '#/components/parameters/dataInicial'
+        - $ref: '#/components/parameters/dataFinal'
+        - $ref: '#/components/parameters/from'
+        - $ref: '#/components/parameters/to'
+        - name: status
+          in: query
+          schema: { type: string }
+        - $ref: '#/components/parameters/refresh'
+      responses:
+        '200':
+          description: Títulos de royalties
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  fonte: { type: string }
+                  total: { type: integer }
+                  totalValor: { type: number }
+                  contas: { type: array, items: { type: object, additionalProperties: true } }
+        '401': { description: "API key ausente ou inválida" }
+        '403': { description: "Sem permissão contas-a-pagar:ler" }
+
+  /royalties/{id}:
+    get:
+      tags:
+        - Conect · financeiro
+      summary: Detalhe de um título de royalties
+      operationId: getRoyaltiesById
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { description: "API key ausente ou inválida" }
+        '404': { description: "Não encontrado ou não é royalties" }
+
+  /contas-a-pagar:
+    get:
+      tags:
+        - Conect · financeiro
+      summary: Lista contas a pagar
+      description: Fonte portal `?page=contasapagar`. Filtros `categoria` / `id_categoria`. Sem `excluir[]`.
+      operationId: getContasAPagar
+      parameters:
+        - $ref: '#/components/parameters/dataInicial'
+        - $ref: '#/components/parameters/dataFinal'
+        - name: categoria
+          in: query
+          schema: { type: string }
+          example: ROYALTIES
+        - name: id_categoria
+          in: query
+          schema: { type: integer }
+        - name: status
+          in: query
+          schema: { type: string }
+        - $ref: '#/components/parameters/refresh'
+      responses:
+        '200':
+          description: Lista de contas a pagar
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { description: "API key ausente ou inválida" }
+
+  /contas-a-pagar/{id}:
+    get:
+      tags:
+        - Conect · financeiro
+      summary: Detalhe de conta a pagar
+      operationId: getContasAPagarById
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: integer } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+        '401': { description: "API key ausente ou inválida" }
+        '404': { description: "Não encontrado nesta franquia" }
+
   /fluxo-previsto:
     get:
       tags:

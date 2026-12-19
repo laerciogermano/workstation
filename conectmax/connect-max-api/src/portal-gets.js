@@ -1,6 +1,7 @@
 /**
  * GETs de clientes, orçamentos (detalhe), logística, transportadoras, produtos,
- * notas fiscais (detalhe/arquivos) e contas a receber (detalhe).
+ * notas fiscais (detalhe/arquivos), contas a receber (detalhe) e contas a pagar
+ * (inclui royalties da franquia).
  *
  * Só leitura. Nunca chamar daqui `ajax/*\/duplicar.php` (é link GET no portal, mas cria registro).
  */
@@ -10,6 +11,11 @@ import { LOCKED_FRANQUIA_ID } from './franquia.js';
 import { comStatusDoChecklist, comStatusDoChecklistDetalhe, contarPorStatus } from './logistica-status.js';
 import { dataValueRows, maxCurrentPage, stripTags, tdHtmls } from './html-utils.js';
 import { parsePedidoItensHtml } from './parse-pedido-itens.js';
+import {
+  ehRoyalties,
+  parseCategoriasContasAPagar,
+  parseContasAPagarHtml,
+} from './parse-contas-pagar.js';
 import { parseControls, stripInert } from './pedido-editar.js';
 import { fetchAjax, fetchArquivo, fetchPageHtml } from './portal.js';
 
@@ -603,6 +609,111 @@ async function relatorioDeFaturamento(q, tipo) {
   };
 }
 
+/* --------------------------------------------------------- contas a pagar */
+
+function datasContasAPagar(q) {
+  const data_inicial = q.data_inicial || q.from || '01/01/2025';
+  const data_final = q.data_final || q.to || '31/12/2026';
+  for (const [k, v] of [['data_inicial', data_inicial], ['data_final', data_final]]) {
+    if (!/^\d{2}\/\d{2}\/\d{4}$/.test(v)) throw httpError(400, `${k} deve ser dd/mm/aaaa`);
+  }
+  return { data_inicial, data_final };
+}
+
+async function categoriasDasContasAPagar() {
+  const { html } = await fetchPageHtml('contasapagar', PERIODO_TODO);
+  return parseCategoriasContasAPagar(html);
+}
+
+async function idCategoriaRoyalties() {
+  const cats = await categoriasDasContasAPagar();
+  const roy = cats.find((c) => ehRoyalties(c));
+  if (!roy) throw httpError(404, 'categoria ROYALTIES não encontrada no portal');
+  return roy.id;
+}
+
+/**
+ * Lista contas a pagar. Só estes filtros vão ao portal: `excluir[]` apaga registro.
+ * Percorre as páginas até o teto EXTRACT_LIMIT.
+ */
+async function listarContasAPagar(q, { soRoyalties = false } = {}) {
+  const range = datasContasAPagar(q);
+  const filtros = {
+    ...range,
+    ...pick(q, ['status', 'valor', 'titulo']),
+  };
+  if (soRoyalties) filtros.id_categoria = String(await idCategoriaRoyalties());
+  else if (q.id_categoria) filtros.id_categoria = q.id_categoria;
+  else if (q.categoria) {
+    const cats = await categoriasDasContasAPagar();
+    const hit = cats.find((c) => c.nome.toLowerCase() === String(q.categoria).trim().toLowerCase());
+    if (!hit) throw httpError(400, 'categoria não encontrada no portal');
+    filtros.id_categoria = String(hit.id);
+  }
+
+  const contas = [];
+  let paginaAtual = 1;
+  let totalPaginas = 1;
+  let totalRegistrosPortal = null;
+  do {
+    const { html } = await fetchPageHtml('contasapagar', { ...filtros, current_page: paginaAtual });
+    if (paginaAtual === 1) {
+      totalPaginas = Math.max(1, maxCurrentPage(html));
+      totalRegistrosPortal = totalRegistros(html);
+    }
+    contas.push(...parseContasAPagarHtml(html));
+    paginaAtual++;
+  } while (paginaAtual <= totalPaginas && contas.length < EXTRACT_LIMIT);
+
+  const items = capExtract(contas);
+  return {
+    fonte: soRoyalties
+      ? 'portal franqueado · contasapagar · ROYALTIES'
+      : 'portal franqueado · contasapagar',
+    dataInicial: range.data_inicial,
+    dataFinal: range.data_final,
+    totalPaginas,
+    totalRegistros: totalRegistrosPortal,
+    total: items.length,
+    totalValor: Math.round(items.reduce((s, c) => s + (c.valor ?? 0), 0) * 100) / 100,
+    contas: items,
+  };
+}
+
+async function detalharContaAPagar(id, { soRoyalties = false } = {}) {
+  await assertNaListagem('contasapagar', id, PERIODO_TODO);
+  const { html } = await fetchPageHtml('contasapagar_edicao', { id_conta: id });
+  const campos = camposDoFormulario(html);
+  if (Number(campos.id_conta) !== id) throw httpError(404, 'conta a pagar não encontrada');
+  // status da lista é o visível; o rádio do formulário pode vir o primeiro da lista
+  let linha = null;
+  let p = 1;
+  let ultima = 1;
+  while (!linha && p <= ultima && p <= 30) {
+    const { html: h } = await fetchPageHtml('contasapagar', { ...PERIODO_TODO, current_page: p });
+    linha = parseContasAPagarHtml(h).find((c) => c.id === id) || null;
+    ultima = Math.max(ultima, maxCurrentPage(h));
+    p++;
+  }
+  if (soRoyalties && !ehRoyalties(linha) && !ehRoyalties({ nome: campos.id_categoria_label })) {
+    throw httpError(404, 'conta não é royalties');
+  }
+  return {
+    fonte: 'portal franqueado · contasapagar_edicao',
+    conta: {
+      id,
+      status: linha?.status ?? null,
+      vencimento: linha?.vencimento ?? campos.data_vencimento ?? null,
+      categoria: linha?.categoria ?? campos.id_categoria_label ?? null,
+      titulo: linha?.titulo ?? campos.titulo ?? null,
+      descricao: linha?.descricao ?? campos.descricao ?? null,
+      valor: linha?.valor ?? null,
+      pagamento: campos.data_pagamento || null,
+      campos,
+    },
+  };
+}
+
 /* ------------------------------------------------------------------ rotas */
 
 const ROTAS = [
@@ -621,6 +732,10 @@ const ROTAS = [
   ['/notas-fiscais/:id/pdf', (q, id) => arquivoDaNota(id, 'pdf')],
   ['/notas-fiscais/:id/xml', (q, id) => arquivoDaNota(id, 'xml')],
   ['/faturas/:id', (q, id) => detalharFatura(id)],
+  ['/contas-a-pagar', (q) => listarContasAPagar(q)],
+  ['/contas-a-pagar/:id', (q, id) => detalharContaAPagar(id)],
+  ['/royalties', (q) => listarContasAPagar(q, { soRoyalties: true })],
+  ['/royalties/:id', (q, id) => detalharContaAPagar(id, { soRoyalties: true })],
   ['/boletos', (q) => listarBoletos(q)],
   ['/boletos/:id/pdf', (q, id) => arquivoDoBoleto(id)],
   ['/faturamento/vendedores', () => listarVendedoresDoFaturamento()],

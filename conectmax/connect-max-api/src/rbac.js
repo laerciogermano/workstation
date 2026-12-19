@@ -31,6 +31,16 @@ export const PERMISSOES = {
   'transacoes:editar': 'Importar extrato, categorizar e vincular transações a pedidos',
   'estoque:ler': 'Ver estoque',
   'estoque:editar': 'Criar/editar estoque e lançar movimentos',
+  'capital:ler': 'Ver o capital da empresa (balanço mensal)',
+  'capital:editar': 'Lançar e editar itens do balanço de capital',
+  'cartoes:ler': 'Ver cartões e lançamentos mensais',
+  'cartoes:editar': 'Lançar e editar cartões, faturas e lançamentos',
+  'leads:ler': 'Ver leads de prospecção',
+  'leads:editar': 'Importar e editar leads',
+  'fluxo-caixa:ler': 'Ver o fluxo de caixa previsto × real',
+  'fluxo-caixa:editar': 'Lançar e editar o fluxo de caixa previsto',
+  'kanban:ler': 'Ver o quadro kanban',
+  'kanban:editar': 'Criar, mover e configurar cards e colunas do kanban',
   'vendas:ler': 'Ver vendas com custo, valor final e margem',
   'vendas:editar': 'Criar/editar vendas',
   'sistema:ler': 'Ver saúde do sistema',
@@ -56,7 +66,8 @@ export const PERFIS_PADRAO = [
     permissoes: [
       ...ler('orcamentos', 'pedidos', 'notas-fiscais', 'faturas', 'contas-a-pagar', 'faturamento', 'fluxo-previsto', 'clientes',
         'logistica', 'transportadoras', 'produtos', 'boletos', 'chamados', 'notificacoes', 'checklist',
-        'pos-venda', 'estoque', 'vendas', 'transacoes', 'sistema'),
+        'pos-venda', 'estoque', 'vendas', 'transacoes', 'capital', 'cartoes', 'fluxo-caixa', 'leads', 'kanban', 'sistema'),
+      'leads:editar', 'kanban:editar',
       'pedidos:editar',
     ],
   },
@@ -72,8 +83,8 @@ export const PERFIS_PADRAO = [
     descricao: 'Contas a receber, notas, boletos, faturamento e fluxo previsto da franquia.',
     escopo: 'todos',
     permissoes: [
-      ...ler('faturas', 'contas-a-pagar', 'notas-fiscais', 'boletos', 'faturamento', 'fluxo-previsto', 'pedidos', 'clientes', 'transacoes'),
-      'transacoes:editar',
+      ...ler('faturas', 'contas-a-pagar', 'notas-fiscais', 'boletos', 'faturamento', 'fluxo-previsto', 'pedidos', 'clientes', 'transacoes', 'capital', 'cartoes', 'fluxo-caixa'),
+      'transacoes:editar', 'capital:editar', 'cartoes:editar', 'fluxo-caixa:editar',
     ],
   },
   {
@@ -118,6 +129,11 @@ const RECURSO = {
   estoque: 'estoque',
   vendas: 'vendas',
   transacoes: 'transacoes',
+  capital: 'capital',
+  cartoes: 'cartoes',
+  leads: 'leads',
+  kanban: 'kanban',
+  'fluxo-caixa': 'fluxo-caixa',
   health: 'sistema',
 };
 
@@ -137,7 +153,7 @@ export function exigencia(method, path) {
   }
   const escrita = !['GET', 'HEAD'].includes(method);
   const acao = recurso === 'sistema' ? 'ler' : escrita ? 'editar' : 'ler';
-  const aoVivo = !noDb && !['checklist', 'pos-venda', 'estoque', 'health'].includes(seg);
+  const aoVivo = !noDb && !['checklist', 'pos-venda', 'estoque', 'capital', 'cartoes', 'fluxo-caixa', 'leads', 'kanban', 'health'].includes(seg);
   return { permissao: `${recurso}:${acao}`, ao_vivo: aoVivo };
 }
 

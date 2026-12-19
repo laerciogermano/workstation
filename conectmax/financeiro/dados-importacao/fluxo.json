@@ -1,0 +1,4156 @@
+{
+ "tipo": "fluxo",
+ "lancamentos": [
+  {
+   "data": "2025-01-02",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 33022.33
+  },
+  {
+   "data": "2025-01-02",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 12032.49
+  },
+  {
+   "data": "2025-01-03",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 1747.22
+  },
+  {
+   "data": "2025-01-03",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 1500.0
+  },
+  {
+   "data": "2025-01-06",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 2742.88
+  },
+  {
+   "data": "2025-01-06",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 12353.47
+  },
+  {
+   "data": "2025-01-07",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 150.0
+  },
+  {
+   "data": "2025-01-07",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 4608.39
+  },
+  {
+   "data": "2025-01-07",
+   "tipo": "saida",
+   "categoria": "Gilson",
+   "descricao": "",
+   "valor": 2000.0
+  },
+  {
+   "data": "2025-01-08",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 6319.8
+  },
+  {
+   "data": "2025-01-08",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 3820.45
+  },
+  {
+   "data": "2025-01-09",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 10.0
+  },
+  {
+   "data": "2025-01-10",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 26.22
+  },
+  {
+   "data": "2025-01-13",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 17540.0
+  },
+  {
+   "data": "2025-01-13",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 6340.65
+  },
+  {
+   "data": "2025-01-13",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 1730.94
+  },
+  {
+   "data": "2025-01-15",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 3655.0
+  },
+  {
+   "data": "2025-01-15",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 4110.0
+  },
+  {
+   "data": "2025-01-17",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 19949.5
+  },
+  {
+   "data": "2025-01-20",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 1320.0
+  },
+  {
+   "data": "2025-01-20",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 1426.24
+  },
+  {
+   "data": "2025-01-21",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 22.0
+  },
+  {
+   "data": "2025-01-22",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 161.5
+  },
+  {
+   "data": "2025-01-22",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 5328.0
+  },
+  {
+   "data": "2025-01-22",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 1378.87
+  },
+  {
+   "data": "2025-01-24",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 929.9
+  },
+  {
+   "data": "2025-01-27",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 2139.9
+  },
+  {
+   "data": "2025-01-27",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 151.0
+  },
+  {
+   "data": "2025-01-29",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 11000.0
+  },
+  {
+   "data": "2025-01-30",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 6418.55
+  },
+  {
+   "data": "2025-01-31",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 1400.0
+  },
+  {
+   "data": "2025-01-31",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 2644.19
+  },
+  {
+   "data": "2025-02-03",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 5782.0
+  },
+  {
+   "data": "2025-02-03",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 1500.0
+  },
+  {
+   "data": "2025-02-04",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 7617.28
+  },
+  {
+   "data": "2025-02-05",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 1999.9
+  },
+  {
+   "data": "2025-02-05",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 50.0
+  },
+  {
+   "data": "2025-02-06",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 123.33
+  },
+  {
+   "data": "2025-02-07",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 6642.0
+  },
+  {
+   "data": "2025-02-07",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 8120.79
+  },
+  {
+   "data": "2025-02-10",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 1122.5
+  },
+  {
+   "data": "2025-02-10",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 600.0
+  },
+  {
+   "data": "2025-02-11",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 2059.0
+  },
+  {
+   "data": "2025-02-11",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 2791.0
+  },
+  {
+   "data": "2025-02-12",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 15450.0
+  },
+  {
+   "data": "2025-02-12",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 633.14
+  },
+  {
+   "data": "2025-02-12",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 500.0
+  },
+  {
+   "data": "2025-02-13",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 1236.36
+  },
+  {
+   "data": "2025-02-13",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 729.47
+  },
+  {
+   "data": "2025-02-14",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 5089.9
+  },
+  {
+   "data": "2025-02-14",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 107.0
+  },
+  {
+   "data": "2025-02-14",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 60.0
+  },
+  {
+   "data": "2025-02-17",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 80.0
+  },
+  {
+   "data": "2025-02-17",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 3458.75
+  },
+  {
+   "data": "2025-02-18",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 707.22
+  },
+  {
+   "data": "2025-02-19",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 5249.5
+  },
+  {
+   "data": "2025-02-19",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 287.54
+  },
+  {
+   "data": "2025-02-19",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 6880.63
+  },
+  {
+   "data": "2025-02-19",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 43.55
+  },
+  {
+   "data": "2025-02-20",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 274.8
+  },
+  {
+   "data": "2025-02-20",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 1349.1
+  },
+  {
+   "data": "2025-02-21",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 220.0
+  },
+  {
+   "data": "2025-02-21",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 5786.95
+  },
+  {
+   "data": "2025-02-24",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 1120.0
+  },
+  {
+   "data": "2025-02-24",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 60.0
+  },
+  {
+   "data": "2025-02-25",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 5328.0
+  },
+  {
+   "data": "2025-02-26",
+   "tipo": "entrada",
+   "categoria": "Entrada Inter",
+   "descricao": "",
+   "valor": 6025.0
+  },
+  {
+   "data": "2025-02-26",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 66.97
+  },
+  {
+   "data": "2025-02-26",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 96.0
+  },
+  {
+   "data": "2025-02-27",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 61.5
+  },
+  {
+   "data": "2025-02-27",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 1400.0
+  },
+  {
+   "data": "2025-02-28",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 2000.0
+  },
+  {
+   "data": "2025-03-03",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 2394.49
+  },
+  {
+   "data": "2025-03-05",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 16021.25
+  },
+  {
+   "data": "2025-03-05",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 7902.24
+  },
+  {
+   "data": "2025-03-06",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 260.0
+  },
+  {
+   "data": "2025-03-07",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 193.0
+  },
+  {
+   "data": "2025-03-07",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 8572.0
+  },
+  {
+   "data": "2025-03-10",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1690.0
+  },
+  {
+   "data": "2025-03-10",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 1500.0
+  },
+  {
+   "data": "2025-03-11",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 245.0
+  },
+  {
+   "data": "2025-03-11",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 153.2
+  },
+  {
+   "data": "2025-03-12",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 500.0
+  },
+  {
+   "data": "2025-03-12",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 30.0
+  },
+  {
+   "data": "2025-03-12",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 452.29
+  },
+  {
+   "data": "2025-03-13",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 7.4
+  },
+  {
+   "data": "2025-03-13",
+   "tipo": "entrada",
+   "categoria": "Entrada Laercio",
+   "descricao": "",
+   "valor": 27048.18
+  },
+  {
+   "data": "2025-03-13",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 112.4
+  },
+  {
+   "data": "2025-03-13",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 16465.99
+  },
+  {
+   "data": "2025-03-14",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 6680.0
+  },
+  {
+   "data": "2025-03-14",
+   "tipo": "entrada",
+   "categoria": "Entrada Laercio",
+   "descricao": "",
+   "valor": 12063.16
+  },
+  {
+   "data": "2025-03-14",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 1104.49
+  },
+  {
+   "data": "2025-03-14",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 1166.0
+  },
+  {
+   "data": "2025-03-14",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 866.56
+  },
+  {
+   "data": "2025-03-14",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 22238.71
+  },
+  {
+   "data": "2025-03-17",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 15695.0
+  },
+  {
+   "data": "2025-03-17",
+   "tipo": "entrada",
+   "categoria": "Entrada Laercio",
+   "descricao": "",
+   "valor": 16636.61
+  },
+  {
+   "data": "2025-03-17",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 1769.27
+  },
+  {
+   "data": "2025-03-17",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 500.0
+  },
+  {
+   "data": "2025-03-17",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 3492.89
+  },
+  {
+   "data": "2025-03-17",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 60.0
+  },
+  {
+   "data": "2025-03-17",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 11669.24
+  },
+  {
+   "data": "2025-03-18",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 192.1
+  },
+  {
+   "data": "2025-03-18",
+   "tipo": "entrada",
+   "categoria": "Entrada Laercio",
+   "descricao": "",
+   "valor": 22514.06
+  },
+  {
+   "data": "2025-03-18",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 89.0
+  },
+  {
+   "data": "2025-03-18",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 5315.0
+  },
+  {
+   "data": "2025-03-18",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 4195.52
+  },
+  {
+   "data": "2025-03-18",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 22977.51
+  },
+  {
+   "data": "2025-03-19",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 6957.87
+  },
+  {
+   "data": "2025-03-20",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 1390.54
+  },
+  {
+   "data": "2025-03-20",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 225.0
+  },
+  {
+   "data": "2025-03-21",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 9935.49
+  },
+  {
+   "data": "2025-03-21",
+   "tipo": "entrada",
+   "categoria": "Entrada Laercio",
+   "descricao": "",
+   "valor": 22853.5
+  },
+  {
+   "data": "2025-03-21",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 6976.42
+  },
+  {
+   "data": "2025-03-21",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 120.0
+  },
+  {
+   "data": "2025-03-21",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 10730.8
+  },
+  {
+   "data": "2025-03-24",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 4609.7
+  },
+  {
+   "data": "2025-03-24",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 467.67
+  },
+  {
+   "data": "2025-03-25",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 2632.0
+  },
+  {
+   "data": "2025-03-25",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 195.5
+  },
+  {
+   "data": "2025-03-25",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 717.19
+  },
+  {
+   "data": "2025-03-25",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 4372.76
+  },
+  {
+   "data": "2025-03-26",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 15175.67
+  },
+  {
+   "data": "2025-03-26",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 4412.4
+  },
+  {
+   "data": "2025-03-27",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1264.92
+  },
+  {
+   "data": "2025-03-27",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 206.74
+  },
+  {
+   "data": "2025-03-27",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 1266.65
+  },
+  {
+   "data": "2025-03-28",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 3598.6
+  },
+  {
+   "data": "2025-03-28",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 2009.86
+  },
+  {
+   "data": "2025-03-31",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 450.0
+  },
+  {
+   "data": "2025-03-31",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 7969.95
+  },
+  {
+   "data": "2025-03-31",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 5328.0
+  },
+  {
+   "data": "2025-03-31",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 300.0
+  },
+  {
+   "data": "2025-03-31",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 275.0
+  },
+  {
+   "data": "2025-03-31",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 1547.42
+  },
+  {
+   "data": "2025-04-01",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 1500.0
+  },
+  {
+   "data": "2025-04-01",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 1400.0
+  },
+  {
+   "data": "2025-04-02",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 5640.0
+  },
+  {
+   "data": "2025-04-02",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 2000.0
+  },
+  {
+   "data": "2025-04-03",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1179.6
+  },
+  {
+   "data": "2025-04-03",
+   "tipo": "entrada",
+   "categoria": "Entrada Laercio",
+   "descricao": "",
+   "valor": 30000.0
+  },
+  {
+   "data": "2025-04-03",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 5367.4
+  },
+  {
+   "data": "2025-04-04",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 3149.7
+  },
+  {
+   "data": "2025-04-04",
+   "tipo": "entrada",
+   "categoria": "Entrada Laercio",
+   "descricao": "",
+   "valor": 20000.0
+  },
+  {
+   "data": "2025-04-04",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 300.0
+  },
+  {
+   "data": "2025-04-04",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 41356.23
+  },
+  {
+   "data": "2025-04-07",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 3815.0
+  },
+  {
+   "data": "2025-04-07",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 5000.0
+  },
+  {
+   "data": "2025-04-07",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 13767.52
+  },
+  {
+   "data": "2025-04-07",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 2592.0
+  },
+  {
+   "data": "2025-04-07",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 370.0
+  },
+  {
+   "data": "2025-04-07",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 1088.0
+  },
+  {
+   "data": "2025-04-08",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 4266.85
+  },
+  {
+   "data": "2025-04-08",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 7473.56
+  },
+  {
+   "data": "2025-04-15",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 17140.0
+  },
+  {
+   "data": "2025-04-15",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 1351.19
+  },
+  {
+   "data": "2025-04-15",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 566.0
+  },
+  {
+   "data": "2025-04-15",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 4266.85
+  },
+  {
+   "data": "2025-04-15",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 1071.26
+  },
+  {
+   "data": "2025-04-16",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 310.0
+  },
+  {
+   "data": "2025-04-16",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 2873.53
+  },
+  {
+   "data": "2025-04-16",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 415.84
+  },
+  {
+   "data": "2025-04-17",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 9280.44
+  },
+  {
+   "data": "2025-04-17",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 1390.54
+  },
+  {
+   "data": "2025-04-17",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 740.94
+  },
+  {
+   "data": "2025-04-17",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 105.85
+  },
+  {
+   "data": "2025-04-21",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 1035.07
+  },
+  {
+   "data": "2025-04-21",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 5315.0
+  },
+  {
+   "data": "2025-04-21",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 98.37
+  },
+  {
+   "data": "2025-04-22",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 15022.4
+  },
+  {
+   "data": "2025-04-22",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 6670.86
+  },
+  {
+   "data": "2025-04-22",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 160.7
+  },
+  {
+   "data": "2025-04-22",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 2990.0
+  },
+  {
+   "data": "2025-04-23",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 183.8
+  },
+  {
+   "data": "2025-04-23",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 1000.0
+  },
+  {
+   "data": "2025-04-24",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 12550.0
+  },
+  {
+   "data": "2025-04-25",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 19063.95
+  },
+  {
+   "data": "2025-04-28",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 868.41
+  },
+  {
+   "data": "2025-04-28",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 1400.0
+  },
+  {
+   "data": "2025-04-28",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 145.01
+  },
+  {
+   "data": "2025-04-29",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 28462.55
+  },
+  {
+   "data": "2025-04-29",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 101.22
+  },
+  {
+   "data": "2025-04-29",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 8139.33
+  },
+  {
+   "data": "2025-04-30",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 13130.82
+  },
+  {
+   "data": "2025-04-30",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 50.0
+  },
+  {
+   "data": "2025-04-30",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 2895.23
+  },
+  {
+   "data": "2025-05-02",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 5250.0
+  },
+  {
+   "data": "2025-05-05",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 85207.65
+  },
+  {
+   "data": "2025-05-05",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 1500.0
+  },
+  {
+   "data": "2025-05-05",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 10425.82
+  },
+  {
+   "data": "2025-05-06",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 2185.0
+  },
+  {
+   "data": "2025-05-06",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 33.75
+  },
+  {
+   "data": "2025-05-06",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 2742.15
+  },
+  {
+   "data": "2025-05-06",
+   "tipo": "saida",
+   "categoria": "Contador",
+   "descricao": "",
+   "valor": 2864.7
+  },
+  {
+   "data": "2025-05-06",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 1000.0
+  },
+  {
+   "data": "2025-05-06",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 5203.54
+  },
+  {
+   "data": "2025-05-07",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 850.0
+  },
+  {
+   "data": "2025-05-07",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 153.5
+  },
+  {
+   "data": "2025-05-07",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 4055.64
+  },
+  {
+   "data": "2025-05-07",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 3925.06
+  },
+  {
+   "data": "2025-05-07",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 2201.39
+  },
+  {
+   "data": "2025-05-08",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 7435.43
+  },
+  {
+   "data": "2025-05-08",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 9809.68
+  },
+  {
+   "data": "2025-05-08",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 9936.51
+  },
+  {
+   "data": "2025-05-09",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 15815.0
+  },
+  {
+   "data": "2025-05-09",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 4113.92
+  },
+  {
+   "data": "2025-05-09",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 1480.0
+  },
+  {
+   "data": "2025-05-09",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 13886.76
+  },
+  {
+   "data": "2025-05-12",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 153.25
+  },
+  {
+   "data": "2025-05-12",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 1554.27
+  },
+  {
+   "data": "2025-05-12",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 77.7
+  },
+  {
+   "data": "2025-05-12",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 144.0
+  },
+  {
+   "data": "2025-05-12",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 539.12
+  },
+  {
+   "data": "2025-05-13",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 1796.6
+  },
+  {
+   "data": "2025-05-14",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 5283.85
+  },
+  {
+   "data": "2025-05-14",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 100.0
+  },
+  {
+   "data": "2025-05-15",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 368.74
+  },
+  {
+   "data": "2025-05-15",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 2293.01
+  },
+  {
+   "data": "2025-05-15",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 430.18
+  },
+  {
+   "data": "2025-05-15",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 870.15
+  },
+  {
+   "data": "2025-05-16",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 1288.53
+  },
+  {
+   "data": "2025-05-19",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1102.9
+  },
+  {
+   "data": "2025-05-19",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 2867.55
+  },
+  {
+   "data": "2025-05-19",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 255.0
+  },
+  {
+   "data": "2025-05-19",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 7328.0
+  },
+  {
+   "data": "2025-05-20",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1445.9
+  },
+  {
+   "data": "2025-05-20",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 1390.54
+  },
+  {
+   "data": "2025-05-20",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 8596.93
+  },
+  {
+   "data": "2025-05-21",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 1605.0
+  },
+  {
+   "data": "2025-05-21",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 5000.0
+  },
+  {
+   "data": "2025-05-22",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 22.75
+  },
+  {
+   "data": "2025-05-22",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 500.0
+  },
+  {
+   "data": "2025-05-26",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 3555.0
+  },
+  {
+   "data": "2025-05-26",
+   "tipo": "entrada",
+   "categoria": "Pgto Atrasado (previsão)",
+   "descricao": "",
+   "valor": 7600.0
+  },
+  {
+   "data": "2025-05-26",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 153.5
+  },
+  {
+   "data": "2025-05-26",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 805.0
+  },
+  {
+   "data": "2025-05-27",
+   "tipo": "entrada",
+   "categoria": "Entrada Laercio",
+   "descricao": "",
+   "valor": 31000.0
+  },
+  {
+   "data": "2025-05-27",
+   "tipo": "entrada",
+   "categoria": "Pgto Atrasado (previsão)",
+   "descricao": "",
+   "valor": 1920.5
+  },
+  {
+   "data": "2025-05-27",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 270.0
+  },
+  {
+   "data": "2025-05-27",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 30707.0
+  },
+  {
+   "data": "2025-05-28",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 7384.62
+  },
+  {
+   "data": "2025-05-29",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 1400.0
+  },
+  {
+   "data": "2025-05-30",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 10498.6
+  },
+  {
+   "data": "2025-05-30",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 489.0
+  },
+  {
+   "data": "2025-06-02",
+   "tipo": "entrada",
+   "categoria": "Pgto Atrasado (previsão)",
+   "descricao": "",
+   "valor": 2260.0
+  },
+  {
+   "data": "2025-06-03",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 2775.0
+  },
+  {
+   "data": "2025-06-03",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 1500.0
+  },
+  {
+   "data": "2025-06-03",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 353.2
+  },
+  {
+   "data": "2025-06-04",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1128.21
+  },
+  {
+   "data": "2025-06-04",
+   "tipo": "entrada",
+   "categoria": "Pgto Atrasado (previsão)",
+   "descricao": "",
+   "valor": 16495.49
+  },
+  {
+   "data": "2025-06-04",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 1000.0
+  },
+  {
+   "data": "2025-06-05",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 27500.7
+  },
+  {
+   "data": "2025-06-05",
+   "tipo": "entrada",
+   "categoria": "Pgto Atrasado (previsão)",
+   "descricao": "",
+   "valor": 17800.2
+  },
+  {
+   "data": "2025-06-05",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 13210.75
+  },
+  {
+   "data": "2025-06-06",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 5000.0
+  },
+  {
+   "data": "2025-06-06",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 1051.53
+  },
+  {
+   "data": "2025-06-06",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 3000.0
+  },
+  {
+   "data": "2025-06-09",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1900.0
+  },
+  {
+   "data": "2025-06-09",
+   "tipo": "entrada",
+   "categoria": "Pgto Atrasado (previsão)",
+   "descricao": "",
+   "valor": 3637.5
+  },
+  {
+   "data": "2025-06-09",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 150.0
+  },
+  {
+   "data": "2025-06-10",
+   "tipo": "entrada",
+   "categoria": "Pgto Atrasado (previsão)",
+   "descricao": "",
+   "valor": 850.0
+  },
+  {
+   "data": "2025-06-10",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 50.0
+  },
+  {
+   "data": "2025-06-10",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 948.01
+  },
+  {
+   "data": "2025-06-11",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 16013.8
+  },
+  {
+   "data": "2025-06-12",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 225.45
+  },
+  {
+   "data": "2025-06-12",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 6100.0
+  },
+  {
+   "data": "2025-06-13",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 23710.58
+  },
+  {
+   "data": "2025-06-16",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1070.0
+  },
+  {
+   "data": "2025-06-16",
+   "tipo": "entrada",
+   "categoria": "Pgto Atrasado (previsão)",
+   "descricao": "",
+   "valor": 21495.9
+  },
+  {
+   "data": "2025-06-16",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 5119.36
+  },
+  {
+   "data": "2025-06-16",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 1153.18
+  },
+  {
+   "data": "2025-06-16",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 3044.8
+  },
+  {
+   "data": "2025-06-17",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 3831.3
+  },
+  {
+   "data": "2025-06-17",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 45.0
+  },
+  {
+   "data": "2025-06-17",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 1002.81
+  },
+  {
+   "data": "2025-06-17",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 33958.0
+  },
+  {
+   "data": "2025-06-20",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 24761.15
+  },
+  {
+   "data": "2025-06-20",
+   "tipo": "entrada",
+   "categoria": "Pgto Atrasado (previsão)",
+   "descricao": "",
+   "valor": 255.9
+  },
+  {
+   "data": "2025-06-20",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 1408.54
+  },
+  {
+   "data": "2025-06-20",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 1928.05
+  },
+  {
+   "data": "2025-06-20",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 5800.67
+  },
+  {
+   "data": "2025-06-23",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 8.97
+  },
+  {
+   "data": "2025-06-23",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 1100.0
+  },
+  {
+   "data": "2025-06-23",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 7636.36
+  },
+  {
+   "data": "2025-06-23",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 1920.63
+  },
+  {
+   "data": "2025-06-23",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 755.1
+  },
+  {
+   "data": "2025-06-24",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 3597.88
+  },
+  {
+   "data": "2025-06-24",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 24.0
+  },
+  {
+   "data": "2025-06-24",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 1503.0
+  },
+  {
+   "data": "2025-06-24",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 17870.08
+  },
+  {
+   "data": "2025-06-25",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1719.0
+  },
+  {
+   "data": "2025-06-25",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 17.65
+  },
+  {
+   "data": "2025-06-26",
+   "tipo": "entrada",
+   "categoria": "Pgto Atrasado (previsão)",
+   "descricao": "",
+   "valor": 3796.29
+  },
+  {
+   "data": "2025-06-26",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 156.62
+  },
+  {
+   "data": "2025-06-27",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 3295.7
+  },
+  {
+   "data": "2025-06-27",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 547.0
+  },
+  {
+   "data": "2025-06-27",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 150.0
+  },
+  {
+   "data": "2025-06-30",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 2140.0
+  },
+  {
+   "data": "2025-06-30",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 523.0
+  },
+  {
+   "data": "2025-07-01",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 182.5
+  },
+  {
+   "data": "2025-07-02",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 925.0
+  },
+  {
+   "data": "2025-07-02",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 38.0
+  },
+  {
+   "data": "2025-07-04",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 2477.5
+  },
+  {
+   "data": "2025-07-04",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 1000.0
+  },
+  {
+   "data": "2025-07-07",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 2255.0
+  },
+  {
+   "data": "2025-07-07",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 250.0
+  },
+  {
+   "data": "2025-07-07",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 6500.0
+  },
+  {
+   "data": "2025-07-07",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 15071.21
+  },
+  {
+   "data": "2025-07-07",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 7593.53
+  },
+  {
+   "data": "2025-07-09",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 2000.0
+  },
+  {
+   "data": "2025-07-09",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 2.0
+  },
+  {
+   "data": "2025-07-09",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 8036.58
+  },
+  {
+   "data": "2025-07-11",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 18346.05
+  },
+  {
+   "data": "2025-07-11",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 300.0
+  },
+  {
+   "data": "2025-07-11",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 6230.44
+  },
+  {
+   "data": "2025-07-11",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 2000.0
+  },
+  {
+   "data": "2025-07-14",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 6209.8
+  },
+  {
+   "data": "2025-07-14",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 152.0
+  },
+  {
+   "data": "2025-07-15",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 2056.14
+  },
+  {
+   "data": "2025-07-15",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 5000.0
+  },
+  {
+   "data": "2025-07-15",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 720.72
+  },
+  {
+   "data": "2025-07-17",
+   "tipo": "entrada",
+   "categoria": "Pgto Atrasado (previsão)",
+   "descricao": "",
+   "valor": 1751.96
+  },
+  {
+   "data": "2025-07-18",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 2625.0
+  },
+  {
+   "data": "2025-07-21",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 9909.3
+  },
+  {
+   "data": "2025-07-21",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 13692.54
+  },
+  {
+   "data": "2025-07-23",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 22959.35
+  },
+  {
+   "data": "2025-07-24",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1006.3
+  },
+  {
+   "data": "2025-07-24",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 1540.54
+  },
+  {
+   "data": "2025-07-24",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 918.91
+  },
+  {
+   "data": "2025-07-24",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 6122.89
+  },
+  {
+   "data": "2025-07-25",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 31620.0
+  },
+  {
+   "data": "2025-07-25",
+   "tipo": "entrada",
+   "categoria": "Pgto Atrasado (previsão)",
+   "descricao": "",
+   "valor": 270.75
+  },
+  {
+   "data": "2025-07-28",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 49244.25
+  },
+  {
+   "data": "2025-07-28",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 100.0
+  },
+  {
+   "data": "2025-07-29",
+   "tipo": "entrada",
+   "categoria": "Pgto Atrasado (previsão)",
+   "descricao": "",
+   "valor": 352.5
+  },
+  {
+   "data": "2025-07-30",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1039.9
+  },
+  {
+   "data": "2025-07-30",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 1895.32
+  },
+  {
+   "data": "2025-07-30",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 22990.53
+  },
+  {
+   "data": "2025-07-30",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 1235.0
+  },
+  {
+   "data": "2025-07-31",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1039.0
+  },
+  {
+   "data": "2025-07-31",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 6072.86
+  },
+  {
+   "data": "2025-07-31",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 5281.0
+  },
+  {
+   "data": "2025-08-01",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 4749.0
+  },
+  {
+   "data": "2025-08-01",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 1450.0
+  },
+  {
+   "data": "2025-08-05",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1700.0
+  },
+  {
+   "data": "2025-08-05",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 1000.0
+  },
+  {
+   "data": "2025-08-06",
+   "tipo": "saida",
+   "categoria": "Gilson",
+   "descricao": "",
+   "valor": 7261.82
+  },
+  {
+   "data": "2025-08-06",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 6390.07
+  },
+  {
+   "data": "2025-08-07",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 3834.35
+  },
+  {
+   "data": "2025-08-07",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 523.89
+  },
+  {
+   "data": "2025-08-08",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 20238.0
+  },
+  {
+   "data": "2025-08-08",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 153.04
+  },
+  {
+   "data": "2025-08-08",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 1500.0
+  },
+  {
+   "data": "2025-08-11",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 5452.93
+  },
+  {
+   "data": "2025-08-11",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 451.5
+  },
+  {
+   "data": "2025-08-11",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 1497.93
+  },
+  {
+   "data": "2025-08-12",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1518.4
+  },
+  {
+   "data": "2025-08-12",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 5477.98
+  },
+  {
+   "data": "2025-08-13",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 4348.7
+  },
+  {
+   "data": "2025-08-14",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 96.6
+  },
+  {
+   "data": "2025-08-14",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 799.2
+  },
+  {
+   "data": "2025-08-15",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 4780.0
+  },
+  {
+   "data": "2025-08-15",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 87.74
+  },
+  {
+   "data": "2025-08-15",
+   "tipo": "saida",
+   "categoria": "Contador",
+   "descricao": "",
+   "valor": 600.0
+  },
+  {
+   "data": "2025-08-15",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 109.6
+  },
+  {
+   "data": "2025-08-18",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 18191.35
+  },
+  {
+   "data": "2025-08-19",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 230.0
+  },
+  {
+   "data": "2025-08-19",
+   "tipo": "saida",
+   "categoria": "Gilson",
+   "descricao": "",
+   "valor": 1390.54
+  },
+  {
+   "data": "2025-08-20",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 2325.0
+  },
+  {
+   "data": "2025-08-21",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 3408.0
+  },
+  {
+   "data": "2025-08-21",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 1112.22
+  },
+  {
+   "data": "2025-08-21",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 1066.02
+  },
+  {
+   "data": "2025-08-21",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 3288.69
+  },
+  {
+   "data": "2025-08-22",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 900.0
+  },
+  {
+   "data": "2025-08-22",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 153.5
+  },
+  {
+   "data": "2025-08-25",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 3800.0
+  },
+  {
+   "data": "2025-08-25",
+   "tipo": "entrada",
+   "categoria": "Sem detalhe",
+   "descricao": "diferença entre o total do dia e as linhas detalhadas",
+   "valor": 0.01
+  },
+  {
+   "data": "2025-08-25",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 153.5
+  },
+  {
+   "data": "2025-08-25",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 39.19
+  },
+  {
+   "data": "2025-08-25",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 4350.0
+  },
+  {
+   "data": "2025-08-26",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 33408.0
+  },
+  {
+   "data": "2025-08-27",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 400.0
+  },
+  {
+   "data": "2025-08-27",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 46.5
+  },
+  {
+   "data": "2025-08-28",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 7437.48
+  },
+  {
+   "data": "2025-08-29",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 2495.0
+  },
+  {
+   "data": "2025-08-29",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 1538.64
+  },
+  {
+   "data": "2025-09-01",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 1410.65
+  },
+  {
+   "data": "2025-09-02",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 98.7
+  },
+  {
+   "data": "2025-09-02",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 5410.12
+  },
+  {
+   "data": "2025-09-02",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 2572.95
+  },
+  {
+   "data": "2025-09-03",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 2725.95
+  },
+  {
+   "data": "2025-09-04",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 1715.3
+  },
+  {
+   "data": "2025-09-05",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 713.0
+  },
+  {
+   "data": "2025-09-05",
+   "tipo": "saida",
+   "categoria": "Gilson",
+   "descricao": "",
+   "valor": 2246.72
+  },
+  {
+   "data": "2025-09-08",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 3738.85
+  },
+  {
+   "data": "2025-09-08",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 1000.0
+  },
+  {
+   "data": "2025-09-08",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 8136.31
+  },
+  {
+   "data": "2025-09-09",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 9654.78
+  },
+  {
+   "data": "2025-09-09",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 882.3
+  },
+  {
+   "data": "2025-09-10",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1097.4
+  },
+  {
+   "data": "2025-09-10",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 1435.81
+  },
+  {
+   "data": "2025-09-10",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 5807.1
+  },
+  {
+   "data": "2025-09-11",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 364.78
+  },
+  {
+   "data": "2025-09-12",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1640.0
+  },
+  {
+   "data": "2025-09-12",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 3682.49
+  },
+  {
+   "data": "2025-09-15",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 4940.14
+  },
+  {
+   "data": "2025-09-15",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 654.94
+  },
+  {
+   "data": "2025-09-16",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 739.0
+  },
+  {
+   "data": "2025-09-16",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 5000.0
+  },
+  {
+   "data": "2025-09-17",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 88.75
+  },
+  {
+   "data": "2025-09-18",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1173.5
+  },
+  {
+   "data": "2025-09-18",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 111.31
+  },
+  {
+   "data": "2025-09-19",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1220.0
+  },
+  {
+   "data": "2025-09-19",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 1544.13
+  },
+  {
+   "data": "2025-09-19",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 800.0
+  },
+  {
+   "data": "2025-09-22",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 7244.3
+  },
+  {
+   "data": "2025-09-22",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 5098.0
+  },
+  {
+   "data": "2025-09-22",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 2100.0
+  },
+  {
+   "data": "2025-09-24",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 2990.0
+  },
+  {
+   "data": "2025-09-25",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 2599.8
+  },
+  {
+   "data": "2025-09-25",
+   "tipo": "entrada",
+   "categoria": "Entrada ML",
+   "descricao": "",
+   "valor": 2865.49
+  },
+  {
+   "data": "2025-09-25",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 158.39
+  },
+  {
+   "data": "2025-09-25",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 846.33
+  },
+  {
+   "data": "2025-09-25",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 4140.0
+  },
+  {
+   "data": "2025-09-26",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 700.0
+  },
+  {
+   "data": "2025-09-29",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 1039.0
+  },
+  {
+   "data": "2025-09-29",
+   "tipo": "entrada",
+   "categoria": "Entrada ML",
+   "descricao": "",
+   "valor": 2794.45
+  },
+  {
+   "data": "2025-09-29",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 190.0
+  },
+  {
+   "data": "2025-09-30",
+   "tipo": "entrada",
+   "categoria": "Entrada",
+   "descricao": "",
+   "valor": 3832.6
+  },
+  {
+   "data": "2025-09-30",
+   "tipo": "entrada",
+   "categoria": "Entrada ML",
+   "descricao": "",
+   "valor": 1379.43
+  },
+  {
+   "data": "2025-09-30",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 4565.0
+  },
+  {
+   "data": "2025-09-30",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 1998.59
+  },
+  {
+   "data": "2025-09-30",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 4946.0
+  },
+  {
+   "data": "2025-10-01",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 474.5
+  },
+  {
+   "data": "2025-10-02",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 303.5
+  },
+  {
+   "data": "2025-10-02",
+   "tipo": "entrada",
+   "categoria": "Entrada ML",
+   "descricao": "",
+   "valor": 2167.02
+  },
+  {
+   "data": "2025-10-02",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 2635.66
+  },
+  {
+   "data": "2025-10-03",
+   "tipo": "entrada",
+   "categoria": "Entrada ML",
+   "descricao": "",
+   "valor": 2254.81
+  },
+  {
+   "data": "2025-10-06",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 12294.55
+  },
+  {
+   "data": "2025-10-06",
+   "tipo": "entrada",
+   "categoria": "Entrada ML",
+   "descricao": "",
+   "valor": 4328.75
+  },
+  {
+   "data": "2025-10-06",
+   "tipo": "entrada",
+   "categoria": "Entrada Investidor 01",
+   "descricao": "",
+   "valor": 15000.0
+  },
+  {
+   "data": "2025-10-06",
+   "tipo": "saida",
+   "categoria": "Gilson",
+   "descricao": "",
+   "valor": 1057.04
+  },
+  {
+   "data": "2025-10-06",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 8826.8
+  },
+  {
+   "data": "2025-10-07",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 990.0
+  },
+  {
+   "data": "2025-10-07",
+   "tipo": "entrada",
+   "categoria": "Entrada Investidor 01",
+   "descricao": "",
+   "valor": 14000.0
+  },
+  {
+   "data": "2025-10-07",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 150.0
+  },
+  {
+   "data": "2025-10-07",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 5046.63
+  },
+  {
+   "data": "2025-10-07",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 4400.8
+  },
+  {
+   "data": "2025-10-07",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 1586.73
+  },
+  {
+   "data": "2025-10-08",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 2840.65
+  },
+  {
+   "data": "2025-10-10",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 6188.31
+  },
+  {
+   "data": "2025-10-10",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 1849.55
+  },
+  {
+   "data": "2025-10-10",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 30775.0
+  },
+  {
+   "data": "2025-10-13",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 8898.8
+  },
+  {
+   "data": "2025-10-13",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 345.11
+  },
+  {
+   "data": "2025-10-13",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 2000.0
+  },
+  {
+   "data": "2025-10-13",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 3655.39
+  },
+  {
+   "data": "2025-10-14",
+   "tipo": "entrada",
+   "categoria": "Entrada ML",
+   "descricao": "",
+   "valor": 2951.57
+  },
+  {
+   "data": "2025-10-15",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 7211.75
+  },
+  {
+   "data": "2025-10-15",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 50.01
+  },
+  {
+   "data": "2025-10-15",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 5000.0
+  },
+  {
+   "data": "2025-10-16",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 196.26
+  },
+  {
+   "data": "2025-10-16",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 4245.0
+  },
+  {
+   "data": "2025-10-17",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 315.0
+  },
+  {
+   "data": "2025-10-20",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 50.0
+  },
+  {
+   "data": "2025-10-20",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 9467.75
+  },
+  {
+   "data": "2025-10-20",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 2343.39
+  },
+  {
+   "data": "2025-10-21",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 1642.36
+  },
+  {
+   "data": "2025-10-21",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 1615.0
+  },
+  {
+   "data": "2025-10-21",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 1068.82
+  },
+  {
+   "data": "2025-10-21",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 194.55
+  },
+  {
+   "data": "2025-10-23",
+   "tipo": "saida",
+   "categoria": "Gilson",
+   "descricao": "",
+   "valor": 247.53
+  },
+  {
+   "data": "2025-10-24",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 1548.6
+  },
+  {
+   "data": "2025-10-24",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 1037.78
+  },
+  {
+   "data": "2025-10-27",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 830.0
+  },
+  {
+   "data": "2025-10-27",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 2500.0
+  },
+  {
+   "data": "2025-10-28",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 990.6
+  },
+  {
+   "data": "2025-10-29",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 990.6
+  },
+  {
+   "data": "2025-10-29",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 124.06
+  },
+  {
+   "data": "2025-10-30",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 3805.89
+  },
+  {
+   "data": "2025-10-31",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 130.0
+  },
+  {
+   "data": "2025-11-03",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 320.0
+  },
+  {
+   "data": "2025-11-03",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 599.8
+  },
+  {
+   "data": "2025-11-04",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 140.97
+  },
+  {
+   "data": "2025-11-04",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 65.0
+  },
+  {
+   "data": "2025-11-05",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 3381.75
+  },
+  {
+   "data": "2025-11-05",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 5175.0
+  },
+  {
+   "data": "2025-11-05",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 2728.88
+  },
+  {
+   "data": "2025-11-06",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 1193.79
+  },
+  {
+   "data": "2025-11-07",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 468.27
+  },
+  {
+   "data": "2025-11-07",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 1364.14
+  },
+  {
+   "data": "2025-11-07",
+   "tipo": "entrada",
+   "categoria": "Sem detalhe",
+   "descricao": "diferença entre o total do dia e as linhas detalhadas",
+   "valor": 10800.0
+  },
+  {
+   "data": "2025-11-07",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 17099.57
+  },
+  {
+   "data": "2025-11-07",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 1586.73
+  },
+  {
+   "data": "2025-11-10",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 1103.89
+  },
+  {
+   "data": "2025-11-10",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 315.39
+  },
+  {
+   "data": "2025-11-10",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 1479.84
+  },
+  {
+   "data": "2025-11-10",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 435.75
+  },
+  {
+   "data": "2025-11-11",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 2535.17
+  },
+  {
+   "data": "2025-11-12",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 89.51
+  },
+  {
+   "data": "2025-11-12",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 51864.55
+  },
+  {
+   "data": "2025-11-12",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 10150.0
+  },
+  {
+   "data": "2025-11-12",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 2600.0
+  },
+  {
+   "data": "2025-11-12",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 23924.72
+  },
+  {
+   "data": "2025-11-13",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 747.0
+  },
+  {
+   "data": "2025-11-13",
+   "tipo": "entrada",
+   "categoria": "Sem detalhe",
+   "descricao": "diferença entre o total do dia e as linhas detalhadas",
+   "valor": 650.0
+  },
+  {
+   "data": "2025-11-13",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 19772.0
+  },
+  {
+   "data": "2025-11-14",
+   "tipo": "entrada",
+   "categoria": "Sem detalhe",
+   "descricao": "diferença entre o total do dia e as linhas detalhadas",
+   "valor": 1080.0
+  },
+  {
+   "data": "2025-11-14",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 1824.93
+  },
+  {
+   "data": "2025-11-17",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 33584.8
+  },
+  {
+   "data": "2025-11-17",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 33584.0
+  },
+  {
+   "data": "2025-11-17",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 5017.96
+  },
+  {
+   "data": "2025-11-17",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 5940.87
+  },
+  {
+   "data": "2025-11-17",
+   "tipo": "saida",
+   "categoria": "Gilson",
+   "descricao": "",
+   "valor": 1730.0
+  },
+  {
+   "data": "2025-11-17",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 18571.99
+  },
+  {
+   "data": "2025-11-17",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 800.0
+  },
+  {
+   "data": "2025-11-17",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 7500.0
+  },
+  {
+   "data": "2025-11-18",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 12951.51
+  },
+  {
+   "data": "2025-11-18",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 423.58
+  },
+  {
+   "data": "2025-11-19",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 1665.0
+  },
+  {
+   "data": "2025-11-19",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 17613.5
+  },
+  {
+   "data": "2025-11-19",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 180.0
+  },
+  {
+   "data": "2025-11-19",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 2972.33
+  },
+  {
+   "data": "2025-11-21",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 4216.25
+  },
+  {
+   "data": "2025-11-21",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 99.79
+  },
+  {
+   "data": "2025-11-24",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 42.64
+  },
+  {
+   "data": "2025-11-24",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 1650.0
+  },
+  {
+   "data": "2025-11-24",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 945.0
+  },
+  {
+   "data": "2025-11-25",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect",
+   "descricao": "",
+   "valor": 33893.87
+  },
+  {
+   "data": "2025-11-25",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 3704.25
+  },
+  {
+   "data": "2025-11-25",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 800.0
+  },
+  {
+   "data": "2025-11-25",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 35200.0
+  },
+  {
+   "data": "2025-11-26",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 30.0
+  },
+  {
+   "data": "2025-11-26",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 500.0
+  },
+  {
+   "data": "2025-11-26",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 8629.2
+  },
+  {
+   "data": "2025-11-27",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 5950.0
+  },
+  {
+   "data": "2025-11-27",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 16224.0
+  },
+  {
+   "data": "2025-11-28",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 1454.84
+  },
+  {
+   "data": "2025-12-01",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 29086.75
+  },
+  {
+   "data": "2025-12-01",
+   "tipo": "entrada",
+   "categoria": "Sem detalhe",
+   "descricao": "diferença entre o total do dia e as linhas detalhadas",
+   "valor": 960.0
+  },
+  {
+   "data": "2025-12-01",
+   "tipo": "saida",
+   "categoria": "Gilson",
+   "descricao": "",
+   "valor": 540.0
+  },
+  {
+   "data": "2025-12-01",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 19000.0
+  },
+  {
+   "data": "2025-12-01",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 4248.16
+  },
+  {
+   "data": "2025-12-01",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 2913.27
+  },
+  {
+   "data": "2025-12-02",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 5196.81
+  },
+  {
+   "data": "2025-12-03",
+   "tipo": "entrada",
+   "categoria": "Sem detalhe",
+   "descricao": "diferença entre o total do dia e as linhas detalhadas",
+   "valor": 2197.3
+  },
+  {
+   "data": "2025-12-03",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 2000.0
+  },
+  {
+   "data": "2025-12-05",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 2105.5
+  },
+  {
+   "data": "2025-12-05",
+   "tipo": "entrada",
+   "categoria": "Sem detalhe",
+   "descricao": "diferença entre o total do dia e as linhas detalhadas",
+   "valor": 62072.9
+  },
+  {
+   "data": "2025-12-05",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 8034.5
+  },
+  {
+   "data": "2025-12-05",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 18024.73
+  },
+  {
+   "data": "2025-12-05",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 3487.83
+  },
+  {
+   "data": "2025-12-08",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 7746.0
+  },
+  {
+   "data": "2025-12-08",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 6487.84
+  },
+  {
+   "data": "2025-12-08",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 13639.2
+  },
+  {
+   "data": "2025-12-09",
+   "tipo": "entrada",
+   "categoria": "Sem detalhe",
+   "descricao": "diferença entre o total do dia e as linhas detalhadas",
+   "valor": 1487.84
+  },
+  {
+   "data": "2025-12-09",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 6919.38
+  },
+  {
+   "data": "2025-12-09",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 2948.86
+  },
+  {
+   "data": "2025-12-10",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 1312.27
+  },
+  {
+   "data": "2025-12-10",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 50.0
+  },
+  {
+   "data": "2025-12-11",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 5812.5
+  },
+  {
+   "data": "2025-12-11",
+   "tipo": "saida",
+   "categoria": "Funcionários",
+   "descricao": "",
+   "valor": 1465.46
+  },
+  {
+   "data": "2025-12-11",
+   "tipo": "saida",
+   "categoria": "Devolução Invest.",
+   "descricao": "",
+   "valor": 17224.0
+  },
+  {
+   "data": "2025-12-15",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 1000.0
+  },
+  {
+   "data": "2025-12-15",
+   "tipo": "entrada",
+   "categoria": "Sem detalhe",
+   "descricao": "diferença entre o total do dia e as linhas detalhadas",
+   "valor": 455.0
+  },
+  {
+   "data": "2025-12-15",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 153.39
+  },
+  {
+   "data": "2025-12-15",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 295.01
+  },
+  {
+   "data": "2025-12-15",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 5000.0
+  },
+  {
+   "data": "2025-12-16",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 98.67
+  },
+  {
+   "data": "2025-12-17",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 422.5
+  },
+  {
+   "data": "2025-12-17",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 191.99
+  },
+  {
+   "data": "2025-12-18",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 33.6
+  },
+  {
+   "data": "2025-12-18",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 247.17
+  },
+  {
+   "data": "2025-12-19",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 7552.69
+  },
+  {
+   "data": "2025-12-19",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 5011.81
+  },
+  {
+   "data": "2025-12-22",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 711.15
+  },
+  {
+   "data": "2025-12-22",
+   "tipo": "entrada",
+   "categoria": "Sem detalhe",
+   "descricao": "diferença entre o total do dia e as linhas detalhadas",
+   "valor": 37108.55
+  },
+  {
+   "data": "2025-12-22",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 2220.54
+  },
+  {
+   "data": "2025-12-22",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 26014.6
+  },
+  {
+   "data": "2025-12-22",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 2100.43
+  },
+  {
+   "data": "2025-12-23",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 200.0
+  },
+  {
+   "data": "2025-12-24",
+   "tipo": "entrada",
+   "categoria": "Sem detalhe",
+   "descricao": "diferença entre o total do dia e as linhas detalhadas",
+   "valor": 459.9
+  },
+  {
+   "data": "2025-12-24",
+   "tipo": "saida",
+   "categoria": "Entregas",
+   "descricao": "",
+   "valor": 50.0
+  },
+  {
+   "data": "2025-12-26",
+   "tipo": "entrada",
+   "categoria": "Sem detalhe",
+   "descricao": "diferença entre o total do dia e as linhas detalhadas",
+   "valor": 1619.6
+  },
+  {
+   "data": "2025-12-26",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 800.0
+  },
+  {
+   "data": "2025-12-29",
+   "tipo": "saida",
+   "categoria": "Escritório",
+   "descricao": "",
+   "valor": 32.9
+  },
+  {
+   "data": "2025-12-29",
+   "tipo": "saida",
+   "categoria": "Gilson",
+   "descricao": "",
+   "valor": 1949.83
+  },
+  {
+   "data": "2025-12-29",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 2271.1
+  },
+  {
+   "data": "2025-12-29",
+   "tipo": "saida",
+   "categoria": "Retiradas Sócios",
+   "descricao": "",
+   "valor": 1550.79
+  },
+  {
+   "data": "2025-12-29",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 360.2
+  },
+  {
+   "data": "2025-12-30",
+   "tipo": "entrada",
+   "categoria": "Entrada Conect X",
+   "descricao": "",
+   "valor": 4217.5
+  },
+  {
+   "data": "2025-12-30",
+   "tipo": "saida",
+   "categoria": "Cartões",
+   "descricao": "",
+   "valor": 3561.91
+  },
+  {
+   "data": "2025-12-30",
+   "tipo": "saida",
+   "categoria": "Mercadorias",
+   "descricao": "",
+   "valor": 6007.88
+  }
+ ]
+}

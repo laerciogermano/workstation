@@ -67,6 +67,18 @@ export function garantirSchema() {
         WHERE lower(nome) IN ('admin', 'gerente', 'financeiro')
           AND NOT ('contas-a-pagar:ler' = ANY(permissoes))`,
     );
+    await query(
+      `UPDATE ${S}.perfil
+          SET permissoes = permissoes || ARRAY['fluxo-caixa:ler']
+        WHERE lower(nome) IN ('admin', 'gerente', 'financeiro')
+          AND NOT ('fluxo-caixa:ler' = ANY(permissoes))`,
+    );
+    await query(
+      `UPDATE ${S}.perfil
+          SET permissoes = permissoes || ARRAY['fluxo-caixa:editar']
+        WHERE lower(nome) IN ('admin', 'financeiro')
+          AND NOT ('fluxo-caixa:editar' = ANY(permissoes))`,
+    );
   })().catch((e) => {
     pronto = null;
     throw e;

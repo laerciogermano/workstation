@@ -43,6 +43,11 @@ import {
 } from './portal-gets.js';
 import { TRANSACOES_ROTAS, ehRotaTransacoes, handleTransacoes } from './transacoes.js';
 import { ESTOQUE_ROTAS, ehRotaEstoque, handleEstoque } from './estoque.js';
+import { CAPITAL_ROTAS, ehRotaCapital, handleCapital } from './capital.js';
+import { CARTOES_ROTAS, ehRotaCartoes, handleCartoes } from './cartoes.js';
+import { FLUXO_ROTAS, ehRotaFluxo, handleFluxo } from './fluxo-caixa.js';
+import { LEADS_ROTAS, ehRotaLeads, handleLeads } from './leads.js';
+import { KANBAN_ROTAS, ehRotaKanban, handleKanban } from './kanban.js';
 import { VENDAS_ROTAS, ehRotaVendas, handleVendas } from './vendas.js';
 import { CUSTOS_ROTAS, comCustos, ehRotaCustos, handleCustos } from './pedido-custos.js';
 import { comFreteNosPedidos } from './frete-logistica.js';
@@ -93,6 +98,11 @@ const IMPLEMENTED = [
   ...PORTAL_GETS,
   ...DB_GETS,
   ...ESTOQUE_ROTAS,
+  ...CAPITAL_ROTAS,
+  ...CARTOES_ROTAS,
+  ...FLUXO_ROTAS,
+  ...LEADS_ROTAS,
+  ...KANBAN_ROTAS,
   ...VENDAS_ROTAS,
   ...CUSTOS_ROTAS,
   ...TRANSACOES_ROTAS,
@@ -389,6 +399,8 @@ const server = createServer(async (req, res) => {
       !ehRotaAuth(path) &&
       !(ehRotaTransacoes(path) && ['POST', 'PATCH', 'PUT', 'DELETE'].includes(req.method)) &&
       !(ehRotaEstoque(path) && (req.method === 'POST' || req.method === 'PATCH')) &&
+      !((ehRotaCapital(path) || ehRotaCartoes(path) || ehRotaFluxo(path) || ehRotaLeads(path) || ehRotaKanban(path)) &&
+        ['POST', 'PATCH', 'PUT', 'DELETE'].includes(req.method)) &&
       !(ehRotaVendas(path) && (req.method === 'POST' || req.method === 'PATCH')) &&
       !(ehRotaCustos(path) && req.method === 'PUT') &&
       !(req.method === 'PUT' && path === '/processos') &&
@@ -450,6 +462,36 @@ const server = createServer(async (req, res) => {
       const out = await handleEstoque(req.method, path, q, () => readJsonBody(req));
       if (!out) return sendJson(res, 404, { error: 'not found', routes: ESTOQUE_ROTAS });
       return sendJson(res, req.method === 'POST' && path === '/estoque' ? 201 : 200, out);
+    }
+
+    if (ehRotaCapital(path)) {
+      const out = await handleCapital(req.method, path, q, () => readJsonBody(req));
+      if (!out) return sendJson(res, 404, { error: 'not found', routes: CAPITAL_ROTAS });
+      return sendJson(res, req.method === 'POST' && path === '/capital' ? 201 : 200, out);
+    }
+
+    if (ehRotaCartoes(path)) {
+      const out = await handleCartoes(req.method, path, q, () => readJsonBody(req));
+      if (!out) return sendJson(res, 404, { error: 'not found', routes: CARTOES_ROTAS });
+      return sendJson(res, req.method === 'POST' && /^\/cartoes(\/lancamentos)?$/.test(path) ? 201 : 200, out);
+    }
+
+    if (ehRotaFluxo(path)) {
+      const out = await handleFluxo(req.method, path, q, () => readJsonBody(req, 8 * 1024 * 1024));
+      if (!out) return sendJson(res, 404, { error: 'not found', routes: FLUXO_ROTAS });
+      return sendJson(res, req.method === 'POST' ? 201 : 200, out);
+    }
+
+    if (ehRotaLeads(path)) {
+      const out = await handleLeads(req.method, path, q, () => readJsonBody(req, 8 * 1024 * 1024));
+      if (!out) return sendJson(res, 404, { error: 'not found', routes: LEADS_ROTAS });
+      return sendJson(res, req.method === 'POST' && path === '/leads' ? 201 : 200, out);
+    }
+
+    if (ehRotaKanban(path)) {
+      const out = await handleKanban(req.method, path, q, () => readJsonBody(req));
+      if (!out) return sendJson(res, 404, { error: 'not found', routes: KANBAN_ROTAS });
+      return sendJson(res, req.method === 'POST' ? 201 : 200, out);
     }
 
     if (ehRotaCustos(path)) {

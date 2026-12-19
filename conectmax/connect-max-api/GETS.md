@@ -2,7 +2,8 @@
 
 **Produção:** https://connect-max-api.laerciogermano.com · UI Swagger [`/docs`](https://connect-max-api.laerciogermano.com/docs) (auth API key)  
 **Contrato OpenAPI (entradas/saídas):** [`openapi.yaml`](openapi.yaml) · [`openapi.json`](openapi.json)  
-**Dashboard funil:** [`/dashboard`](https://connect-max-api.laerciogermano.com/dashboard) (Orçamento → Pedido → NF → Contas a receber → Atrasados)  
+**Dashboard funil:** [`/dashboard`](https://connect-max-api.laerciogermano.com/dashboard), Sistema → Dashboard e Financeiro → Dashboard financeiro em [`/processos`](https://connect-max-api.laerciogermano.com/processos) (Orçamento → Pedido → NF → Boleto → Contas a receber → Quitadas → Atrasados). Totais: `GET /db/dashboard/funil` (sem o teto de 50). No Dashboard financeiro o funil aparece em barras (quantidade e valor), o topo compara os anos e cada ano tem os próprios meses; o hover mostra o detalhe do mês. **Antes:** `/dashboard` somava as listas cortadas em 50; `/processos` Dashboard só mostrava o faturamento do mês; o relatório financeiro não tinha o funil. **Rollback:** remover `/dashboard/funil` em `src/db-portal.js`, o bloco `#funil` e `#dfFunil` de `processos.html`.  
+**Fluxo de caixa previsto:** Financeiro → Fluxo previsto em [`/processos`](https://connect-max-api.laerciogermano.com/processos). Rotas `GET/POST /fluxo-caixa`, `GET /fluxo-caixa/resumo`, `GET /fluxo-caixa/dias?mes=aaaa-mm`. Não confundir com `GET /fluxo-previsto` (portal). **Antes:** só o fluxo do portal. **Rollback:** ver README (`/fluxo-caixa`).
 **Tela Fornetech:** [`/processos`](https://connect-max-api.laerciogermano.com/processos) (HTML público; dados com API key). Botões **Exportar HTML** e **Deploy** na própria tela: o GET baixa o arquivo; `PUT /processos` (API key) publica um HTML novo, com backup em `.processos-backups/`. Tabelas com rolagem: cursor de mão e arrastar para navegar; Vendas tem **Expandir**. Em Vendas, clique na linha abre o pedido; no pedido, **Venda** volta aos custos. **Antes:** só arquivo local; publicar exigia o script de deploy; tabelas só com barra de rolagem; em Vendas só o nº abria a venda. **Rollback:** apagar `processos.html`, a rota `/processos` e `PUT /processos`; para o arraste e o clique da linha, ver o README.  
 **Seção Pedidos:** [`/pedidos`](https://connect-max-api.laerciogermano.com/pedidos) no browser (`Accept: text/html`, página pública). JSON da mesma rota segue com API key. Lista: `GET /db/pedidos`. Ao abrir um pedido, itens e `fornecedores[]` vêm de `GET /pedidos/:id`. **Rollback da página:** apague [`pedidos.html`](pedidos.html) e o branch `wantsHtml` em [`src/index.js`](src/index.js).  
 **Escopo:** só **ConnectMax Campinas** (`franquia_id=9`); teto **50** itens/resposta (`EXTRACT_LIMIT`, sem query)
@@ -136,6 +137,9 @@ curl -b ~/.config/conectmax-franqueado/cookies.txt -G \
 | `GET /pedidos?numero=17338` | pedido pelo número, em todo o período |
 | `GET /faturas?pedido=17257` | faturas de um pedido, em todo o período |
 | `GET /dashboard/resumo` | faturamento e ranking de vendedores (mês atual por padrão) |
+| `GET /db/faturamento/meses` | totais de NF por mês, todos os anos da réplica, sem o teto de 50. Sem datas: histórico inteiro. **Antes:** só `/db/faturamento` (lista cortada em 50). **Rollback:** remover a rota em `src/db-portal.js`. |
+| `GET /db/dashboard/funil` | funil com totais reais (orçamentos, pedidos, NF, boletos, faturas, quitadas, atrasados). Sem datas: histórico inteiro. **Antes:** listas `/db/*` cortadas em 50. **Rollback:** remover a rota em `src/db-portal.js`. |
+| `GET /db/dashboard/meses` | orçamentos, pedidos e faturamento por mês, sem o teto de 50. Sem datas: histórico inteiro. **Rollback:** remover a rota em `src/db-portal.js`. |
 | `GET /checklist?pedidos=17348,17349` | marcações da equipe (guardadas na API, não no portal) |
 | `PATCH /checklist/:pedidoId` | grava marcações, com `versao` e 409 em conflito |
 

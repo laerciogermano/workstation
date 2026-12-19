@@ -1,0 +1,1 @@
+pegar o que ja foi feito com a identidadel visual existente em works da fornetech e criar esse corpo de emial com o numero comercial da conectmax mesmo de campinas e com o botao de ir pro wpp ou enviar email respondendo

@@ -16,6 +16,8 @@
 HOST=77.216.233.161 SSHPASS='…' API_KEY='…' ./deploy/deploy-contabo.sh
 ```
 
+Só código + tela `/processos` (sem `.env`/nginx): `./deploy/atualizar-backend.sh`.
+
 Credenciais do portal: lidas de `~/.config/conectmax-franqueado/credentials.env` se não vierem em env.
 
 Env útil em `/srv/connect-max-api/.env`: `FRANQUIA_ID=9`, `FRANQUIA_NOME=Campinas`, `EXTRACT_LIMIT=50`.

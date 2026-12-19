@@ -63,6 +63,7 @@ const IMPLEMENTED = [
   'GET /health',
   'GET /docs',
   'GET /dashboard',
+  'GET /processos',
   'GET /openapi.json',
   'GET /openapi.yaml',
   'GET /db',
@@ -537,6 +538,11 @@ const server = createServer(async (req, res) => {
       return sendRaw(res, 200, 'text/html; charset=utf-8', html);
     }
 
+    if (req.method === 'GET' && path === '/processos') {
+      const html = await readFile(join(ROOT, 'processos.html'), 'utf8');
+      return sendRaw(res, 200, 'text/html; charset=utf-8', html);
+    }
+
     if (req.method === 'GET' && path === '/openapi.json') {
       const raw = await readFile(join(ROOT, 'openapi.json'), 'utf8');
       return sendRaw(res, 200, 'application/json; charset=utf-8', raw);
@@ -554,6 +560,7 @@ const server = createServer(async (req, res) => {
         implementados: IMPLEMENTED,
         docs: '/docs',
         dashboard: '/dashboard',
+        processos: '/processos',
         openapi: '/openapi.json',
         auth: 'Authorization: Bearer <API_KEY> ou X-API-Key',
         ...CATALOG,

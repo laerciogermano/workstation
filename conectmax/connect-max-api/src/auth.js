@@ -8,6 +8,7 @@ const PUBLIC_PATHS = new Set([
   '/openapi.yaml',
   '/dashboard',
   '/financeiro',
+  '/processos',
 ]);
 
 function expectedKey() {
@@ -15,7 +16,9 @@ function expectedKey() {
   return key.trim();
 }
 
-function extractKey(req) {
+export const isPublicPath = (path) => PUBLIC_PATHS.has(path);
+
+export function extractKey(req) {
   const h = req.headers || {};
   const x = h['x-api-key'];
   if (typeof x === 'string' && x.trim()) return x.trim();

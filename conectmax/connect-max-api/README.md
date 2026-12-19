@@ -20,8 +20,9 @@ API publicada que expõe os **GETs de leitura** do [Portal do Franqueado](https:
 | Porta | `127.0.0.1:4182` |
 
 Auth: `Authorization: Bearer <API_KEY>` ou `X-API-Key: <API_KEY>`.  
-Públicos: `/health`, `/docs`, `/openapi.json`, `/openapi.yaml`, HTML de `/dashboard` e `/financeiro`. Demais rotas exigem chave (no Swagger: **Authorize**).  
+Públicos: `/health`, `/docs`, `/openapi.json`, `/openapi.yaml`, HTML de `/dashboard`, `/financeiro` e `/processos` (tela Fornetech). Demais rotas exigem chave (no Swagger: **Authorize**).  
 **Antes:** `/dashboard` devolvia 401 (o HTML passava pelo mesmo gate da API). **Rollback:** tire `/dashboard` e `/financeiro` de `PUBLIC_PATHS` em `src/auth.js`.  
+**Tela de processos:** [`/processos`](https://connect-max-api.laerciogermano.com/processos) serve [`processos.html`](processos.html) (cópia de `Trello/Fornetech/conectmax-processos(5).html`). **Antes:** a tela só existia como arquivo local. **Rollback:** apagar `processos.html`, a rota `/processos` em `src/index.js` e `/processos` de `PUBLIC_PATHS`.  
 CORS: `Access-Control-Allow-Origin: *` (qualquer domínio).
 
 **Isolamento:** só **ConnectMax Campinas** (`FRANQUIA_ID=9`). Query `franquia_id` / `id_franqueado*` é ignorada; `/db/*` só Campinas; pedido de outra unidade → 403.  

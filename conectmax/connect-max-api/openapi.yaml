@@ -6,7 +6,7 @@ info:
     (`https://franqueado.conectmax.com/`) e expõe GETs de busca em JSON. Isolada em ConnectMax Campinas (franquia 9); teto EXTRACT_LIMIT=50 por resposta (sem query/paginação).
 
     Autenticação de aplicação: `Authorization: Bearer <API_KEY>` ou `X-API-Key`.
-    Públicos: `/health`, `/docs`, spec OpenAPI e o HTML de `/dashboard`.
+    Públicos: `/health`, `/docs`, spec OpenAPI e o HTML de `/dashboard`, `/financeiro` e `/processos`.
     Demais rotas JSON exigem a chave.
 
     Dashboard financeiro (funil): `GET /dashboard` — dados via Postgres Contabo

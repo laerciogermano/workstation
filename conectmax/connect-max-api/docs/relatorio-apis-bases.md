@@ -17,7 +17,7 @@ Contrato HTTP: [`../openapi.yaml`](../openapi.yaml). Mapa do portal: [`../GETS.m
 | Postgres `pos_venda` | marcações do Ped. Checklist | `PATCH /pos-venda/checklist/:pedidoId` | `GET /pos-venda/checklist*` e status de `/logistica` |
 | Arquivo `checklist.json` | `/var/lib/connect-max-api/` (prod) | `PATCH /checklist/:pedidoId` | `GET /checklist` |
 | Cache em memória | processo da API | contato de pedido (TTL 30 min) | `GET /faturas?contato=1`, `GET /pedidos/:id` |
-| Arquivos estáticos | disco da API | deploy | `/docs`, `/dashboard`, `/financeiro`, HTML de `/pedidos`, OpenAPI |
+| Arquivos estáticos | disco da API | deploy | `/docs`, `/dashboard`, `/financeiro`, `/processos`, HTML de `/pedidos`, OpenAPI |
 
 Linha cheia no diagrama = FK. Linha pontilhada = mesmo id de pedido, sem FK.
 
@@ -349,9 +349,9 @@ Não existem em `/db` (501): PDF de nota/boleto, `/faturamento/excel|pdf`.
 
 ### Sem base de negócio
 
-`GET /health`, `/`, `/catalog`, `/docs`, `/openapi.json`, `/openapi.yaml`, `/dashboard`, `/financeiro`, HTML de `/pedidos`.
+`GET /health`, `/`, `/catalog`, `/docs`, `/openapi.json`, `/openapi.yaml`, `/dashboard`, `/financeiro`, `/processos`, HTML de `/pedidos`.
 
-Auth: `API_KEY` (serviço) ou Bearer do login. Públicos: `/health`, `/docs`, OpenAPI, HTML de `/dashboard` e `/financeiro`. Escopo `proprio` só lê `/db` filtrado pelo vendedor da conta.
+Auth: `API_KEY` (serviço) ou Bearer do login. Públicos: `/health`, `/docs`, OpenAPI, HTML de `/dashboard`, `/financeiro` e `/processos`. Escopo `proprio` só lê `/db` filtrado pelo vendedor da conta.
 
 ## Caminho inverso
 

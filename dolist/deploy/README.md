@@ -38,4 +38,5 @@ SSHPASS='…' bash deploy/stop-remote.sh
 - Antes: scrape só no Mac (`scrape/papelarias.mjs`, Chrome `:9222`).
 - Depois: mesmos arquivos em `/opt/dolist`; Chrome Linux + Xvfb; CDP via túnel `19222→9222` (evita conflito com Chrome local). Chrome sob root usa `--no-sandbox`.
 - **Antes → depois (`/`):** raiz abria `painel.html` → agora `index.html` (links das telas, CSVs e modelos em `email/`). Rollback: em `scrape/serve-progresso.mjs` voltar `rel = '/painel.html'`.
+- **Mapa:** `painel.html` filtra Todas / Com e-mail / Com WhatsApp. Rollback: `git checkout c6ddb75d -- dolist/painel.html` e `publicar.sh`.
 - Rollback: `stop-remote.sh`; rodar de novo no Mac com o Chrome local.

@@ -1,0 +1,12 @@
+{
+  "name": "dolist",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scrape/serve-progresso.mjs",
+    "scrape": "node scrape/papelarias.mjs"
+  },
+  "dependencies": {
+    "nodemailer": "^11.1.0"
+  }
+}

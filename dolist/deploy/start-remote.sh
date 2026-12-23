@@ -13,6 +13,7 @@ sshpass -e ssh -o StrictHostKeyChecking=no "root@$HOST" \
 set -euo pipefail
 cd /opt/dolist
 mkdir -p resultados scrape
+npm install --omit=dev --no-audit --no-fund || echo 'aviso: npm install falhou; envio de e-mail indisponível'
 
 pkill -f 'scrape/papelarias.mjs' 2>/dev/null || true
 pkill -f 'serve-progresso.mjs' 2>/dev/null || true

@@ -1,0 +1,297 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Envio de e-mails · dolist</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--ink:#14120f;--mut:#6b675f;--line:#e4e0d8;--ok:#1f9d55;--acc:#e0402b}
+*{box-sizing:border-box}body{margin:0;font:14px system-ui,sans-serif;color:var(--ink);background:#dfe9f0}
+header{background:#fff;border-bottom:1px solid var(--line);padding:10px 16px;display:flex;gap:28px;align-items:center}
+header h1{font-size:16px;margin:0}nav{display:flex;gap:16px}nav a{color:var(--acc);text-decoration:none;font-weight:600}nav a.on{color:var(--ink)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;padding:12px;max-width:1400px;margin:0 auto}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+section{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px}
+h2{font-size:14px;margin:0 0 10px}
+label{display:block;font-size:12px;color:var(--mut);margin-bottom:8px}
+input,select,textarea{display:block;width:100%;margin-top:3px;padding:7px 8px;border:1px solid var(--line);border-radius:4px;font:inherit;color:var(--ink);background:#fff}
+[hidden]{display:none!important}input[type=checkbox],input[type=radio]{display:inline;width:auto;margin:0 6px 0 0;vertical-align:-1px}
+textarea{font:12px ui-monospace,Menlo,monospace;resize:vertical}
+.r{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}.r>*{flex:1 1 130px}.r>button{flex:0 0 auto;margin-bottom:8px}
+button{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:4px;cursor:pointer;font:inherit}
+button.p{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:600}button:disabled{opacity:.45;cursor:default}
+.msg{font-size:13px;margin:4px 0 0}.msg.ok{color:var(--ok)}.msg.er{color:var(--acc)}
+.tab{max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:4px}
+table{width:100%;border-collapse:collapse;font-size:12px}td{padding:4px 8px;border-bottom:1px solid #f1eee8}td:first-child{word-break:break-all}td:nth-child(n+4){white-space:nowrap}
+iframe{width:100%;height:520px;border:1px solid var(--line);border-radius:4px;background:#fff}
+#log{max-height:220px;overflow:auto;background:var(--ink);color:#cfe8d6;font:11.5px ui-monospace,Menlo,monospace;padding:8px 10px;border-radius:4px;white-space:pre-wrap;margin-top:10px}
+.bar{height:10px;background:#eee;border-radius:5px;overflow:hidden;margin:10px 0 4px}.bar i{display:block;height:100%;width:0;background:var(--ok)}
+</style></head><body>
+<header><h1>Envio de e-mails</h1><nav><a href="index.html">Início</a><a href="painel.html">Mapa e extração</a><a href="envio.html" class="on">E-mails</a></nav></header>
+<main>
+<div class="col">
+<section><h2>1. SMTP e remetente</h2>
+<label id="lSenha" hidden>Senha do painel<input id="senha" type="password" autocomplete="off"></label>
+<div class="r"><label>Servidor<input id="host" value="smtp-relay.brevo.com"></label><label>Porta<input id="porta" type="number" value="587"></label></div>
+<div class="r"><label>Login<input id="login" autocomplete="off"></label><label>Chave SMTP<input id="chave" type="password" autocomplete="off"></label></div>
+<div class="r"><label>Nome do remetente<input id="deNome" placeholder="dolist"></label><label>E-mail do remetente (validado no Brevo)<input id="deEmail" type="email"></label></div>
+<label>Responder para (opcional)<input id="resp" type="email"></label>
+<div class="r"><label><input type="checkbox" id="lembrar" checked>Lembrar neste navegador (inclui a chave)</label><button id="testar">Testar conexão</button></div>
+<div class="msg" id="mSmtp"></div></section>
+
+<section><h2>2. Destinatários</h2>
+<div style="margin-bottom:10px"><label style="display:inline;margin-right:16px"><input type="radio" name="fonte" value="extraida" checked>Lista extraída</label><label style="display:inline"><input type="radio" name="fonte" value="minha">Minha lista</label></div>
+<div id="fExtraida" class="r"><label>UF<select id="uf"></select></label><label>Cidade<select id="cidade"></select></label></div>
+<div id="fMinha" hidden>
+<div class="r"><label>E-mail<input id="novoEmail" type="email"></label><label>Nome<input id="novoNome"></label><label>Cidade<input id="novaCidade"></label><button id="add">Adicionar</button></div>
+<label>Vários de uma vez (um por linha: e-mail;nome;cidade;uf)<textarea id="colar" rows="3"></textarea></label>
+<div class="r"><button id="addVarios">Adicionar colados</button><label>Importar CSV<input type="file" id="file" accept=".csv,.txt"></label><button id="esvaziar">Esvaziar lista</button></div>
+<div class="msg" id="mLista"></div></div>
+<p class="msg"><b id="n">0</b> destinatários com e-mail válido, sem repetidos<span id="ja"></span></p>
+<div class="tab"><table><tbody id="tb"></tbody></table></div></section>
+</div>
+
+<div class="col">
+<section><h2>3. Mensagem</h2>
+<label>Assunto<input id="assunto"></label>
+<label>Corpo (texto ou HTML). Variáveis: {{nome}} {{cidade}} {{uf}} {{email}}<textarea id="corpo" rows="14"></textarea></label>
+<div class="r" id="campos"></div>
+<div class="r"><button id="modelo">Restaurar modelo padrão</button></div>
+<iframe id="prev" sandbox="" title="Pré-visualização"></iframe></section>
+
+<section><h2>4. Enviar</h2>
+<div class="r"><label>Enviar teste para<input id="teste" type="email"></label><button id="bTeste">Enviar teste</button></div>
+<div class="r"><label>Segundos entre envios<input id="intervalo" type="number" min="1" value="5"></label><label><input type="checkbox" id="reenviar">Reenviar a quem já recebeu este assunto</label></div>
+<button class="p" id="enviar">Enviar para todos</button> <button id="parar" disabled>Parar</button>
+<div class="msg" id="mEnvio"></div>
+<div class="bar"><i id="fill"></i></div><small id="resumo"></small>
+<div id="log">nenhum envio ainda</div></section>
+</div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const EMAIL = /[^\s@<>,;"']+@[^\s@<>,;"']+\.[a-z]{2,}/i;
+const CAMPOS = ['senha', 'host', 'porta', 'login', 'chave', 'deNome', 'deEmail', 'resp', 'assunto', 'corpo', 'teste', 'intervalo'];
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+let base = [], lista = [], hist = {};
+
+// ---------- guardar no navegador ----------
+const salvo = JSON.parse(localStorage.getItem('dolist-envio') || '{}');
+CAMPOS.forEach(k => { if (salvo[k] != null) $(k).value = salvo[k]; });
+if (salvo.lembrar === false) $('lembrar').checked = false;
+function salvar() {
+  const lembrar = $('lembrar').checked, o = {lembrar};
+  if (lembrar) { CAMPOS.forEach(k => o[k] = $(k).value); o.campos = valores; }
+  localStorage.setItem('dolist-envio', JSON.stringify(o));
+}
+document.addEventListener('input', e => {
+  if (e.target.dataset.campo) valores[e.target.dataset.campo] = e.target.value;
+  if (e.target.id === 'corpo' || e.target.id === 'assunto') campos();
+  if (e.target.id === 'assunto') tabela();
+  salvar(); previa();
+  if (e.target.id === 'senha') status();
+});
+
+// ---------- campos [entre colchetes] do texto ----------
+const valores = salvo.campos || {};
+const marcas = () => [...new Set(($('assunto').value + $('corpo').value).replace(/<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/gi, '').match(/\[[^\]\n<>]{3,}\]/g) || [])];
+const comCampos = (t, html) => marcas().reduce((s, m) => valores[m] ? s.replaceAll(m, () => html ? esc(valores[m]) : valores[m]) : s, t);
+function campos() {
+  $('campos').innerHTML = marcas().map(m => `<label>Preencher ${esc(m)}<input data-campo="${esc(m)}" value="${esc(valores[m] || '')}"></label>`).join('');
+}
+
+// ---------- listas ----------
+function csv(texto) {
+  texto = texto.replace(/^\ufeff/, '');
+  const sep = texto.split('\n')[0].includes(';') ? ';' : ',';
+  const linhas = []; let linha = [], v = '', q = false;
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+    if (q) { if (c === '"') { if (texto[i + 1] === '"') { v += '"'; i++; } else q = false; } else v += c; }
+    else if (c === '"' && !v) q = true;
+    else if (c === sep) { linha.push(v); v = ''; }
+    else if (c === '\n') { linha.push(v); linhas.push(linha); linha = []; v = ''; }
+    else if (c !== '\r') v += c;
+  }
+  if (v || linha.length) { linha.push(v); linhas.push(linha); }
+  return linhas;
+}
+function ler(texto) {
+  const linhas = csv(texto);
+  if (!linhas.length) return [];
+  const cab = linhas[0].map(s => s.trim().toLowerCase().replace('e-mail', 'email'));
+  if (cab.includes('email')) return linhas.slice(1).map(l => Object.fromEntries(['email', 'nome', 'cidade', 'uf'].map(k => [k, (l[cab.indexOf(k)] || '').trim()])));
+  // sem cabeçalho: "e-mail;nome;cidade;uf" ou "Nome <e-mail>"
+  return texto.split('\n').map(l => {
+    const m = l.match(/^\s*(.*?)\s*<([^>]+)>\s*$/);
+    if (m) return {nome: m[1], email: m[2].trim(), cidade: '', uf: ''};
+    const p = l.split(/[;,\t]/).map(s => s.trim()), i = p.findIndex(s => EMAIL.test(s));
+    if (i < 0) return {email: ''};
+    const [nome = '', cidade = '', uf = ''] = p.filter((_, j) => j !== i);
+    return {email: p[i], nome, cidade, uf};
+  });
+}
+function opcoes(sel, valores, todos) {
+  sel.innerHTML = `<option value="">${todos}</option>` + valores.map(v => `<option>${esc(v)}</option>`).join('');
+}
+const fonte = () => document.querySelector('[name=fonte]:checked').value;
+let extraida = [], minha = JSON.parse(localStorage.getItem('dolist-minha-lista') || '[]');
+function usar(registros) {
+  base = registros;
+  opcoes($('uf'), [...new Set(base.map(r => r.uf).filter(Boolean))].sort(), 'Todas');
+  filtrar(true);
+}
+function trocarFonte() {
+  const m = fonte() === 'minha';
+  $('fMinha').hidden = !m; $('fExtraida').hidden = m;
+  usar(m ? minha : extraida);
+  if (!m) carregarMapeados();
+}
+function guardar() {
+  localStorage.setItem('dolist-minha-lista', JSON.stringify(minha));
+  usar(minha);
+}
+function adicionar(registros) {
+  const tem = new Set(minha.map(r => r.email));
+  let novos = 0, ruins = 0;
+  for (const r of registros) {
+    const email = (r.email || '').trim().toLowerCase();
+    if (!EMAIL.test(email)) { ruins++; continue; }
+    if (tem.has(email)) continue;
+    tem.add(email); novos++;
+    minha.push({email, nome: r.nome || '', cidade: r.cidade || '', uf: r.uf || ''});
+  }
+  guardar();
+  aviso('mLista', `${novos} adicionado(s)` + (ruins ? ` · ${ruins} linha(s) sem e-mail válido` : ''), novos ? 'ok' : 'er');
+  return novos;
+}
+function filtrar(trocouUf) {
+  const uf = $('uf').value;
+  if (trocouUf === true) opcoes($('cidade'), [...new Set(base.filter(r => !uf || r.uf === uf).map(r => r.cidade).filter(Boolean))].sort(), 'Todas');
+  const cid = fonte() === 'minha' ? '' : $('cidade').value, vistos = new Set();
+  lista = [];
+  for (const r of base) {
+    const email = (r.email || '').trim().toLowerCase();
+    if (!EMAIL.test(email) || vistos.has(email) || (uf && r.uf !== uf) || (cid && r.cidade !== cid)) continue;
+    vistos.add(email); lista.push({...r, email});
+  }
+  $('n').textContent = lista.length;
+  tabela(); previa();
+}
+function tabela() {
+  const assunto = comCampos($('assunto').value);
+  let ja = 0;
+  $('tb').innerHTML = lista.map(r => {
+    const h = hist[r.email], deste = h && h.assunto === assunto;
+    if (deste && h.ok) ja++;
+    const st = !deste ? '<td>pendente</td>' : h.ok ? `<td style="color:var(--ok)">enviado${h.abriu ? ` · <b title="${esc(new Date(h.abriu).toLocaleString('pt-BR'))}">abriu</b>` : h.rastreado ? ' · sem abertura' : ' · sem rastreio'}</td>` : `<td style="color:var(--acc)" title="${esc(h.erro)}">falhou</td>`;
+    return `<tr><td>${esc(r.email)}</td><td>${esc(r.nome)}</td><td>${esc([r.cidade, r.uf].filter(Boolean).join('-'))}</td>${st}${fonte() === 'minha' ? `<td><button data-remover="${esc(r.email)}" title="Remover" style="padding:0 7px">×</button></td>` : ''}</tr>`;
+  }).join('');
+  $('ja').textContent = ja ? ` · ${ja} já receberam este assunto` : '';
+}
+$('uf').onchange = () => filtrar(true);
+$('cidade').onchange = () => filtrar();
+// e-mails mapeados pela coleta: os mesmos dados do mapa, relidos a cada vez que a aba é aberta
+let versao = '';
+async function carregarMapeados() {
+  try {
+    const r = await fetch('resultados/lojas.jsonl', {cache: 'no-store'});
+    const texto = r.ok ? await r.text() : '';
+    if (texto === versao) return;
+    versao = texto;
+    extraida = texto.split('\n').flatMap(l => { try { const x = JSON.parse(l); return x.email ? [x] : []; } catch { return []; } });
+    if (fonte() === 'extraida') {
+      const uf = $('uf').value, cid = $('cidade').value;
+      usar(extraida);
+      if (uf) { $('uf').value = uf; filtrar(true); }
+      if (cid) { $('cidade').value = cid; filtrar(); }
+    }
+  } catch (e) { aviso('mEnvio', 'Não consegui ler os e-mails mapeados: ' + e.message, 'er'); }
+}
+document.querySelectorAll('[name=fonte]').forEach(r => r.onchange = trocarFonte);
+$('add').onclick = () => {
+  if (adicionar([{email: $('novoEmail').value, nome: $('novoNome').value.trim(), cidade: $('novaCidade').value.trim()}])) $('novoEmail').value = $('novoNome').value = $('novaCidade').value = '';
+};
+$('addVarios').onclick = () => { if (adicionar(ler($('colar').value))) $('colar').value = ''; };
+$('file').onchange = async () => { const f = $('file').files[0]; if (!f) return; adicionar(ler(await f.text())); $('file').value = ''; };
+$('esvaziar').onclick = () => { if (minha.length && confirm(`Remover os ${minha.length} contatos da sua lista?`)) { minha = []; guardar(); } };
+$('tb').onclick = e => { const email = e.target.dataset.remover; if (email) { minha = minha.filter(r => r.email !== email); guardar(); } };
+
+// ---------- mensagem ----------
+function previa() {
+  const d = lista[0] || {nome: 'Papelaria Exemplo', cidade: 'Curitiba', uf: 'PR', email: 'contato@exemplo.com'};
+  let c = comCampos($('corpo').value, true).replace(/\{\{\s*(nome|cidade|uf|email)\s*\}\}/gi, (_, k) => esc(d[k.toLowerCase()]));
+  if (!/<[a-z][\s\S]*>/i.test(c)) c = '<body style="font:14px system-ui">' + c.replace(/\n/g, '<br>');
+  $('prev').srcdoc = c;
+}
+async function modeloPadrao() {
+  const t = await (await fetch('email/email-parceria-papelarias.html', {cache: 'no-store'})).text();
+  $('corpo').value = t.replaceAll('[Nome da papelaria]', '{{nome}}').replaceAll('[cidade]', '{{cidade}}');
+  $('assunto').value ||= 'Sua papelaria na lista da escola';
+  campos(); tabela(); previa(); salvar();
+}
+$('modelo').onclick = () => { if (confirm('Substituir o corpo atual pelo modelo padrão?')) modeloPadrao(); };
+
+// ---------- envio ----------
+function aviso(id, texto, cls) { $(id).textContent = texto; $(id).className = 'msg ' + cls; }
+async function api(rota, corpo) {
+  const senha = encodeURIComponent($('senha').value);
+  const r = await fetch('api/' + rota, corpo ? {method: 'POST', headers: {'content-type': 'application/json', 'x-senha': senha}, body: JSON.stringify(corpo)} : {cache: 'no-store', headers: {'x-senha': senha}});
+  if (r.status === 401) $('lSenha').hidden = false;
+  const j = await r.json().catch(() => ({erro: 'Servidor sem API de envio. Reinicie: npm start'}));
+  if (!r.ok) throw new Error(j.erro || 'HTTP ' + r.status);
+  return j;
+}
+const smtp = () => ({host: $('host').value.trim(), porta: $('porta').value, login: $('login').value.trim(), chave: $('chave').value.trim()});
+$('testar').onclick = async () => {
+  aviso('mSmtp', 'Conectando…', '');
+  try { await api('testar', {smtp: smtp()}); aviso('mSmtp', 'Login SMTP aceito.', 'ok'); }
+  catch (e) { aviso('mSmtp', e.message, 'er'); }
+};
+async function enviar(destinatarios, teste) {
+  aviso('mEnvio', 'Iniciando…', '');
+  try {
+    const r = await api('enviar', {
+      smtp: smtp(), de: {nome: $('deNome').value.trim(), email: $('deEmail').value.trim()}, responderPara: $('resp').value.trim(),
+      assunto: comCampos($('assunto').value), corpo: comCampos($('corpo').value, true), intervalo: $('intervalo').value, reenviar: $('reenviar').checked, teste, destinatarios,
+    });
+    aviso('mEnvio', `Enviando ${r.total}` + (r.pulados ? ` (${r.pulados} já tinham recebido)` : ''), 'ok');
+    status();
+  } catch (e) { aviso('mEnvio', e.message, 'er'); }
+}
+$('enviar').onclick = () => {
+  if (!lista.length) return aviso('mEnvio', 'Escolha os destinatários.', 'er');
+  if (confirm(`Enviar "${comCampos($('assunto').value)}" para ${lista.length} destinatários?`)) enviar(lista, false);
+};
+$('bTeste').onclick = () => {
+  const email = $('teste').value.trim();
+  if (!EMAIL.test(email)) return aviso('mEnvio', 'Informe o e-mail de teste.', 'er');
+  enviar([{...(lista[0] || {nome: 'Papelaria Exemplo', cidade: 'Curitiba', uf: 'PR'}), email}], true);
+};
+$('parar').onclick = () => api('parar', {});
+let timer;
+async function status() {
+  clearTimeout(timer);
+  try {
+    const s = await api('status');
+    $('enviar').disabled = $('bTeste').disabled = s.rodando;
+    $('parar').disabled = !s.rodando;
+    if (s.total) {
+      $('fill').style.width = (s.enviados + s.falhas) / s.total * 100 + '%';
+      $('resumo').textContent = `${s.enviados} enviados · ${s.falhas} falhas · ${s.total} no lote${s.rodando ? '' : ' · finalizado'}`;
+      $('log').textContent = s.log.slice().reverse().join('\n') || 'aguardando…';
+    }
+    await atualizarHist();
+    if (s.rodando) timer = setTimeout(status, 1500);
+  } catch (e) { aviso('mSmtp', e.message, 'er'); }
+}
+
+async function atualizarHist() {
+  try { hist = await api('historico'); tabela(); } catch {}
+}
+(async () => {
+  if (salvo.senha) $('lSenha').hidden = false;
+  // texto salvo de uma versão antiga do modelo é trocado pelo atual
+  const antigo = /\[(Seu nome|definir: comissão|LINK_WHATSAPP)/.test($('corpo').value);
+  if ($('corpo').value && !antigo) { campos(); previa(); } else await modeloPadrao();
+  trocarFonte();
+  status();
+})();
+</script></body></html>

@@ -17,6 +17,8 @@ SSHPASS='…' bash deploy/start-remote.sh     # Chrome+Xvfb + scrape + serve
 
 `publicar.sh` sobe código; `resultados/` e `scrape/run.log` no Contabo são a fonte da verdade (não são apagados no rsync).
 
+Scrape remoto: `--max-results 50` (antes 20). Para ampliar de novo sem perder lojas: backup de `resultados/`, arquivar `cidades_concluidas.txt`, esvaziar esse arquivo e `start-remote.sh`. URLs já em `lojas.jsonl` são puladas.
+
 ## Acesso CDP daqui (tela / inspect)
 
 ```bash
@@ -39,4 +41,5 @@ SSHPASS='…' bash deploy/stop-remote.sh
 - Depois: mesmos arquivos em `/opt/dolist`; Chrome Linux + Xvfb; CDP via túnel `19222→9222` (evita conflito com Chrome local). Chrome sob root usa `--no-sandbox`.
 - **Antes → depois (`/`):** raiz abria `painel.html` → agora `index.html` (links das telas, CSVs e modelos em `email/`). Rollback: em `scrape/serve-progresso.mjs` voltar `rel = '/painel.html'`.
 - **Mapa:** `painel.html` filtra Todas / Com e-mail / Com WhatsApp. Rollback: `git checkout c6ddb75d -- dolist/painel.html` e `publicar.sh`.
+- **Scrape:** `--max-results 20` → `50`. Lojas já em `lojas.jsonl` não são reabertas. Rollback: `MAX_RESULTS=20 bash deploy/start-remote.sh`.
 - Rollback: `stop-remote.sh`; rodar de novo no Mac com o Chrome local.

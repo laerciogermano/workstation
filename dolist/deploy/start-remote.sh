@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
 # Sobe Xvfb + Chrome CDP + scrape + serve progresso no Contabo.
 # Uso: SSHPASS='…' bash deploy/start-remote.sh
-# Env opcional: CONCURRENCY=5
+# Env opcional: CONCURRENCY=5 MAX_RESULTS=50
 set -euo pipefail
 : "${SSHPASS:?defina SSHPASS}"
 HOST="${HOST:-77.216.233.161}"
 CONCURRENCY="${CONCURRENCY:-5}"
+MAX_RESULTS="${MAX_RESULTS:-50}"
 export SSHPASS
 
 sshpass -e ssh -o StrictHostKeyChecking=no "root@$HOST" \
-  "CONCURRENCY='$CONCURRENCY' bash -s" <<'REMOTE'
+  "CONCURRENCY='$CONCURRENCY' MAX_RESULTS='$MAX_RESULTS' bash -s" <<'REMOTE'
 set -euo pipefail
 cd /opt/dolist
 mkdir -p resultados scrape
@@ -34,7 +35,7 @@ echo $! >/var/run/dolist-progresso.pid
 nohup env DISPLAY=:99 DOLIST_HOST=contabo-77 \
   node scrape/papelarias.mjs \
     --concurrency "${CONCURRENCY:-5}" \
-    --max-results 20 \
+    --max-results "${MAX_RESULTS:-50}" \
     --port 9222 \
     --chrome /usr/bin/google-chrome-stable \
   >>scrape/run.log 2>&1 &

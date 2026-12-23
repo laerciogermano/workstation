@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Coleta papelarias (nome, telefone, site, e-mail) no Google Maps para cada cidade de cidades.json.
-// Uso: node scrape/papelarias.mjs --concurrency 4 [--query papelaria] [--limit 10] [--headless] [--no-email]
+// Uso: node scrape/papelarias.mjs --concurrency 4 [--query papelaria] [--limit 10] [--max-results 50] [--headless] [--no-email]
+// Lojas já em lojas.jsonl (URL sem query) são puladas: dá para ampliar o teto sem perder o que já foi coletado.
 import {spawn} from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -34,6 +35,14 @@ const CHROME = opt('chrome', defaultChrome());
 fs.mkdirSync(OUT, {recursive: true});
 const JSONL = path.join(OUT, 'lojas.jsonl'), DONE = path.join(OUT, 'cidades_concluidas.txt');
 const PROG = path.join(OUT, 'progresso.json');
+const urlKey = u => String(u || '').split('?')[0];
+const seenUrls = new Set();
+if (fs.existsSync(JSONL)) {
+  for (const l of fs.readFileSync(JSONL, 'utf8').split('\n')) {
+    if (!l) continue;
+    try { const k = urlKey(JSON.parse(l).url); if (k) seenUrls.add(k); } catch {}
+  }
+}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const stats = {n: 0, lojas: 0, total: 0};
 const logLines = [];
@@ -187,7 +196,7 @@ async function newTab() {
 
 // ---------- extração no navegador ----------
 const SCROLL = max => `(async()=>{const f=document.querySelector('div[role=feed]');if(!f)return -1;let last=-1,stable=0;
-for(let i=0;i<30;i++){f.scrollTo(0,f.scrollHeight);await new Promise(r=>setTimeout(r,1300));
+for(let i=0;i<50;i++){f.scrollTo(0,f.scrollHeight);await new Promise(r=>setTimeout(r,1300));
 const n=f.querySelectorAll('a.hfpxzc').length;if(n>=${max}||/final da lista|chegou ao fim/i.test(f.innerText))break;
 if(n===last){if(++stable>=3)break}else stable=0;last=n}return f.querySelectorAll('a.hfpxzc').length})()`;
 const EXTRACT = `(()=>{const out=[];document.querySelectorAll('div.Nv2PK').forEach(c=>{const a=c.querySelector('a.hfpxzc');if(!a)return;
@@ -256,13 +265,15 @@ async function doCity(tab, c, onItem, w) {
   const items = JSON.parse(await tab.ev(EXTRACT));
   await tab.ev(`document.querySelector('div[role=feed]')?.scrollTo(0,0);window.scrollTo(0,0)`);  // devolve o scroll ao topo
   const res = [];
+  let skipped = 0;
   for (const it of items) {
     const m = it.url.match(/!3d(-?[\d.]+)!4d(-?[\d.]+)/);
     if (m && km(c.lat, c.lon, +m[1], +m[2]) > RADIUS) continue;
+    if (seenUrls.has(urlKey(it.url))) { skipped++; continue; }
     res.push({cidade: c.nome, uf: c.uf, ...it, lat: m?.[1] || '', lon: m?.[2] || '', email: ''});
   }
   const comTel = res.filter(r => r.telefone);
-  log(`${tag}: ${res.length} no raio, ${comTel.length} com telefone`);
+  log(`${tag}: ${res.length} novas no raio, ${comTel.length} com telefone${skipped ? `, ${skipped} já coletadas` : ''}`);
   writeProgress();
   if (!NOEMAIL) {
     // o cartão da lista não traz o site: abre a página de cada loja (só as que têm telefone)
@@ -301,7 +312,10 @@ async function worker(n, queue, stats) {
     for (let tent = 1; tent <= 2; tent++) {
       try {
         const res = await doCity(tab, c, r => {
+          const k = urlKey(r.url);
+          if (k && seenUrls.has(k)) return;
           fs.appendFileSync(JSONL, JSON.stringify(r) + '\n');
+          if (k) seenUrls.add(k);
           exportCsv();
         }, n);
         fs.appendFileSync(DONE, `${c.nome}|${c.uf}\n`);

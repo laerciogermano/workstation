@@ -14,7 +14,11 @@
  *   … --refresh-listas   # também atualiza itens de listas já gravados (ex.: status da logística)
  *
  * Passos (--only): fluxo, listas, pedido_detalhe, orcamento, cliente, nota_detalhe,
- *                  fatura_detalhe, transportadora_detalhe, logistica_detalhe
+ *                  nota_xml, fatura_detalhe, transportadora_detalhe, logistica_detalhe
+ *
+ * XML da NF: grava em portal_franqueado.nota_fiscal_xml. Sem XML no portal (404) grava xml vazio
+ * e só tenta de novo se a linha da nota for ressincronizada. Antes: o sync não baixava XML.
+ * Rollback do XML: DELETE FROM portal_franqueado.nota_fiscal_xml;
  *
  * 404 do portal (id fora da lista da franquia) grava `{ausente:true}` e não volta a buscar.
  * Progresso: /var/lib/connect-max-api/sync-progress.json (ou SYNC_PROGRESS_PATH).
@@ -116,7 +120,8 @@ async function pool_(itens, fn, tipo) {
       } catch (err) {
         if (tipo && ehAusente(err)) {
           ausentes++;
-          await guardar(tipo, item, { ausente: true, motivo: String(err?.message || err) });
+          if (tipo === 'nota_xml') await guardarXml(item, '');
+          else await guardar(tipo, item, { ausente: true, motivo: String(err?.message || err) });
           console.error(`  ~ ${item}: ausente`);
         } else {
           falhas.push(`${item}: ${err?.message || err}`);
@@ -332,6 +337,69 @@ async function passoNota() {
   }, 'nota_detalhe');
 }
 
+async function guardarXml(notaId, xml) {
+  await q(
+    `INSERT INTO ${T}.nota_fiscal_xml (nota_id, xml)
+     VALUES ($1, $2)
+     ON CONFLICT (nota_id) DO UPDATE SET xml=EXCLUDED.xml, synced_at=now()`,
+    [notaId, xml],
+  );
+}
+
+async function passoNotaXml() {
+  await q(`CREATE TABLE IF NOT EXISTS ${T}.nota_fiscal_xml (
+    nota_id BIGINT PRIMARY KEY REFERENCES ${T}.nota_fiscal(id) ON DELETE CASCADE,
+    xml TEXT,
+    synced_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  )`);
+  const { rows: alvoRows } = await q(
+    `SELECT count(*)::int AS n FROM ${T}.nota_fiscal WHERE franquia_id=$1`,
+    [FID],
+  );
+  const { rows: gravRows } = await q(
+    `SELECT count(*)::int AS n FROM ${T}.nota_fiscal_xml x
+     JOIN ${T}.nota_fiscal n ON n.id=x.nota_id
+     WHERE n.franquia_id=$1 AND COALESCE(x.xml,'') <> ''`,
+    [FID],
+  );
+  const { rows } = await q(
+    `SELECT n.id
+     FROM ${T}.nota_fiscal n
+     LEFT JOIN ${T}.nota_fiscal_xml x ON x.nota_id = n.id
+     WHERE n.franquia_id=$1
+       AND (x.nota_id IS NULL OR (COALESCE(x.xml,'') = '' AND n.synced_at > x.synced_at))
+     ORDER BY n.id DESC`,
+    [FID],
+  );
+  const ids = rows.map((r) => String(r.id)).slice(0, LIMIT);
+  console.log(`nota_xml: ${alvoRows[0].n} notas · ${gravRows[0].n} xml · faltam ${ids.length}`);
+  if (DRY) return;
+  await pool_(ids, async (id) => {
+    try {
+      const o = await handlePortalGet(`/notas-fiscais/${id}/xml`, {});
+      const xml = xmlDoRaw(o?.raw);
+      if (!/^\s*</.test(xml)) {
+        throw Object.assign(new Error('nota sem XML disponível no portal'), { status: 404 });
+      }
+      await guardarXml(id, xml);
+    } catch (err) {
+      if (ehAusente(err) || /sem XML/i.test(String(err?.message || err))) {
+        await guardarXml(id, '');
+        console.error(`  ~ ${id}: sem XML`);
+        return;
+      }
+      throw err;
+    }
+  }, 'nota_xml');
+}
+
+function xmlDoRaw(raw) {
+  if (!Buffer.isBuffer(raw)) return String(raw || '');
+  const head = raw.subarray(0, 80).toString('latin1');
+  const enc = /encoding=["']([^"']+)["']/i.exec(head)?.[1] || 'utf-8';
+  return raw.toString(/8859-1|latin-?1/i.test(enc) ? 'latin1' : 'utf8');
+}
+
 async function passoFatura() {
   const ids = await faltando('fatura_detalhe', `SELECT id FROM ${T}.conta_receber WHERE franquia_id=$1 ORDER BY id DESC`);
   if (DRY) return;
@@ -375,6 +443,7 @@ const PASSOS = [
   ['orcamento', passoOrcamento],
   ['cliente', passoCliente],
   ['nota_detalhe', passoNota],
+  ['nota_xml', passoNotaXml],
   ['fatura_detalhe', passoFatura],
   ['transportadora_detalhe', passoTransportadoraDetalhe],
   ['logistica_detalhe', passoLogisticaDetalhe],

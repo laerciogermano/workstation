@@ -370,6 +370,7 @@ classDiagram
 | `GET /db/pedidos/:id` | `recurso` (`pedido_detalhe`) + `valorFrete` |
 | `GET /db/orcamentos` | `orcamento` |
 | `GET /db/notas-fiscais` | `nota_fiscal` (+ `nota_fiscal_xml`) |
+| `GET /db/notas-fiscais/:id/xml` | `nota_fiscal_xml` (passo `nota_xml` do `sync-faltantes`) |
 | `GET /db/faturas` | `conta_receber` |
 | `GET /db/faturamento` | `faturamento_linha` |
 | `GET /db/chamados` `/db/notificacoes` | `chamado` / `notificacao` |
@@ -388,3 +389,5 @@ classDiagram
 Apagar este arquivo e o link em [`../README.md`](../README.md). O mapa das rotas fica em [`relatorio-apis-bases.md`](relatorio-apis-bases.md). O diagrama antigo só do funil continua em [`../../portal-api/SCHEMA-REPLICA.md`](../../portal-api/SCHEMA-REPLICA.md).
 
 **Antes (frete):** `GET /vendas` e `/pedidos` não cruzavam `logistica_detalhe`. **Rollback:** tirar `valorFrete` das linhas acima.
+
+**Antes (XML):** o sync não preenchia `nota_fiscal_xml`. **Rollback:** `DELETE FROM portal_franqueado.nota_fiscal_xml`.

@@ -309,16 +309,19 @@ Tabelas `fornetech` e `pos_venda` nascem no primeiro uso (`src/vendas.js`, `src/
 | `GET /db/health` | contagens em `portal_franqueado.*` |
 | `GET /db/sync-status` | contagens `recurso` + funil; log em `/var/log/connect-max-api`; progresso em `/var/lib/connect-max-api/sync-progress.json` |
 | `GET /db/dashboard/resumo` | `faturamento_linha` |
+| `GET /db/dashboard/funil` | `orcamento`, `pedido`, `nota_fiscal`, `boleto`, `conta_receber` agregados, sem `EXTRACT_LIMIT` |
+| `GET /db/dashboard/meses` | `orcamento`, `pedido`, `faturamento_linha` agregados por mês, sem `EXTRACT_LIMIT` |
 | `GET /db/orcamentos` | `orcamento` |
 | `GET /db/orcamentos/:id` `/historico` | `recurso` (`orcamento_detalhe` / `orcamento_historico`) |
 | `GET /db/pedidos` | `pedido` + `orcamento`; anexa custos, venda, `valorFrete` |
 | `GET /db/pedidos/:id` | `recurso` (`pedido_detalhe`) ou `pedido_item`; mesmos anexos |
 | `GET /db/notas-fiscais` | `nota_fiscal` |
 | `GET /db/notas-fiscais/:id` | `recurso` (`nota_detalhe`) |
-| `GET /db/notas-fiscais/:id/xml` | `nota_fiscal_xml` |
+| `GET /db/notas-fiscais/:id/xml` | `nota_fiscal_xml` (preenchido pelo passo `nota_xml` do `sync-faltantes`) |
 | `GET /db/faturas` | `conta_receber` |
 | `GET /db/faturas/:id` | `recurso` (`fatura_detalhe`) |
 | `GET /db/faturamento` | `faturamento_linha` |
+| `GET /db/faturamento/meses` | `faturamento_linha` agregado por mês, sem `EXTRACT_LIMIT` |
 | `GET /db/faturamento/vendedores` | `recurso` (`faturamento_vendedor`) |
 | `GET /db/fluxo-previsto` | `recurso` (`fluxo`) |
 | `GET /db/chamados` `/db/notificacoes` | `chamado` / `notificacao` (`payload`) |

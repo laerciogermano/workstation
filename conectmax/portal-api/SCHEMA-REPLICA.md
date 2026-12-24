@@ -216,7 +216,7 @@ classDiagram
 | `pedido` | `id` portal | franquia, **(franquia_id, orcamento_id)→orcamento**, vendedor, cliente | data, status, total, contato |
 | `pedido_item` | `(pedido_id, seq)` | pedido | produto, ncm, qtd, valores |
 | `nota_fiscal` | `id` portal | franquia, cliente | numero, status, transportadora, total |
-| `nota_fiscal_xml` | `nota_id` | nota_fiscal | xml (só se populado) |
+| `nota_fiscal_xml` | `nota_id` | nota_fiscal | xml da NF-e; o `sync-faltantes` (`nota_xml`) baixa do portal. **Antes:** a tabela existia vazia. **Rollback:** `DELETE FROM portal_franqueado.nota_fiscal_xml` |
 | `conta_receber` | `id` portal | franquia, **nota_id**, **pedido_id**, cliente | vencimento, valor, status |
 | `faturamento_linha` | serial | franquia | vendedor, nota, pedido, data, total |
 | `chamado` | serial | franquia | suporte |

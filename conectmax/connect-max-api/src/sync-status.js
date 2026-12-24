@@ -18,6 +18,15 @@ async function count(sql, params) {
   return Number(rows[0]?.n || 0);
 }
 
+async function countXml(sql, params) {
+  try {
+    return await count(sql, params);
+  } catch (err) {
+    if (err?.code === '42P01') return 0;
+    throw err;
+  }
+}
+
 async function recursoCount(fid, tipo) {
   return count(`SELECT count(*)::int AS n FROM ${T}.recurso WHERE franquia_id=$1 AND tipo=$2`, [fid, tipo]);
 }
@@ -36,6 +45,21 @@ async function ultimoRecurso(fid, tipo) {
     [fid, tipo],
   );
   return rows[0]?.t ? new Date(rows[0].t).toISOString() : null;
+}
+
+async function ultimoXml(fid) {
+  try {
+    const { rows } = await query(
+      `SELECT max(x.synced_at) AS t FROM ${T}.nota_fiscal_xml x
+       JOIN ${T}.nota_fiscal n ON n.id=x.nota_id
+       WHERE n.franquia_id=$1`,
+      [fid],
+    );
+    return rows[0]?.t ? new Date(rows[0].t).toISOString() : null;
+  } catch (err) {
+    if (err?.code === '42P01') return null;
+    throw err;
+  }
 }
 
 function etapa({ id, nome, gravados, alvo, ausentes = 0, ultimo = null }) {
@@ -95,6 +119,8 @@ export async function syncStatus() {
     orcHist,
     pedDet,
     notaDet,
+    notaXml,
+    notaXmlAus,
     fatDet,
     cli,
     cliDet,
@@ -117,6 +143,18 @@ export async function syncStatus() {
     recursoCount(fid, 'orcamento_historico'),
     recursoCount(fid, 'pedido_detalhe'),
     recursoCount(fid, 'nota_detalhe'),
+    countXml(
+      `SELECT count(*)::int AS n FROM ${T}.nota_fiscal_xml x
+       JOIN ${T}.nota_fiscal n ON n.id=x.nota_id
+       WHERE n.franquia_id=$1 AND COALESCE(x.xml,'') <> ''`,
+      [fid],
+    ),
+    countXml(
+      `SELECT count(*)::int AS n FROM ${T}.nota_fiscal_xml x
+       JOIN ${T}.nota_fiscal n ON n.id=x.nota_id
+       WHERE n.franquia_id=$1 AND COALESCE(x.xml,'') = ''`,
+      [fid],
+    ),
     recursoCount(fid, 'fatura_detalhe'),
     recursoCount(fid, 'cliente'),
     recursoCount(fid, 'cliente_detalhe'),
@@ -137,6 +175,14 @@ export async function syncStatus() {
     etapa({ id: 'orcamento_historico', nome: 'Histórico do orçamento', gravados: orcHist, alvo: orc, ausentes: orcHistAus, ultimo: await ultimoRecurso(fid, 'orcamento_historico') }),
     etapa({ id: 'pedido_detalhe', nome: 'Detalhe do pedido', gravados: pedDet, alvo: ped, ultimo: await ultimoRecurso(fid, 'pedido_detalhe') }),
     etapa({ id: 'nota_detalhe', nome: 'Detalhe da nota', gravados: notaDet, alvo: nf, ultimo: await ultimoRecurso(fid, 'nota_detalhe') }),
+    etapa({
+      id: 'nota_xml',
+      nome: 'XML da nota',
+      gravados: notaXml + notaXmlAus,
+      alvo: nf,
+      ausentes: notaXmlAus,
+      ultimo: await ultimoXml(fid),
+    }),
     etapa({ id: 'fatura_detalhe', nome: 'Detalhe da fatura', gravados: fatDet, alvo: fat, ultimo: await ultimoRecurso(fid, 'fatura_detalhe') }),
     etapa({ id: 'cliente', nome: 'Clientes', gravados: cli, alvo: cli, ultimo: await ultimoRecurso(fid, 'cliente') }),
     etapa({ id: 'cliente_detalhe', nome: 'Detalhe do cliente', gravados: cliDet, alvo: cli, ultimo: await ultimoRecurso(fid, 'cliente_detalhe') }),

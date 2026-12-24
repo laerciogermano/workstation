@@ -1,0 +1,1 @@
+em pedido deve ter uima opcao para adicionar a nota fiscal e ao adicinoar o pedido fica para a receber, vira faturado no caso.

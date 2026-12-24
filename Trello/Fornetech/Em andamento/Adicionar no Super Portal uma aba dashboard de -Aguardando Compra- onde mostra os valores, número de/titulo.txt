@@ -1,0 +1,1 @@
+Adicionar no Super Portal uma aba dashboard de "Aguardando Compra" onde mostra os valores, número de pedido, formas de pagamento e link.

@@ -1,0 +1,1 @@
+![Screenshot\_7.webp](https://trello.com/1/cards/6b2a897d681aef33adb2c624/attachments/6b2a8a0daf87325eba031eb2/previews/6b2a8a0daf87325eba031f4c/download/Screenshot_7.webp)

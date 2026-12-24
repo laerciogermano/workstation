@@ -1,0 +1,2 @@
+- quando clica em orcamentos nao aparece nenhuma informacao, aparece apenas o cabecalho, tem que mostrar tbm as informacoes todas do orcamento
+- adicionar as opcoes de acoes do print

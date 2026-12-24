@@ -1,0 +1,1 @@
+Em Ped. Checklist adicionar um campo para aparecer o valor de custo para não precisar abrir pedido por pedido.

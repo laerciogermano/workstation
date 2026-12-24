@@ -106,6 +106,16 @@ async function assertNaListagem(page, id, query = {}) {
   if (!c.ids.has(id)) throw httpError(404, 'registro não encontrado nesta franquia');
 }
 
+/** Sync: reusa a listagem já lida, sem varrer as páginas de novo. */
+export function aquecerListagem(page, ids) {
+  donos.set(page, {
+    at: Date.now() + 24 * 60 * 60 * 1000,
+    ids: new Set([...ids].map((id) => Number(id))),
+    proxima: Number.MAX_SAFE_INTEGER,
+    ultima: 0,
+  });
+}
+
 /* ---------------------------------------------------------------- clientes */
 
 async function listarClientes(q) {

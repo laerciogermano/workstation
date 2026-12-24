@@ -10,7 +10,7 @@
  * Uso (DB_* iguais aos do deploy; com túnel SSH: DB_HOST=127.0.0.1 DB_PORT=5433):
  *   DB_HOST=… DB_PASSWORD=… node scripts/sync-faltantes.mjs --dry-run      # só conta o que falta
  *   DB_HOST=… DB_PASSWORD=… node scripts/sync-faltantes.mjs                # sincroniza tudo que falta
- *   … --only=pedido_detalhe,nota_detalhe --limit=20 --concurrency=2
+ *   … --only=pedido_detalhe,nota_detalhe --limit=20 --concurrency=1
  *   … --refresh-listas   # também atualiza itens de listas já gravados (ex.: status da logística)
  *
  * Passos (--only): fluxo, listas, pedido_detalhe, orcamento, cliente, nota_detalhe,
@@ -18,8 +18,10 @@
  *
  * 404 do portal (id fora da lista da franquia) grava `{ausente:true}` e não volta a buscar.
  * Progresso: /var/lib/connect-max-api/sync-progress.json (ou SYNC_PROGRESS_PATH).
- * Antes: 404 só ia para o log e o próximo run repetia o mesmo id; concurrency default 4.
- * Rollback: git checkout scripts/sync-faltantes.mjs; apagar o JSON de progresso.
+ * Ritmo: 1 pedido por vez, ≥1,5 s entre chamadas (`PORTAL_MIN_INTERVAL_MS`).
+ * Listagem de orçamento/cliente/fatura/transportadora uma vez; id fora da lista vira ausente sem abrir o detalhe.
+ * Antes: concurrency 2–4, sem pausa, e cada 404 podia varrer a listagem de novo.
+ * Rollback: git checkout scripts/sync-faltantes.mjs src/portal.js; apagar o JSON de progresso.
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
@@ -27,15 +29,17 @@ import { fileURLToPath } from 'node:url';
 
 // Sem teto de 50: aqui queremos tudo. Precisa vir antes de importar os módulos da API.
 process.env.EXTRACT_LIMIT = process.env.EXTRACT_LIMIT || '1000000';
+process.env.PORTAL_MIN_INTERVAL_MS = process.env.PORTAL_MIN_INTERVAL_MS || '1500';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const { getPool } = await import('../src/db.js');
 const { LOCKED_FRANQUIA_ID: FID } = await import('../src/franquia.js');
 const { fetchAjax, fetchPageHtml } = await import('../src/portal.js');
-const { handlePortalGet, camposDoFormulario } = await import('../src/portal-gets.js');
+const { handlePortalGet, camposDoFormulario, aquecerListagem } = await import('../src/portal-gets.js');
 const { parsePedidoDetalheHtml } = await import('../src/parse-pedido-detalhe.js');
 const { parsePedidoItensHtml } = await import('../src/parse-pedido-itens.js');
 const { parseFluxoPrevistoHtml } = await import('../src/parse-fluxo.js');
+const { dataValueRows, maxCurrentPage } = await import('../src/html-utils.js');
 
 const T = 'portal_franqueado';
 const arg = (nome, def) => {
@@ -47,7 +51,8 @@ const flag = (nome) => process.argv.includes(`--${nome}`);
 const DRY = flag('dry-run');
 const REFRESH_LISTAS = flag('refresh-listas');
 const LIMIT = Number(arg('limit', 0)) || Infinity;
-const CONC = Math.max(1, Number(arg('concurrency', 2)) || 2);
+const CONC = Math.max(1, Number(arg('concurrency', 1)) || 1);
+const PAUSA_MS = Math.max(0, Number(process.env.PORTAL_MIN_INTERVAL_MS || 1500) || 0);
 const PROGRESS_PATH = process.env.SYNC_PROGRESS_PATH || '/var/lib/connect-max-api/sync-progress.json';
 const MAX_PAGINAS = Number(arg('max-paginas', 3000)) || 3000;
 const ONLY = arg('only', '') ? new Set(arg('only').split(',')) : null;
@@ -136,6 +141,36 @@ async function faltando(tipo, sql) {
   return ids.slice(0, LIMIT);
 }
 
+/** Uma passagem pela listagem; ids fora dela não abrem tela de detalhe. */
+async function idsDaListagem(page, extra = {}) {
+  const ids = new Set();
+  let total = 1;
+  for (let p = 1; p <= total && p <= MAX_PAGINAS; p++) {
+    const { html } = await fetchPageHtml(page, { ...extra, current_page: p });
+    for (const r of dataValueRows(html)) ids.add(String(r.id));
+    total = maxCurrentPage(html) || 1;
+    if (p === 1 || p % 20 === 0) console.log(`  lista ${page}: página ${p}/${total} · ${ids.size} ids`);
+  }
+  return ids;
+}
+
+async function separarNaLista(tipo, ids, page, extra) {
+  if (!ids.length) return [];
+  const naLista = await idsDaListagem(page, extra);
+  aquecerListagem(page, naLista);
+  const buscar = [];
+  let fora = 0;
+  for (const id of ids) {
+    if (naLista.has(String(id))) buscar.push(id);
+    else {
+      fora++;
+      if (!DRY) await guardar(tipo, id, { ausente: true, motivo: 'fora da listagem da franquia' });
+    }
+  }
+  console.log(`${tipo}: ${buscar.length} na lista · ${fora} fora (sem detalhe)`);
+  return buscar;
+}
+
 /* -------------------------------------------------------------------- passos */
 
 async function passoFluxo() {
@@ -221,12 +256,29 @@ async function passoPedidoDetalhe() {
 async function passoOrcamento() {
   const ids = await faltando('orcamento_detalhe', `SELECT id FROM ${T}.orcamento WHERE franquia_id=$1 ORDER BY id DESC`);
   const idsH = await faltando('orcamento_historico', `SELECT id FROM ${T}.orcamento WHERE franquia_id=$1 ORDER BY id DESC`);
-  if (DRY) return;
-  await pool_(ids, async (id) => {
+  if (DRY) {
+    if (ids.length || idsH.length) await idsDaListagem('orcamentos', PERIODO_TODO);
+    return;
+  }
+  const naLista = ids.length || idsH.length ? await idsDaListagem('orcamentos', PERIODO_TODO) : new Set();
+  if (naLista.size) aquecerListagem('orcamentos', naLista);
+  const buscar = [];
+  for (const id of ids) {
+    if (naLista.has(String(id))) buscar.push(id);
+    else await guardar('orcamento_detalhe', id, { ausente: true, motivo: 'fora da listagem da franquia' });
+  }
+  console.log(`orcamento_detalhe: ${buscar.length} na lista · ${ids.length - buscar.length} fora (sem detalhe)`);
+  await pool_(buscar, async (id) => {
     const o = await handlePortalGet(`/orcamentos/${id}`, {});
     await guardar('orcamento_detalhe', id, o.orcamento);
   }, 'orcamento_detalhe');
-  await pool_(idsH, async (id) => {
+  const buscarH = [];
+  for (const id of idsH) {
+    if (naLista.has(String(id))) buscarH.push(id);
+    else await guardar('orcamento_historico', id, { ausente: true, motivo: 'fora da listagem da franquia' });
+  }
+  console.log(`orcamento_historico: ${buscarH.length} na lista · ${idsH.length - buscarH.length} fora (sem detalhe)`);
+  await pool_(buscarH, async (id) => {
     const o = await handlePortalGet(`/orcamentos/${id}/historico`, {});
     await guardar('orcamento_historico', id, o.historico);
   }, 'orcamento_historico');
@@ -237,11 +289,16 @@ async function passoCliente() {
   const ids = await faltando('cliente_detalhe', sql);
   const idsH = await faltando('cliente_historico', sql);
   if (DRY) return;
-  await pool_(ids, async (id) => {
+  const buscar = await separarNaLista('cliente_detalhe', ids, 'clientes');
+  await pool_(buscar, async (id) => {
     const o = await handlePortalGet(`/clientes/${id}`, {});
     await guardar('cliente_detalhe', id, o.cliente);
   }, 'cliente_detalhe');
-  await pool_(idsH, async (id) => {
+  const buscarH = idsH.filter((id) => buscar.includes(id) || !ids.includes(id));
+  for (const id of idsH.filter((id) => !buscarH.includes(id))) {
+    await guardar('cliente_historico', id, { ausente: true, motivo: 'fora da listagem da franquia' });
+  }
+  await pool_(buscarH, async (id) => {
     const o = await handlePortalGet(`/clientes/${id}/historico`, {});
     await guardar('cliente_historico', id, o.tabelas);
   }, 'cliente_historico');
@@ -259,7 +316,8 @@ async function passoNota() {
 async function passoFatura() {
   const ids = await faltando('fatura_detalhe', `SELECT id FROM ${T}.conta_receber WHERE franquia_id=$1 ORDER BY id DESC`);
   if (DRY) return;
-  await pool_(ids, async (id) => {
+  const buscar = await separarNaLista('fatura_detalhe', ids, 'contasareceber', PERIODO_TODO);
+  await pool_(buscar, async (id) => {
     const o = await handlePortalGet(`/faturas/${id}`, {});
     await guardar('fatura_detalhe', id, o.fatura);
   }, 'fatura_detalhe');
@@ -271,7 +329,8 @@ async function passoTransportadoraDetalhe() {
     `SELECT chave AS id FROM ${T}.recurso WHERE franquia_id=$1 AND tipo='transportadora'`,
   );
   if (DRY) return;
-  await pool_(ids, async (id) => {
+  const buscar = await separarNaLista('transportadora_detalhe', ids, 'transportadoras');
+  await pool_(buscar, async (id) => {
     const o = await handlePortalGet(`/transportadoras/${id}`, {});
     await guardar('transportadora_detalhe', id, o.transportadora);
   }, 'transportadora_detalhe');
@@ -287,7 +346,7 @@ async function passoLogisticaDetalhe() {
 
 /* ---------------------------------------------------------------------- main */
 
-console.log(`franquia ${FID} · dry-run=${DRY} · concurrency=${CONC} · limit=${LIMIT}`);
+console.log(`franquia ${FID} · dry-run=${DRY} · concurrency=${CONC} · pausa=${PAUSA_MS}ms · limit=${LIMIT}`);
 await q(await readFile(join(ROOT, 'sql/schema-recurso.sql'), 'utf8'));
 
 const PASSOS = [

@@ -1,0 +1,1 @@
+nao sei como funcionar o fluxo previsto hoje, mas o fluxo previsto deve conter de entrada em verde todos os valores que serao recebidos dos pedidos faturados enquanto que os em vermelho sao os gastos, saidas das transacoes, bem como dos custos fixos e variaveis dos produtos, comissoes e etc… tudo isso deve ser buscado diretamente da base com os dados do que existem

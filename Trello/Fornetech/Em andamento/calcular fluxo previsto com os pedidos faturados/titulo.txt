@@ -1,0 +1,1 @@
+calcular fluxo previsto com os pedidos faturados

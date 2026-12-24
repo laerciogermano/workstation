@@ -1,0 +1,327 @@
+#!/usr/bin/env node
+/**
+ * Completa o Postgres com o que falta do portal (Campinas, franquia 9) para o GET /db/* responder
+ * com os mesmos contratos dos GETs do portal. Só busca o que ainda não está no banco.
+ *
+ * Pré-requisito: tabelas normalizadas já sincronizadas (orcamento, pedido, nota_fiscal,
+ * conta_receber, faturamento_linha, chamado, notificacao):
+ *   node ../portal-api/scripts/sync-campinas-postgres.mjs --franquia=9 --delta
+ *
+ * Uso (DB_* iguais aos do deploy; com túnel SSH: DB_HOST=127.0.0.1 DB_PORT=5433):
+ *   DB_HOST=… DB_PASSWORD=… node scripts/sync-faltantes.mjs --dry-run      # só conta o que falta
+ *   DB_HOST=… DB_PASSWORD=… node scripts/sync-faltantes.mjs                # sincroniza tudo que falta
+ *   … --only=pedido_detalhe,nota_detalhe --limit=20 --concurrency=2
+ *   … --refresh-listas   # também atualiza itens de listas já gravados (ex.: status da logística)
+ *
+ * Passos (--only): fluxo, listas, pedido_detalhe, orcamento, cliente, nota_detalhe,
+ *                  fatura_detalhe, transportadora_detalhe, logistica_detalhe
+ *
+ * 404 do portal (id fora da lista da franquia) grava `{ausente:true}` e não volta a buscar.
+ * Progresso: /var/lib/connect-max-api/sync-progress.json (ou SYNC_PROGRESS_PATH).
+ * Antes: 404 só ia para o log e o próximo run repetia o mesmo id; concurrency default 4.
+ * Rollback: git checkout scripts/sync-faltantes.mjs; apagar o JSON de progresso.
+ */
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+// Sem teto de 50: aqui queremos tudo. Precisa vir antes de importar os módulos da API.
+process.env.EXTRACT_LIMIT = process.env.EXTRACT_LIMIT || '1000000';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const { getPool } = await import('../src/db.js');
+const { LOCKED_FRANQUIA_ID: FID } = await import('../src/franquia.js');
+const { fetchAjax, fetchPageHtml } = await import('../src/portal.js');
+const { handlePortalGet, camposDoFormulario } = await import('../src/portal-gets.js');
+const { parsePedidoDetalheHtml } = await import('../src/parse-pedido-detalhe.js');
+const { parsePedidoItensHtml } = await import('../src/parse-pedido-itens.js');
+const { parseFluxoPrevistoHtml } = await import('../src/parse-fluxo.js');
+
+const T = 'portal_franqueado';
+const arg = (nome, def) => {
+  const hit = process.argv.find((a) => a.startsWith(`--${nome}=`));
+  return hit ? hit.slice(nome.length + 3) : def;
+};
+const flag = (nome) => process.argv.includes(`--${nome}`);
+
+const DRY = flag('dry-run');
+const REFRESH_LISTAS = flag('refresh-listas');
+const LIMIT = Number(arg('limit', 0)) || Infinity;
+const CONC = Math.max(1, Number(arg('concurrency', 2)) || 2);
+const PROGRESS_PATH = process.env.SYNC_PROGRESS_PATH || '/var/lib/connect-max-api/sync-progress.json';
+const MAX_PAGINAS = Number(arg('max-paginas', 3000)) || 3000;
+const ONLY = arg('only', '') ? new Set(arg('only').split(',')) : null;
+const quer = (passo) => !ONLY || ONLY.has(passo);
+
+const PERIODO_TODO = { data_inicial: '01/01/2020', data_final: '31/12/2035' };
+const pool = await getPool();
+const q = (sql, params) => pool.query(sql, params);
+const falhas = [];
+let passoAtual = '';
+
+function ehAusente(err) {
+  if (err?.status === 404) return true;
+  return /não encontrad[oa]|nao encontrad[oa]/i.test(String(err?.message || err));
+}
+
+async function gravarProgresso(extra = {}) {
+  const body = {
+    passo: passoAtual,
+    concurrency: CONC,
+    atualizadoEm: new Date().toISOString(),
+    ...extra,
+  };
+  try {
+    await mkdir(dirname(PROGRESS_PATH), { recursive: true });
+    await writeFile(PROGRESS_PATH, JSON.stringify(body, null, 2));
+  } catch (err) {
+    console.error(`progresso: ${err?.message || err}`);
+  }
+}
+
+async function pool_(itens, fn, tipo) {
+  let i = 0;
+  let feitos = 0;
+  let ausentes = 0;
+  await gravarProgresso({ tipo, feitos: 0, total: itens.length, ausentes: 0 });
+  const worker = async () => {
+    while (i < itens.length) {
+      const item = itens[i++];
+      try {
+        await fn(item);
+      } catch (err) {
+        if (tipo && ehAusente(err)) {
+          ausentes++;
+          await guardar(tipo, item, { ausente: true, motivo: String(err?.message || err) });
+          console.error(`  ~ ${item}: ausente`);
+        } else {
+          falhas.push(`${item}: ${err?.message || err}`);
+          console.error(`  ! ${item}: ${err?.message || err}`);
+        }
+      }
+      if (++feitos % 25 === 0) {
+        console.log(`  … ${feitos}/${itens.length}`);
+        await gravarProgresso({ tipo, feitos, total: itens.length, ausentes });
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(CONC, itens.length || 1) }, worker));
+  await gravarProgresso({ tipo, feitos, total: itens.length, ausentes, fim: true });
+}
+
+async function chavesGravadas(tipo) {
+  const { rows } = await q(`SELECT chave FROM ${T}.recurso WHERE franquia_id=$1 AND tipo=$2`, [FID, tipo]);
+  return new Set(rows.map((r) => r.chave));
+}
+
+async function guardar(tipo, chave, payload, { pagina = null, ord = null, atualizar = false } = {}) {
+  await q(
+    `INSERT INTO ${T}.recurso (franquia_id, tipo, chave, pagina, ord, payload)
+     VALUES ($1,$2,$3,$4,$5,$6)
+     ON CONFLICT (franquia_id, tipo, chave) DO ${
+       atualizar
+         ? 'UPDATE SET payload=EXCLUDED.payload, pagina=EXCLUDED.pagina, ord=EXCLUDED.ord, synced_at=now()'
+         : 'NOTHING'
+     }`,
+    [FID, tipo, String(chave), pagina, ord, JSON.stringify(payload)],
+  );
+}
+
+/** ids do banco (coluna) que ainda não têm recurso do tipo. */
+async function faltando(tipo, sql) {
+  const { rows } = await q(sql, [FID]);
+  const tem = await chavesGravadas(tipo);
+  const ids = rows.map((r) => String(r.id)).filter((id) => !tem.has(id));
+  console.log(`${tipo}: ${rows.length} no funil · ${tem.size} gravados · faltam ${ids.length}`);
+  return ids.slice(0, LIMIT);
+}
+
+/* -------------------------------------------------------------------- passos */
+
+async function passoFluxo() {
+  const hoje = new Date();
+  const meses = ['atual'];
+  for (let a = 2025, m = 1; a < hoje.getFullYear() + 1 || (a === hoje.getFullYear() + 1 && m <= 6); ) {
+    meses.push(`${a}-${String(m).padStart(2, '0')}`);
+    if (++m > 12) {
+      m = 1;
+      a++;
+    }
+  }
+  const tem = await chavesGravadas('fluxo');
+  const falta = meses.filter((m) => !tem.has(m)).slice(0, LIMIT);
+  console.log(`fluxo: ${meses.length} meses · faltam ${falta.length}`);
+  if (DRY) return;
+  await pool_(falta, async (mes) => {
+    const { html } = await fetchPageHtml('fluxo_previsto', mes === 'atual' ? {} : { data: mes });
+    await guardar('fluxo', mes, parseFluxoPrevistoHtml(html));
+  }, 'fluxo');
+}
+
+async function listaPaginada(tipo, rota, extra, chaveDe, itensDe) {
+  let totalPaginas = 1;
+  let gravados = 0;
+  const tem = await chavesGravadas(tipo);
+  for (let p = 1; p <= totalPaginas && p <= MAX_PAGINAS; p++) {
+    const out = await handlePortalGet(rota, { ...extra, pagina: String(p) });
+    totalPaginas = out.totalPaginas || 1;
+    const itens = itensDe(out);
+    if (p === 1 && out.totalRegistros && tem.size >= out.totalRegistros && !REFRESH_LISTAS) {
+      console.log(`${tipo}: já completo (${tem.size}/${out.totalRegistros})`);
+      return;
+    }
+    if (!itens.length) break;
+    if (DRY) {
+      console.log(`${tipo}: ${out.totalRegistros ?? '?'} no portal · ${tem.size} gravados`);
+      return;
+    }
+    for (const [i, it] of itens.entries()) {
+      await guardar(tipo, chaveDe(it), it, { pagina: p, ord: i, atualizar: REFRESH_LISTAS });
+      gravados++;
+    }
+    if (p % 20 === 0) console.log(`  ${tipo}: página ${p}/${totalPaginas}`);
+  }
+  console.log(`${tipo}: ${gravados} itens gravados`);
+}
+
+async function passoListas() {
+  await listaPaginada('cliente', '/clientes', {}, (c) => c.id, (o) => o.clientes);
+  await listaPaginada('boleto', '/boletos', { ...PERIODO_TODO }, (b) => b.id, (o) => o.boletos);
+  await listaPaginada('produto', '/produtos', {}, (p) => p.id, (o) => o.produtos);
+  await listaPaginada('logistica', '/logistica', { ...PERIODO_TODO }, (l) => l.pedido, (o) => o.pedidos);
+
+  const transp = await handlePortalGet('/transportadoras', {});
+  const vend = await handlePortalGet('/faturamento/vendedores', {});
+  console.log(`transportadora: ${transp.total} no portal · faturamento_vendedor: ${vend.total}`);
+  if (DRY) return;
+  for (const [i, t] of transp.transportadoras.entries()) {
+    await guardar('transportadora', t.id, t, { pagina: 1, ord: i, atualizar: REFRESH_LISTAS });
+  }
+  for (const [i, v] of vend.vendedores.entries()) {
+    await guardar('faturamento_vendedor', v.id, v, { pagina: 1, ord: i, atualizar: REFRESH_LISTAS });
+  }
+}
+
+async function detalhePedido(id) {
+  const { html } = await fetchPageHtml('pedidos_edicao', { id_pedido: id, action: 'visualizar' });
+  const detalhe = parsePedidoDetalheHtml(html, Number(id));
+  detalhe.campos = camposDoFormulario(html);
+  const { body } = await fetchAjax('/franqueado/ajax/pedidos/produtos.php', { id_pedido: id }, { method: 'POST' });
+  detalhe.itens = parsePedidoItensHtml(body);
+  detalhe.itensTotal = detalhe.itens.length;
+  return detalhe;
+}
+
+async function passoPedidoDetalhe() {
+  const ids = await faltando('pedido_detalhe', `SELECT id FROM ${T}.pedido WHERE franquia_id=$1 ORDER BY id DESC`);
+  if (DRY) return;
+  await pool_(ids, async (id) => guardar('pedido_detalhe', id, await detalhePedido(id)), 'pedido_detalhe');
+}
+
+async function passoOrcamento() {
+  const ids = await faltando('orcamento_detalhe', `SELECT id FROM ${T}.orcamento WHERE franquia_id=$1 ORDER BY id DESC`);
+  const idsH = await faltando('orcamento_historico', `SELECT id FROM ${T}.orcamento WHERE franquia_id=$1 ORDER BY id DESC`);
+  if (DRY) return;
+  await pool_(ids, async (id) => {
+    const o = await handlePortalGet(`/orcamentos/${id}`, {});
+    await guardar('orcamento_detalhe', id, o.orcamento);
+  }, 'orcamento_detalhe');
+  await pool_(idsH, async (id) => {
+    const o = await handlePortalGet(`/orcamentos/${id}/historico`, {});
+    await guardar('orcamento_historico', id, o.historico);
+  }, 'orcamento_historico');
+}
+
+async function passoCliente() {
+  const sql = `SELECT chave AS id FROM ${T}.recurso WHERE franquia_id=$1 AND tipo='cliente'`;
+  const ids = await faltando('cliente_detalhe', sql);
+  const idsH = await faltando('cliente_historico', sql);
+  if (DRY) return;
+  await pool_(ids, async (id) => {
+    const o = await handlePortalGet(`/clientes/${id}`, {});
+    await guardar('cliente_detalhe', id, o.cliente);
+  }, 'cliente_detalhe');
+  await pool_(idsH, async (id) => {
+    const o = await handlePortalGet(`/clientes/${id}/historico`, {});
+    await guardar('cliente_historico', id, o.tabelas);
+  }, 'cliente_historico');
+}
+
+async function passoNota() {
+  const ids = await faltando('nota_detalhe', `SELECT id FROM ${T}.nota_fiscal WHERE franquia_id=$1 ORDER BY id DESC`);
+  if (DRY) return;
+  await pool_(ids, async (id) => {
+    const o = await handlePortalGet(`/notas-fiscais/${id}`, {});
+    await guardar('nota_detalhe', id, o.nota);
+  }, 'nota_detalhe');
+}
+
+async function passoFatura() {
+  const ids = await faltando('fatura_detalhe', `SELECT id FROM ${T}.conta_receber WHERE franquia_id=$1 ORDER BY id DESC`);
+  if (DRY) return;
+  await pool_(ids, async (id) => {
+    const o = await handlePortalGet(`/faturas/${id}`, {});
+    await guardar('fatura_detalhe', id, o.fatura);
+  }, 'fatura_detalhe');
+}
+
+async function passoTransportadoraDetalhe() {
+  const ids = await faltando(
+    'transportadora_detalhe',
+    `SELECT chave AS id FROM ${T}.recurso WHERE franquia_id=$1 AND tipo='transportadora'`,
+  );
+  if (DRY) return;
+  await pool_(ids, async (id) => {
+    const o = await handlePortalGet(`/transportadoras/${id}`, {});
+    await guardar('transportadora_detalhe', id, o.transportadora);
+  }, 'transportadora_detalhe');
+}
+
+async function passoLogisticaDetalhe() {
+  const ids = await faltando('logistica_detalhe', `SELECT id FROM ${T}.pedido WHERE franquia_id=$1 ORDER BY id DESC`);
+  if (DRY) return;
+  await pool_(ids, async (id) => {
+    await guardar('logistica_detalhe', id, await handlePortalGet(`/logistica/${id}`, {}));
+  }, 'logistica_detalhe');
+}
+
+/* ---------------------------------------------------------------------- main */
+
+console.log(`franquia ${FID} · dry-run=${DRY} · concurrency=${CONC} · limit=${LIMIT}`);
+await q(await readFile(join(ROOT, 'sql/schema-recurso.sql'), 'utf8'));
+
+const PASSOS = [
+  ['fluxo', passoFluxo],
+  ['listas', passoListas],
+  ['pedido_detalhe', passoPedidoDetalhe],
+  ['orcamento', passoOrcamento],
+  ['cliente', passoCliente],
+  ['nota_detalhe', passoNota],
+  ['fatura_detalhe', passoFatura],
+  ['transportadora_detalhe', passoTransportadoraDetalhe],
+  ['logistica_detalhe', passoLogisticaDetalhe],
+];
+for (const [nome, fn] of PASSOS) {
+  if (!quer(nome)) continue;
+  passoAtual = nome;
+  console.log(`\n== ${nome}`);
+  await gravarProgresso({ tipo: nome });
+  try {
+    await fn();
+  } catch (err) {
+    falhas.push(`${nome}: ${err?.message || err}`);
+    console.error(`passo ${nome} falhou: ${err?.message || err}`);
+  }
+}
+await gravarProgresso({ tipo: passoAtual, fim: true, falhas: falhas.length });
+
+const { rows } = await q(
+  `SELECT tipo, count(*)::int AS n FROM ${T}.recurso WHERE franquia_id=$1 GROUP BY tipo ORDER BY tipo`,
+  [FID],
+);
+console.log('\nrecurso no banco:', Object.fromEntries(rows.map((r) => [r.tipo, r.n])));
+if (falhas.length) {
+  console.error(`\n${falhas.length} falhas (rode de novo: só o que faltou será buscado)`);
+  process.exitCode = 1;
+}
+await pool.end();

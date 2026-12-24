@@ -1,5 +1,6 @@
 /**
  * GET /db/* — mesmos contratos dos GETs do portal (GET /x ≡ GET /db/x), lidos do Postgres.
+ * Recurso com `payload.ausente` (404 no portal) responde 404, como se não existisse.
  *
  * Fonte dos dados:
  *   - tabelas normalizadas (orcamento, pedido, nota_fiscal, conta_receber, faturamento_linha,
@@ -678,13 +679,13 @@ async function vendedoresDoFaturamento(fid) {
 
 async function detalhe(fid, tipo, id, montar) {
   const payload = await recurso(fid, tipo, id);
-  if (payload == null) throw naoEncontrado();
+  if (payload == null || payload.ausente) throw naoEncontrado();
   return montar(payload);
 }
 
 async function pedidoDetalhe(fid, id) {
   const guardado = await recurso(fid, 'pedido_detalhe', id);
-  if (guardado) return { fonte: `${PORTAL}pedidos_edicao`, cache: true, pedido: guardado };
+  if (guardado && !guardado.ausente) return { fonte: `${PORTAL}pedidos_edicao`, cache: true, pedido: guardado };
   const { rows } = await query(
     `SELECT p.id, p.status, p.cliente_nome, p.cnpj, p.email, p.telefone, p.whatsapp,
             p.vendedor_nome, v.portal_id

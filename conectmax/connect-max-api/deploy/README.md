@@ -16,7 +16,7 @@
 HOST=77.216.233.161 SSHPASS='…' API_KEY='…' ./deploy/deploy-contabo.sh
 ```
 
-Só código + tela `/processos` (sem `.env`/nginx): `./deploy/atualizar-backend.sh`.
+Só código + telas `/processos` e `/sync` + `scripts/` (sem `.env`/nginx): `./deploy/atualizar-backend.sh`. **Antes:** o script não copiava `sync.html` nem `scripts/`. **Rollback:** o backup em `/var/backups/connect-max-api/` do próprio script.
 
 Só o HTML da tela, depois que `PUT /processos` já estiver no ar: na própria [`/processos`](https://connect-max-api.laerciogermano.com/processos), **Exportar HTML** baixa o arquivo e **Deploy** publica outro (chave da API). Backup em `/opt/connect-max-api/.processos-backups/`. **Antes:** qualquer mudança na tela ia no `atualizar-backend.sh`. **Rollback:** copiar o backup para `/opt/connect-max-api/processos.html`.
 

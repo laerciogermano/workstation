@@ -9,6 +9,7 @@ const PUBLIC_PATHS = new Set([
   '/dashboard',
   '/financeiro',
   '/processos',
+  '/sync',
 ]);
 
 function expectedKey() {

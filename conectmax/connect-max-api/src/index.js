@@ -56,6 +56,7 @@ import { getChecklists, patchChecklist } from './checklist.js';
 import * as posVenda from './pos-venda.js';
 import { assertCampinasPedido } from './db-dashboard.js';
 import { DB_GETS, dbSyncedAt, handleDbGet } from './db-portal.js';
+import { syncStatus } from './sync-status.js';
 import { EXTRACT_LIMIT, capExtract } from './extract-limit.js';
 import {
   LOCKED_FRANQUIA_ID,
@@ -74,11 +75,13 @@ const IMPLEMENTED = [
   'GET /health',
   'GET /docs',
   'GET /dashboard',
+  'GET /sync',
   'GET /processos',
   'PUT /processos',
   'GET /openapi.json',
   'GET /openapi.yaml',
   'GET /db',
+  'GET /db/sync-status',
   'GET /faturas',
   'GET /orcamentos',
   'GET /pedidos',
@@ -575,8 +578,11 @@ const server = createServer(async (req, res) => {
           ok: true,
           service: SERVICE,
           descricao: 'Mesmos contratos das rotas do portal, lidos do Postgres: GET /db/<rota> ≡ GET /<rota>',
-          rotas: DB_GETS,
+          rotas: [...DB_GETS, 'GET /db/sync-status'],
         });
+      }
+      if (sub === '/sync-status') {
+        return sendJson(res, 200, await syncStatus(), { 'X-Data-Source': 'postgres' });
       }
       const out = await handleDbGet(sub, q, principal);
       if (!out) return sendJson(res, 404, { error: 'not found', routes: DB_GETS });
@@ -601,6 +607,11 @@ const server = createServer(async (req, res) => {
 
     if (req.method === 'GET' && (path === '/dashboard' || path === '/financeiro')) {
       const html = await readFile(join(ROOT, 'dashboard.html'), 'utf8');
+      return sendRaw(res, 200, 'text/html; charset=utf-8', html);
+    }
+
+    if (req.method === 'GET' && path === '/sync') {
+      const html = await readFile(join(ROOT, 'sync.html'), 'utf8');
       return sendRaw(res, 200, 'text/html; charset=utf-8', html);
     }
 
@@ -631,6 +642,7 @@ const server = createServer(async (req, res) => {
         implementados: IMPLEMENTED,
         docs: '/docs',
         dashboard: '/dashboard',
+        sync: '/sync',
         processos: '/processos',
         openapi: '/openapi.json',
         auth: 'Authorization: Bearer <API_KEY> ou X-API-Key',

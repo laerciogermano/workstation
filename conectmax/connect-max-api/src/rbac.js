@@ -135,6 +135,7 @@ const RECURSO = {
   kanban: 'kanban',
   'fluxo-caixa': 'fluxo-caixa',
   health: 'sistema',
+  'sync-status': 'sistema',
 };
 
 /**

@@ -307,6 +307,7 @@ Tabelas `fornetech` e `pos_venda` nascem no primeiro uso (`src/vendas.js`, `src/
 | Rota | Tabela |
 |---|---|
 | `GET /db/health` | contagens em `portal_franqueado.*` |
+| `GET /db/sync-status` | contagens `recurso` + funil; log em `/var/log/connect-max-api`; progresso em `/var/lib/connect-max-api/sync-progress.json` |
 | `GET /db/dashboard/resumo` | `faturamento_linha` |
 | `GET /db/orcamentos` | `orcamento` |
 | `GET /db/orcamentos/:id` `/historico` | `recurso` (`orcamento_detalhe` / `orcamento_historico`) |
@@ -351,9 +352,9 @@ Não existem em `/db` (501): PDF de nota/boleto, `/faturamento/excel|pdf`.
 
 ### Sem base de negócio
 
-`GET /health`, `/`, `/catalog`, `/docs`, `/openapi.json`, `/openapi.yaml`, `/dashboard`, `/financeiro`, `/processos`, HTML de `/pedidos`. `PUT /processos` grava o HTML da tela (API key).
+`GET /health`, `/`, `/catalog`, `/docs`, `/openapi.json`, `/openapi.yaml`, `/dashboard`, `/financeiro`, `/sync`, `/processos`, HTML de `/pedidos`. `PUT /processos` grava o HTML da tela (API key).
 
-Auth: `API_KEY` (serviço) ou Bearer do login. Públicos: `/health`, `/docs`, OpenAPI, HTML de `/dashboard`, `/financeiro` e `GET /processos`. `PUT /processos` exige chave. Escopo `proprio` só lê `/db` filtrado pelo vendedor da conta.
+Auth: `API_KEY` (serviço) ou Bearer do login. Públicos: `/health`, `/docs`, OpenAPI, HTML de `/dashboard`, `/financeiro`, `/sync` e `GET /processos`. `PUT /processos` exige chave. Escopo `proprio` só lê `/db` filtrado pelo vendedor da conta.
 
 ## Caminho inverso
 

@@ -1,0 +1,1 @@
+compras onde lista os produtos que precisam ser comprados nao ficam em dashboards mas si em um menu proprio

@@ -1,0 +1,5 @@
+- em funil de vendas deixar por dia em um frafico de barras e um de linha contendo a opcao de esclher qual nde eu veja o dia quantos orcamentos foram feitos, pedios, e etc, todo o funil
+- o tempo eu preciso listar todos os pedidos desde os pedidos e faturados e eu veja o tempo que levou cada em uma barra onde cada cor indica um e em cima uma barra geral onde tem a media de cada
+- fluxo previsto deve ser um grafico de linha onde tem os ganhos previstos e os custos mostrando o saldo. fluxo previsto deve tbm termum menu proprio e sair do dashboard
+- ‌
+- criar dashboard de fornecedores com porcentaem de pedidos para cada

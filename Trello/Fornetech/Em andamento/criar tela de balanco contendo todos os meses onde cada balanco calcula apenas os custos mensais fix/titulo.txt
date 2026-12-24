@@ -1,0 +1,1 @@
+criar tela de balanco contendo todos os meses onde cada balanco calcula apenas os custos mensais fixos daquele e os custos variaveis dos que foram faturados por mes

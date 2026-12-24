@@ -20,12 +20,31 @@
  * Progresso: /var/lib/connect-max-api/sync-progress.json (ou SYNC_PROGRESS_PATH).
  * Ritmo: 1 pedido por vez, ≥1,5 s entre chamadas (`PORTAL_MIN_INTERVAL_MS`).
  * Listagem de orçamento/cliente/fatura/transportadora uma vez; id fora da lista vira ausente sem abrir o detalhe.
- * Antes: concurrency 2–4, sem pausa, e cada 404 podia varrer a listagem de novo.
+ * Cada linha do log leva o horário de Brasília (`HH:MM:SS`).
+ * Antes: concurrency 2–4, sem pausa, cada 404 podia varrer a listagem, e o log não tinha hora.
  * Rollback: git checkout scripts/sync-faltantes.mjs src/portal.js; apagar o JSON de progresso.
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+for (const s of [process.stdout, process.stderr]) {
+  if (s._handle && typeof s._handle.setBlocking === 'function') s._handle.setBlocking(true);
+}
+
+function horario() {
+  return new Intl.DateTimeFormat('pt-BR', {
+    timeZone: 'America/Sao_Paulo',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false,
+  }).format(new Date());
+}
+const log0 = console.log.bind(console);
+const err0 = console.error.bind(console);
+console.log = (...a) => log0(horario(), ...a);
+console.error = (...a) => err0(horario(), ...a);
 
 // Sem teto de 50: aqui queremos tudo. Precisa vir antes de importar os módulos da API.
 process.env.EXTRACT_LIMIT = process.env.EXTRACT_LIMIT || '1000000';
@@ -363,7 +382,7 @@ const PASSOS = [
 for (const [nome, fn] of PASSOS) {
   if (!quer(nome)) continue;
   passoAtual = nome;
-  console.log(`\n== ${nome}`);
+  console.log(`== ${nome}`);
   await gravarProgresso({ tipo: nome });
   try {
     await fn();
@@ -378,9 +397,9 @@ const { rows } = await q(
   `SELECT tipo, count(*)::int AS n FROM ${T}.recurso WHERE franquia_id=$1 GROUP BY tipo ORDER BY tipo`,
   [FID],
 );
-console.log('\nrecurso no banco:', Object.fromEntries(rows.map((r) => [r.tipo, r.n])));
+console.log('recurso no banco:', Object.fromEntries(rows.map((r) => [r.tipo, r.n])));
 if (falhas.length) {
-  console.error(`\n${falhas.length} falhas (rode de novo: só o que faltou será buscado)`);
+  console.error(`${falhas.length} falhas (rode de novo: só o que faltou será buscado)`);
   process.exitCode = 1;
 }
 await pool.end();

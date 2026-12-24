@@ -67,8 +67,9 @@ async function lerLog() {
     const { path, st } = ranked.at(-1);
     const text = await readFile(path, 'utf8');
     const linhas = text.trimEnd().split(/\n/);
-    const passos = linhas.filter((l) => l.startsWith('== ')).map((l) => l.slice(3));
-    const falhas = linhas.filter((l) => l.startsWith('  ! ')).length;
+    const limpa = (l) => l.replace(/^\d{2}:\d{2}:\d{2}\s*/, '');
+    const passos = linhas.map(limpa).filter((l) => l.startsWith('== ')).map((l) => l.slice(3));
+    const falhas = linhas.filter((l) => /^\s*! /.test(limpa(l))).length;
     const progresso = [...linhas].reverse().find((l) => /… \d+\/\d+/.test(l)) || null;
     return {
       arquivo: path,
@@ -76,7 +77,7 @@ async function lerLog() {
       passo: passos.at(-1) || null,
       falhas,
       progresso,
-      cauda: linhas.slice(-12),
+      cauda: linhas.slice(-20),
     };
   } catch {
     return null;

@@ -79,6 +79,12 @@ $('form').onsubmit = (e) => {
   ler();
 };
 function n(v){ return Number(v||0).toLocaleString('pt-BR'); }
+function hora(iso){
+  if(!iso) return '';
+  const d = new Date(iso);
+  if(Number.isNaN(d.getTime())) return String(iso);
+  return d.toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', hour12: false });
+}
 async function ler(){
   const k = localStorage.getItem(KEY) || '';
   $('erro').hidden = true;
@@ -86,7 +92,8 @@ async function ler(){
     const r = await fetch('/db/sync-status', { headers: k ? { 'X-API-Key': k } : {} });
     const d = await r.json();
     if(!r.ok) throw new Error(d.error || ('HTTP '+r.status));
-    $('quando').textContent = (d.log?.passo ? d.log.passo + ' · ' : '') + (d.agora || '');
+    const marca = d.progresso?.atualizadoEm || d.log?.atualizadoEm || d.agora;
+    $('quando').textContent = (d.log?.passo ? d.log.passo + ' · ' : '') + hora(marca);
     $('pct').textContent = (d.resumo?.pct ?? 0).toLocaleString('pt-BR') + '%';
     $('grav').textContent = n(d.resumo?.gravados);
     $('falt').textContent = n(d.resumo?.faltam);

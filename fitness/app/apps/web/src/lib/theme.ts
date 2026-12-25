@@ -1,14 +1,14 @@
 export const THEMES = [
-  { id: 'cobalto', name: 'Cobalto', sw: ['#F4F5F7', '#2B4BF2'] },
+  { id: 'pista', name: 'Pista', sw: ['#0B0B0B', '#FF4D00'] },
+  { id: 'giz', name: 'Giz e tijolo', sw: ['#F5F1EA', '#FF4D00'] },
   { id: 'preto', name: 'Preto', sw: ['#000000', '#5B7BFF'] },
   { id: 'lima', name: 'Lima sobre preto', sw: ['#000000', '#C6F432'] },
-  { id: 'giz', name: 'Giz e tijolo', sw: ['#F5F1EA', '#C2410C'] },
 ] as const;
 export type ThemeId = (typeof THEMES)[number]['id'];
 
 export function currentTheme(): ThemeId {
   const t = document.documentElement.dataset.theme;
-  return THEMES.some((x) => x.id === t) ? (t as ThemeId) : 'cobalto';
+  return THEMES.some((x) => x.id === t) ? (t as ThemeId) : 'pista';
 }
 
 export function applyTheme(id: ThemeId): void {

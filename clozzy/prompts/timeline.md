@@ -58,3 +58,4 @@ Como registrar: [`README.md`](README.md).
 | 050 | 2026-12-01 | Cards de ajustes da chamada | [050-2026-12-01-cards-ajustes.md](050-2026-12-01-cards-ajustes.md) | Oito cards: conta, menu, aviso de rosto, 16:9, denunciados, input, iPhone e ícones (1.5.0). |
 | 051 | 2026-12-25 | Implementar todos os épicos | [051-2026-12-25-implementar-epicos.md](051-2026-12-25-implementar-epicos.md) | API e web dos épicos do wireframe (1.6.0), com pagamento simulado; sem commit e sem deploy. |
 | 052 | 2026-12-25 | Publicar a nova versão em clozzy.chat | [052-2026-12-25-publicar-clozzy-chat.md](052-2026-12-25-publicar-clozzy-chat.md) | App 1.6.0 no Contabo 77: SPA + API em https://clozzy.chat/. |
+| 053 | 2026-12-25 | Publicar a última versão do Clozzy e do Fitness | [053-2026-12-25-publicar-ultima-versao.md](053-2026-12-25-publicar-ultima-versao.md) | Republica o working tree atual nos dois produtos. |

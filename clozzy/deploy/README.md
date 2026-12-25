@@ -15,6 +15,8 @@
 
 **Antes → depois (app 1.6.0, 2026-12-25):** apex 404 (`clozzy-chat`) → SPA `/opt/clozzy/app` + API `:3010` + Postgres `:5433` + MinIO `:9002`. nginx do app usa o cert `clozzy.chat`. `publicar-app.sh` aponta para `77.216.233.161`. Rollback: `rm` o site `clozzy-app`, religar `clozzy-chat`, `systemctl stop clozzy-api`, `nginx -t && systemctl reload nginx`.
 
+**Antes → depois (republicar working tree, 2026-12-25 noite):** bundle `index-D7rcBy1R.js` → `index-tJUvd7Je.js` (Random Call só aleatório; nome abre o perfil). Rollback: republicar o dist anterior ou `git checkout` do commit anterior + `bash deploy/publicar-app.sh`.
+
 **Antes → depois (app em clozzy.chat, 2026-11-30):** apex servia o site estático → SPA em `/opt/clozzy/app` + API `:3010` + MinIO `:9002`. Rollback: tirar `clozzy-app` do nginx, apontar de novo o apex no `clozzy-proto`, `systemctl stop clozzy-api`.
 
 ## App (`clozzy.chat`)

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Publica o app (SPA + API) em https://clozzy.chat/
-# Uso: SSHPASS='senha Contabo 185' bash deploy/publicar-app.sh
+# Uso: SSHPASS='senha Contabo 77' bash deploy/publicar-app.sh
 set -euo pipefail
-: "${SSHPASS:?defina SSHPASS com a senha do Contabo 185}"
-HOST="${HOST:-185.250.37.82}"
+: "${SSHPASS:?defina SSHPASS com a senha do Contabo 77}"
+HOST="${HOST:-77.216.233.161}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 API="$ROOT/src/api"
 WEB="$ROOT/src/web"
@@ -51,12 +51,25 @@ TRUST_PROXY=true
 LOG_LEVEL=info
 RANDOM_CALL_ENABLED=true
 RANDOM_CALL_ICE_POLICY=all
+NEARBY_CALL_ENABLED=true
+CALL_LIKE_ENABLED=true
 TURN_HOST=
 TURN_SECRET=
+FEATURES=profile,direct,content,commerce,rooms,calls,lives,randomlike,assistant
+PAYMENT_PROVIDER=
 POSTGRES_PASSWORD=${PG}
 EOF
 chmod 600 /srv/clozzy/.env"
 fi
+# .env antigo: liga as áreas da 1.6.0 se ainda não estiverem no arquivo
+$RSH "root@$HOST" 'bash -s' <<'REMOTE'
+set -euo pipefail
+ENV=/srv/clozzy/.env
+grep -q '^NEARBY_CALL_ENABLED=' "$ENV" || echo 'NEARBY_CALL_ENABLED=true' >> "$ENV"
+grep -q '^CALL_LIKE_ENABLED=' "$ENV" || echo 'CALL_LIKE_ENABLED=true' >> "$ENV"
+grep -q '^FEATURES=' "$ENV" || echo 'FEATURES=profile,direct,content,commerce,rooms,calls,lives,randomlike,assistant' >> "$ENV"
+grep -q '^PAYMENT_PROVIDER=' "$ENV" || echo 'PAYMENT_PROVIDER=' >> "$ENV"
+REMOTE
 
 # compose precisa das chaves S3/Postgres
 sshpass -e rsync -az -e "$RSH" \
@@ -112,7 +125,12 @@ $RSH "root@$HOST" 'bash -s' <<'REMOTE'
 set -euo pipefail
 cd /opt/clozzy-api
 # sharp nativo: instalar no Linux
-/usr/local/bin/npm ci --omit=dev
+ok=0
+for i in 1 2 3; do
+  if /usr/local/bin/npm ci --omit=dev; then ok=1; break; fi
+  sleep 3
+done
+[[ "$ok" == 1 ]]
 cp -f /srv/clozzy/.env .env
 /usr/local/bin/npx typeorm -d dist/database/data-source.js migration:run
 chown -R www-data:www-data /opt/clozzy/app
@@ -121,22 +139,30 @@ install -m 644 /tmp/clozzy-api.service /etc/systemd/system/clozzy-api.service
 systemctl daemon-reload
 systemctl enable --now clozzy-api
 systemctl restart clozzy-api
-sleep 2
+ok=0
+for i in 1 2 3 4 5 6 7 8 9 10; do
+  if curl -fsS http://127.0.0.1:3010/health/live >/dev/null; then ok=1; break; fi
+  sleep 1
+done
 systemctl is-active clozzy-api
+[[ "$ok" == 1 ]]
 curl -fsS http://127.0.0.1:3010/health/live
 
 install -m 644 /tmp/nginx-clozzy.conf /etc/nginx/sites-available/clozzy-proto
 install -m 644 /tmp/nginx-clozzy-app.conf /etc/nginx/sites-available/clozzy-app
 ln -sfn /etc/nginx/sites-available/clozzy-proto /etc/nginx/sites-enabled/clozzy-proto
 ln -sfn /etc/nginx/sites-available/clozzy-app /etc/nginx/sites-enabled/clozzy-app
+# placeholder 404 do apex, anterior ao app
+rm -f /etc/nginx/sites-enabled/clozzy-chat
 nginx -t
 systemctl reload nginx
 REMOTE
 
 echo "==> checagem"
 curl -sS -o /dev/null -w "site %{http_code}\n" "https://clozzy.laerciogermano.com/" || true
-curl -sS --resolve clozzy.chat:443:185.250.37.82 -o /dev/null -w "app %{http_code}\n" "https://clozzy.chat/" || true
-curl -sS --resolve clozzy.chat:443:185.250.37.82 -o /dev/null -w "health %{http_code}\n" "https://clozzy.chat/health/live" || true
-curl -sS --resolve clozzy.chat:443:185.250.37.82 -o /dev/null -w "sessions %{http_code}\n" \
+curl -sS -o /dev/null -w "app %{http_code}\n" "https://clozzy.chat/" || true
+curl -sS -o /dev/null -w "health %{http_code}\n" "https://clozzy.chat/health/live" || true
+curl -sS -o /dev/null -w "features %{http_code}\n" "https://clozzy.chat/v1/features" || true
+curl -sS -o /dev/null -w "sessions %{http_code}\n" \
   -X POST "https://clozzy.chat/v1/sessions" -H 'content-type: application/json' \
   -d '{"deviceToken":"deploy-smoke-'$(date +%s)'","reactivate":false}' || true

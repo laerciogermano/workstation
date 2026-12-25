@@ -37,6 +37,8 @@ export const PERMISSOES = {
   'cartoes:editar': 'Lançar e editar cartões, faturas e lançamentos',
   'leads:ler': 'Ver leads de prospecção',
   'leads:editar': 'Importar e editar leads',
+  'campanhas:ler': 'Ver campanhas de e-mail e quem abriu',
+  'campanhas:editar': 'Criar, disparar e pausar campanhas de e-mail',
   'fluxo-caixa:ler': 'Ver o fluxo de caixa previsto × real',
   'fluxo-caixa:editar': 'Lançar e editar o fluxo de caixa previsto',
   'kanban:ler': 'Ver o quadro kanban',
@@ -67,7 +69,7 @@ export const PERFIS_PADRAO = [
       ...ler('orcamentos', 'pedidos', 'notas-fiscais', 'faturas', 'contas-a-pagar', 'faturamento', 'fluxo-previsto', 'clientes',
         'logistica', 'transportadoras', 'produtos', 'boletos', 'chamados', 'notificacoes', 'checklist',
         'pos-venda', 'estoque', 'vendas', 'transacoes', 'capital', 'cartoes', 'fluxo-caixa', 'leads', 'kanban', 'sistema'),
-      'leads:editar', 'kanban:editar',
+      'leads:editar', 'kanban:editar', 'campanhas:ler', 'campanhas:editar',
       'pedidos:editar',
     ],
   },
@@ -128,10 +130,12 @@ const RECURSO = {
   'pos-venda': 'pos-venda',
   estoque: 'estoque',
   vendas: 'vendas',
+  indicadores: 'vendas',
   transacoes: 'transacoes',
   capital: 'capital',
   cartoes: 'cartoes',
   leads: 'leads',
+  campanhas: 'campanhas',
   kanban: 'kanban',
   'fluxo-caixa': 'fluxo-caixa',
   health: 'sistema',
@@ -154,7 +158,7 @@ export function exigencia(method, path) {
   }
   const escrita = !['GET', 'HEAD'].includes(method);
   const acao = recurso === 'sistema' ? 'ler' : escrita ? 'editar' : 'ler';
-  const aoVivo = !noDb && !['checklist', 'pos-venda', 'estoque', 'capital', 'cartoes', 'fluxo-caixa', 'leads', 'kanban', 'health'].includes(seg);
+  const aoVivo = !noDb && !['indicadores', 'checklist', 'pos-venda', 'estoque', 'capital', 'cartoes', 'fluxo-caixa', 'leads', 'campanhas', 'kanban', 'health'].includes(seg);
   return { permissao: `${recurso}:${acao}`, ao_vivo: aoVivo };
 }
 

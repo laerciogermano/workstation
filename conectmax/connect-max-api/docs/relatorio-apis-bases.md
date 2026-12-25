@@ -13,7 +13,8 @@ Contrato HTTP: [`../openapi.yaml`](../openapi.yaml). Mapa do portal: [`../GETS.m
 |---|---|---|---|
 | Portal franqueado | `https://franqueado.conectmax.com/` (HTML + sessão) | `PATCH /pedidos/:id` (salvar com `enviar=0`) | rotas sem `/db` |
 | Postgres `portal_franqueado` | réplica normalizada + JSON em `recurso` | sync (`scripts/sync-loop.mjs`, `portal-api/scripts/sync-campinas-postgres.mjs`) | `GET /db/*`, `valorFrete`, health do dashboard |
-| Postgres `fornetech` | dados próprios | `/vendas`, `/estoque`, `/transacoes`, `/pedidos/:id/custos`, `/auth`, `/admin` | as mesmas rotas + `custos`/`venda` anexados em pedidos |
+| Postgres `fornetech` | dados próprios | `/vendas`, `/estoque`, `/transacoes`, `/pedidos/:id/custos`, `/auth`, `/admin`, `/campanhas` | as mesmas rotas + `custos`/`venda` anexados em pedidos |
+| Postgres `email_marketing` | campanhas antigas (marketing.conectmax.email) | sistema antigo | `scripts/migrar-campanhas-email.mjs` copia para `fornetech.campanha*` |
 | Postgres `pos_venda` | marcações do Ped. Checklist | `PATCH /pos-venda/checklist/:pedidoId` | `GET /pos-venda/checklist*` e status de `/logistica` |
 | Arquivo `checklist.json` | `/var/lib/connect-max-api/` (prod) | `PATCH /checklist/:pedidoId` | `GET /checklist` |
 | Cache em memória | processo da API | contato de pedido (TTL 30 min) | `GET /faturas?contato=1`, `GET /pedidos/:id` |
@@ -352,6 +353,7 @@ Não existem em `/db` (501): PDF de nota/boleto, `/faturamento/excel|pdf`.
 | `GET /admin/vendedores` | `portal_franqueado.vendedor` / nomes do funil |
 | `GET/POST /admin/perfis` `PATCH/DELETE /admin/perfis/:id` | `fornetech.perfil` |
 | `GET/POST /admin/usuarios` `GET/PATCH /admin/usuarios/:id` | `fornetech.usuario` |
+| `GET /campanhas` `GET /campanhas/:id` `GET /campanhas/:id/destinatarios` | `fornetech.campanha` + `campanha_envio` (carga de `email_marketing` via `migrar-campanhas-email.mjs`) |
 
 ### Sem base de negócio
 
@@ -364,3 +366,5 @@ Auth: `API_KEY` (serviço) ou Bearer do login. Públicos: `/health`, `/docs`, Op
 Apagar este arquivo e o link em [`../README.md`](../README.md).  
 O diagrama só de tabelas continua em [`diagrama-classes.md`](diagrama-classes.md).  
 Nenhuma tabela, rota ou linha de pedido foi alterada para gerar este relatório.
+
+**Antes (campanhas):** `/processos` não lia o DB `email_marketing`. **Rollback da carga:** `DELETE FROM fornetech.campanha WHERE origem_email_id IS NOT NULL`.

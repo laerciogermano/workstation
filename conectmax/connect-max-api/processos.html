@@ -388,6 +388,30 @@
   .row .dt.alert{color:#c62828}
   .detail{padding:16px 22px 18px 48px;background:#fafcff;border-bottom:1px solid #e3eaf4;border-left:4px solid var(--c)}
   /* Capital, Cartões, Dashboard financeiro, Leads, Kanban */
+  /* dashboard financeiro: KPIs com variação, indicadores, alertas */
+  .df-rot{font-weight:500;color:var(--muted);text-transform:none;letter-spacing:0;margin-left:6px}
+  .df-pre .btn.on{background:var(--navy2);color:#fff}
+  .df-hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(176px,1fr));gap:14px;margin:14px 0}
+  .df-k{background:#fff;border-radius:12px;padding:14px 16px 10px;box-shadow:0 1px 3px rgba(12,37,80,.08);border-left:5px solid var(--c);display:flex;flex-direction:column;gap:3px;min-width:0}
+  .df-k>span{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+  .df-k>b{font-size:20px;color:var(--navy2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .df-k>b.neg{color:#c62828}
+  .df-k .dl{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+  .df-k .dl.bom{color:#16a36a} .df-k .dl.ruim{color:#c62828} .df-k .dl.neu{color:var(--muted)}
+  .df-k .dl small{font-weight:400;color:var(--muted)}
+  .df-k svg{width:100%;height:34px;margin-top:4px;display:block}
+  .df-ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+  .df-i{background:#fff;border-radius:10px;padding:10px 12px;box-shadow:0 1px 3px rgba(12,37,80,.08);display:flex;flex-direction:column;gap:2px;min-width:0}
+  .df-i span{font-size:11.5px;color:var(--muted)} .df-i b{font-size:17px;color:var(--navy2);font-variant-numeric:tabular-nums}
+  .df-i small{font-size:11px;color:var(--muted)} .df-i.alerta b{color:#c62828} .df-i.ok b{color:#16a36a}
+  .df-ins{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+  .df-ins .it{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:10px;padding:9px 12px;font-size:13px;box-shadow:0 1px 3px rgba(12,37,80,.08);border-left:4px solid #1f7fc4}
+  .df-ins .it.ruim{border-left-color:#c62828} .df-ins .it.atencao{border-left-color:#ef6c00} .df-ins .it.bom{border-left-color:#16a36a}
+  .df-ins .it i{font-style:normal;font-weight:700;min-width:62px;font-size:11px;text-transform:uppercase;letter-spacing:.4px;padding-top:2px}
+  .df-ins .it.ruim i{color:#c62828} .df-ins .it.atencao i{color:#ef6c00} .df-ins .it.bom i{color:#16a36a}
+  .df-comp{display:flex;height:22px;border-radius:5px;overflow:hidden;margin:6px 0 10px;background:#eef2f8} .df-comp i{display:block;height:100%}
+  .df-comp-l{display:grid;gap:6px;font-size:12.5px} .df-comp-l div{display:grid;grid-template-columns:12px 1fr auto auto;gap:8px;align-items:center}
+  .df-comp-l em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;min-width:48px;text-align:right} .df-comp-l b{font-variant-numeric:tabular-nums}
   .fx-h{font-size:14px;margin:18px 0 8px;color:var(--navy)} .fx-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:16px}
   .fx-2>div{min-width:0} #capital .fx-2{grid-template-columns:1fr}
   :is(#capital,#cartoes,#leads,#kanban,#transacoes,#dashFin) .acoes-busca{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap} :is(#capital,#cartoes,#leads,#kanban,#transacoes,#dashFin) .acoes-busca .btn{white-space:nowrap}
@@ -508,7 +532,36 @@
   .row .cli,.row>span{min-width:0}
   .grid-ped.ck{overflow-x:auto;cursor:grab}
   .tab-puxa{cursor:grab}
-  .ck-in{min-width:1180px}
+  nav button.sub{display:none!important}
+  #dashBar h2{margin:0 0 10px} .dash-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+  .dash-chips button{border:1px solid #d8e2f0;background:#fff;border-radius:20px;padding:6px 14px;cursor:pointer;font:500 13px Poppins,sans-serif;color:#3c4a60} .dash-chips button.on{background:var(--azul);border-color:var(--azul);color:#fff}
+  #dashBar:not([hidden])~.tab>.pg-h h2,#dashBar:not([hidden])~#painel>h2{font-size:16px}
+  .ind-filtro{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 12px;font-size:12.5px} .ind-filtro[hidden]{display:none}
+  .fun-l{display:grid;grid-template-columns:220px minmax(120px,1fr) 300px;gap:14px;align-items:center;padding:14px 16px;border-bottom:1px solid #eef2f8;font-size:13px} .fun small{display:block;color:var(--muted);font-size:11.5px} .fun .r{text-align:right}
+  .fun-b{background:#eef2f8;border-radius:6px;height:18px;overflow:hidden} .fun-b i{display:block;height:100%;background:var(--azul)}
+  @media(max-width:700px){.fun-l{grid-template-columns:1fr}.fun .r{text-align:left}}
+  .flx{min-width:720px} .flx .sb{font-size:11.5px;color:var(--muted)} .ent{color:#0f7a4f} .sai{color:#c62828}
+  .flx-b{display:block;height:6px;margin:4px 0;background:#eef2f8;border-radius:4px;overflow:hidden} .flx-b i{display:block;height:100%} .flx-b.ent i{background:#16a36a} .flx-b.sai i{background:#e53935} tr.realizado{background:#fafbfd}
+  .mkt{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px} .mkt-q{padding:14px 16px} .mkt-q h3{margin:0 0 8px;font-size:14px} .mkt-q div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:13px}
+  .cpn-p{display:block;height:8px;background:#eef2f8;border-radius:4px;overflow:hidden} .cpn-p i{display:block;height:100%;background:var(--azul)} .cpn-ac{white-space:nowrap}
+  .dlg-cpn{width:min(1100px,96vw);max-height:92vh;border:0;border-radius:12px;padding:20px;box-shadow:0 20px 60px #0005} .dlg-cpn::backdrop{background:#0618317a} .dlg-cpn h3{margin:0 0 12px}
+  .cpn-g{display:grid;grid-template-columns:1fr 1fr;gap:16px} @media(max-width:800px){.cpn-g{grid-template-columns:1fr}} .cpn-g>div{display:flex;flex-direction:column;gap:8px;min-width:0}
+  .cpn-g label{display:flex;flex-direction:column;gap:3px;font-size:12.5px} .dlg-cpn input,.dlg-cpn select,.dlg-cpn textarea{font:13px Inter,sans-serif;border:1px solid #d8e2f0;border-radius:8px;padding:8px} .dlg-cpn textarea{font:12px ui-monospace,monospace;resize:vertical}
+  .dlg-cpn fieldset{border:1px solid #d8e2f0;border-radius:8px;display:flex;flex-wrap:wrap;gap:8px} .dlg-cpn fieldset>div{width:100%} #cpnPrev,#cpnVerHtml{flex:1;min-height:380px;border:1px solid #d8e2f0;border-radius:8px;background:#fff;width:100%} #cpnVerHtml{min-height:60vh} .cpn-rol{max-height:55vh;overflow:auto}
+  .ck .ck-in{min-width:var(--ck-min,1300px)}
+  .ck .lh,.ck .row{grid-template-columns:var(--ck-cols,24px 82px 82px 82px minmax(160px,1.6fr) 110px 120px 90px 215px 130px 80px 90px)}
+  .ck-x{font-size:12.5px;overflow-wrap:anywhere} .ck-colunas{position:relative} .ck-colunas summary{list-style:none} .ck-colunas>div{position:absolute;z-index:30;top:100%;left:0;background:#fff;border:1px solid #d8e2f0;border-radius:8px;box-shadow:0 6px 20px #0002;padding:10px 14px;display:flex;flex-direction:column;gap:6px;white-space:nowrap;font-size:13px}
+  .gr{position:relative;padding:12px 14px;margin-bottom:14px} .gr-rol{overflow-x:auto} .gr svg{display:block;font:11px Inter,sans-serif;fill:#5b6577} .gr .g{stroke:#eef2f8} .gr .z{stroke:#b8c4d6} .gr .cur{stroke:#8a97ab;stroke-dasharray:3 3} .gr .cur[hidden]{display:none}
+  .gr-leg{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;margin:0 0 8px} .gr-leg i,.gr-dica i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+  .gr-dica{position:absolute;z-index:20;width:180px;background:#fff;border:1px solid #d8e2f0;border-radius:8px;box-shadow:0 6px 18px #0002;padding:8px 10px;font-size:12px;pointer-events:none}
+  .tmp-l{display:grid;grid-template-columns:280px minmax(160px,1fr) 150px;gap:12px;align-items:center;padding:7px 14px;border-bottom:1px solid #eef2f8;font-size:13px} .tmp-l small{display:block;color:var(--muted);font-size:11px} .tmp-l>span:first-child small{display:inline} .tmp-l .r{text-align:right}
+  .tmp-b{display:flex;gap:2px;height:14px;background:#eef2f8;border-radius:4px;overflow:hidden} .tmp-g .tmp-b{height:24px} .tmp-b i{display:block;height:100%} .tmp-det{display:flex;gap:16px;flex-wrap:wrap;padding:8px 14px;font-size:12px}
+  @media(max-width:700px){.tmp-l{grid-template-columns:1fr}.tmp-l .r{text-align:left}}
+  .pag-ks{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px} .pag-k{text-align:left;min-width:180px;background:#fff;border:1px solid #d8e2f0;border-radius:10px;padding:10px 14px;cursor:pointer;display:flex;flex-direction:column} .pag-k.on{border-color:var(--azul);box-shadow:0 0 0 1px var(--azul)} .pag-k b{font-size:18px} .pag-k small{color:var(--muted)}
+  .cst{display:flex;flex-direction:column;line-height:1.25} .cst small{font-size:10.5px;color:#8a5a00} .cst small.real{color:#0f7a4f}
+  .ac-t{width:100%;border-collapse:collapse;font-size:13px;min-width:1100px} .ac-t th,.ac-t td{padding:9px 10px;border-bottom:1px solid #eef2f8;text-align:left;vertical-align:top} .ac-t th{font-size:11px;text-transform:uppercase;color:var(--muted);background:#eef2f7} .ac-t .r{text-align:right;white-space:nowrap} .ac-t .sb{font-size:11.5px;color:var(--muted)}
+  .nf-kpis.ac-kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  #paBotoes a.btn{text-decoration:none}
   .fonte{display:flex;align-items:center;gap:8px;margin-right:8px;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
   .fonte select{width:auto;min-width:0;margin:0;padding:7px 10px;font:inherit;font-size:13px;color:var(--navy);background:#fff;border:1px solid var(--borda);border-radius:8px;cursor:pointer}
   @media (max-width:640px){.topo-logo{width:auto;padding:0 4px 0 10px}.topo-logo img{height:20px;margin-right:4px}.topo-dir{gap:2px;padding-right:8px}.fonte{font-size:0;gap:0;margin-right:2px}#btnTela{display:none}.fonte select{padding:6px 4px;font-size:12px}}
@@ -714,18 +767,27 @@
 <header>
   <nav>
     <div class="sec-t">Administrador</div>
-    <button data-t="painel" class="on" title="O que está parado"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span class="lb">O que está parado</span></button>
+    <button data-t="dash" title="Dashboard" class="on"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span class="lb">Dashboard</span></button>
+    <button data-t="painel" class="sub on" title="O que está parado"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span class="lb">O que está parado</span></button>
     <button data-t="pedidos" title="Ped. Checklist"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><span class="lb">Ped. Checklist</span></button>
+    <button data-t="aguardando" class="sub" title="Aguardando Compra"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></span><span class="lb">Aguardando Compra</span></button>
     <button data-t="fluxo" title="Fluxograma do processo"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg></span><span class="lb">Fluxograma do processo</span></button>
 
     <div class="sec-t">Sistema</div>
-    <button data-t="dashboard"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span class="lb">Dashboard</span></button>
+    <button data-t="dashboard" class="sub"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></span><span class="lb">Dashboard</span></button>
+    <button data-t="dashFunil" class="sub"></button>
+    <button data-t="dashTempos" class="sub"></button>
+    <button data-t="dashMkt" class="sub"></button>
     <button data-t="vendedores"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></span><span class="lb">Vendedores</span></button>
     <button data-t="Clientes"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><span class="lb">Clientes</span></button>
     <button data-t="funcionarios"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="lb">Funcionários</span></button>
     <button data-t="chamados"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="13" y2="13"/></svg></span><span class="lb">Chamados</span></button>
 
     <div class="sec-t">Pedidos</div>
+    <button data-t="cpr" title="Compras"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg></span><span class="lb">Compras</span></button>
+    <button data-t="comprar" class="sub"></button>
+    <button data-t="pagamentos" class="sub"></button>
+    <button data-t="dashForn" class="sub"></button>
     <button data-t="orcamentos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span><span class="lb">Orçamentos</span></button>
     <button data-t="listaPed"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg></span><span class="lb">Pedidos</span></button>
     <button data-t="logistica"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></span><span class="lb">Logística</span></button>
@@ -742,8 +804,10 @@
     <button data-t="transacoes"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span class="lb">Transações</span></button>
     <button data-t="capital"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v2H3V7z"/><path d="M5 9v9M10 9v9M14 9v9M19 9v9"/><path d="M3 21h18"/></svg></span><span class="lb">Capital</span></button>
     <button data-t="cartoes"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span><span class="lb">Cartões</span></button>
-    <button data-t="dashFin"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span class="lb">Dashboard financeiro</span></button>
-    <button data-t="fluxoCx"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span class="lb">Fluxo previsto</span></button>
+    <button data-t="dashFin" class="sub"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span><span class="lb">Dashboard financeiro</span></button>
+    <button data-t="dashFluxo" title="Fluxo previsto"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points='3 17 9 11 13 15 21 7'/><polyline points='15 7 21 7 21 13'/></svg></span><span class="lb">Fluxo previsto</span></button>
+    <button data-t="balanco" title="Balanço"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1='12' y1='3' x2='12' y2='21'/><path d='M5 7h14M5 7l-3 7h6zM19 7l-3 7h6zM7 21h10'/></svg></span><span class="lb">Balanço</span></button>
+    <button data-t="fluxoCx"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span><span class="lb">Fluxo (planilha)</span></button>
     <button data-t="Contas a receber"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span><span class="lb">Contas a receber</span></button>
     <button data-p="Bancos"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M4 10h16M6 10v8M10 10v8M14 10v8M18 10v8M12 3l9 5H3z"/></svg></span><span class="lb">Bancos</span></button>
     <button data-p="Faturamento"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span><span class="lb">Faturamento</span></button>
@@ -751,6 +815,7 @@
 
     <div class="sec-t">Comercial</div>
     <button data-t="leads"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><span class="lb">Leads</span></button>
+    <button data-t="campanhas" title="Campanhas"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span class="lb">Campanhas</span></button>
 
     <div class="sec-t">Gestão</div>
     <button data-t="kanban"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="18" rx="1"/><rect x="11" y="3" width="6" height="12" rx="1"/><path d="M19 3h2v8h-2z"/></svg></span><span class="lb">Kanban</span></button>
@@ -761,6 +826,13 @@
   <div class="rodape">Controle interno de pedidos</div>
 </header>
 <main>
+
+<div id="dashBar">
+  <h2 id="barTitulo">Dashboard</h2>
+  <div id="dashChips" class="dash-chips"></div>
+  <div id="indFiltro" class="ind-filtro" hidden><label>De <input type="date" id="indIni" onchange="indLer()"></label><label>Até <input type="date" id="indFim" onchange="indLer()"></label><button type="button" class="btn sec" onclick="$('indIni').value='';$('indFim').value='';indLer()">Todo o histórico</button></div>
+  <div id="indAviso" hidden></div>
+</div>
 
 <section id="painel" class="tab on">
   <h2>O que está parado</h2>
@@ -780,17 +852,81 @@
     <select id="fVend" onchange="ckLer()"><option value="">Todos os vendedores</option></select>
     <input id="busca" placeholder="🔍 Buscar nº ou cliente" oninput="ckBusca()" style="min-width:240px">
     <label><input type="checkbox" id="ocultar" onchange="ckLer()"> Ocultar concluídos</label>
+    <details class="ck-colunas"><summary class="btn sec">Colunas ▾</summary><div id="ckColsMenu"></div></details>
     <button class="btn sec" onclick="expandir(true)">Expandir todos</button>
     <button class="btn sec" onclick="expandir(false)">Recolher todos</button>
     <button class="btn sec" id="btEnvioCk" onclick="abrirEnvioCk()" title="Compara com faturas, custos e logística e grava na API as etapas que faltam">⇪ Enviar marcações para a API</button>
   </div>
   <div id="ckAviso"></div>
   <div class="grid-ped ck"><div class="ck-in">
-    <div class="lh"><span></span><span>Pedido</span><span>Data</span><span>Vendedor</span><span>Cliente</span><span>Valor</span><span>Etapa</span><span>Progresso</span><span>Comprados</span><span>Parado há</span></div>
+    <div class="lh"><span></span><span>Pedido</span><span>Data</span><span>Vendedor</span><span>Cliente</span><span>Valor</span><span>Custo</span><span>Etapa</span><span>Progresso</span><span>Comprados</span><span>Parado há</span></div>
     <div id="orders"></div>
   </div>
   <div id="pagCk" class="paginas" hidden></div></div>
 </section>
+
+<section id="aguardando" class="tab">
+  <div class="pg-h"><h2>Aguardando Compra</h2></div>
+  <div id="acAviso"></div>
+  <div class="nf-kpis ac-kpis" id="acKpis"></div>
+  <div class="resumo" id="acPg"></div>
+  <div class="grid-ped tab-puxa" style="overflow-x:auto"><table class="ac-t"><thead><tr><th>Pedido</th><th>Data</th><th>Cliente / vendedor</th><th class="r">Venda</th><th class="r">Custo</th><th>Pagamento do cliente</th><th>Pagamento ao fornecedor</th><th>Link de compra</th><th class="r">Comprados</th></tr></thead><tbody id="acCorpo"></tbody></table></div>
+</section>
+
+<section id="dashFunil" class="tab">
+  <div class="grid-ped fun" id="funCorpo"></div>
+  <h3 style="margin:18px 0 8px">Por dia</h3>
+  <div class="ind-filtro">
+    <select id="funTipo" onchange="indRender()"><option value="bar">Barras</option><option value="line">Linhas</option></select>
+    <select id="funMed" onchange="indRender()"><option value="0">Quantidade</option><option value="1">Valor (R$)</option></select>
+    <select id="funJan" onchange="indRender()"><option value="14">Últimos 14 dias</option><option value="30" selected>Últimos 30 dias</option><option value="90">Últimos 90 dias</option><option value="365">Último ano</option></select>
+    <label><input type="checkbox" id="fun_orcamentos" checked onchange="indRender()"> Orçamentos</label><label><input type="checkbox" id="fun_pedidos" checked onchange="indRender()"> Pedidos</label><label><input type="checkbox" id="fun_faturados" checked onchange="indRender()"> Faturados</label><label><input type="checkbox" id="fun_recebidos" checked onchange="indRender()"> Recebidos</label>
+  </div>
+  <div class="grid-ped gr" id="funGraf"></div>
+  <details><summary>Ver em tabela</summary><div class="grid-ped tab-puxa" style="overflow-x:auto"><table class="ac-t" id="funTab"></table></div></details>
+  <p class="sb">Cada etapa usa a data do próprio documento (recebidos: o vencimento do título quitado).</p>
+</section>
+
+<section id="dashTempos" class="tab">
+  <div class="gr-leg" id="temLeg"></div>
+  <div class="grid-ped" id="temMedia"></div>
+  <p class="sb">Compra, chegada, envio e entrega vêm das marcações do checklist feitas depois de 18/12/2026. Não há data de recebimento do dinheiro por pedido.</p>
+  <details><summary>Média e mediana de cada passo</summary><div class="grid-ped tab-puxa" style="overflow-x:auto"><table class="ac-t"><thead><tr><th>Passo</th><th class="r">Média</th><th class="r">Mediana</th><th class="r">Pedidos medidos</th></tr></thead><tbody id="temGeral"></tbody></table></div></details>
+  <h3 style="margin:18px 0 8px">Por pedido</h3>
+  <div class="ind-filtro"><input id="temBusca" placeholder="🔍 Buscar nº ou cliente" oninput="temPag=1;indRender()"></div>
+  <div class="grid-ped" id="temPed"></div>
+  <div class="ind-filtro" id="temPagNav" style="margin-top:10px"></div>
+</section>
+
+<section id="dashForn" class="tab"><div class="grid-ped fun" id="fornCorpo"></div><p class="sb" id="fornNota"></p></section>
+
+<section id="pagamentos" class="tab">
+  <div class="pag-ks" id="pagKpis"></div>
+  <div class="resumo" id="pagContas"></div>
+  <div class="grid-ped tab-puxa" style="overflow-x:auto"><table class="ac-t"><thead><tr><th>Data</th><th>Pedido</th><th>Produto</th><th class="r">Qtd.</th><th>Fornecedor</th><th>Pagamento</th><th class="r">Valor</th></tr></thead><tbody id="pagCorpo"></tbody></table></div>
+  <p class="sb" id="pagNota"></p>
+</section>
+
+<section id="comprar" class="tab">
+  <div id="cprAviso"></div>
+  <div class="nf-kpis ac-kpis" id="cprKpis"></div>
+  <div class="ind-filtro"><input id="cprBusca" placeholder="🔍 Buscar produto, cliente ou pedido" oninput="cprRender()" style="min-width:280px"></div>
+  <div class="grid-ped tab-puxa" style="overflow-x:auto"><table class="ac-t"><thead><tr><th>Produto</th><th class="r">Qtd.</th><th class="r">Custo un. previsto</th><th class="r">Total previsto</th><th>Pedido</th><th>Cliente / data</th><th>Link de compra</th></tr></thead><tbody id="cprCorpo"></tbody></table></div>
+</section>
+
+<section id="balanco" class="tab">
+  <div class="grid-ped gr" id="balGraf"></div>
+  <div class="grid-ped tab-puxa" style="overflow-x:auto"><table class="ac-t"><thead><tr><th>Mês</th><th class="r">Pedidos faturados</th><th class="r">Faturado</th><th class="r">Custos variáveis</th><th class="r">Custos fixos</th><th class="r">Resultado</th><th class="r">Fora: sem custo</th></tr></thead><tbody id="balCorpo"></tbody></table></div>
+  <p class="sb" id="balNota"></p>
+</section>
+
+<section id="dashFluxo" class="tab">
+  <div class="grid-ped gr" id="flxGraf"></div>
+  <div class="grid-ped tab-puxa" style="overflow-x:auto"><table class="ac-t flx"><thead><tr><th>Mês</th><th>Entradas</th><th>Saídas</th><th class="r">Saldo</th></tr></thead><tbody id="flxCorpo"></tbody></table></div>
+  <p class="sb" id="flxNota"></p>
+</section>
+
+<section id="dashMkt" class="tab"><div id="mktCorpo" class="mkt"></div></section>
 
 <section id="dashboard" class="tab">
   <h2>Dashboard</h2>
@@ -1095,22 +1231,30 @@
 
 <section id="dashFin" class="tab">
   <div class="pg-h"><h2>Dashboard financeiro</h2></div>
-  <div class="busca"><div class="busca-t">Período (transações do banco)</div>
+  <div class="busca"><div class="busca-t">Período (transações do banco) <span id="dfPerRot" class="df-rot"></span></div>
   <div class="filtros">
-    <label>Data inicial<input id="dfIni" type="date" onchange="carregarDf()"></label>
-    <label>Data final<input id="dfFim" type="date" onchange="carregarDf()"></label>
-    <div class="acoes-busca"><button class="btn sec" onclick="$('dfIni').value=$('dfFim').value='';carregarDf()">Todo o período</button> <button class="btn sec" onclick="carregarDf()">↻ Atualizar</button></div>
+    <label>Data inicial<input id="dfIni" type="date" onchange="dfPreset('')"></label>
+    <label>Data final<input id="dfFim" type="date" onchange="dfPreset('')"></label>
+    <div class="acoes-busca df-pre" id="dfPre">
+      <button class="btn sec" data-p="1" onclick="dfPreset(1)">Mês</button>
+      <button class="btn sec" data-p="3" onclick="dfPreset(3)">3 meses</button>
+      <button class="btn sec" data-p="6" onclick="dfPreset(6)">6 meses</button>
+      <button class="btn sec" data-p="12" onclick="dfPreset(12)">12 meses</button>
+      <button class="btn sec" data-p="ano" onclick="dfPreset('ano')">Ano</button>
+      <button class="btn sec" data-p="0" onclick="dfPreset(0)">Tudo</button>
+      <button class="btn sec" onclick="carregarDf()">↻ Atualizar</button>
+    </div>
   </div></div>
   <div id="dfAviso"></div>
-  <div class="nf-kpis ve-k">
-    <div style="--c:#16a36a"><span>Receitas</span><b id="dfRec">—</b></div>
-    <div style="--c:#ef6c00"><span>Custos fixos</span><b id="dfFix">—</b></div>
-    <div style="--c:#c62828"><span>Custos variáveis</span><b id="dfVar">—</b></div>
-    <div style="--c:#37474f"><span>Resultado operacional</span><b id="dfRes">—</b></div>
-    <div style="--c:#1f7fc4"><span>Capital (último balanço)</span><b id="dfCap">—</b></div>
-    <div style="--c:#7b3fd6"><span>Capital resgatável</span><b id="dfCapR">—</b></div>
-    <div style="--c:#5d4037"><span>Cartões no mês</span><b id="dfCar">—</b></div>
-    <div style="--c:#5b3fc4"><span>Faturamento</span><b id="dfFat">—</b></div>
+  <div id="dfInsights" class="df-ins"></div>
+  <div id="dfHero" class="df-hero"></div>
+  <h3 class="fx-h">Indicadores de saúde financeira</h3>
+  <div id="dfInd" class="df-ind"></div>
+  <h3 class="fx-h">Receitas × custos × resultado por mês</h3>
+  <div id="dfTend" class="fx-graf"></div>
+  <div class="fx-2">
+    <div><h3 class="fx-h">Para onde vai cada R$ 1 de receita</h3><div id="dfComp" class="fx-graf"></div></div>
+    <div><h3 class="fx-h">Onde o dinheiro sai (por categoria)</h3><div id="dfCats"></div></div>
   </div>
   <h3 class="fx-h">Comparativo anual</h3>
   <div id="dfAnosGraf" class="fx-graf"></div>
@@ -1119,10 +1263,8 @@
   <div id="dfYoY" class="fx-graf"></div>
   <h3 class="fx-h">Fluxo previsto × real (saldo por mês)</h3>
   <div id="dfFluxo" class="fx-graf"></div>
-  <div class="fx-2">
-    <div><h3 class="fx-h">Onde o dinheiro sai (por categoria)</h3><div id="dfCats"></div></div>
-    <div><h3 class="fx-h">Funil do período</h3><div id="dfFunil" class="fx-graf"></div></div>
-  </div>
+  <h3 class="fx-h">Funil do período</h3><div id="dfFunil" class="fx-graf"></div>
+  <h3 class="fx-h">Detalhe por ano</h3>
   <div id="dfPorAno"></div>
 </section>
 
@@ -1153,6 +1295,37 @@
   <h3 class="fx-h">Lançamentos</h3>
   <div class="ven-rol" tabindex="0"><table class="ven-t"><thead><tr><th><button type="button" style="cursor:default">Data</button></th><th><button type="button" style="cursor:default">Tipo</button></th><th><button type="button" style="cursor:default">Categoria</button></th><th><button type="button" style="cursor:default">Descrição</button></th><th class="n"><button type="button" style="cursor:default;text-align:right">Valor</button></th><th></th></tr></thead><tbody id="flLanc"></tbody></table></div>
   <div id="pagFl" class="paginas" hidden></div>
+</section>
+
+<section id="campanhas" class="tab">
+  <div class="pg-h"><h2>Campanhas</h2></div>
+  <div id="cpnAviso"></div>
+  <div class="nf-kpis ac-kpis" id="cpnKpis"></div>
+  <div class="ind-filtro"><button type="button" class="btn" id="cpnNova" onclick="cpnAbrir()">+ Nova campanha</button><button type="button" class="btn sec" onclick="cpnBloqueios()">Descadastrados</button><button type="button" class="btn sec" onclick="cpnLer()">↻ Atualizar</button></div>
+  <div class="grid-ped tab-puxa" style="overflow-x:auto"><table class="ac-t"><thead><tr><th>Campanha</th><th>Situação</th><th>Envio</th><th class="r">Abriram</th><th></th></tr></thead><tbody id="cpnCorpo"></tbody></table></div>
+  <p class="sb">Vão para a base de leads (só quem tem e-mail), com link de descadastro. Quem recebe passa de "novo" para "contatado". A contagem de aberturas é aproximada: alguns e-mails bloqueiam imagens e outros as abrem sozinhos.</p>
+  <dialog id="dlgCpn" class="dlg-cpn">
+    <h3 id="cpnTit">Campanha</h3>
+    <div class="cpn-g">
+      <div>
+        <label>Nome da campanha<input id="cpnNome" maxlength="120"></label>
+        <label>Assunto<input id="cpnAssunto" maxlength="200" placeholder="Ex.: {{primeiro_nome|Olá}}, uma ideia para você"></label>
+        <label>Conteúdo (HTML)<textarea id="cpnHtml" rows="12" spellcheck="false" oninput="cpnPrevia()"></textarea></label>
+        <p class="sb">Use {{nome}}, {{primeiro_nome}} e {{empresa}}; depois de | vai o texto para quando faltar.</p>
+        <fieldset><legend>Quem recebe</legend><select id="cpnStatus" onchange="cpnPublico()"></select> <select id="cpnOrigem" onchange="cpnPublico()"></select> <input id="cpnBusca" placeholder="nome, empresa, cargo ou e-mail contém" oninput="cpnPublico()"><div id="cpnPub" class="sb"></div></fieldset>
+      </div>
+      <div><span class="sb">Prévia</span><iframe id="cpnPrev" sandbox="" title="Prévia do e-mail"></iframe></div>
+    </div>
+    <div id="cpnMsg"></div>
+    <div class="ind-filtro"><input id="cpnTeste" type="email" placeholder="seu e-mail, para teste"><button type="button" class="btn sec" onclick="cpnTestar()">Enviar teste</button><span style="flex:1"></span><button type="button" class="btn sec" onclick="$('dlgCpn').close()">Fechar</button><button type="button" class="btn sec" onclick="cpnOcupar(cpnSalvar)">Salvar rascunho</button><button type="button" class="btn" onclick="cpnDisparar()">Disparar…</button></div>
+  </dialog>
+  <dialog id="dlgCpnDest" class="dlg-cpn"></dialog>
+  <dialog id="dlgCpnVer" class="dlg-cpn">
+    <h3 id="cpnVerTit">E-mail</h3>
+    <p class="sb" id="cpnVerAss"></p>
+    <iframe id="cpnVerHtml" sandbox="" title="Corpo do e-mail"></iframe>
+    <div class="ind-filtro"><button type="button" class="btn sec" onclick="$('dlgCpnVer').close()">Fechar</button></div>
+  </dialog>
 </section>
 
 <section id="leads" class="tab">
@@ -1284,6 +1457,17 @@
  <div id="ceLista"></div>
  <div style="text-align:right;margin-top:12px"><button type="button" class="btn sec" onclick="CE.parar=true;$('dlgEnvioCk').close()">Fechar</button></div>
 </dialog>
+<dialog id="dlgNotaPed" style="width:460px">
+  <form onsubmit="event.preventDefault();salvarNotaPed()">
+    <h2 id="nfPedT" style="font-size:20px">Nota fiscal</h2>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600">Número da nota fiscal<input id="nfPedNum" maxlength="60" autocomplete="off"></label>
+    <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:600;margin-top:12px">Arquivo da nota (PDF ou XML, até 5 MB)<input id="nfPedArq" type="file" accept=".pdf,.xml,application/pdf,text/xml,application/xml" multiple onchange="notaEscolhida()"></label>
+    <div id="nfPedAnexos" style="font-size:13px;margin-top:10px"></div>
+    <p id="nfPedMsg" role="status" style="font-size:13px;min-height:18px"></p>
+    <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn sec" onclick="$('dlgNotaPed').close()">Fechar</button><button type="submit" class="btn" id="nfPedOk">Salvar nota</button></div>
+  </form>
+</dialog>
+
 <dialog id="dlgDeploy" style="width:520px">
   <form onsubmit="event.preventDefault();confirmarDeploy()">
     <h2 style="font-size:20px">Deploy da tela</h2>
@@ -1338,6 +1522,499 @@
 </section>
 
 </main>
+<script>
+// ===== Cards Trello 2026-12-24: orçamentos, nota fiscal, custo no checklist e Aguardando Compra =====
+const numOu=v=>v==null||v===""||!Number.isFinite(+v)?null:+v, cent=v=>Math.round(v*100)/100;
+// pedido ou orçamento lido do portal ao vivo; o banco da Fornetech é a reserva
+async function lerAoVivo(path,params={}){
+ try{return await apiGet(path,params,apiKey(),apiBase(),"conectmax")}
+ catch(e){ try{return await apiGet(path,params,apiKey(),apiBase(),"fornetech")}catch(_){throw e} }
+}
+// executa em lotes pequenos, para não abrir dezenas de leituras no portal de uma vez
+async function emLotes(L,fn,n=3){for(let i=0;i<L.length;i+=n) await Promise.all(L.slice(i,i+n).map(fn))}
+
+// ---- detalhe dos pedidos (pagamento e links da tela Aguardando Compra)
+const PED_DET=new Map(); // nº → {d, lido, erro, lendo}
+const DET_VALE=5*60e3;
+function pedDet(id){return PED_DET.get(String(id))}
+async function lerPedDet(ids,aoLer,forcar){
+ if(!apiKey()) return;
+ const faltam=ids.map(String).filter(id=>{const x=PED_DET.get(id); return !x||(!x.lendo&&(forcar||Date.now()-x.lido>DET_VALE))});
+ if(!faltam.length) return;
+ faltam.forEach(id=>PED_DET.set(id,{...PED_DET.get(id),lendo:true}));
+ await emLotes(faltam,async id=>{
+  try{const r=await lerAoVivo("/pedidos/"+id,{refresh:"false"}), d=r&&(r.pedido||r); if(!d||!Array.isArray(d.itens)) throw new Error("formato inesperado");
+   PED_DET.set(id,{d,lido:Date.now()})}
+  catch(e){PED_DET.set(id,{lido:Date.now(),erro:e.message})}
+  aoLer();
+ });
+}
+const ROT_CUSTO={real:"real",previsto:"previsto",parcial:"real + previsto"};
+// o custo vem calculado pela API junto com o checklist
+function celCusto(p){
+ const c=p&&p.custo; if(!c) return `<span class="cst">—</span>`;
+ return `<span class="cst" title="${esc(`Comprado: ${brl(c.real)} · previsto para o que falta: ${brl(c.previsto)}. Sem frete.${c.semValor?" Há item sem valor unitário.":""}`)}"><b>${brl(c.total)}</b><small class="${c.tipo}">${ROT_CUSTO[c.tipo]}${c.semValor?" ⚠":""}</small></span>`;
+}
+
+// ---- tela Aguardando Compra
+const AC={lista:[],lido:0,lendo:false,erro:""};
+async function acLer(forcar){
+ if(!apiKey()) return acRender();
+ if(AC.lendo) return;
+ AC.lendo=true; AC.erro=""; acRender();
+ try{
+  const L=[];
+  for(let off=0;off<2000;){const r=await apiGet(CK_ROTA,{etapa:"aguardando_compra",limite:200,offset:off,...(forcar&&!off?{refresh:"1"}:{})});
+   if(!r||!Array.isArray(r.pedidos)) throw new Error("a API respondeu em um formato inesperado");
+   L.push(...r.pedidos.filter(c=>!foraPed(c.statusPortal))); off+=r.pedidos.length; if(!r.pedidos.length||off>=(+r.total||0)) break}
+  AC.lista=L; AC.lido=Date.now(); acRender();
+  await lerPedDet(L.map(c=>c.pedidoId),acRender,forcar);
+ }catch(e){AC.erro=e.message}
+ AC.lendo=false; acRender();
+}
+const campoPed=(d,a,b)=>(d&&((d.campos||{})[a]??d[b||a]))||"";
+function pagCliente(d){return [campoPed(d,"forma_pagamento_label","formaPagamento"),campoPed(d,"pagamento")].filter(Boolean).join(" · ")}
+// links de compra anotados na observação interna do pedido
+function linksCompra(d){
+ const h=String(campoPed(d,"observacao_interna","observacaoInterna")); if(!h) return [];
+ const doc=new DOMParser().parseFromString(h,"text/html"), urls=[...doc.querySelectorAll("a[href]")].map(a=>a.getAttribute("href")).concat(doc.body.textContent.match(/https?:\/\/[^\s<>"|]+/g)||[]);
+ const vistos=new Set(), out=[];
+ for(const bruto of urls){let u; try{u=new URL(bruto)}catch(e){continue} if(!/^https?:$/.test(u.protocol)||vistos.has(u.href)) continue; vistos.add(u.href); out.push({href:u.href,nome:u.hostname.replace(/^www\./,"")})}
+ return out;
+}
+function acRender(){
+ const el=$("acCorpo"); if(!el) return;
+ if(!apiKey()){$("acAviso").innerHTML=`<div class="api-aviso">🔌 Configure a chave da API. <button class="btn" onclick="abrirApi()">Configurar</button></div>`; el.innerHTML=""; return}
+ $("acAviso").innerHTML=AC.erro?`<div class="api-aviso erro">✖ Não foi possível ler os pedidos: ${esc(AC.erro)}. <button class="btn sec" onclick="acLer(true)">Tentar de novo</button></div>`
+  :AC.lendo?`<div class="api-aviso">⏳ Buscando pedidos, pagamentos e links…</div>`
+  :AC.lido?`<div class="api-aviso ok">${AC.lista.length} pedido(s) · lido às ${new Date(AC.lido).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})} <button class="btn sec" onclick="acLer(true)">↻ Atualizar</button></div>`:"";
+ let venda=0,comprado=0,falta=0,semCusto=0; const porPg={};
+ AC.lista.forEach(c=>{const d=(pedDet(c.pedidoId)||{}).d, k=c.custo; venda+=+c.valor||0;
+  if(k){comprado+=k.real; falta+=k.previsto} else semCusto++;
+  if(!d) return;
+  const pg=String(campoPed(d,"forma_pagamento_label","formaPagamento")||"Não informado"); (porPg[pg]=porPg[pg]||{n:0,v:0}); porPg[pg].n++; porPg[pg].v+=+c.valor||0});
+ const kpi=(r,v,cor)=>`<div style="--c:${cor}"><span>${r}</span><b>${v}</b></div>`;
+ $("acKpis").innerHTML=kpi("Pedidos aguardando compra",AC.lista.length,"#e53935")+kpi("Valor de venda",brl(cent(venda)),"#1f7fc4")+kpi("Falta comprar (previsto)",brl(cent(falta)),"#ef6c00")+kpi("Já comprado nesses pedidos",brl(cent(comprado)),"#16a36a");
+ $("acPg").innerHTML=(Object.entries(porPg).map(([k,x])=>`<span class="chip neutro"><b>${esc(k)}:</b> ${x.n} - Total: ${brl(cent(x.v))}</span>`).join(""))+(semCusto&&!AC.lendo?`<span class="chip neutro">⚠ ${semCusto} pedido(s) sem custo: os totais de custo não os incluem</span>`:"");
+ el.innerHTML=AC.lista.map(c=>{const id=+c.pedidoId, x=pedDet(id), d=x&&x.d, r=c.itensResumo||{}, links=d?linksCompra(d):[];
+  const forn=d?[...new Set((d.itens||[]).flatMap(i=>(i.fornecedores||[]).filter(f=>f&&(f.formaPagamento||f.fornecedor)).map(f=>[f.formaPagamento,f.fornecedor].filter(Boolean).join(" · "))))]:[];
+  return `<tr><td><button type="button" class="btn sec" onclick="abrirPedApi(${id})">Nº ${id}</button></td><td>${esc(c.data||"—")}</td><td>${esc(c.cliente||"—")}<div class="sb">${esc(c.vendedor||"")}</div></td>
+   <td class="r"><b>${brl(c.valor)}</b></td><td class="r">${celCusto(c)}</td><td>${d?esc(pagCliente(d)||"—"):"…"}</td><td>${d?forn.map(esc).join("<br>")||"—":"…"}</td>
+   <td>${d?links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.nome)} ↗</a>`).join("<br>")||"—":"…"}</td><td class="r">${+r.comprados||0}/${+r.total||0}</td></tr>`}).join("")
+  ||(AC.lido&&!AC.lendo?`<tr><td colspan="9">Nenhum pedido aguardando compra. 🎉</td></tr>`:"");
+}
+
+// ---- nota fiscal no pedido: grava o número e avança o checklist
+let nfEd=null;
+async function abrirNotaPed(id){
+ id=String(id); if(!apiKey()) return abrirApi();
+ const vez=nfEd={id,c:null,anexos:[],pronto:false};
+ $("nfPedT").textContent=`Nota fiscal - Pedido Nº ${id}`; $("nfPedNum").value=""; $("nfPedArq").value=""; $("nfPedAnexos").innerHTML="";
+ $("nfPedNum").disabled=$("nfPedArq").disabled=$("nfPedOk").disabled=true; $("nfPedMsg").textContent="Buscando…"; $("dlgNotaPed").showModal();
+ try{ const [c,a]=await Promise.all([venCustosApi(id),apiGet(`/pedidos/${id}/nota`).catch(e=>{if(/respondeu 404/.test(e.message)) return null; throw e})]); vez.c=c; vez.semUpload=!a; vez.anexos=(a&&a.arquivos)||[] }
+ catch(e){ if(nfEd===vez) $("nfPedMsg").textContent="✖ "+e.message; return }
+ if(nfEd!==vez) return;
+ vez.pronto=true; $("nfPedNum").value=(vez.c&&vez.c.nf)||""; $("nfPedNum").disabled=$("nfPedOk").disabled=false; $("nfPedArq").disabled=vez.semUpload; $("nfPedMsg").textContent=vez.semUpload?"⚠ O envio do arquivo ainda não está disponível no servidor. Por enquanto, só o número é salvo.":""; notaAnexos(); $("nfPedNum").focus();
+}
+function notaAnexos(){
+ $("nfPedAnexos").innerHTML=nfEd.anexos.map(a=>`<div style="display:flex;gap:8px;align-items:center;margin-top:4px"><span style="flex:1">📎 ${esc(a.nome)}</span><button type="button" class="btn sec" onclick="baixarNota('${esc(a.tipo)}',this)">Baixar</button></div>`).join("");
+}
+// o XML da NF-e já traz o número: preenche o campo
+async function notaEscolhida(){
+ const x=[...$("nfPedArq").files].find(f=>/\.xml$/i.test(f.name)); if(!x||$("nfPedNum").value.trim()) return;
+ const m=/<(?:\w+:)?nNF>(\d+)</.exec(await x.text()); if(m) $("nfPedNum").value=m[1];
+}
+async function baixarNota(tipo,bt){
+ const {id,anexos}=nfEd, a=anexos.find(x=>x.tipo===tipo); bt.disabled=true;
+ try{ const r=await fetch(`${apiBase()}/pedidos/${id}/nota/${tipo}`,{headers:{"X-API-Key":apiKey()}}); if(!r.ok) throw new Error("a API respondeu "+r.status);
+  const u=URL.createObjectURL(await r.blob()), l=document.createElement("a"); l.href=u; l.download=a.nome; l.click(); setTimeout(()=>URL.revokeObjectURL(u),5000) }
+ catch(e){ $("nfPedMsg").textContent="✖ Não foi possível baixar: "+e.message }
+ bt.disabled=false;
+}
+async function enviarNota(id,arquivo){
+ const r=await fetch(`${apiBase()}/pedidos/${id}/nota?nome=${encodeURIComponent(arquivo.name)}`,{method:"PUT",headers:{"X-API-Key":apiKey(),"Content-Type":"application/octet-stream"},body:arquivo}).catch(()=>{throw new Error("sem resposta da API")});
+ const j=await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||"a API respondeu "+r.status); return j;
+}
+async function salvarNotaPed(){
+ const ed=nfEd; if(!ed||!ed.pronto||$("nfPedOk").disabled) return;
+ const nf=$("nfPedNum").value.trim(), arqs=[...$("nfPedArq").files];
+ if(!nf) return $("nfPedMsg").textContent="Informe o número da nota fiscal.";
+ if(!ed.semUpload&&!arqs.length&&!ed.anexos.length) return $("nfPedMsg").textContent="Anexe o PDF ou o XML da nota fiscal.";
+ if(arqs.some(f=>f.size>5*1024*1024)) return $("nfPedMsg").textContent="Cada arquivo pode ter até 5 MB.";
+ const {id,c}=ed; $("nfPedOk").disabled=true; $("nfPedMsg").textContent="Salvando…";
+ try{ for(const f of arqs){const a=await enviarNota(id,f); ed.anexos=ed.anexos.filter(x=>x.tipo!==a.tipo).concat(a)} $("nfPedArq").value=""; if(nfEd===ed) notaAnexos() }
+ catch(e){ $("nfPedOk").disabled=false; return $("nfPedMsg").textContent="✖ O arquivo não foi enviado: "+e.message }
+ const corpo={nf};
+ if(!c){const l=linhaPedDe(id), k=ckVer(id), cli=l.cli||(k&&k.cliente), dt=l.data||dataISO(k&&k.data); if(cli) corpo.cliente=cli; if(dataOk(dt)) corpo.dataPedido=dt}
+ let novo;
+ try{ const r=await apiGravar("PUT",`/pedidos/${id}/custos`,corpo); novo=r&&r.custos }
+ catch(e){ $("nfPedOk").disabled=false; return $("nfPedMsg").textContent="✖ A nota não foi confirmada: "+e.message }
+ // guarda nas listas já carregadas
+ const a=API_PED.dados.find(x=>x.num===id); if(a) a.nf=nf;
+ const g=VEN.pedidos.find(x=>String(x.numero??x.id)===id); if(g&&novo) g.custos=novo;
+ let aviso="";
+ try{
+  let k=ckObj(await apiGet(CK_ROTA+"/"+id)); if(!k) throw new Error("formato inesperado");
+  const cp=ckCp(k,3);
+  if(cp.feito) aviso="O checklist já estava com a NF emitida.";
+  else if(!cp.liberado) aviso="A etapa “NF emitida” do checklist só pode ser marcada quando todos os itens estiverem como “Chegou”.";
+  else { k=ckObj(await apiPatch(CK_ROTA+"/"+id,{versao:k.versao,nfEmitida:true}))||k; aviso="Checklist avançado para “NF emitida”." }
+  ckGuardar(k);
+ }catch(e){ aviso="O checklist não foi atualizado: "+e.message }
+ renderListaPed(); renderCk();
+ if(nfEd===ed) $("nfPedOk").disabled=false;
+ if(nfEd===ed) $("nfPedMsg").textContent=`✔ Nota ${nf} gravada. Pedido faturado, a receber. ${aviso}`;
+}
+
+// ---- orçamentos: detalhe completo, histórico, visualizar e duplicar
+const ORC_DET=new Map();
+const orcLinha=id=>VIVO.orc.dados.find(x=>+x.id===+id);
+const linkOrcPortal=id=>`${PORTAL_FRANQ}/franqueado/?page=${id?`orcamentos_edicao&id_orcamento=${+id}`:"orcamentos"}`;
+async function lerOrc(id){
+ const r=await lerAoVivo("/orcamentos/"+id), o=r&&r.orcamento; if(!o||!Array.isArray(o.itens)) throw new Error("a API respondeu em um formato inesperado");
+ ORC_DET.set(+id,o); return o;
+}
+const totOrcIt=i=>numOu(i.total)??totItem({qtd:i.quantidade,valor:i.valorUnitario,margem:i.lucroPercentual,extra:i.valorExtra});
+function orcPagina(titulo,corpo,botoes){
+ pedApiAberto={orc:titulo}; $("paT").textContent=titulo; $("paAviso").innerHTML=""; $("paCorpo").innerHTML=corpo;
+ $("paBotoes").innerHTML=botoes+`<button type="button" class="btn sec" onclick="$('dlgPedApi').close()">Fechar</button>`;
+ if(!$("dlgPedApi").open) $("dlgPedApi").showModal(); return pedApiAberto;
+}
+const btOrc=(id,qual)=>[["hist","eye","Histórico","orcHistorico"],["ver","file","Visualizar","orcVisualizar"],["dup","copy","Duplicar orçamento","orcDuplicar"],["edit","edit","Editar","abrirOrcApi"]]
+ .filter(b=>b[0]!==qual).map(([k,i,r,f])=>`<button type="button" class="btn ${k==="edit"?"":"sec"}" onclick="${f}(${+id})">${ico(i)}${r}</button>`).join("");
+async function abrirOrcApi(id){
+ const l=orcLinha(id)||{}, vez=orcPagina(`Orçamento - Nº ${l.num||id}`,`<div class="api-aviso">⏳ Buscando o orçamento…</div>`,"");
+ let o; try{o=await lerOrc(id)}catch(e){ if(pedApiAberto===vez) $("paCorpo").innerHTML=`<div class="api-aviso erro">✖ Não foi possível buscar o orçamento: ${esc(e.message)}. <button type="button" class="btn sec" onclick="abrirOrcApi(${+id})">Tentar de novo</button></div>`; return }
+ if(pedApiAberto!==vez||!$("dlgPedApi").open) return;
+ const campo=(r,v,larg=1)=>{const t=String(textoPed(v??"")).trim(); return `<label${larg>1?` style="grid-column:${larg>3?"1/-1":"span "+larg}"`:""}>${esc(r)}${larg>3?`<textarea readonly rows="4">${esc(t)}</textarea>`:`<input readonly value="${esc(t)}">`}</label>`};
+ const soma=o.itens.reduce((s,i)=>s+totOrcIt(i),0), desc=numBR(o.desconto_valor??0), total=o.total!=null?numBR(o.total):soma;
+ $("paCorpo").innerHTML=`<div class="f-grid">${campo("Data",o.data)}${campo("Status",o.status)}${campo("Nome do orçamento",o.nome,2)}${campo("CNPJ (franqueado)",o.id_cnpj_label)}${campo("Vendedor",o.id_vendedor_label||l.vend)}${campo("CNPJ/CPF (cliente)",o.cnpj_cpf)}${campo("Inscrição estadual",o.ie)}
+  ${campo("Cliente",o.cliente,2)}${campo("Comprador",o.comprador,2)}${campo("Telefone",o.telefone)}${campo("E-mail",o.email)}${campo("Prazo de entrega",o.prazo_entrega)}${campo("Validade",o.validade)}${campo("Forma de pagamento",o.forma_pagamento_label)}${campo("Pagamento",o.pagamento)}${campo("Frete",o.frete_label||o.frete,2)}
+  ${campo("Observação impressa",o.observacao,4)}${campo("Observação interna",o.observacao_interna,4)}</div>
+  <div class="f-sec">Produtos (${o.itens.length})</div>
+  <div class="it-rol"><table class="it-orc"><thead><tr><th>Produto</th><th class="r">Quantidade</th><th class="r">Valor unitário</th><th class="r">Margem de lucro (%)</th><th class="r">Valor extra</th><th class="r">Total</th></tr></thead>
+  <tbody>${o.itens.map(i=>`<tr><td><b>${esc(i.produto||"—")}</b>${i.observacao?`<div class="sb">${esc(textoPed(i.observacao))}</div>`:""}</td><td class="r">${esc(i.quantidade??"—")}</td><td class="r">${brl(numOu(i.valorUnitario))}</td><td class="r">${i.lucroPercentual==null?"—":fmtN(+i.lucroPercentual)}</td><td class="r">${brl(numOu(i.valorExtra))}</td><td class="r"><b>${brl(totOrcIt(i))}</b></td></tr>`).join("")||`<tr><td colspan="6">Este orçamento não tem produtos.</td></tr>`}</tbody></table></div>
+  <div class="tot-orc"><div></div><div class="linhas"><div><span>Subtotal:</span><b>${brl(cent(soma))}</b></div>${desc?`<div><span>Desconto:</span><b>${brl(desc)}</b></div>`:""}<div class="final-t"><span>Total do orçamento:</span><b>${brl(total)}</b></div></div></div>`;
+ $("paBotoes").innerHTML=btOrc(id,"edit")+`<a class="btn" href="${linkOrcPortal(id)}" target="_blank" rel="noopener">${ico("edit")}Editar no portal da Conect</a><button type="button" class="btn sec" onclick="$('dlgPedApi').close()">Fechar</button>`;
+}
+async function orcHistorico(id){
+ const l=orcLinha(id)||{}, vez=orcPagina(`Histórico do orçamento Nº ${l.num||id}`,`<div class="api-aviso">⏳ Buscando o histórico…</div>`,btOrc(id,"hist"));
+ try{const r=await lerAoVivo(`/orcamentos/${id}/historico`), H=r&&r.historico; if(!Array.isArray(H)) throw new Error("a API respondeu em um formato inesperado");
+  if(pedApiAberto!==vez) return;
+  $("paCorpo").innerHTML=`<div class="it-rol"><table class="it-orc"><thead><tr><th style="width:180px">Data</th><th>Ação</th></tr></thead><tbody>${H.map(h=>`<tr><td>${esc(h.data||"—")}</td><td>${esc(textoPed(h.nome||"—"))}</td></tr>`).join("")||`<tr><td colspan="2">Sem registros.</td></tr>`}</tbody></table></div>`}
+ catch(e){ if(pedApiAberto===vez) $("paCorpo").innerHTML=`<div class="api-aviso erro">✖ Não foi possível buscar o histórico: ${esc(e.message)}.</div>` }
+}
+// documento para o cliente: sem margem, valor extra nem observação interna
+async function orcVisualizar(id){
+ const w=window.open("","_blank"); if(!w) return alert("O navegador bloqueou a janela. Libere pop-ups para este portal.");
+ w.document.write("<p style='font-family:sans-serif'>Carregando…</p>");
+ let o; try{o=await lerOrc(id)}catch(e){w.document.body.textContent="Não foi possível buscar o orçamento: "+e.message; return}
+ const l=orcLinha(id)||{}, num=l.num||o.id_orcamento||id, soma=o.itens.reduce((s,i)=>s+totOrcIt(i),0), desc=numBR(o.desconto_valor??0), total=o.total!=null?numBR(o.total):soma;
+ const linha=(r,v)=>{const t=String(textoPed(v??"")).trim(); return t?`<div><b>${r}:</b> ${esc(t)}</div>`:""};
+ w.document.open(); w.document.write(`<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Orçamento ${esc(num)}</title><style>
+  @page{size:A4;margin:12mm} body{font-family:Inter,Arial,sans-serif;color:#061831;font-size:12px;max-width:190mm;margin:0 auto;padding:12px}
+  header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #0057F2;padding-bottom:8px} header img{height:40px} h1{font-size:18px;margin:0;text-align:right}
+  .bl{display:grid;grid-template-columns:1fr 1fr;gap:3px 20px;margin:12px 0} table{width:100%;border-collapse:collapse} th,td{border-bottom:1px solid #dde5f0;padding:6px;text-align:left} th{background:#eef2f7;font-size:10px;text-transform:uppercase}
+  .r{text-align:right;white-space:nowrap} .tot{text-align:right;margin-top:10px;font-size:14px} .obs{white-space:pre-wrap;margin-top:14px} button{position:fixed;top:8px;right:8px;padding:8px 16px;border:0;border-radius:5px;background:#0057F2;color:#fff;cursor:pointer} @media print{button{display:none}}
+ </style></head><body><button onclick="print()">🖨 Imprimir / salvar PDF</button>
+  <header><img src="${LOGO_PDF}" alt=""><div><h1>Orçamento Nº ${esc(num)}</h1><div>${esc(o.data||"")}${o.id_cnpj_label?` · CNPJ ${esc(o.id_cnpj_label)}`:""}</div></div></header>
+  <div class="bl">${linha("Cliente",o.cliente)}${linha("CNPJ/CPF",o.cnpj_cpf)}${linha("Comprador",o.comprador)}${linha("Telefone",o.telefone)}${linha("E-mail",o.email)}${linha("Vendedor",o.id_vendedor_label||l.vend)}${linha("Prazo de entrega",o.prazo_entrega)}${linha("Validade",o.validade)}${linha("Forma de pagamento",o.forma_pagamento_label)}${linha("Pagamento",o.pagamento)}${linha("Frete",o.frete_label||o.frete)}</div>
+  <table><thead><tr><th>Produto</th><th class="r">Qtd.</th><th class="r">Valor unitário</th><th class="r">Total</th></tr></thead><tbody>${o.itens.map(i=>{const q=numOu(i.quantidade), t=totOrcIt(i); return `<tr><td>${esc(i.produto||"—")}</td><td class="r">${esc(i.quantidade??"")}</td><td class="r">${brl(numOu(i.totalUnidade)??(q?cent(t/q):null))}</td><td class="r">${brl(t)}</td></tr>`}).join("")}</tbody></table>
+  <div class="tot">${desc?`<div>Desconto: ${brl(desc)}</div>`:""}<b>Total: ${brl(total)}</b></div>
+  <div class="obs">${esc(String(textoPed(o.observacao??"")).trim())}</div></body></html>`); w.document.close();
+}
+// a API não grava orçamentos: a duplicação é feita no portal da Conect
+function orcDuplicar(id){
+ const l=orcLinha(id)||{};
+ orcPagina(`Duplicar orçamento Nº ${l.num||id}`,`<div class="api-aviso">A API ainda não cria orçamentos. Abra o portal da Conect, procure o orçamento <b>Nº ${esc(l.num||id)}</b> na lista e use “Duplicar orçamento”.</div>`,
+  btOrc(id,"dup")+`<a class="btn" href="${linkOrcPortal()}" target="_blank" rel="noopener">${ico("copy")}Abrir orçamentos no portal</a>`);
+}
+</script>
+<script>
+// ===== Dashboard, Compras, Fluxo previsto e Balanço =====
+const DASH_SECOES=[["painel","Operação"],["dashboard","Visão geral"],["dashFunil","Funil de vendas"],["dashTempos","Tempos"],["dashForn","Fornecedores"],["dashFin","Financeiro"],["dashMkt","Marketing"]];
+const COMPRAS_SECOES=[["comprar","A comprar"],["aguardando","Pedidos aguardando"],["pagamentos","Comprado por pagamento"]];
+const USA_IND=["dashFunil","dashTempos","dashForn","dashFluxo","pagamentos","balanco"], COM_PERIODO=["dashFunil","dashTempos","dashForn","pagamentos"];
+const IND={d:null,chave:"",lido:0,lendo:false,erro:"",vez:0};
+const telaAtual=()=>(document.querySelector("main .tab.on")||{}).id;
+async function indLer(forcar){
+ const usa=COM_PERIODO.includes(telaAtual()), de=usa?$("indIni").value:"", ate=usa?$("indFim").value:"", chave=de+"|"+ate;
+ if(!apiKey()){IND.erro="configure a chave da API"; return indRender()}
+ if(!forcar&&IND.d&&IND.chave===chave&&Date.now()-IND.lido<5*60e3) return indRender();
+ const vez=++IND.vez; IND.lendo=true; IND.erro=""; if(IND.chave!==chave) IND.d=null; indRender();
+ try{ const r=await apiGet("/indicadores",{...(dataOk(de)?{data_inicial:de}:{}),...(dataOk(ate)?{data_final:ate}:{})});
+  if(!r||!r.funil||!r.tempos) throw new Error("a API respondeu em um formato inesperado");
+  if(vez!==IND.vez) return; IND.d=r; IND.chave=chave; IND.lido=Date.now() }
+ catch(e){ if(vez!==IND.vez) return; IND.d=null; IND.erro=/respondeu 404/.test(e.message)?"a API publicada ainda não tem esses indicadores (falta publicar o backend)":e.message }
+ IND.lendo=false; indRender();
+}
+const nDias=v=>v==null?"—":(+v).toLocaleString("pt-BR",{maximumFractionDigits:1})+(+v===1?" dia":" dias");
+const mesRot=m=>`${m.slice(5)}/${m.slice(0,4)}`;
+const SEM_ACESSO="Seu perfil não tem acesso ao extrato bancário (transacoes:ler).";
+const FALTA_BACK="A API publicada ainda não calcula isto. Publique o backend.";
+const linhaUnica=(n,t)=>`<tr><td colspan="${n}">${t}</td></tr>`;
+function indRender(){
+ const t=telaAtual();
+ $("indAviso").innerHTML=IND.lendo?`<div class="api-aviso">⏳ Calculando…</div>`:IND.erro?`<div class="api-aviso erro">✖ Não foi possível calcular: ${esc(IND.erro)}. <button class="btn sec" onclick="indLer(true)">Tentar de novo</button></div>`:"";
+ const d=IND.d;
+ ({dashFunil:funRender,dashTempos:temRender,dashForn:fornRender,dashFluxo:flxRender,pagamentos:pagRender,balanco:balRender}[t]||(()=>{}))(d);
+}
+
+// ---- gráfico simples (barras agrupadas ou linhas), com dica ao passar o mouse
+function grafico(el,{rotulos,series,tipo,fmt,prevDe}){
+ if(!rotulos.length){el.innerHTML=`<p class="sb">Sem dados no período.</p>`; return}
+ const W=Math.max(el.clientWidth||900,tipo==="bar"?rotulos.length*(series.length*7+10):rotulos.length*24), H=280, E=78, B=28, T=10;
+ const todos=series.flatMap(s=>s.vals), max=Math.max(1,...todos), min=Math.min(0,...todos), passo=(W-E-10)/rotulos.length;
+ const y=v=>T+(max-v)/(max-min)*(H-T-B), x=i=>E+passo*i+passo/2;
+ const grade=[0,.25,.5,.75,1].map(f=>min+(max-min)*f).filter(v=>min>=0||Math.abs(y(v)-y(0))>14).concat(min<0?[0]:[]).map(v=>`<line x1="${E}" x2="${W}" y1="${y(v)}" y2="${y(v)}" class="g${v===0?" z":""}"/><text x="${E-6}" y="${y(v)+4}" text-anchor="end">${esc(fmt(v,true))}</text>`).join("");
+ const salto=Math.ceil(rotulos.length/Math.max(1,(W-E)/62));
+ const eixo=rotulos.map((r,i)=>i%salto?"":`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${esc(r)}</text>`).join("");
+ let marcas="";
+ if(tipo==="bar"){const lg=Math.max(3,Math.min(18,(passo-6)/series.length-2));
+  marcas=series.map((s,k)=>s.vals.map((v,i)=>v?`<rect x="${x(i)-(series.length*(lg+2))/2+k*(lg+2)}" y="${Math.min(y(v),y(0))}" width="${lg}" height="${Math.max(1,Math.abs(y(v)-y(0)))}" rx="2" fill="${s.cor}"/>`:"").join("")).join("")}
+ else marcas=series.map(s=>{const trecho=(a,b,prev)=>`<polyline fill="none" stroke="${s.cor}" stroke-width="2" ${s.traco||prev?`stroke-dasharray="${prev?"3 4":s.traco}"`:""} points="${s.vals.slice(a,b).map((v,i)=>`${x(a+i)},${y(v)}`).join(" ")}"/>`, n=s.vals.length, p=prevDe??n;
+  return trecho(0,p,false)+(p<n?trecho(Math.max(0,p-1),n,true):"")+(rotulos.length<=40?s.vals.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="4" fill="${s.cor}" stroke="#fff" stroke-width="2"/>`).join(""):"")}).join("");
+ el.innerHTML=`<div class="gr-leg">${series.map(s=>`<span><i style="background:${s.cor}"></i>${esc(s.nome)}</span>`).join("")}</div><div class="gr-rol tab-puxa"><svg width="${W}" height="${H}" role="img">${grade}${eixo}${marcas}<line class="cur" y1="${T}" y2="${H-B}" hidden/>${rotulos.map((r,i)=>`<rect class="alvo" data-i="${i}" x="${E+passo*i}" y="0" width="${passo}" height="${H-B}" fill="transparent"/>`).join("")}</svg></div><div class="gr-dica" hidden></div>`;
+ const dica=el.querySelector(".gr-dica"), cur=el.querySelector(".cur"), svg=el.querySelector("svg");
+ svg.onmousemove=ev=>{const a=ev.target.closest(".alvo"); if(!a) return; const i=+a.dataset.i;
+  cur.setAttribute("x1",x(i)); cur.setAttribute("x2",x(i)); cur.removeAttribute("hidden");
+  dica.hidden=false; dica.innerHTML=`<b>${esc(rotulos[i])}</b>`+series.map(s=>`<div><i style="background:${s.cor}"></i>${esc(s.nome)}: <b>${esc(fmt(s.vals[i]))}</b></div>`).join("");
+  const c=el.getBoundingClientRect(); dica.style.left=Math.min(ev.clientX-c.left+14,c.width-190)+"px"; dica.style.top=(ev.clientY-c.top+10)+"px"};
+ svg.onmouseleave=()=>{dica.hidden=true; cur.setAttribute("hidden","")};
+}
+const dinCurto=(v,eixo)=>eixo?"R$ "+(+v).toLocaleString("pt-BR",{notation:"compact",maximumFractionDigits:1}):brl(+v);
+
+// ---- funil: totais e evolução por dia
+const FUN_S=[["orcamentos","Orçamentos","#2a78d6"],["pedidos","Pedidos","#1baf7a"],["faturados","Faturados","#eda100"],["recebidos","Recebidos","#4a3aa7"]];
+function funRender(d){
+ if(!d){$("funCorpo").innerHTML=""; $("funGraf").innerHTML=""; $("funTab").innerHTML=""; return}
+ const E=d.funil.etapas, maior=Math.max(1,...E.map(e=>e.valor));
+ $("funCorpo").innerHTML=E.map(e=>`<div class="fun-l"><span><b>${esc(e.nome)}</b><small>${(+e.total).toLocaleString("pt-BR")} ${e.id==="recebidos"?"título(s)":"documento(s)"}</small></span>
+  <span class="fun-b"><i style="width:${Math.max(1,e.valor/maior*100)}%"></i></span><span class="r"><b>${brl(e.valor)}</b><small>${e.conversaoValor==null?"":`${fmtN(e.conversaoValor)}% do valor anterior`}${e.conversao==null?"":` · ${fmtN(e.conversao)}% em quantidade`}</small></span></div>`).join("");
+ const P=d.funil.porDia; if(!P){$("funGraf").innerHTML=`<p class="sb">${FALTA_BACK}</p>`; $("funTab").innerHTML=""; return}
+ const med=+$("funMed").value, ativos=FUN_S.filter(s=>$("fun_"+s[0]).checked);
+ // sem datas escolhidas, o gráfico mostra os últimos dias até hoje
+ const fim=dataOk($("indFim").value)?$("indFim").value:hoje(), ini=dataOk($("indIni").value)?$("indIni").value:ihAdd(fim,-(+$("funJan").value-1));
+ const porDia=new Map(P.map(p=>[p.dia,p])), dias=[]; for(let x=ini;x<=fim&&dias.length<400;x=ihAdd(x,1)) dias.push(x);
+ const val=(dia,k)=>(porDia.get(dia)||{})[k]?.[med]||0, fmt=med?dinCurto:v=>(+v).toLocaleString("pt-BR",{maximumFractionDigits:0});
+ grafico($("funGraf"),{rotulos:dias.map(x=>x.slice(8)+"/"+x.slice(5,7)),tipo:$("funTipo").value,fmt,series:ativos.map(([k,n,cor])=>({nome:n,cor,vals:dias.map(x=>val(x,k))}))});
+ $("funTab").innerHTML=`<tr><th>Dia</th>${ativos.map(s=>`<th class="r">${s[1]}</th>`).join("")}</tr>`+dias.slice().reverse().filter(x=>porDia.has(x)).map(x=>`<tr><td>${fmtD(x)}</td>${ativos.map(([k])=>`<td class="r">${esc(fmt(val(x,k)))}</td>`).join("")}</tr>`).join("");
+}
+
+// ---- tempos: uma barra por pedido, cada cor um passo
+const PASSO_S=[["pedido","orçamento → pedido","#2a78d6"],["compra","até a compra","#1baf7a"],["chegada","até a chegada","#eda100"],["faturado","até faturar","#008300"],["enviado","até enviar","#4a3aa7"],["entregue","até entregar","#e34948"]];
+function passosDe(p){
+ let ant=p.datas.orcamento||p.datas.pedido; const out={};
+ for(const [k] of PASSO_S){const v=p.datas[k]; if(!v||v<ant) continue; if(k!=="pedido"||p.datas.orcamento) out[k]=ihDias(ant,v); ant=v}
+ return out;
+}
+let temPag=1;
+function temBarra(seg,escala){return `<span class="tmp-b">${PASSO_S.filter(([k])=>seg[k]>0).map(([k,n,cor])=>`<i style="width:${seg[k]/escala*100}%;background:${cor}" title="${esc(n)}: ${nDias(seg[k])}"></i>`).join("")}</span>`}
+function temRender(d){
+ if(!d){["temLeg","temMedia","temGeral","temPed","temPagNav"].forEach(i=>$(i).innerHTML=""); return}
+ const L=d.tempos.pedidos.map(p=>({p,seg:passosDe(p)})), media={}, qtd={};
+ PASSO_S.forEach(([k])=>{const v=L.map(x=>x.seg[k]).filter(x=>x!=null); if(v.length){media[k]=v.reduce((a,b)=>a+b,0)/v.length; qtd[k]=v.length}});
+ const soma=s=>Object.values(s).reduce((a,b)=>a+b,0), tm=soma(media);
+ $("temLeg").innerHTML=PASSO_S.map(([k,n,cor])=>`<span><i style="background:${cor}"></i>${n}</span>`).join("");
+ $("temMedia").innerHTML=`<div class="tmp-l tmp-g"><span><b>Média geral</b></span>${temBarra(media,tm||1)}<span class="r"><b>${nDias(tm)}</b></span></div><div class="tmp-det">${PASSO_S.filter(([k])=>k in media).map(([k,n])=>`<span>${n}: <b>${nDias(media[k])}</b> (${qtd[k]} ped.)</span>`).join("")}</div>`;
+ $("temGeral").innerHTML=d.tempos.geral.map(g=>`<tr><td>${esc(g.nome)}</td><td class="r"><b>${nDias(g.media)}</b></td><td class="r">${nDias(g.mediana)}</td><td class="r">${+g.pedidos}</td></tr>`).join("");
+ const busca=$("temBusca").value.trim().toLowerCase(), F=L.filter(({p})=>!busca||String(p.pedido).includes(busca)||(p.cliente||"").toLowerCase().includes(busca));
+ // escala comum: o percentil 95, para um pedido muito antigo não achatar os outros
+ const tot=F.map(x=>soma(x.seg)).sort((a,b)=>a-b), escala=Math.max(1,tot[Math.floor(tot.length*.95)]||1), ult=Math.max(1,Math.ceil(F.length/50)); temPag=Math.min(temPag,ult);
+ $("temPed").innerHTML=F.slice((temPag-1)*50,temPag*50).map(({p,seg})=>{const t=soma(seg); return `<div class="tmp-l"><span><button type="button" class="btn sec" onclick="abrirPedApi(${+p.pedido})">Nº ${+p.pedido}</button> <small>${esc(p.cliente||"—")}</small></span>${temBarra(seg,Math.max(escala,t))}<span class="r">${nDias(t)}<small>${p.datas.faturado?"faturado "+fmtD(p.datas.faturado):"não faturado"}</small></span></div>`}).join("")||`<p class="sb" style="padding:12px">Nenhum pedido.</p>`;
+ $("temPagNav").innerHTML=`<span>${F.length} pedido(s) · página ${temPag} de ${ult}</span> <button class="btn sec" ${temPag<=1?"disabled":""} onclick="temPag--;indRender()">‹ Anterior</button> <button class="btn sec" ${temPag>=ult?"disabled":""} onclick="temPag++;indRender()">Próxima ›</button>`;
+}
+
+// ---- fornecedores e formas de pagamento das compras
+const barras=(L,rot)=>L.map(x=>`<div class="fun-l"><span><b>${esc(x.nome)}</b><small>${+x.pedidos} pedido(s) · ${+x.linhas} compra(s)</small></span><span class="fun-b"><i style="width:${Math.max(1,x.pctPedidos)}%"></i></span><span class="r"><b>${fmtN(x.pctPedidos)}% ${rot}</b><small>${brl(x.valor)}</small></span></div>`).join("");
+function fornRender(d){
+ const c=d&&d.compras; if(!c){$("fornCorpo").innerHTML=d?`<p class="sb" style="padding:12px">${FALTA_BACK}</p>`:""; $("fornNota").textContent=""; return}
+ $("fornCorpo").innerHTML=barras(c.fornecedores.slice(0,30),"dos pedidos")||`<p class="sb" style="padding:12px">Nenhuma compra com fornecedor no período.</p>`;
+ $("fornNota").textContent=`Base: ${c.pedidosComCompra} pedido(s) com compra lançada. Um pedido pode ter vários fornecedores, por isso a soma passa de 100%. O nome do fornecedor é digitado à mão no portal.`;
+}
+let pagForma="";
+function pagRender(d){
+ const c=d&&d.compras; if(!c){$("pagKpis").innerHTML=""; $("pagCorpo").innerHTML=d?linhaUnica(7,FALTA_BACK):""; $("pagContas").innerHTML=""; $("pagNota").textContent=""; return}
+ $("pagKpis").innerHTML=c.formas.map(f=>`<button type="button" class="pag-k ${pagForma===f.nome?"on":""}" data-f="${esc(f.nome)}" onclick="pagForma=pagForma===this.dataset.f?'':this.dataset.f;indRender()"><span>${esc(f.nome)}</span><b>${brl(f.valor)}</b><small>${+f.linhas} compra(s) · ${+f.pedidos} pedido(s)</small></button>`).join("");
+ const L=c.linhas.filter(l=>!pagForma||l.forma===pagForma), contas=new Map(); L.forEach(l=>{const k=(l.conta||"Não informado").toUpperCase(); contas.set(k,(contas.get(k)||0)+l.valor)});
+ $("pagContas").innerHTML=[...contas].sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="chip neutro"><b>${esc(k)}:</b> ${brl(v)}</span>`).join("");
+ $("pagCorpo").innerHTML=L.map(l=>`<tr><td>${l.data?fmtD(l.data):"—"}</td><td><button type="button" class="btn sec" onclick="abrirPedApi(${+l.pedido})">Nº ${+l.pedido}</button></td><td>${esc(l.produto||"—")}</td><td class="r">${esc(l.quantidade??"—")}</td><td>${esc(l.fornecedor)}</td><td><b>${esc(l.forma)}</b><div class="sb">${esc(l.conta||"")}</div></td><td class="r">${brl(l.valor)}</td></tr>`).join("")||linhaUnica(7,"Nenhuma compra lançada no período.");
+ $("pagNota").textContent=c.totalLinhas>c.linhas.length?`A tabela mostra as ${c.linhas.length} compras mais recentes de ${c.totalLinhas}; os totais por forma usam todas.`:"Valores com frete do fornecedor.";
+}
+
+// ---- fluxo previsto
+function flxRender(d){
+ const F=d&&d.fluxo; if(!F){$("flxGraf").innerHTML=""; $("flxCorpo").innerHTML=d?linhaUnica(4,SEM_ACESSO):""; $("flxNota").textContent=""; return}
+ const M=F.meses, itens=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="sb">${esc(k)}: ${brl(v)}</div>`).join("");
+ grafico($("flxGraf"),{rotulos:M.map(m=>mesRot(m.mes)),tipo:"line",fmt:dinCurto,prevDe:M.findIndex(m=>m.tipo==="previsto"),series:[{nome:"Ganhos",cor:"#008300",vals:M.map(m=>m.totalEntradas)},{nome:"Custos",cor:"#e34948",traco:"9 4",vals:M.map(m=>m.totalSaidas)},{nome:"Saldo",cor:"#2a78d6",vals:M.map(m=>m.saldo)}]});
+ $("flxCorpo").innerHTML=M.map(m=>`<tr class="${m.tipo}"><td><b>${mesRot(m.mes)}</b><div class="sb">${m.tipo}</div></td><td><b class="ent">${brl(m.totalEntradas)}</b>${itens(m.entradas)}</td><td><b class="sai">${brl(m.totalSaidas)}</b>${itens(m.saidas)}</td><td class="r"><b class="${m.saldo<0?"sai":"ent"}">${brl(m.saldo)}</b></td></tr>`).join("");
+ $("flxNota").innerHTML=`<b class="sai">Atrasado a receber: ${brl(F.atrasado)}</b> (não entra nos meses). Extrato importado até <b>${F.extratoAte?fmtD(F.extratoAte):"—"}</b>. Trecho pontilhado é previsão: entradas são os títulos em aberto por vencimento; “média” usa o extrato de ${F.baseDaMedia.map(mesRot).join(", ")||"—"}.`;
+}
+
+// ---- balanço mensal
+function balRender(d){
+ const B=d&&d.balanco; if(!B){$("balGraf").innerHTML=""; $("balCorpo").innerHTML=d?linhaUnica(7,d.fluxo===null?SEM_ACESSO:FALTA_BACK):""; $("balNota").textContent=""; return}
+ const M=B.meses.slice().reverse();
+ grafico($("balGraf"),{rotulos:M.map(m=>mesRot(m.mes)),tipo:"bar",fmt:dinCurto,series:[{nome:"Resultado do mês",cor:"#2a78d6",vals:M.map(m=>m.resultado)}]});
+ $("balCorpo").innerHTML=B.meses.map(m=>`<tr><td><b>${mesRot(m.mes)}</b></td><td class="r">${+m.pedidos}</td><td class="r ent">${brl(m.faturado)}</td><td class="r sai">${brl(m.variaveis)}</td><td class="r sai">${brl(m.fixos)}${!B.extratoAte||m.mes>=B.extratoAte.slice(0,7)?`<div class="sb">⚠ extrato incompleto</div>`:""}</td><td class="r"><b class="${m.resultado<0?"sai":"ent"}">${brl(m.resultado)}</b></td><td class="r">${m.semCusto?`${+m.semCusto} ped. · ${brl(m.faturadoSemCusto)}`:"—"}</td></tr>`).join("");
+ $("balNota").textContent=`Faturado e custos variáveis contam só os pedidos com nota no mês e com custo lançado; os sem custo ficam à parte. Custos fixos são as saídas do extrato em categorias marcadas como fixas. Extrato importado até ${B.extratoAte?fmtD(B.extratoAte):"—"}.`;
+}
+
+// ---- compras: produtos que ainda precisam ser comprados
+const CPR={L:[],lido:0,lendo:false,erro:""};
+async function cprLer(forcar){
+ if(!apiKey()) return cprRender();
+ if(CPR.lendo) return; CPR.lendo=true; CPR.erro=""; cprRender();
+ try{ const L=[];
+  for(let off=0;off<2000;){const r=await apiGet(CK_ROTA,{limite:200,offset:off,...(forcar&&!off?{refresh:"1"}:{})}); if(!r||!Array.isArray(r.pedidos)) throw new Error("a API respondeu em um formato inesperado"); L.push(...r.pedidos); off+=r.pedidos.length; if(!r.pedidos.length||off>=(+r.total||0)) break}
+  CPR.L=L.filter(c=>!foraPed(c.statusPortal)&&["aguardando_compra","aguardando_chegada"].includes(c.etapa)&&(c.itens||[]).some(i=>!i.comprado)); CPR.lido=Date.now(); cprRender();
+  await lerPedDet(CPR.L.map(c=>c.pedidoId),cprRender,forcar);
+ }catch(e){CPR.erro=e.message}
+ CPR.lendo=false; cprRender();
+}
+function cprRender(){
+ $("cprAviso").innerHTML=!apiKey()?`<div class="api-aviso">🔌 Configure a chave da API. <button class="btn" onclick="abrirApi()">Configurar</button></div>`:CPR.erro?`<div class="api-aviso erro">✖ Não foi possível ler os pedidos: ${esc(CPR.erro)}. <button class="btn sec" onclick="cprLer(true)">Tentar de novo</button></div>`:CPR.lendo?`<div class="api-aviso">⏳ Buscando produtos e links…</div>`:CPR.lido?`<div class="api-aviso ok">lido às ${new Date(CPR.lido).toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})} <button class="btn sec" onclick="cprLer(true)">↻ Atualizar</button></div>`:"";
+ const busca=$("cprBusca").value.trim().toLowerCase();
+ const L=CPR.L.flatMap(c=>(c.itens||[]).filter(i=>!i.comprado).map(i=>{const x=(c.compras||[]).find(y=>y.idProduto===i.idProduto)||{}; return {c,i,un:x.valorUnitario??null}})).filter(({c,i})=>!busca||(i.produto||"").toLowerCase().includes(busca)||(c.cliente||"").toLowerCase().includes(busca)||String(c.pedidoId).includes(busca)).sort((a,b)=>dataISO(a.c.data).localeCompare(dataISO(b.c.data)));
+ const total=L.reduce((s,x)=>s+(x.un||0)*(+x.i.quantidade||0),0);
+ $("cprKpis").innerHTML=[["Produtos a comprar",L.length],["Unidades",L.reduce((s,x)=>s+(+x.i.quantidade||0),0).toLocaleString("pt-BR")],["Pedidos",new Set(L.map(x=>x.c.pedidoId)).size],["Custo previsto",brl(cent(total))]].map(([r,v])=>`<div style="--c:#ef6c00"><span>${r}</span><b>${v}</b></div>`).join("");
+ $("cprCorpo").innerHTML=L.map(({c,i,un})=>{const d=(pedDet(c.pedidoId)||{}).d, links=d?linksCompra(d):null; return `<tr><td><b>${esc(i.produto||"—")}</b></td><td class="r">${esc(i.quantidade??"—")}</td><td class="r">${un==null?"—":brl(un)}</td><td class="r">${un==null?"—":brl(cent(un*(+i.quantidade||0)))}</td><td><button type="button" class="btn sec" onclick="irCk(${+c.pedidoId})">Nº ${+c.pedidoId}</button></td><td>${esc(c.cliente||"—")}<div class="sb">${esc(c.data||"")}</div></td><td>${links==null?"…":links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${esc(l.nome)} ↗</a>`).join("<br>")||"—"}</td></tr>`}).join("")||(CPR.lido&&!CPR.lendo?linhaUnica(7,"Nada a comprar. 🎉"):"");
+}
+
+// ---- colunas do Ped. Checklist
+const PLAN=new Map(); // nº → dados da planilha de custos (só vêm na lista)
+const nPl=(c,k)=>{const x=PLAN.get(String(c.pedidoId)); return x&&x[k]!=null?x[k]:null};
+const fornsCk=c=>(c.compras||[]).flatMap(i=>i.fornecedores||[]);
+const unicos=L=>[...new Set(L.filter(Boolean))].map(esc).join("<br>")||"—";
+const din0=v=>v==null?"—":brl(+v);
+const margemDe=c=>c.custo&&c.custo.total>0&&c.valor!=null?c.valor-c.custo.total:null;
+const CK_COLS=[["custo","Custo","120px",c=>celCusto(c)],
+ ["margem","Margem","90px",c=>{const l=margemDe(c); return l==null?"—":`<b class="${l<0?"sai":"ent"}">${fmtN(l/c.custo.total*100)}%</b>`}],
+ ["lucro","Lucro","110px",c=>{const l=margemDe(c); return l==null?"—":`<span class="${l<0?"sai":""}">${brl(cent(l))}</span>`}],
+ ["freteCompra","Frete compra","110px",c=>din0(c.compras?cent(fornsCk(c).reduce((s,f)=>s+(+f.freteFornecedor||0),0)):null)],
+ ["freteEnvio","Frete envio","110px",c=>din0(nPl(c,"freteEnvio"))],
+ ["brinde","Brinde","90px",c=>din0(nPl(c,"brinde"))],
+ ["comissao","Comissão","100px",c=>din0(nPl(c,"comissao"))],
+ ["pagamento","Pagamento da compra","170px",c=>unicos(fornsCk(c).map(f=>f.formaPagamento))],
+ ["fornecedor","Fornecedor","170px",c=>unicos(fornsCk(c).map(f=>f.fornecedor))],
+ ["nf","NF","80px",c=>esc(nPl(c,"nf")??"—")],
+ ["orcamento","Orçamento","90px",c=>c.orcamento?`Nº ${esc(c.orcamento)}`:"—"],
+ ["statusPortal","Status no portal","120px",c=>esc(c.statusPortal||"—")]];
+let ckColsSel=(()=>{try{const v=JSON.parse(localStorage.getItem("conectmax_ck_colunas")||"null"); if(Array.isArray(v)) return new Set(v)}catch(e){} return new Set(["custo","margem"])})();
+const ckColsAtivas=()=>CK_COLS.filter(c=>ckColsSel.has(c[0]));
+function ckColsMarcar(k,on){on?ckColsSel.add(k):ckColsSel.delete(k); lsSet("conectmax_ck_colunas",JSON.stringify([...ckColsSel])); renderCk()}
+function ckColsMontar(){
+ const A=ckColsAtivas(), larg=["24px","82px","82px","82px","minmax(160px,1.6fr)","110px",...A.map(c=>c[2]),"215px","130px","80px","90px"], el=$("orders").closest(".grid-ped");
+ el.style.setProperty("--ck-cols",larg.join(" "));
+ el.style.setProperty("--ck-min",(1180+A.reduce((s,c)=>s+parseInt(c[2])+10,0))+"px");
+ el.querySelector(".lh").innerHTML=["","Pedido","Data","Vendedor","Cliente","Venda",...A.map(c=>c[1]),"Etapa","Progresso","Comprados","Parado há"].map(t=>`<span>${t}</span>`).join("");
+}
+
+async function mktLer(){
+ if(!apiKey()) return; $("mktCorpo").innerHTML=`<div class="api-aviso">⏳ Buscando…</div>`;
+ try{const r=await apiGet("/leads/resumo"), quadro=(t,L)=>`<div class="grid-ped mkt-q"><h3>${t}</h3>${(L||[]).map(x=>`<div><span>${esc(x.nome)}</span><b>${(+(x.n??x.total??0)).toLocaleString("pt-BR")}</b></div>`).join("")}</div>`;
+  $("mktCorpo").innerHTML=quadro("Leads",[{nome:"Total",n:r.total},{nome:"Com LinkedIn",n:r.comLinkedin},{nome:"Podem receber mensagem",n:r.podeMensagem}])+quadro("Por status",r.porStatus)+quadro("Por origem",r.porOrigem)+quadro("Por conta do LinkedIn",r.porConta)}
+ catch(e){$("mktCorpo").innerHTML=`<div class="api-aviso erro">✖ Não foi possível ler os leads: ${esc(e.message)}.</div>`}
+}
+</script>
+<script>
+// ===== Campanhas de e-mail para a base de leads =====
+const CPN={dados:null,erro:"",atual:null,timer:0};
+const CPN_ST={rascunho:"Rascunho",enviando:"Enviando",pausada:"Pausada",enviada:"Enviada"};
+const CPN_EV={pendente:"Na fila",enviando:"Enviando",enviado:"Enviado",falhou:"Falhou",pulado:"Pulado"};
+const CPN_MODELO=`<body style="margin:0;background:#EAF2FF;font-family:Arial,sans-serif;color:#061831">
+<div style="max-width:600px;margin:0 auto;background:#fff;border-radius:8px;overflow:hidden">
+  <div style="background:#061831;color:#fff;padding:20px 28px;font-size:20px;font-weight:bold">Fornetech</div>
+  <div style="padding:28px;font-size:15px;line-height:1.6">
+    <p>Olá, {{primeiro_nome|tudo bem}}!</p>
+    <p>Desenvolvemos software e soluções com inteligência artificial para empresas como a {{empresa|sua}}.</p>
+    <p>Podemos conversar 15 minutos sobre o que vale automatizar por aí?</p>
+    <p><a href="mailto:contato@conectmax.email?subject=Quero conversar" style="display:inline-block;background:#0057F2;color:#fff;text-decoration:none;border-radius:8px;padding:12px 20px;font-weight:bold">Responder por e-mail</a></p>
+  </div>
+</div>
+</body>`;
+const cpnN=v=>(+v||0).toLocaleString("pt-BR");
+async function cpnLer(){
+ clearTimeout(CPN.timer);
+ if(!apiKey()){CPN.erro="configure a chave da API"; return cpnRender()}
+ try{ const r=await apiGet("/campanhas"); if(!r||!Array.isArray(r.campanhas)) throw new Error("a API respondeu em um formato inesperado"); CPN.dados=r; CPN.erro="" }
+ catch(e){ CPN.erro=/respondeu 404/.test(e.message)?"a API publicada ainda não tem as campanhas (falta publicar o backend)":e.message }
+ cpnRender();
+ if((CPN.dados?.campanhas||[]).some(c=>c.status==="enviando")&&$("campanhas").classList.contains("on")) CPN.timer=setTimeout(cpnLer,5000);
+}
+function cpnRender(){
+ const d=CPN.dados;
+ $("cpnAviso").innerHTML=CPN.erro?`<div class="api-aviso erro">✖ ${esc(CPN.erro)}. <button class="btn sec" onclick="cpnLer()">Tentar de novo</button></div>`:d&&!d.envioConfigurado?`<div class="api-aviso">✉ O servidor ainda não tem o e-mail de envio configurado: dá para montar campanhas, mas não disparar.</div>`:"";
+ $("cpnNova").disabled=!d;
+ $("cpnKpis").innerHTML=d?[["Leads com e-mail",cpnN(d.leadsComEmail)],["Campanhas",cpnN(d.campanhas.length)],["E-mails enviados",cpnN(d.campanhas.reduce((s,c)=>s+c.progresso.enviados,0))],["Aberturas",cpnN(d.campanhas.reduce((s,c)=>s+c.progresso.abertos,0))]].map(([r,v])=>`<div style="--c:#0057F2"><span>${r}</span><b>${v}</b></div>`).join(""):"";
+ $("cpnCorpo").innerHTML=!d?"":d.campanhas.map(c=>{const p=c.progresso, feito=p.total?(p.total-p.pendentes)/p.total*100:0;
+  return `<tr><td><b>${esc(c.nome)}</b><div class="sb">${esc(c.assunto||"sem assunto")}</div></td><td><span class="chip neutro">${CPN_ST[c.status]||esc(c.status)}</span></td>
+  <td style="min-width:200px">${p.total?`<span class="flx-b cpn-p"><i style="width:${feito}%"></i></span><div class="sb">${cpnN(p.enviados)} de ${cpnN(p.total)} enviados${p.falhas?` · ${cpnN(p.falhas)} falha(s)`:""}${p.pulados?` · ${cpnN(p.pulados)} pulado(s)`:""}</div>`:"—"}</td>
+  <td class="r">${p.enviados?`<b>${cpnN(p.abertos)}</b><div class="sb">${fmtN(p.abertos/p.enviados*100)}%</div>`:"—"}</td>
+  <td class="r cpn-ac"><button class="btn sec" onclick="cpnVer(${+c.id})">Ver e-mail</button> ${c.status==="rascunho"?`<button class="btn sec" onclick="cpnAbrir(${+c.id})">Editar</button> <button class="btn sec" onclick="cpnExcluir(${+c.id})">Excluir</button>`:`<button class="btn sec" onclick="cpnDest(${+c.id},'todos',1)">Destinatários</button>${c.status==="enviando"?` <button class="btn sec" onclick="cpnAcao(${+c.id},'pausar')">Pausar</button>`:c.status==="pausada"?` <button class="btn" onclick="cpnAcao(${+c.id},'retomar')">Retomar</button>`:""}`}</td></tr>`}).join("")||`<tr><td colspan="5">Nenhuma campanha ainda. Crie a primeira.</td></tr>`;
+}
+function cpnFiltro(){return {status:$("cpnStatus").value,origem:$("cpnOrigem").value,busca:$("cpnBusca").value.trim()}}
+function cpnForm(){return {nome:$("cpnNome").value.trim(),assunto:$("cpnAssunto").value.trim(),html:$("cpnHtml").value,filtro:cpnFiltro()}}
+const cpnMsg=(t,erro)=>{$("cpnMsg").innerHTML=t?`<div class="api-aviso ${erro?"erro":"ok"}">${t}</div>`:""};
+function cpnPrevia(){
+ const ex={nome:"Maria Exemplo",primeiro_nome:"Maria",empresa:"Empresa Exemplo"};
+ $("cpnPrev").srcdoc=$("cpnHtml").value.replace(/\{\{\s*(nome|primeiro_nome|empresa)\s*(\|[^}]*)?\}\}/gi,(_,k)=>ex[k.toLowerCase()]);
+}
+let cpnPubT=0, cpnPubV=0;
+function cpnPublico(){
+ clearTimeout(cpnPubT); $("cpnPub").textContent="contando…"; const vez=++cpnPubV;
+ cpnPubT=setTimeout(async()=>{try{const r=await apiGravar("POST","/campanhas/publico",{filtro:cpnFiltro()}); if(vez!==cpnPubV) return; CPN.publico=r.total; $("cpnPub").innerHTML=`<b>${cpnN(r.total)}</b> lead(s) vão receber${r.amostra.length?` — ex.: ${r.amostra.slice(0,3).map(a=>esc(a.email)).join(", ")}`:""}`}catch(e){if(vez===cpnPubV) $("cpnPub").textContent="não foi possível contar: "+e.message}},350);
+}
+async function cpnAbrir(id){
+ let c={id:null,nome:"",assunto:"",html:CPN_MODELO,filtro:{}};
+ if(id){try{c=(await apiGet("/campanhas/"+id)).campanha}catch(e){return alert("Não foi possível abrir: "+e.message)}}
+ CPN.atual=c.id; const d=CPN.dados;
+ $("cpnTit").textContent=c.id?"Editar campanha":"Nova campanha";
+ $("cpnNome").value=c.nome; $("cpnAssunto").value=c.assunto; $("cpnHtml").value=c.html; $("cpnBusca").value=c.filtro.busca||"";
+ $("cpnStatus").innerHTML=`<option value="">Todos os status</option>`+d.statusLead.map(s=>`<option>${esc(s)}</option>`).join(""); $("cpnStatus").value=c.filtro.status||"";
+ $("cpnOrigem").innerHTML=`<option value="">Todas as origens</option>`+d.origens.map(s=>`<option>${esc(s)}</option>`).join(""); $("cpnOrigem").value=c.filtro.origem||"";
+ cpnMsg(""); cpnPrevia(); cpnPublico(); $("dlgCpn").showModal();
+}
+async function cpnSalvar(){
+ const f=cpnForm(); if(!f.nome){cpnMsg("Informe o nome da campanha.",true); return false}
+ try{ const r=CPN.atual?await apiGravar("PATCH","/campanhas/"+CPN.atual,f):await apiGravar("POST","/campanhas",f); CPN.atual=r.campanha.id; cpnMsg("Rascunho salvo."); cpnLer(); return true }
+ catch(e){cpnMsg(esc(e.message),true); return false}
+}
+async function cpnOcupar(f){const B=[...$("dlgCpn").querySelectorAll("button")]; B.forEach(b=>b.disabled=true); try{await f()}finally{B.forEach(b=>b.disabled=false)}}
+const cpnTestar=()=>cpnOcupar(async()=>{
+ const email=$("cpnTeste").value.trim(); if(!email) return cpnMsg("Informe o e-mail que vai receber o teste.",true);
+ if(!await cpnSalvar()) return;
+ try{await apiGravar("POST",`/campanhas/${CPN.atual}/teste`,{email}); cpnMsg("Teste enviado para "+esc(email)+".")}catch(e){cpnMsg(esc(e.message),true)}
+});
+const cpnDisparar=()=>cpnOcupar(async()=>{
+ if(!await cpnSalvar()) return;
+ let n; try{n=(await apiGravar("POST","/campanhas/publico",{filtro:cpnFiltro()})).total}catch(e){return cpnMsg(esc(e.message),true)}
+ if(!confirm(`Enviar "${$("cpnAssunto").value}" para ${cpnN(n)} lead(s) agora?\nDepois de disparada, a campanha não pode ser editada.`)) return;
+ try{await apiGravar("POST",`/campanhas/${CPN.atual}/disparar`,{}); $("dlgCpn").close(); cpnLer()}catch(e){cpnMsg(esc(e.message),true)}
+});
+async function cpnExcluir(id){ if(!confirm("Excluir este rascunho?")) return; try{await apiGravar("DELETE","/campanhas/"+id,{})}catch(e){alert(e.message)} cpnLer() }
+async function cpnAcao(id,a){ try{await apiGravar("POST",`/campanhas/${id}/${a}`,{})}catch(e){alert(e.message)} cpnLer() }
+async function cpnVer(id){
+ let c; try{c=(await apiGet("/campanhas/"+id)).campanha}catch(e){return alert("Não foi possível abrir o e-mail: "+e.message)}
+ $("cpnVerTit").textContent=c.nome||"E-mail";
+ $("cpnVerAss").textContent=c.assunto||"sem assunto";
+ $("cpnVerHtml").srcdoc=c.html||"";
+ if(!$("dlgCpnVer").open) $("dlgCpnVer").showModal();
+}
+async function cpnDest(id,filtro,pag){
+ let r; try{r=await apiGet(`/campanhas/${id}/destinatarios`,{filtro,pagina:pag})}catch(e){return alert(e.message)}
+ $("dlgCpnDest").innerHTML=`<h3>Destinatários</h3><div class="ind-filtro">${[["todos","Todos"],["abriram","Abriram"],["nao_abriram","Não abriram"],["falharam","Falharam"]].map(([v,n])=>`<button class="btn ${v===filtro?"":"sec"}" onclick="cpnDest(${id},'${v}',1)">${n}</button>`).join("")}</div>
+ <div class="cpn-rol"><table class="ac-t"><thead><tr><th>E-mail</th><th>Situação</th><th>Enviado</th><th>Aberto</th></tr></thead><tbody>${r.destinatarios.map(x=>`<tr><td>${esc(x.email)}<div class="sb">${esc(x.nome||"")}</div></td><td>${CPN_EV[x.status]||esc(x.status)}<div class="sb">${esc(x.erro||"")}</div></td><td>${x.enviadoEm?new Date(x.enviadoEm).toLocaleString("pt-BR"):"—"}</td><td>${x.abertoEm?new Date(x.abertoEm).toLocaleString("pt-BR")+` <small>(${+x.aberturas}×)</small>`:"—"}</td></tr>`).join("")||`<tr><td colspan="4">Ninguém neste filtro.</td></tr>`}</tbody></table></div>
+ <div class="ind-filtro"><span>${cpnN(r.total)} · página ${r.pagina} de ${r.totalPaginas}</span><button class="btn sec" ${r.pagina<=1?"disabled":""} onclick="cpnDest(${id},'${filtro}',${r.pagina-1})">‹</button><button class="btn sec" ${r.pagina>=r.totalPaginas?"disabled":""} onclick="cpnDest(${id},'${filtro}',${r.pagina+1})">›</button><button class="btn sec" onclick="$('dlgCpnDest').close()">Fechar</button></div>`;
+ if(!$("dlgCpnDest").open) $("dlgCpnDest").showModal();
+}
+async function cpnBloqueios(){
+ const t=prompt("E-mails que nunca devem receber campanhas (separe por vírgula ou espaço).\nDeixe vazio para ver quantos já estão bloqueados."); if(t===null) return;
+ try{ if(t.trim()){const r=await apiGravar("POST","/campanhas/bloqueios",{emails:t}); alert(r.bloqueados+" e-mail(s) bloqueado(s).")}
+  else{const r=await apiGet("/campanhas/bloqueios"); alert(r.bloqueios.length?`${r.bloqueios.length} bloqueado(s):\n`+r.bloqueios.slice(0,30).map(b=>`${b.email} (${b.motivo})`).join("\n"):"Ninguém bloqueado.")} }
+ catch(e){alert(e.message)}
+}
+</script>
 <script>
 
 // ===== Processo completo (fluxograma) =====
@@ -1586,18 +2263,6 @@ const ICO={eye:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle 
  note:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
  tag:'<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>',};
 const ico=n=>`<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICO[n]}</svg>`;
-// detalhe do orçamento: a API não tem rota de um orçamento só, então mostra tudo o que veio na lista (sem nova consulta)
-function abrirOrcApi(id){
- const o=VIVO.orc.dados.find(x=>x.id===id); if(!o) return; pedApiAberto=null;
- const b=o._bruto||{}, campo=(rot,val,larg=1)=>`<label${larg>1?` style="grid-column:span ${larg}"`:""}>${esc(rot)}<input readonly value="${esc(valPed(val))}"></label>`;
- const fixos=new Set(["numero","data","status","cliente","vendedor","total","totalTexto"]), extras=Object.keys(b).filter(k=>!fixos.has(k));
- $("paT").textContent=`Orçamento - Nº ${o.num}`;
- $("paAviso").innerHTML=`<div class="api-aviso">Informações do ${FT.de}, somente leitura. A API só envia o resumo do orçamento: produtos e contato do cliente não vêm.</div>`;
- $("paCorpo").innerHTML=`<div class="f-grid">${campo("Nº do orçamento",o.num)}${campo("Data",fmtD(o.data))}${campo("Status",o.status)}${campo("Vendedor",b.vendedor)}${campo("Cliente",o.cli,2)}${extras.map(k=>campo(rotPed(k),b[k],valPed(b[k]).length>60?4:1)).join("")}</div>
-  <div class="tot-orc"><div></div><div class="linhas"><div class="final-t"><span>Total do orçamento:</span><b>${brl(o.total)}</b></div></div></div>`;
- $("paBotoes").innerHTML=`<button type="button" class="btn sec" onclick="$('dlgPedApi').close()">Fechar</button>`;
- $("dlgPedApi").showModal();
-}
 function renderOrc(){
  if($("orcamentos").classList.contains("on")) carregarVivo("orc");
  $("orcAviso").innerHTML=avisoVivo("orc");
@@ -1616,7 +2281,7 @@ function renderOrc(){
   <span>${esc(o.cli||"—")}</span>
   <span>${esc(o.vend||"—")}</span>
   <span style="text-align:right;font-weight:600">${brl(o.total)}</span>
-  <span class="acoes"><button class="btn" onclick="abrirOrcApi(${o.id})">${ico("edit")}Editar</button></span>
+  <span class="acoes">${btOrc(o.id)}</span>
  </div>`}).join("")||(VIVO.orc.carregando||!apiKey()||VIVO.orc.erro?"":"<p style='padding:16px'>Nenhum orçamento encontrado no período.</p>");
 }
 function limparFiltOrc(){["foNum","foCli","foVal","foSt","foVend","foIni","foFim"].forEach(id=>$(id).value="");mudarPeriodo("orc")}
@@ -1695,7 +2360,7 @@ function janelasMes(ini,fim){const L=[];let b=fim;while(b>=ini&&L.length<240){co
 const paramsVivo=t=>{const c=CFG_VIVO[t],st=c.st?$(c.st).value:"",p=c.servidor?c.servidor():{status:c.status.includes(st)?st:""};return Object.fromEntries(Object.entries(p).filter(([,v])=>v))};
 const ST_PED={"Rascunho":"#5b6577","Em análise":"#ef6c00","Aprovado":"#16a36a","Reprovado":"#e53935","Cancelado":"#b71c1c","Faturado":"#1f7fc4"};
 const foraPed=s=>/cancel|reprov/i.test(s||"");                 // não entram no total geral
-const mapPedApi=a=>({id:a.id,num:String(a.numero??a.id??""),data:dataISO(a.data),orc:a.orcamento||"",status:a.status||"—",cli:a.cliente||"",vend:vendMatch(a.vendedor),total:+a.total||0});
+const mapPedApi=a=>({id:a.id,num:String(a.numero??a.id??""),data:dataISO(a.data),orc:a.orcamento||"",status:a.status||"—",cli:a.cliente||"",vend:vendMatch(a.vendedor),total:+a.total||0,nf:(a.custos&&a.custos.nf)||""});
 // sem data escolhida: de 1º de janeiro deste ano até hoje
 function periodoVivo(t){const c=CFG_VIVO[t]; if(c.semData) return {ini:"",fim:""}; const i=$(c.ini).value,f=$(c.fim).value,fim=f||(c.fimPadrao?c.fimPadrao(i):hoje());return {ini:i||fim.slice(0,4)+"-01-01",fim}}
 function mudarPeriodo(t){carregarVivo(t);CFG_VIVO[t].render()}
@@ -1756,7 +2421,8 @@ async function maisVivo(t){
 }
 const tentarVivo=t=>VIVO[t].dados.length?(t==="log"||filtroLocal(t)?maisVivo(t):irPag(t,VIVO[t].alvo)):carregarVivo(t,true);
 // etapa do pedido: só aparece se o checklist já foi lido da API
-const juntarVivo=t=>t==="ped"?VIVO.ped.dados.map(p=>({...p,ck:ckEtapa(p.num)})):VIVO[t].dados;
+const juntarVivo=t=>t==="ped"?VIVO.ped.dados.map(p=>{const c=ckVer(p.num), fat=!!(p.nf||(c&&ckCp(c,3).feito))&&!foraPed(p.status); // com nota fiscal, o pedido está faturado
+ return {...p,status:fat?"Faturado":p.status,ck:ckEtapa(p.num)}}):VIVO[t].dados;
 const listaVivo=t=>juntarVivo(t).filter(CFG_VIVO[t].filtra);
 function avisoVivo(t){const s=VIVO[t],c=CFG_VIVO[t],n=c.nome,o=c.fem?"a":"o";
  if(!apiKey()) return `<div class="api-aviso">🔌 Para listar ${o}s ${n}s da API, configure a chave. <button class="btn" onclick="abrirApi()">Configurar</button></div>`;
@@ -1852,7 +2518,7 @@ function mostrarPedApi(linha,d){
    <tr class="forns"><td colspan="7"><table class="tb-forn"><thead><tr><th style="width:90px">Quantidade</th><th style="width:130px">Valor de Custo</th><th style="width:140px">Frete Fornecedor</th><th>Nome Fornecedor</th><th style="width:200px">Forma de Pagamento</th></tr></thead><tbody>${fornsPed(i,din)}</tbody></table></td></tr>`}).join("")||`<tr><td colspan="7">A API não enviou itens para este pedido.</td></tr>`}</tbody></table></div>
   <div class="tot-orc"><div></div><div class="linhas">${its.length?`<div><span>T. un:</span><b>${brl(tun)}</b></div><div><span>Subtotal:</span><b>${brl(soma)}</b></div>`:""}${dNum==null?"":`<div><span>Desconto:</span><b>${brl(dNum)}</b></div>`}<div class="final-t"><span>Total:</span><b>${brl(total)}</b></div></div></div>`;
  const nVen=String(v.numero??v.id??linha.num??""), temVen=VEN.linhas.some(x=>x.num===nVen);
- $("paBotoes").innerHTML=(temVen?`<button type="button" class="btn sec" onclick="$('dlgPedApi').close();abrirVen('${nVen}')">${ico("eye")}Venda</button>`:"")+(quem().tipo!=="vend"?`<button type="button" class="btn sec" onclick="$('dlgPedApi').close();irCk(${+(v.numero??v.id)})">${ico("check")}Checklist</button>`:"")+`<button type="button" class="btn sec" onclick="$('dlgPedApi').close()">Fechar</button>`;
+ $("paBotoes").innerHTML=(podeCustos()&&!foraPed(v.status)?`<button type="button" class="btn" onclick="abrirNotaPed(${+(v.numero??v.id)})">${ico("nota")}Adicionar nota fiscal</button>`:"")+(temVen?`<button type="button" class="btn sec" onclick="$('dlgPedApi').close();abrirVen('${nVen}')">${ico("eye")}Venda</button>`:"")+(quem().tipo!=="vend"?`<button type="button" class="btn sec" onclick="$('dlgPedApi').close();irCk(${+(v.numero??v.id)})">${ico("check")}Checklist</button>`:"")+`<button type="button" class="btn sec" onclick="$('dlgPedApi').close()">Fechar</button>`;
 }
 function linhaPedApi(p){const k=p.ck&&etapa(p.ck),e=k&&ETAPAS[k];return `<div class="oc ped ${foraPed(p.status)?"cancelado":""}"><span class="sel"></span>
   <span style="display:flex;flex-direction:column;gap:4px;align-items:flex-start"><span class="tag" style="background:${corSt(p.status,ST_PED)}">${esc(p.status)}</span>${e?`<span class="tag" title="Etapa no Ped. Checklist" style="background:${e.c};color:${k==="chegada"?"#3a2e00":"#fff"}">${rotulo(p.ck)}</span>`:""}</span>
@@ -1860,7 +2526,7 @@ function linhaPedApi(p){const k=p.ck&&etapa(p.ck),e=k&&ETAPAS[k];return `<div cl
   <span>${esc(p.cli||"—")}</span>
   <span>${esc(p.vend||"—")}</span>
   <span style="text-align:right;font-weight:600">${brl(p.total)}</span>
-  <span class="acoes">${p.id!=null?`<button class="btn" onclick="abrirPedApi(${+p.id})">${ico("edit")}Editar</button>`:""}${quem().tipo!=="vend"?`<button class="btn sec" onclick="irCk(${+p.num})">${ico("check")}Checklist</button>`:""}</span>
+  <span class="acoes">${p.id!=null?`<button class="btn" onclick="abrirPedApi(${+p.id})">${ico("edit")}Editar</button>`:""}${podeCustos()&&!foraPed(p.status)?`<button class="btn sec" onclick="abrirNotaPed(${+p.num})">${ico("nota")}${p.nf?"NF "+esc(p.nf):"Adicionar NF"}</button>`:""}${quem().tipo!=="vend"?`<button class="btn sec" onclick="irCk(${+p.num})">${ico("check")}Checklist</button>`:""}</span>
  </div>`}
 function renderListaPed(){
  if($("listaPed").classList.contains("on")) carregarVivo('ped');
@@ -1928,7 +2594,7 @@ const CK_ET={sem_itens:["novo","Sem itens"],aguardando_compra:["compra","Aguarda
 const CK_CAMPO={3:"nfEmitida",4:"boletoEmitido",5:"enviado",6:"recebido"}; // círculos 3 a 6; os dois primeiros saem dos itens
 const CKP={ped:new Map(),ordem:[],total:null,porEtapa:{},vend:new Set(),pos:0,fim:false,lendo:false,lido:0,erro:"",portal:null,vez:0,msg:new Map(),salvando:new Map(),busca:0,toque:false,deve:false};
 const apiPatch=(path,corpo)=>apiGravar("PATCH",path,corpo);
-const API_GRAVA={PATCH:/^\/(pos-venda\/checklist|admin\/usuarios|capital\/itens|cartoes\/lancamentos|cartoes|fluxo-caixa|leads|kanban\/cards|kanban\/colunas)\/\d+$/,PUT:/^\/(pedidos\/\d+\/custos|cartoes\/faturas)$/,POST:/^\/(admin\/usuarios|fluxo-caixa|capital|capital\/\d{4}-\d{2}\/copiar|cartoes|cartoes\/lancamentos|leads|leads\/importar|kanban\/cards|kanban\/colunas)$/,DELETE:/^\/(fluxo-caixa|capital\/itens|cartoes\/lancamentos|leads|kanban\/cards|kanban\/colunas)\/\d+$/}; // únicas rotas em que o portal grava
+const API_GRAVA={PATCH:/^\/(campanhas|pos-venda\/checklist|admin\/usuarios|capital\/itens|cartoes\/lancamentos|cartoes|fluxo-caixa|leads|kanban\/cards|kanban\/colunas)\/\d+$/,PUT:/^\/(pedidos\/\d+\/custos|cartoes\/faturas)$/,POST:/^\/(campanhas|campanhas\/publico|campanhas\/bloqueios|campanhas\/\d+\/(teste|disparar|pausar|retomar)|admin\/usuarios|fluxo-caixa|capital|capital\/\d{4}-\d{2}\/copiar|cartoes|cartoes\/lancamentos|leads|leads\/importar|kanban\/cards|kanban\/colunas)$/,DELETE:/^\/(campanhas|fluxo-caixa|capital\/itens|cartoes\/lancamentos|leads|kanban\/cards|kanban\/colunas)\/\d+$/}; // únicas rotas em que o portal grava
 async function apiGravar(metodo,path,corpo){
  if(!API_GRAVA[metodo]||!API_GRAVA[metodo].test(path)) throw new Error("gravação DESLIGADA para esta rota");
  const key=apiKey(); if(!key) throw new Error("a chave da API não foi configurada");
@@ -1940,6 +2606,7 @@ async function apiGravar(metodo,path,corpo){
 }
 const ckObj=r=>r&&(r.pedidoId!=null?r:r.pedido&&r.pedido.pedidoId!=null?r.pedido:r.checklist&&r.checklist.pedidoId!=null?r.checklist:null);
 function ckGuardar(c){const a=CKP.ped.get(String(c.pedidoId)); if(a&&+c.versao<+a.versao) return; // leitura que saiu antes da última gravação: já está velha
+ if(c.planilha!==undefined) PLAN.set(String(c.pedidoId),c.planilha);
  CKP.ped.set(String(c.pedidoId),c); if(c.vendedor) CKP.vend.add(c.vendedor)}
 // pedido da API no formato que as outras telas usam para mostrar a etapa
 const ckEtapa=num=>{const c=ckVer(num); if(!c) return null; const e=CK_ET[c.etapa]||["novo",c.etapaLabel||c.etapa||"—"]; return {_ck:true,et:e[0],rot:c.etapaLabel||e[1]}};
@@ -2080,7 +2747,7 @@ function ckPassos(c,pode){
 }
 function ckDet(c,cor){
  const id=+c.pedidoId, pode=podeEtapas(), m=ckMsgDe(String(id)), h=hoje(), its=c.itens;
- return `<div class="detail" style="--c:${cor}"><div class="bar" style="margin-bottom:10px;font-size:12.5px">${c.orcamento?`<span>Orçamento: <b>Nº ${esc(c.orcamento)}</b></span>`:""}<span>Status no portal: <b>${esc(c.statusPortal||"—")}</b></span><span class="ck-msg ${m[0]}" id="ckmsg${id}" role="status">${esc(m[1])}</span><button class="btn" style="margin-left:auto" onclick="abrirPedApi(${id})">${ico("edit")}Dados do pedido</button></div>
+ return `<div class="detail" style="--c:${cor}"><div class="bar" style="margin-bottom:10px;font-size:12.5px">${c.orcamento?`<span>Orçamento: <b>Nº ${esc(c.orcamento)}</b></span>`:""}<span>Status no portal: <b>${esc(c.statusPortal||"—")}</b></span><span class="ck-msg ${m[0]}" id="ckmsg${id}" role="status">${esc(m[1])}</span><button class="btn" style="margin-left:auto" onclick="abrirPedApi(${id})">${ico("edit")}Dados do pedido</button>${podeCustos()?`<button class="btn sec" onclick="abrirNotaPed(${id})">${ico("nota")}Nota fiscal</button>`:""}</div>
   ${ckPassos(c,pode)}
   <table class="ck-it"><tr><th>Item</th><th class="c">Comprado</th><th>Previsão de chegada</th><th class="c">Chegou</th><th>Observação</th></tr>${!Array.isArray(its)?`<tr><td colspan="5">Buscando os itens…</td></tr>`:its.map(i=>{const p=+i.idProduto,atr=i.previsaoEntrega&&!i.chegou&&i.previsaoEntrega<h, dis=x=>pode&&x?"":"disabled", nf=((c.checkpoints||[]).find(k=>k.numero===3)||{}).feito;
    return `<tr><td>${i.quantidade!=null?esc(i.quantidade)+"x ":""}${esc(i.produto||"Produto "+p)}</td>
@@ -2103,14 +2770,15 @@ function ckAvisos(){
 function renderCk(){
  if(CKP.toque){CKP.deve=true;return} CKP.deve=false;
  const on=$("pedidos").classList.contains("on"); if(on&&apiKey()&&!CKP.lido&&!CKP.lendo&&!CKP.erro) return void ckLer();
- $("ckAviso").innerHTML=ckAvisos();
+ $("ckAviso").innerHTML=ckAvisos(); ckColsMontar();
+ $("ckColsMenu").innerHTML=CK_COLS.map(([k,n])=>`<label><input type="checkbox" ${ckColsSel.has(k)?"checked":""} onchange="ckColsMarcar('${k}',this.checked)"> ${n}</label>`).join("");
  const fe=$("filtro").value; $("filtro").innerHTML=`<option value="">Todas as etapas</option>`+Object.entries(CK_ET).map(([k,v])=>`<option value="${k}">${v[1]}${CKP.porEtapa[k]!=null?` (${+CKP.porEtapa[k]})`:""}</option>`).join(""); $("filtro").value=fe;
  optSel("fVend","Todos os vendedores",[...CKP.vend].sort((a,b)=>a.localeCompare(b)).map(v=>`<option>${esc(v)}</option>`).join(""));
  // o campo em que a pessoa está digitando continua com o que ela escreveu
  const at=document.activeElement, foco=at&&at.id&&$("orders").contains(at)?{id:at.id,v:at.value,a:/^(date|checkbox)$/.test(at.type)||at.tagName==="BUTTON"?null:at.selectionStart,d:at.defaultValue}:null;
  const L=apiKey()?ckVisiveis():[];
  $("orders").innerHTML=L.map(c=>{const e=CK_ET[c.etapa]||["novo",c.etapa], cor=ETAPAS[e[0]].c, id=String(c.pedidoId), ab=abertos.has("n"+id), r=c.itensResumo||{}, pr=Math.max(0,Math.min(100,+c.progresso||0)), d=+c.diasParado;
-  return `<div class="row ${ab?"aberto":""}" style="--c:${cor}" onclick="abrirCk(${+id})"><span class="chev">▶</span><span class="num">Nº ${esc(id)}</span><span class="dt">${esc(c.data||"—")}</span><span>${esc(c.vendedor||"—")}</span><span class="cli" title="${esc(c.cliente||"")}">${esc(c.cliente||"—")}</span><span style="font-weight:600">${brl(c.valor)}</span>
+  return `<div class="row ${ab?"aberto":""}" style="--c:${cor}" onclick="abrirCk(${+id})"><span class="chev">▶</span><span class="num">Nº ${esc(id)}</span><span class="dt">${esc(c.data||"—")}</span><span>${esc(c.vendedor||"—")}</span><span class="cli" title="${esc(c.cliente||"")}">${esc(c.cliente||"—")}</span><span style="font-weight:600">${brl(c.valor)}</span>${ckColsAtivas().map(k=>`<span class="ck-x">${k[3](c)}</span>`).join("")}
    <span><span class="tag" style="background:${cor};color:${e[0]==="chegada"?"#3a2e00":"#fff"}">${esc(c.etapaLabel||e[1])}</span></span>
    <span class="mini"><span class="prog"><div style="width:${pr}%"></div></span>${pr}%</span><span>${+r.comprados||0}/${+r.total||0}</span><span style="font-size:12px;color:var(--muted)">${c.etapa==="concluido"||!Number.isFinite(d)?"—":d<=0?"hoje":d===1?"1 dia":d+" dias"}</span></div>${ab?ckDet(c,cor):""}`}).join("")||(CKP.lendo||!apiKey()||CKP.erro||!CKP.lido?"":"<p style='padding:16px'>Nenhum pedido encontrado.</p>");
  if(foco){const n=$(foco.id); if(n&&!n.disabled){if(n.tagName!=="BUTTON"&&n.type!=="checkbox") n.value=foco.v; n.focus(); if(foco.a!=null) try{n.setSelectionRange(foco.a,foco.a)}catch(e){}}}
@@ -2897,7 +3565,7 @@ const apiBase=()=>(lsGet("conectmax_api_url")||API_URL_PADRAO).replace(/\/+$/,""
 const FONTES={conectmax:{nome:"ConectMax",pre:"",de:"Portal do Franqueado"},fornetech:{nome:"Fornetech",pre:"/db",de:"banco da Fornetech"}};
 const FONTE=lsGet("conectmax_api_fonte")==="conectmax"?"conectmax":"fornetech" /* padrão: Fornetech */, FT=FONTES[FONTE], ehFornetech=FONTE==="fornetech";
 // /catalog e /pos-venda/checklist não têm versão /db: são os mesmos nas duas opções.
-const rotaFonte=(path,fonte=FONTE)=>/^\/((pedidos|orcamentos|notas-fiscais|clientes|faturas|boletos|logistica)(\/\d+)?|transportadoras(\/\d+)?|chamados|dashboard\/resumo)$/.test(path)?FONTES[fonte].pre+path:path;
+const rotaFonte=(path,fonte=FONTE)=>/^\/((pedidos|orcamentos|notas-fiscais|clientes|faturas|boletos|logistica)(\/\d+)?|orcamentos\/\d+\/historico|transportadoras(\/\d+)?|chamados|dashboard\/resumo)$/.test(path)?FONTES[fonte].pre+path:path;
 // sempre na Fornetech, seja qual for a escolha
 const apiFornetech=(path,params)=>apiGet(path,params,apiKey(),apiBase(),"fornetech");
 function trocarFonte(f){
@@ -2913,9 +3581,9 @@ const vendMatch=n=>String(n||"").trim();
 const vendIgual=(a,b)=>{const x=vendMatch(a).toLowerCase(), y=vendMatch(b).toLowerCase(); return x===y||(!!x&&x.split(/\s+/)[0]===y.split(/\s+/)[0])};
 // Rotas ligadas. Para ligar outra tela, inclua a rota dela aqui.
 // /pedidos, /pedidos/{id}, /orcamentos, /notas-fiscais, /clientes e /clientes/{id} leem o Portal do Franqueado ao vivo; /catalog só serve para testar a chave.
-const API_LIBERADAS=new Set(["/catalog","/pedidos","/orcamentos","/notas-fiscais","/clientes","/faturas","/boletos","/logistica","/pos-venda/checklist","/dashboard/resumo","/vendas","/transacoes","/transacoes/categorias","/transacoes/custos","/capital","/fluxo-caixa","/fluxo-caixa/resumo","/fluxo-caixa/dias","/cartoes","/cartoes/resumo","/cartoes/meses","/cartoes/lancamentos","/leads","/leads/resumo","/kanban","/chamados","/transportadoras","/auth/me","/admin/vendedores","/admin/usuarios","/admin/perfis","/db/faturamento/meses","/db/dashboard/funil","/db/dashboard/meses"]);
+const API_LIBERADAS=new Set(["/catalog","/pedidos","/orcamentos","/notas-fiscais","/clientes","/faturas","/boletos","/logistica","/pos-venda/checklist","/dashboard/resumo","/vendas","/transacoes","/transacoes/categorias","/transacoes/custos","/capital","/fluxo-caixa","/fluxo-caixa/resumo","/fluxo-caixa/dias","/cartoes","/cartoes/resumo","/cartoes/meses","/cartoes/lancamentos","/leads","/leads/resumo","/campanhas","/campanhas/bloqueios","/kanban","/chamados","/transportadoras","/auth/me","/admin/vendedores","/admin/usuarios","/admin/perfis","/db/faturamento/meses","/db/dashboard/funil","/db/dashboard/meses"]);
 async function apiGet(path,params={},key=apiKey(),base=apiBase(),fonte=FONTE){
- if(!API_LIBERADAS.has(path)&&!/^\/(pedidos|clientes|faturas|logistica|transportadoras|pos-venda\/checklist)\/\d+$/.test(path)&&!/^\/pedidos\/\d+\/custos$/.test(path)&&!/^\/capital\/\d{4}-\d{2}$/.test(path)) throw new Error("conexão DESLIGADA para esta consulta");
+ if(!API_LIBERADAS.has(path)&&!/^\/(pedidos|clientes|faturas|logistica|transportadoras|pos-venda\/checklist)\/\d+$/.test(path)&&path!=="/indicadores"&&!/^\/campanhas\/\d+(\/destinatarios)?$/.test(path)&&path!=="/leads/resumo"&&!/^\/pedidos\/\d+\/(custos|nota)$/.test(path)&&!/^\/orcamentos\/\d+(\/historico)?$/.test(path)&&!/^\/capital\/\d{4}-\d{2}$/.test(path)) throw new Error("conexão DESLIGADA para esta consulta");
  if(!key) throw new Error("a chave da API não foi configurada");
  const rota=rotaFonte(path,fonte), q=new URLSearchParams(params).toString();
  let r; try{ r=await fetch(base+rota+(q?"?"+q:""),{headers:{"X-API-Key":key,"Accept":"application/json"}}) }
@@ -3223,7 +3891,8 @@ function carFatura(id){const c=CAR.resumo.cartoes.find(x=>x.id===id);
  fxForm(`${c.nome} — ${fxM(CAR.mes)}`,[["vencimento","Vencimento","d",c.vencimento],["limiteTotal","Limite total neste mês (R$)","n",c.limiteTotal]],async o=>{await fxGravar("PUT","/cartoes/faturas",{cartaoId:id,mes:CAR.mes,vencimento:o.vencimento||null,limiteTotal:fxNum(o.limiteTotal)}); carregarCar(CAR.pag)})}
 
 // ---------- Dashboard financeiro ----------
-// Antes: meses de todos os anos numa faixa só, sem detalhe no hover. Para voltar: restaurar #dfTudo/#dfFatGraf/#dfMeses/#dfCapGraf e o renderDf anterior.
+// Topo no padrão de painel executivo (KPIs com variação e sparkline, indicadores derivados, leitura rápida); período padrão = últimos 12 meses.
+// Para voltar ao layout anterior: git checkout do processos.html (8 cartões fixos sem variação, sem período anterior).
 const DF={custos:null,fluxo:null,fat:null,funil:null,funisAno:{},meses:null,cap:[],car:[],resumoCar:null,erro:"",lendo:false};
 const DF_FN={orcamentos:"#1f7fc4",pedidos:"#0c2550",notas:"#7b3fd6",boletos:"#ef6c00",faturas:"#1a5fa8",quitadas:"#16a36a",atrasados:"#e53935"};
 const DF_COR_ANO={"2023":"#8aa0b8","2024":"#1f7fc4","2025":"#0c2550","2026":"#5b3fc4","2027":"#16a36a"};
@@ -3259,18 +3928,115 @@ function dfFaixaAno(ano,pf){
  const ini=de>isoIni?de:isoIni, fim=ate<isoFim?ate:isoFim;
  if(ini>fim) return null;
  return {data_inicial:isoBR(ini),data_final:isoBR(fim)}}
+const dfAddDias=(iso,n)=>{const d=new Date(iso+"T12:00:00Z");d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+const dfAddMeses=(iso,n)=>{const d=new Date(iso+"T12:00:00Z");d.setUTCMonth(d.getUTCMonth()+n);return d.toISOString().slice(0,10)};
+function dfPeriodoAnterior(ini,fim){
+ if(!ini||!fim||ini>fim) return null;
+ const dias=Math.round((new Date(fim+"T12:00:00Z")-new Date(ini+"T12:00:00Z"))/864e5)+1;
+ const f=dfAddDias(ini,-1); return {data_inicial:dfAddDias(f,-(dias-1)),data_final:f}}
+function dfPreset(n){
+ const h=hoje();
+ if(n===0){$("dfIni").value=$("dfFim").value=""}
+ else if(n==="ano"){$("dfIni").value=h.slice(0,4)+"-01-01";$("dfFim").value=h}
+ else if(n){$("dfIni").value=dfAddMeses(h.slice(0,7)+"-01",-(n-1));$("dfFim").value=h}
+ carregarDf()}
+function dfMarcaPreset(){
+ const h=hoje(), i=$("dfIni").value, f=$("dfFim").value; let at="";
+ if(!i&&!f) at="0"; else if(f===h){ if(i===h.slice(0,4)+"-01-01") at="ano"; for(const n of [1,3,6,12]) if(i===dfAddMeses(h.slice(0,7)+"-01",-(n-1))) at=String(n)}
+ $("dfPre").querySelectorAll("[data-p]").forEach(b=>b.classList.toggle("on",b.dataset.p===at));
+ $("dfPerRot").textContent=i||f?`· ${i?isoBR(i):"início"} a ${f?isoBR(f):"hoje"}`:"· todo o histórico"}
+// variação percentual com seta e sentido (bom=cima: subir é bom; bom=baixo: subir é ruim)
+function dfChip(atual,ant,bom,rot){
+ if(atual==null||ant==null||!isFinite(ant)||ant===0) return `<span class="dl neu">sem base de comparação</span>`;
+ const p=(atual-ant)/Math.abs(ant)*100, n=Math.abs(p)<0.5, sobe=p>0;
+ const cl=n?"neu":((sobe&&bom==="cima")||(!sobe&&bom==="baixo"))?"bom":"ruim";
+ return `<span class="dl ${cl}">${n?"■":sobe?"▲":"▼"} ${(sobe?"+":"")+p.toLocaleString("pt-BR",{maximumFractionDigits:1})}% <small>${rot||"vs. período anterior"}</small></span>`}
+function dfSpark(vals,cor){
+ const v=vals.filter(x=>x!=null&&isFinite(x)); if(v.length<2) return "";
+ const mn=Math.min(...v), mx=Math.max(...v), r=mx-mn||1;
+ const pts=v.map((x,i)=>`${(i/(v.length-1)*100).toFixed(1)},${(28-(x-mn)/r*26).toFixed(1)}`).join(" ");
+ return `<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${cor}" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+const dfPct=(v,d=1)=>v==null||!isFinite(v)?"—":(v*100).toLocaleString("pt-BR",{maximumFractionDigits:d})+"%";
+function dfNMeses(ini,fim,cx){
+ if(ini&&fim){const a=ini.slice(0,7), b=fim.slice(0,7); return (+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5,7)-+a.slice(5,7))+1}
+ return Math.max(1,cx.length)}
+function dfTopo({c,fat,cap,cx,tudo}){
+ const A=DF.ant, ini=$("dfIni").value, fim=$("dfFim").value;
+ const rec=c?c.receitas:null, res=c?c.resultadoOperacional:null, fx=c?c.custosFixos:0, vr=c?c.custosVariaveis:0;
+ const saidas=cx.reduce((t,x)=>t+(+x.saidas||0),0), entradas=cx.reduce((t,x)=>t+(+x.entradas||0),0);
+ const ac=A&&A.c, af=A&&A.fat, saidasA=ac?(ac.porMes||[]).reduce((t,x)=>t+(+x.saidas||0),0):null;
+ const margem=rec?res/rec:null, margemA=ac&&ac.receitas?ac.resultadoOperacional/ac.receitas:null;
+ const capAnt=DF.cap.length>1?DF.cap[DF.cap.length-2]:null;
+ const hero=[
+  {r:"Receitas",v:c?fxB(rec):"—",neg:false,c:"#16a36a",d:dfChip(rec,ac&&ac.receitas,"cima"),sp:dfSpark(cx.map(x=>x.receitas),"#16a36a")},
+  {r:"Resultado operacional",v:c?fxB(res):"—",neg:res<0,c:"#37474f",d:`<span class="dl ${margem==null?"neu":margem<0?"ruim":margem<.1?"neu":"bom"}">Margem ${dfPct(margem)}${margemA==null?"":` <small>(antes ${dfPct(margemA)})</small>`}</span>`,sp:dfSpark(cx.map(x=>x.resultado),"#37474f")},
+  {r:"Faturamento",v:fat?fxB(fat.totalValor):"—",neg:false,c:"#5b3fc4",d:dfChip(fat&&fat.totalValor,af&&af.totalValor,"cima"),sp:dfSpark((fat&&fat.meses||[]).map(x=>x.total),"#5b3fc4")},
+  {r:"Saídas do banco",v:cx.length?fxB(saidas):"—",neg:false,c:"#c62828",d:dfChip(cx.length?saidas:null,saidasA,"baixo"),sp:dfSpark(cx.map(x=>x.saidas),"#c62828")},
+  {r:"Capital resgatável",v:cap?fxB(cap.capitalResgatavel):"—",neg:cap&&cap.capitalResgatavel<0,c:"#1f7fc4",d:cap?dfChip(cap.capitalResgatavel,capAnt&&capAnt.capitalResgatavel,"cima","vs. balanço anterior"):"",sp:dfSpark(DF.cap.map(x=>x.capitalResgatavel),"#1f7fc4")}
+ ];
+ $("dfHero").innerHTML=hero.map(k=>`<div class="df-k" style="--c:${k.c}"><span>${k.r}</span><b class="${k.neg?"neg":""}">${k.v}</b>${k.d}${k.sp}</div>`).join("");
+ // indicadores derivados
+ const nm=dfNMeses(ini,fim,cx), recMed=rec!=null?rec/nm:null;
+ const mc=rec?1-vr/rec:null, pe=mc>0?(fx/nm)/mc:null;
+ const burnB=cx.length?saidas/nm:null, burnL=cx.length?(saidas-entradas)/nm:null;
+ const capR=cap?cap.capitalResgatavel:null, runway=burnL>0&&capR>0?capR/burnL:null;
+ const somaT=k=>tudo.reduce((t,x)=>t+(+x[k]||0),0), ped=somaT("pedidos"), orc=somaT("orcamentos"), pedV=somaT("pedidosValor");
+ const topSaidas=c?c.porCategoria.filter(x=>x.saidas>0):[], totS=topSaidas.reduce((t,x)=>t+x.saidas,0), top3=topSaidas.slice(0,3).reduce((t,x)=>t+x.saidas,0);
+ const cobPE=pe&&recMed!=null?recMed/pe:null, cart=DF.resumoCar?DF.resumoCar.totalUtilizado:null;
+ const ind=[
+  {r:"Margem operacional",v:dfPct(margem),s:"resultado ÷ receitas",cl:margem==null?"":margem<0?"alerta":margem>=.15?"ok":""},
+  {r:"Custos fixos ÷ receitas",v:dfPct(rec?fx/rec:null),s:"peso da estrutura fixa",cl:rec&&fx/rec>.5?"alerta":""},
+  {r:"Custos variáveis ÷ receitas",v:dfPct(rec?vr/rec:null),s:`margem de contribuição ${dfPct(mc)}`,cl:""},
+  {r:"Ponto de equilíbrio (mês)",v:pe!=null?fxB(pe):"—",s:cobPE==null?"receita mensal necessária":`receita média cobre ${cobPE.toLocaleString("pt-BR",{maximumFractionDigits:2})}× o equilíbrio`,cl:cobPE==null?"":cobPE<1?"alerta":"ok"},
+  {r:"Receita média mensal",v:recMed!=null?fxB(recMed):"—",s:`${nm} ${nm===1?"mês":"meses"} no período`,cl:""},
+  {r:"Burn bruto (saídas/mês)",v:burnB!=null?fxB(burnB):"—",s:"média de saídas no banco",cl:""},
+  {r:"Burn líquido (mês)",v:burnL!=null?(burnL>0?fxB(burnL):"Caixa positivo"):"—",s:burnL!=null&&burnL<=0?`sobram ${fxB(-burnL)}/mês`:"saídas − entradas por mês",cl:burnL==null?"":burnL>0?"alerta":"ok"},
+  {r:"Autonomia (runway)",v:runway!=null?runway.toLocaleString("pt-BR",{maximumFractionDigits:1})+" meses":burnL!=null&&burnL<=0?"Sem consumo":"—",s:"capital resgatável ÷ burn líquido",cl:runway!=null&&runway<6?"alerta":""},
+  {r:"Ticket médio do pedido",v:ped?fxB(pedV/ped):"—",s:`${ped.toLocaleString("pt-BR")} pedidos`,cl:""},
+  {r:"Conversão orçamento → pedido",v:orc?dfPct(ped/orc):"—",s:`${ped.toLocaleString("pt-BR")} de ${orc.toLocaleString("pt-BR")}`,cl:""},
+  {r:"Concentração (3 maiores saídas)",v:totS?dfPct(top3/totS,0):"—",s:topSaidas.slice(0,3).map(x=>x.categoria).join(", ")||"sem saídas categorizadas",cl:totS&&top3/totS>.7?"alerta":""},
+  {r:"Cartões no mês",v:cart!=null?fxB(cart):"—",s:cart!=null&&capR>0?`${dfPct(cart/capR,0)} do capital resgatável`:"fatura utilizada",cl:""}
+ ];
+ $("dfInd").innerHTML=ind.map(i=>`<div class="df-i ${i.cl}"><span>${i.r}</span><b>${i.v}</b><small>${esc(i.s)}</small></div>`).join("");
+ // leitura rápida: o que merece atenção, do mais grave ao melhor
+ const L=[], add=(n,t,x)=>L.push({n,t,x});
+ if(c){
+  if(res<0) add(0,"ruim",`Resultado operacional negativo (${fxB(res)}): os custos superaram as receitas no período.`);
+  else if(margem<.1) add(1,"atencao",`Margem operacional de ${dfPct(margem)}, abaixo de 10%: pouca folga para imprevistos.`);
+  else add(5,"bom",`Margem operacional de ${dfPct(margem)} no período.`);
+  if(rec&&fx/rec>.5) add(1,"atencao",`Custos fixos consomem ${dfPct(fx/rec,0)} das receitas; acima de 50% a operação fica sensível a queda de vendas.`);
+  if(cobPE!=null&&cobPE<1) add(0,"ruim",`Receita média mensal (${fxB(recMed)}) está abaixo do ponto de equilíbrio (${fxB(pe)}).`);
+  if(ac&&ac.receitas){const p=(rec-ac.receitas)/ac.receitas; if(p<=-.1) add(1,"atencao",`Receitas ${dfPct(-p,0)} menores que no período anterior.`); else if(p>=.1) add(4,"bom",`Receitas ${dfPct(p,0)} maiores que no período anterior.`)}
+  if(totS&&top3/totS>.7) add(2,"atencao",`${dfPct(top3/totS,0)} das saídas estão em 3 categorias (${topSaidas.slice(0,3).map(x=>x.categoria).join(", ")}): concentração alta.`);
+  if(c.semCategoria.lancamentos) add(2,"atencao",`${c.semCategoria.lancamentos} transação(ões) sem categoria (${fxB(c.semCategoria.valor)}) ficam fora do resultado. Categorize em Transações.`);
+ }
+ if(runway!=null&&runway<6) add(0,"ruim",`Autonomia de ${runway.toLocaleString("pt-BR",{maximumFractionDigits:1})} meses: o burn líquido consome o capital resgatável rápido.`);
+ if(fat&&ac&&af&&af.totalValor){const p=(fat.totalValor-af.totalValor)/af.totalValor; if(Math.abs(p)>=.1) add(p<0?1:4,p<0?"atencao":"bom",`Faturamento ${p<0?"caiu":"subiu"} ${dfPct(Math.abs(p),0)} frente ao período anterior.`)}
+ L.sort((a,b)=>a.n-b.n);
+ const rotulo={ruim:"Crítico",atencao:"Atenção",bom:"Positivo"};
+ $("dfInsights").innerHTML=L.slice(0,6).map(i=>`<div class="it ${i.t}"><i>${rotulo[i.t]}</i><span>${esc(i.x)}</span></div>`).join("");
+ // tendência mensal e composição (DRE simplificada)
+ const mt=cx.filter(x=>x.receitas||x.custosFixos||x.custosVariaveis);
+ $("dfTend").innerHTML=mt.length?fxBarras(mt.map(m=>({rot:fxM(m.mes),tip:fxTipHtml(fxM(m.mes),[["Receitas",fxB(m.receitas)],["Custos fixos",fxB(m.custosFixos)],["Custos variáveis",fxB(m.custosVariaveis)],["Resultado",fxB(m.resultado)],["Margem",m.receitas?dfPct(m.resultado/m.receitas):"—"]]),v:[{n:m.receitas,cor:"#16a36a",t:"Receitas"},{n:m.custosFixos+m.custosVariaveis,cor:"#ef6c00",t:"Custos"},{n:m.resultado,cor:"#0c2550",t:"Resultado"}]})),[["#16a36a","Receitas"],["#ef6c00","Custos (fixos + variáveis)"],["#0c2550","Resultado (vermelho se negativo)"]]):'<small style="color:var(--muted)">Sem transações categorizadas no período.</small>';
+ const pct=v=>rec?v/rec:0, seg=[["Custos fixos",fx,"#ef6c00"],["Custos variáveis",vr,"#c62828"],["Resultado",Math.max(res,0),"#16a36a"]];
+ $("dfComp").innerHTML=c&&rec?`<div class="df-comp" role="img" aria-label="Composição da receita">${seg.map(([n,v,cor])=>`<i style="width:${Math.min(100,pct(v)*100)}%;background:${cor}" title="${n}"></i>`).join("")}</div><div class="df-comp-l"><div><i style="background:#5b6b82;width:10px;height:10px;border-radius:2px"></i><span>Receitas</span><b>${fxB(rec)}</b><em>100%</em></div>${seg.map(([n,v,cor])=>`<div><i style="background:${cor};width:10px;height:10px;border-radius:2px"></i><span>${n}</span><b>${n==="Resultado"?fxB(res):fxB(v)}</b><em>${dfPct(pct(n==="Resultado"?res:v))}</em></div>`).join("")}</div>`:'<small style="color:var(--muted)">Sem receitas no período.</small>'}
 async function carregarDf(){
  if(!apiKey()) return renderDf();
  DF.lendo=true;DF.erro="";renderDf();
+ if(!DF.init){DF.init=1; if(!$("dfIni").value&&!$("dfFim").value){const h=hoje(); $("dfIni").value=dfAddMeses(h.slice(0,7)+"-01",-11); $("dfFim").value=h}} // padrão: últimos 12 meses
  const p={}; if(dataOk($("dfIni").value)) p.data_inicial=$("dfIni").value; if(dataOk($("dfFim").value)) p.data_final=$("dfFim").value;
  const pf={}; if(p.data_inicial) pf.data_inicial=isoBR(p.data_inicial); if(p.data_final) pf.data_final=isoBR(p.data_final);
+ DF.ant=null;
  try{const [c,fat,funil,meses,cap,car]=await Promise.all([apiFornetech("/transacoes/custos",p),apiGet("/db/faturamento/meses",pf),apiGet("/db/dashboard/funil",pf),apiGet("/db/dashboard/meses",pf),apiFornetech("/capital"),apiFornetech("/cartoes/meses")]);
   DF.custos=c; DF.fat=fat; DF.funil=funil; DF.meses=meses; DF.cap=cap.meses||[]; DF.car=car.meses||[];
   DF.resumoCar=await apiFornetech("/cartoes/resumo",{mes:hoje().slice(0,7)});
   try{DF.fluxo=await apiFornetech("/fluxo-caixa/resumo",{...(p.data_inicial?{de:p.data_inicial}:{}),...(p.data_final?{ate:p.data_final}:{})})}catch(e){DF.fluxo=null} // sem a rota no servidor, o resto do dashboard segue
   const anos=[...new Set([...(meses.meses||[]).map(x=>x.mes.slice(0,4)),...(fat.meses||[]).map(x=>x.mes.slice(0,4)),...(c.porMes||[]).map(x=>x.mes.slice(0,4))])].sort();
   const funis=await Promise.all(anos.map(async a=>{const faixa=dfFaixaAno(a,pf); if(!faixa) return [a,null]; return [a,await apiGet("/db/dashboard/funil",faixa)]}));
-  DF.funisAno=Object.fromEntries(funis)}catch(e){DF.erro=e.message}
+  DF.funisAno=Object.fromEntries(funis)
+  const pa=dfPeriodoAnterior(p.data_inicial,p.data_final); // mesma duração, logo antes: base para as variações dos KPIs
+  if(pa){try{const [ca,fa]=await Promise.all([apiFornetech("/transacoes/custos",pa),apiGet("/db/faturamento/meses",{data_inicial:isoBR(pa.data_inicial),data_final:isoBR(pa.data_final)})]); DF.ant={c:ca,fat:fa,...pa}}catch(e){DF.ant=null}}
+ }catch(e){DF.erro=e.message}
  DF.lendo=false;renderDf()}
 function renderDf(){
  if(!$("dashFin").classList.contains("on")) return;
@@ -3286,10 +4052,8 @@ function renderDf(){
  const porAno=anos.map(ano=>{
   const ms=tudo.filter(x=>x.mes.startsWith(ano));
   return {ano,meses:ms,orcamentos:soma(ms,"orcamentos"),pedidos:soma(ms,"pedidos"),notas:soma(ms,"notas"),faturamento:soma(ms,"faturamento"),entradas:soma(ms,"entradas"),saidas:soma(ms,"saidas"),receitas:soma(ms,"receitas"),custosFixos:soma(ms,"custosFixos"),custosVariaveis:soma(ms,"custosVariaveis"),resultado:soma(ms,"receitas")-soma(ms,"custosFixos")-soma(ms,"custosVariaveis")}});
- fxAviso("dfAviso",{erro:DF.erro,lendo:DF.lendo,ok:c&&c.semCategoria.lancamentos?`⚠ ${c.semCategoria.lancamentos} transação(ões) sem categoria (${fxB(c.semCategoria.valor)}) ficam fora dos números. Categorize em Transações.`:""});
- $("dfRec").textContent=c?fxB(c.receitas):"—"; $("dfFix").textContent=c?fxB(c.custosFixos):"—"; $("dfVar").textContent=c?fxB(c.custosVariaveis):"—"; $("dfRes").textContent=c?fxB(c.resultadoOperacional):"—";
- $("dfCap").textContent=cap?fxB(cap.capital):"—"; $("dfCapR").textContent=cap?fxB(cap.capitalResgatavel):"—"; $("dfCar").textContent=DF.resumoCar?fxB(DF.resumoCar.totalUtilizado):"—";
- $("dfFat").textContent=fat?fxB(fat.totalValor):"—";
+ fxAviso("dfAviso",{erro:DF.erro,lendo:DF.lendo}); // o alerta de transações sem categoria agora sai na "leitura rápida"
+ dfMarcaPreset(); dfTopo({c,fat,cap,cx,tudo});
  $("dfAnosGraf").innerHTML=porAno.length?fxBarras(porAno.map(a=>({rot:a.ano,tip:fxTipHtml(a.ano,[["Orçamentos",a.orcamentos.toLocaleString("pt-BR")],["Pedidos",a.pedidos.toLocaleString("pt-BR")],["Notas",String(a.notas)],["Faturamento",fxB(a.faturamento)],["Entradas",fxB(a.entradas)],["Saídas",fxB(a.saidas)],["Receitas",fxB(a.receitas)],["Resultado",fxB(a.resultado)]]),v:[
   {n:a.faturamento,cor:"#5b3fc4",t:"Faturamento"},
   {n:a.entradas,cor:"#16a36a",t:"Entradas"},
@@ -3471,7 +4235,7 @@ document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{
  else $(b.dataset.t).classList.add("on");
  // telas ao vivo: busca de novo na API toda vez que a tela é aberta
  if(b.dataset.t!=="vendas") venExpandir(false);
- if(b.dataset.t==="orcamentos") carregarVivo("orc",true); if(b.dataset.t==="notas") carregarVivo("nf",true); if(b.dataset.t==="Contas a receber") carregarVivo("fat",true); if(b.dataset.t==="Boletos") carregarVivo("bol",true); if(b.dataset.t==="vendas") carregarVen(true); if(b.dataset.t==="transacoes") carregarTx(); if(b.dataset.t==="capital") carregarCap(); if(b.dataset.t==="fluxoCx") carregarFl(); if(b.dataset.t==="cartoes") carregarCar(); if(b.dataset.t==="dashFin") carregarDf(); if(b.dataset.t==="leads") carregarLd(); if(b.dataset.t==="kanban") carregarKb(); if(b.dataset.t==="logistica") atualizarLog(); if(b.dataset.t==="Clientes") carregarVivo("cli",true); if(b.dataset.t==="listaPed"){carregarVivo('ped',true); if(!CKP.lido) ckLer()} if(b.dataset.t==="pedidos") ckLer(); if(b.dataset.t==="transp") trLer(); if(b.dataset.t==="chamados") chLer(); if(/^(vendedores|funcionarios)$/.test(b.dataset.t)) carregarBase(true); if(b.dataset.t==="painel") ckTudo(true); if(b.dataset.t==="dashboard"){DSH.erro="";DSH.lido=0;FUN.erro="";FUN.lido=0;dashLer();funilLer(true)}});
+ if(b.dataset.t==="orcamentos") carregarVivo("orc",true); if(b.dataset.t==="notas") carregarVivo("nf",true); if(b.dataset.t==="Contas a receber") carregarVivo("fat",true); if(b.dataset.t==="Boletos") carregarVivo("bol",true); if(b.dataset.t==="vendas") carregarVen(true); if(b.dataset.t==="transacoes") carregarTx(); if(b.dataset.t==="capital") carregarCap(); if(b.dataset.t==="fluxoCx") carregarFl(); if(b.dataset.t==="cartoes") carregarCar(); if(b.dataset.t==="dashFin") carregarDf(); if(b.dataset.t==="leads") carregarLd(); if(b.dataset.t==="campanhas") cpnLer(); if(b.dataset.t==="kanban") carregarKb(); if(b.dataset.t==="logistica") atualizarLog(); if(b.dataset.t==="Clientes") carregarVivo("cli",true); if(b.dataset.t==="listaPed"){carregarVivo('ped',true); if(!CKP.lido) ckLer()} if(b.dataset.t==="pedidos") ckLer(); if(b.dataset.t==="transp") trLer(); if(b.dataset.t==="chamados") chLer(); if(/^(vendedores|funcionarios)$/.test(b.dataset.t)) carregarBase(true); if(b.dataset.t==="painel") ckTudo(true); if(b.dataset.t==="dashboard"){DSH.erro="";DSH.lido=0;FUN.erro="";FUN.lido=0;dashLer();funilLer(true)}});
 addEventListener("load",()=>{carregarBase();ckTudo()});
 setInterval(()=>{if(!document.hidden&&!CKP.salvando.size) ckTudo()},5*60e3);
 document.querySelectorAll("nav button").forEach(b=>{if(!b.title)b.title=b.innerText.trim()});
@@ -3483,6 +4247,29 @@ $("fonteApi").value=FONTE;
  const b=[...document.querySelectorAll("nav button[data-t]")].find(b=>b.dataset.t===(volta||q.get("tela"))&&b.style.display!=="none");
  if(q.get("telao")){document.body.classList.add("telao");setInterval(()=>{DSH.erro="";DSH.lido=0;FUN.erro="";FUN.lido=0;dashLer();funilLer(true);mudarMesCal(0)},5*60e3)}
  if(b) b.click()}
+</script>
+<script>
+// liga as seções de Dashboard e Compras aos botões (ocultos) do menu, que carregam cada tela
+(function(){
+ const botao=t=>document.querySelector(`nav button[data-t="${t}"]`);
+ const grupos=[{pai:botao("dash"),secoes:DASH_SECOES,titulo:"Dashboard"},{pai:botao("cpr"),secoes:COMPRAS_SECOES,titulo:"Compras"}];
+ function marcar(){
+  const t=telaAtual(), g=grupos.find(g=>g.secoes.some(s=>s[0]===t));
+  $("dashBar").hidden=!g&&!USA_IND.includes(t);
+  $("barTitulo").textContent=g?g.titulo:(t==="balanco"?"Balanço":"Fluxo previsto");
+  $("dashChips").innerHTML=g?g.secoes.map(([s,n])=>`<button type="button" data-sec="${s}" class="${s===t?"on":""}">${n}</button>`).join(""):"";
+  if(g) g.pai.classList.add("on");
+  $("indFiltro").hidden=!COM_PERIODO.includes(t); $("indAviso").hidden=!USA_IND.includes(t);
+  if(USA_IND.includes(t)) indLer();
+  if(t==="dashMkt") mktLer();
+  if(t==="comprar") cprLer();
+  if(t==="aguardando") acLer();
+ }
+ $("dashChips").onclick=e=>{const b=e.target.closest("button"); if(b) botao(b.dataset.sec).click()};
+ grupos.forEach(g=>g.pai.onclick=()=>botao(g.secoes[0][0]).click());
+ document.querySelectorAll("nav button[data-t]").forEach(b=>{if(!grupos.some(g=>g.pai===b)) b.addEventListener("click",marcar)});
+ marcar();
+})();
 </script>
 <script>
 // Orçamento e pedido: abrem no lugar da lista, como uma tela do portal

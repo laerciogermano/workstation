@@ -9,6 +9,16 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { authorize, isPublicPath } from './auth.js';
 import { decidir } from './rbac.js';
+import { INDICADORES_ROTAS, handleIndicadores } from './indicadores.js';
+import {
+  CAMPANHAS_ROTAS,
+  ehRotaCampanhas,
+  ehRotaEmailPublica,
+  handleCampanhas,
+  handleEmailPublico,
+  iniciarEnvio,
+} from './campanhas.js';
+import { NOTA_ROTAS, ehRotaNota, handleNota } from './nota-arquivo.js';
 import {
   AUTH_ROTAS,
   PRINCIPAL_CHAVE,
@@ -49,7 +59,7 @@ import { FLUXO_ROTAS, ehRotaFluxo, handleFluxo } from './fluxo-caixa.js';
 import { LEADS_ROTAS, ehRotaLeads, handleLeads } from './leads.js';
 import { KANBAN_ROTAS, ehRotaKanban, handleKanban } from './kanban.js';
 import { VENDAS_ROTAS, ehRotaVendas, handleVendas } from './vendas.js';
-import { CUSTOS_ROTAS, comCustos, ehRotaCustos, handleCustos } from './pedido-custos.js';
+import { CUSTOS_ROTAS, comCustos, ehRotaCustos, handleCustos, veCustos } from './pedido-custos.js';
 import { comFreteNosPedidos } from './frete-logistica.js';
 import { comValoresNaLogistica } from './logistica-valores.js';
 import { getChecklists, patchChecklist } from './checklist.js';
@@ -105,9 +115,12 @@ const IMPLEMENTED = [
   ...CARTOES_ROTAS,
   ...FLUXO_ROTAS,
   ...LEADS_ROTAS,
+  ...CAMPANHAS_ROTAS,
   ...KANBAN_ROTAS,
   ...VENDAS_ROTAS,
   ...CUSTOS_ROTAS,
+  ...NOTA_ROTAS,
+  ...INDICADORES_ROTAS,
   ...TRANSACOES_ROTAS,
   ...AUTH_ROTAS,
 ];
@@ -390,6 +403,12 @@ const server = createServer(async (req, res) => {
       return res.end();
     }
 
+    // links que vão dentro do e-mail: sem chave, quem autoriza é o token
+    if (['GET', 'HEAD', 'POST'].includes(req.method) && ehRotaEmailPublica(path)) {
+      const out = await handleEmailPublico(req.method, path);
+      return sendRaw(res, out.status, out.tipo, out.corpo, { 'Cache-Control': 'no-store' });
+    }
+
     const pedidoEdicaoMatch =
       req.method === 'PATCH' && path.match(/^\/pedidos\/(\d+)$/);
     const checklistMatch =
@@ -402,10 +421,11 @@ const server = createServer(async (req, res) => {
       !ehRotaAuth(path) &&
       !(ehRotaTransacoes(path) && ['POST', 'PATCH', 'PUT', 'DELETE'].includes(req.method)) &&
       !(ehRotaEstoque(path) && (req.method === 'POST' || req.method === 'PATCH')) &&
-      !((ehRotaCapital(path) || ehRotaCartoes(path) || ehRotaFluxo(path) || ehRotaLeads(path) || ehRotaKanban(path)) &&
+      !((ehRotaCapital(path) || ehRotaCartoes(path) || ehRotaFluxo(path) || ehRotaLeads(path) || ehRotaKanban(path) || ehRotaCampanhas(path)) &&
         ['POST', 'PATCH', 'PUT', 'DELETE'].includes(req.method)) &&
       !(ehRotaVendas(path) && (req.method === 'POST' || req.method === 'PATCH')) &&
       !(ehRotaCustos(path) && req.method === 'PUT') &&
+      !(ehRotaNota(path) && req.method === 'PUT') &&
       !(req.method === 'PUT' && path === '/processos') &&
       !pedidoEdicaoMatch &&
       !checklistMatch &&
@@ -491,10 +511,26 @@ const server = createServer(async (req, res) => {
       return sendJson(res, req.method === 'POST' && path === '/leads' ? 201 : 200, out);
     }
 
+    if (ehRotaCampanhas(path)) {
+      const out = await handleCampanhas(req.method, path, q, () => readJsonBody(req, 1024 * 1024));
+      if (!out) return sendJson(res, 404, { error: 'not found', routes: CAMPANHAS_ROTAS });
+      return sendJson(res, req.method === 'POST' && path === '/campanhas' ? 201 : 200, out);
+    }
+
     if (ehRotaKanban(path)) {
       const out = await handleKanban(req.method, path, q, () => readJsonBody(req));
       if (!out) return sendJson(res, 404, { error: 'not found', routes: KANBAN_ROTAS });
       return sendJson(res, req.method === 'POST' ? 201 : 200, out);
+    }
+
+    if (req.method === 'GET' && path === '/indicadores') {
+      return sendJson(res, 200, await handleIndicadores(q, principal));
+    }
+
+    if (ehRotaNota(path)) {
+      const out = await handleNota(req, path, q, principal);
+      if (out.json) return sendJson(res, 200, out.json);
+      return sendRaw(res, 200, out.tipo, out.arquivo, { 'Content-Disposition': `attachment; filename="${out.nome}"` });
     }
 
     if (ehRotaCustos(path)) {
@@ -529,13 +565,13 @@ const server = createServer(async (req, res) => {
     }
 
     if (posVendaPatch) {
-      return sendJson(res, 200, await posVenda.atualizar(Number(posVendaMatch[1]), await readJsonBody(req)));
+      return sendJson(res, 200, await posVenda.atualizar(Number(posVendaMatch[1]), await readJsonBody(req), { comCusto: veCustos(principal) }));
     }
     if (req.method === 'GET' && posVendaMatch) {
-      return sendJson(res, 200, await posVenda.detalhar(Number(posVendaMatch[1])));
+      return sendJson(res, 200, await posVenda.detalhar(Number(posVendaMatch[1]), { comCusto: veCustos(principal) }));
     }
     if (req.method === 'GET' && path === '/pos-venda/checklist') {
-      return sendJson(res, 200, await posVenda.listar(q));
+      return sendJson(res, 200, await posVenda.listar(q, { comCusto: veCustos(principal) }));
     }
 
     if (req.method === 'GET' && path === '/dashboard/resumo') {
@@ -900,4 +936,5 @@ server.listen(PORT, HOST, () => {
     `franquia=${LOCKED_FRANQUIA_ID} (${LOCKED_FRANQUIA_NOME}) extractLimit=${EXTRACT_LIMIT}`,
   );
   console.log(IMPLEMENTED.join('  '));
+  iniciarEnvio();
 });

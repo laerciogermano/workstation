@@ -1,0 +1,16 @@
+[Unit]
+Description=Fitness API
+After=network.target postgresql.service
+Wants=postgresql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/fitness-src/apps/api
+EnvironmentFile=/srv/fitness/.env
+ExecStart=/usr/bin/node --env-file=/srv/fitness/.env /opt/fitness-src/apps/api/dist/main.js
+Restart=always
+RestartSec=3
+User=root
+
+[Install]
+WantedBy=multi-user.target

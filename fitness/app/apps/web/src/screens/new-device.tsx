@@ -24,7 +24,8 @@ export function NewDevice() {
       qc.clear();
       await createDevice();
       await qc.fetchQuery({ queryKey: qk.me });
-      void nav('/bem-vindo', { replace: true });
+      // quem chegou pelo link de um cartão continua nele
+      if (!window.location.pathname.endsWith('/conta/entrar')) void nav('/', { replace: true });
     } catch (e) {
       setErr(errorText(e));
     } finally {
